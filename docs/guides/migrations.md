@@ -23,6 +23,12 @@ ng g ./schematics/dist/migrations/migrations.json:customer-order-id
 
 API interfaces, mappers, and string-based references such as `Pick<Basket, 'externalOrderReference'>` are not migrated and need a manual review.
 
+**`OnPush` change detection for Formly components**
+
+All Formly field types, wrappers, and validation components of the PWA now use `ChangeDetectionStrategy.OnPush` because Formly triggers their change detection on form control and form submit events.
+Customized child components of these parts that read form state, such as `dirty`, `errors`, or `submitted`, must trigger their change detection themselves.
+For an example, see the [_ValidationIconsComponent_](../../src/app/shared/formly/components/validation-icons/validation-icons.component.ts).
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
