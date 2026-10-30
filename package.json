@@ -152,7 +152,6 @@
     "cspell": "^10.7.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-ban": "^2.0.0",
     "eslint-plugin-ish-custom-rules": "file:eslint-rules",
     "eslint-plugin-jest": "^29.17.4",
     "eslint-plugin-jsdoc": "^65.7.5",
