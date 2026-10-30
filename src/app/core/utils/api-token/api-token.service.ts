@@ -232,7 +232,7 @@ export class ApiTokenService {
    *                       a rejected token that has already been replaced is ignored
    */
   invalidateApiToken(rejectedToken?: string) {
-    // eslint-disable-next-line rxjs/no-subject-value
+    // eslint-disable-next-line rxjs-x/no-subject-value
     const apiToken = this.apiToken$.value;
 
     // the rejected token has already been replaced, e.g. by a login or a token refresh
