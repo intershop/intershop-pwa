@@ -46,6 +46,12 @@ Custom code importing `prom-client` must update its dependency and imports; see 
 The PWA no longer includes `@angular/animations` or configures the legacy animation engine.
 Customizations using legacy animations must add the dependency and configure its providers, or migrate to [Angular CSS animations](https://angular.dev/guide/animations).
 
+**ESLint 10 update**
+
+ESLint has been updated to version 10, see the [ESLint v10 migration guide](https://eslint.org/docs/latest/use/migrate-to-10.0.0) for breaking changes affecting custom rules and configurations.
+`eslint-plugin-unicorn` (v80) and `eslint-plugin-rxjs-angular-x` (v1) have been updated to major versions supporting ESLint 10.
+The [`eslint.config.mjs`](../../eslint.config.mjs) no longer uses `FlatCompat`, and the `@angular-eslint/*` dev dependencies are replaced by the `angular-eslint` package, so customized ESLint configurations have to use its native flat configs (e.g., `angular.configs.tsRecommended`) instead of `compat.extends(...)`.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
