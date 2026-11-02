@@ -23,18 +23,12 @@ ng g ./schematics/dist/migrations/migrations.json:customer-order-id
 
 API interfaces, mappers, and string-based references such as `Pick<Basket, 'externalOrderReference'>` are not migrated and need a manual review.
 
-**`OnPush` change detection for Formly components**
-
-All Formly field types, wrappers, and validation components of the PWA now use `ChangeDetectionStrategy.OnPush` because Formly triggers their change detection on form control and form submit events.
-Customized child components of these parts that read form state, such as `dirty`, `errors`, or `submitted`, must trigger their change detection themselves.
-For an example, see the [_ValidationIconsComponent_](../../src/app/shared/formly/components/validation-icons/validation-icons.component.ts).
-
 **`OnPush` change detection for all components**
 
 All PWA components except the payment provider components now use `ChangeDetectionStrategy.OnPush`.
 Customizations of these components that change the displayed state outside of inputs, template events, or observables must call `markForCheck()` themselves.
-The ESLint rule `@angular-eslint/prefer-on-push-component-change-detection` now reports components without `OnPush`, except in _\*.spec.ts_ and _\*.module.ts_ files, and replaces the custom rule `ish-custom-rules/use-component-change-detection`.
-Switch custom components to `OnPush` or disable the rule for the affected line with a reason.
+Customized child components of Formly field types, wrappers, and validation components that read form state, such as `dirty`, `errors`, or `submitted`, must trigger their change detection themselves, see the [_ValidationIconsComponent_](../../src/app/shared/formly/components/validation-icons/validation-icons.component.ts).
+ESLint now reports components without `OnPush`, except in _\*.spec.ts_ and _\*.module.ts_ files, so switch custom components to `OnPush` or disable the rule for the affected line with a reason.
 
 **Use official Prometheus client**
 
@@ -48,23 +42,39 @@ Customizations using legacy animations must add the dependency and configure its
 
 **ESLint 10 update**
 
-ESLint has been updated to version 10, see the [ESLint v10 migration guide](https://eslint.org/docs/latest/use/migrate-to-10.0.0) for breaking changes affecting custom rules and configurations.
-`eslint-plugin-unicorn` (v80) and `eslint-plugin-rxjs-angular-x` (v1) have been updated to major versions supporting ESLint 10.
-The [`eslint.config.mjs`](../../eslint.config.mjs) no longer uses `FlatCompat`, and the `@angular-eslint/*` dev dependencies are replaced by the `angular-eslint` package, so customized ESLint configurations have to use its native flat configs (e.g., `angular.configs.tsRecommended`) instead of `compat.extends(...)`.
-The unmaintained `@smarttools/eslint-plugin-rxjs` is replaced by [`eslint-plugin-rxjs-x`](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x), so rename `rxjs/` rules to `rxjs-x/` in customized configurations and `eslint-disable` comments.
-The unmaintained `eslint-plugin-ban` is replaced by the ESLint core rules `no-restricted-properties`, `no-restricted-globals`, and `prefer-object-spread`, which only reports `Object.assign` calls with an object literal as first argument (the outdated `atob`/`btoa` ban has been dropped), so replace or remove `ban/ban` in `eslint-disable` comments accordingly.
-The template rules `@angular-eslint/template/prefer-at-empty`, `@angular-eslint/template/no-empty-control-flow`, and `@angular-eslint/template/prefer-contextual-for-variables` have been enabled.
-`@for` aliases like `let i = $index` used in two-way bindings (`[(…)]`) have to be replaced manually, since the autofix crashes there.
+ESLint has been updated to version 10, see the [ESLint v10 migration guide](https://eslint.org/docs/latest/use/migrate-to-10.0.0).
+Major updates of `eslint-plugin-unicorn` and `eslint-plugin-rxjs-angular-x` support ESLint 10.
+The [`eslint.config.mjs`](../../eslint.config.mjs) uses native flat configs of `angular-eslint` instead of `FlatCompat`.
+Unmaintained plugins and some custom rules have been replaced, so rename them in customized configurations and `eslint-disable` comments:
 
-**Formatting no longer checked by ESLint and Stylelint**
+| Old rule                                            | New rule                                                                                      |
+| :-------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `rxjs/*`                                            | `rxjs-x/*` ([`eslint-plugin-rxjs-x`](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x)) |
+| `ban/ban`                                           | `no-restricted-properties`, `no-restricted-globals`, `prefer-object-spread`                   |
+| `ish-custom-rules/no-return-undefined`              | `unicorn/no-useless-undefined`                                                                |
+| `ish-custom-rules/no-collapsible-if`                | `unicorn/no-lonely-if`                                                                        |
+| `ish-custom-rules/no-object-literal-type-assertion` | `@typescript-eslint/consistent-type-assertions`                                               |
+| `ish-custom-rules/no-testbed-with-then`             | `no-restricted-syntax`                                                                        |
+| `ish-custom-rules/use-component-change-detection`   | `@angular-eslint/prefer-on-push-component-change-detection`                                   |
 
-`eslint-plugin-prettier` and `stylelint-prettier` have been removed, as recommended in [Prettier - Integrating with Linters](https://prettier.io/docs/integrating-with-linters), so `npm run lint` and Stylelint no longer check or fix formatting.
-Prettier formats the code itself, e.g., with `npm run format`, on save in the editor, or in the pre-commit hook.
+The `ish-custom-rules/no-initialize-observables-directly` rule has been removed, and the options of `ish-custom-rules/ban-imports-file-pattern` are validated now.
+Additional rules have been enabled and existing custom rules report more cases.
+Run `npm run lint:fix` and fix the remaining findings manually, the following need special attention:
+
+- `@angular-eslint/no-implicit-take-until-destroyed`: pass a `DestroyRef` to `takeUntilDestroyed()` outside an injection context.
+- `@angular-eslint/template/prefer-contextual-for-variables`: the auto-fix crashes on `@for` aliases in two-way bindings, replace them manually.
+
+**`takeUntil(destroy$)` no longer allowed**
+
+The transitional period for the `takeUntil(destroy$)` mechanism, see [From 4.2 to 5.0](#from-42-to-50), has ended.
+ESLint now reports `takeUntil(destroy$)` calls and `destroy$` subject fields, and the `ish-custom-rules/private-destroy-field` rule has been removed.
+Use the [`takeUntilDestroyed`](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed) operator instead, e.g., with the migration script described there.
+
+**Linting and formatting separated**
+
+`eslint-plugin-prettier` and `stylelint-prettier` have been removed, as recommended in [Prettier - Integrating with Linters](https://prettier.io/docs/integrating-with-linters), so ESLint and Stylelint no longer check or fix formatting.
+`npm run lint` now runs ESLint and Stylelint, `npm run lint:fix` fixes the findings of both, and `npm run format` only formats with Prettier.
 Remove `prettier/prettier` from customized configurations and `eslint-disable` or `stylelint-disable` comments.
-
-**Stylelint runs with `npm run lint`**
-
-`npm run lint` now runs Stylelint in addition to ESLint, and `npm run lint:fix` fixes the findings of both, while `npm run format` only formats with Prettier.
 
 ## From 13.0.0 to 13.1.0
 
