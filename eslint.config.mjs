@@ -99,6 +99,7 @@ export default defineConfig([
       '@angular-eslint/consistent-component-styles': ['warn', 'array'],
       '@angular-eslint/no-empty-lifecycle-method': 'warn',
       '@angular-eslint/no-host-metadata-property': 'off',
+      '@angular-eslint/no-implicit-take-until-destroyed': 'error',
       '@angular-eslint/pipe-prefix': [
         'error',
         {
@@ -126,7 +127,13 @@ export default defineConfig([
       '@ngrx/select-style': ['warn', 'operator'],
 
       // TypeScript best practices
-      '@typescript-eslint/consistent-type-assertions': 'off',
+      '@typescript-eslint/consistent-type-assertions': [
+        'warn',
+        {
+          assertionStyle: 'as',
+          objectLiteralTypeAssertions: 'never',
+        },
+      ],
       '@typescript-eslint/dot-notation': 'warn',
       '@typescript-eslint/explicit-member-accessibility': [
         'error',
@@ -426,9 +433,7 @@ export default defineConfig([
       'ish-custom-rules/meaningful-describe-in-tests': 'warn',
       'ish-custom-rules/newline-before-root-members': 'warn',
       'ish-custom-rules/no-assignment-to-inputs': 'error',
-      'ish-custom-rules/no-collapsible-if': 'warn',
       'ish-custom-rules/no-formly-explicit-pseudo-type': 'error',
-      'ish-custom-rules/no-initialize-observables-directly': 'warn',
       'ish-custom-rules/no-intelligence-in-artifacts': [
         'warn',
         {
@@ -446,14 +451,10 @@ export default defineConfig([
           },
         },
       ],
-      'ish-custom-rules/no-object-literal-type-assertion': 'warn',
       'ish-custom-rules/no-optional-inputs': 'warn',
-      'ish-custom-rules/no-return-undefined': 'error',
       'ish-custom-rules/no-star-imports-in-store': 'error',
-      'ish-custom-rules/no-testbed-with-then': 'error',
       'ish-custom-rules/no-var-before-return': 'warn',
       'ish-custom-rules/ordered-imports': 'warn',
-      'ish-custom-rules/private-destroy-field': 'warn',
       'ish-custom-rules/private-destroyRef-field': 'error',
       'ish-custom-rules/project-structure': [
         'warn',
@@ -810,6 +811,7 @@ export default defineConfig([
       'no-empty': 'warn',
       'no-extra-boolean-cast': 'error',
       'no-irregular-whitespace': 'error',
+      'no-lonely-if': 'warn',
       'no-multiple-empty-lines': 'warn',
       'no-new-wrappers': 'error',
       'no-param-reassign': 'error',
@@ -935,6 +937,21 @@ export default defineConfig([
             'MethodDefinition[key.name="ngOnChanges"] TSTypeReference[typeName.name="SimpleChanges"]:not([typeArguments])',
           message: 'Use typed `SimpleChanges<T>` with the component or directive class as `T`.',
         },
+        {
+          selector:
+            'CallExpression[callee.name="takeUntil"]:matches([arguments.0.name=/^destroy\\$?$/], [arguments.0.property.name=/^destroy\\$?$/])',
+          message: 'Use takeUntilDestroyed() instead of takeUntil(destroy$)!',
+        },
+        {
+          selector: 'PropertyDefinition[key.name=/^destroy\\$?$/][value.callee.name="Subject"]',
+          message: 'Use takeUntilDestroyed() or DestroyRef instead of a destroy$ subject!',
+        },
+        {
+          selector:
+            'MemberExpression[property.name="then"]:has(MemberExpression[object.name="TestBed"][property.name="configureTestingModule"])',
+          message:
+            'Chaining off TestBed.configureTestingModule can be replaced by adding another beforeEach block without async.',
+        },
       ],
       'no-sequences': 'error',
       'no-shadow': 'off',
@@ -957,10 +974,19 @@ export default defineConfig([
       'prefer-const': 'warn',
       'prefer-object-spread': 'error',
       'prefer-template': 'warn',
+      // not the same as core eslint rule 'no-lonely-if'
+      'unicorn/no-lonely-if': 'warn',
       'unicorn/no-null': [
         'warn',
         {
           checkStrictEquality: true,
+        },
+      ],
+      'unicorn/no-useless-undefined': [
+        'error',
+        {
+          checkArguments: false,
+          checkArrowFunctionBody: false,
         },
       ],
       'unicorn/prefer-switch': [
@@ -992,6 +1018,19 @@ export default defineConfig([
       '@cspell/spellchecker': 'off',
       'max-classes-per-file': 'off',
       'max-lines': 'off',
+    },
+  },
+  // allow type assertions on object literals in test code
+  {
+    files: ['**/*spec.ts', '**/dev/**/*.ts'],
+    rules: {
+      '@typescript-eslint/consistent-type-assertions': [
+        'warn',
+        {
+          assertionStyle: 'as',
+          objectLiteralTypeAssertions: 'allow',
+        },
+      ],
     },
   },
   // e2e test overrides
