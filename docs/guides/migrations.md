@@ -75,6 +75,12 @@ Remove `prettier/prettier` from customized configurations and `eslint-disable` o
 
 `npm run lint` now runs Stylelint in addition to ESLint, and `npm run lint:fix` fixes the findings of both, while `npm run format` only formats with Prettier.
 
+**`takeUntil(destroy$)` no longer allowed**
+
+The transitional period for the `takeUntil(destroy$)` mechanism, see [From 4.2 to 5.0](#from-42-to-50), has ended.
+ESLint now reports `takeUntil(destroy$)` calls and `destroy$` subject fields, and the `ish-custom-rules/private-destroy-field` rule has been disabled.
+Use the [`takeUntilDestroyed`](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed) operator instead, e.g., with the migration script described there.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
