@@ -711,20 +711,6 @@ export default defineConfig([
       'ish-custom-rules/use-ssr-variable-instead-of-platform-id': 'warn',
       'ish-custom-rules/use-type-safe-injection-token': 'warn',
 
-      // Jest best practices
-      'jest/no-commented-out-tests': 'warn',
-      'jest/no-disabled-tests': 'warn',
-      'jest/no-focused-tests': 'warn',
-      'jest/valid-title': [
-        'warn',
-        {
-          mustMatch: {
-            it: '^should',
-            test: '[sS]*',
-          },
-        },
-      ],
-
       // JSDoc best practices
       'jsdoc/check-alignment': 'warn',
       'jsdoc/check-types': 'warn',
@@ -1020,6 +1006,25 @@ export default defineConfig([
       'max-lines': 'off',
     },
   },
+  // Jest unit test rules
+  {
+    files: ['**/*.spec.ts'],
+    rules: {
+      ...jest.configs['flat/recommended'].rules,
+      'jest/expect-expect': 'off',
+      // conflicts with ish-custom-rules/use-async-synchronization-in-tests
+      'jest/no-done-callback': 'off',
+      'jest/valid-title': [
+        'error',
+        {
+          mustMatch: {
+            it: '^should',
+            test: '[sS]*',
+          },
+        },
+      ],
+    },
+  },
   // allow type assertions on object literals in test code
   {
     files: ['**/*spec.ts', '**/dev/**/*.ts'],
@@ -1071,7 +1076,13 @@ export default defineConfig([
           ],
         },
       ],
-      'jest/valid-title': 'off',
+      'jest/no-commented-out-tests': 'warn',
+      'jest/no-disabled-tests': 'warn',
+      'jest/no-export': 'error',
+      'jest/no-focused-tests': 'warn',
+      'jest/no-identical-title': 'error',
+      'jest/no-test-prefixes': 'error',
+      'jest/valid-describe-callback': 'error',
     },
   },
   // schematics overrides

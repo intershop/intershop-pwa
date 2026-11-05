@@ -70,6 +70,11 @@ The transitional period for the `takeUntil(destroy$)` mechanism, see [From 4.2 t
 ESLint now reports `takeUntil(destroy$)` calls and `destroy$` subject fields, and the `ish-custom-rules/private-destroy-field` rule has been removed.
 Use the [`takeUntilDestroyed`](https://angular.dev/ecosystem/rxjs-interop/take-until-destroyed) operator instead, e.g., with the migration script described there.
 
+**Jest recommended ESLint rules**
+
+Unit tests are now linted with the [recommended rules of `eslint-plugin-jest`](https://github.com/jest-community/eslint-plugin-jest#rules), and Cypress tests with some of them.
+The `jest/*` rules no longer apply to other TypeScript files.
+
 **Linting and formatting separated**
 
 `eslint-plugin-prettier` and `stylelint-prettier` have been removed, as recommended in [Prettier - Integrating with Linters](https://prettier.io/docs/integrating-with-linters), so ESLint and Stylelint no longer check or fix formatting.
