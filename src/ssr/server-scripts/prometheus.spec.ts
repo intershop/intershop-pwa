@@ -8,7 +8,23 @@ describe('Prometheus', () => {
     jest.dontMock('./ecosystem-ports.json');
   });
 
-  it.each(['DEFAULT', 'DETAILED'])('should aggregate %s worker metrics in Prometheus format', async detailLevel => {
+  it.each([
+    {
+      detailLevel: 'DEFAULT',
+      expectedLines: [
+        'pwa_http_request_counts{method="GET",status_code="200"} 3',
+        'pwa_http_request_duration_seconds_count{status_code="200"} 2',
+        'pwa_http_request_duration_seconds_sum{status_code="200"} 3',
+      ],
+    },
+    {
+      detailLevel: 'DETAILED',
+      expectedLines: [
+        'pwa_http_request_counts{method="GET",status_code="200",base_href="/",path="/products",theme="b2b",pm2_id="1"} 1',
+        'pwa_http_request_counts{method="GET",status_code="200",base_href="/",path="/products",theme="b2b",pm2_id="2"} 2',
+      ],
+    },
+  ])('should aggregate $detailLevel worker metrics in Prometheus format', async ({ detailLevel, expectedLines }) => {
     const client = jest.requireActual<typeof import('@prometheus-io/client')>('@prometheus-io/client');
     client.register.clear();
 
@@ -94,17 +110,6 @@ describe('Prometheus', () => {
     expect(response.body).toContain('# TYPE pwa_http_request_duration_seconds histogram\n');
     expect(response.body).toContain('up 1\n');
     expect(response.body.split('\n').filter(Boolean).sort().join('\n')).toMatchSnapshot();
-    if (detailLevel === 'DEFAULT') {
-      expect(response.body).toContain('pwa_http_request_counts{method="GET",status_code="200"} 3\n');
-      expect(response.body).toContain('pwa_http_request_duration_seconds_count{status_code="200"} 2\n');
-      expect(response.body).toContain('pwa_http_request_duration_seconds_sum{status_code="200"} 3\n');
-    } else {
-      expect(response.body).toContain(
-        'pwa_http_request_counts{method="GET",status_code="200",base_href="/",path="/products",theme="b2b",pm2_id="1"} 1\n'
-      );
-      expect(response.body).toContain(
-        'pwa_http_request_counts{method="GET",status_code="200",base_href="/",path="/products",theme="b2b",pm2_id="2"} 2\n'
-      );
-    }
+    expect(response.body.split('\n')).toEqual(expect.arrayContaining(expectedLines));
   });
 });
