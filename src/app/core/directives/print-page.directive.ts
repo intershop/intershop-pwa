@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Directive, HostListener, inject } from '@angular/core';
+import { Directive, inject } from '@angular/core';
 
 /**
  * Opens the browser print dialog when the host element is clicked.
@@ -11,13 +11,11 @@ import { Directive, HostListener, inject } from '@angular/core';
 @Directive({
   selector: '[ishPrintPage]',
   standalone: false,
+  host: { '(click)': 'onClick($event)', '(keydown.enter)': 'onClick($event)', '(keydown.space)': 'onClick($event)' },
 })
 export class PrintPageDirective {
   private document = inject(DOCUMENT);
 
-  @HostListener('click', ['$event'])
-  @HostListener('keydown.enter', ['$event'])
-  @HostListener('keydown.space', ['$event'])
   onClick(event: Event) {
     event.preventDefault();
     this.document.defaultView?.print();
