@@ -4,7 +4,6 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
-  HostListener,
   Inject,
   Input,
   OnChanges,
@@ -20,6 +19,11 @@ import { LinkParser } from 'ish-core/utils/link-parser';
 @Directive({
   selector: '[ishServerHtml]',
   standalone: false,
+  host: {
+    '(click)': 'onClick($event)',
+    '(keydown.enter)': 'onKeydown($event)',
+    '(keydown.space)': 'onKeydown($event)',
+  },
 })
 export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnChanges {
   @Input() callbacks: Record<string, (event?: MouseEvent) => void>;
@@ -115,8 +119,6 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
   }
 
   // links without href do not provide native keyboard activation
-  @HostListener('keydown.enter', ['$event'])
-  @HostListener('keydown.space', ['$event'])
   onKeydown(event: Event) {
     const target = event.target as HTMLElement;
     if (target.tagName === 'A' && target.hasAttribute('callback') && !target.hasAttribute('href')) {
@@ -126,7 +128,6 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
   }
 
   // eslint-disable-next-line complexity
-  @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
     // go along path of click but not further up than self
     for (let el = event.target as HTMLElement; el && el !== this.elementRef.nativeElement; el = el.parentElement) {
