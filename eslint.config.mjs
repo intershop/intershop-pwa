@@ -34,27 +34,17 @@ export default defineConfig([
     'schematics/dist/**/*',
     'schematics/src/utils/lint-fix-mock.js',
   ]),
-  // TypeScript recommended + stylistic configs from typescript-eslint
-  ...[...tseslint.configs.recommended, ...tseslint.configs.stylistic].map(config => ({
-    ...config,
-    files: ['**/*.ts'],
-    languageOptions: {
-      ...config.languageOptions,
-      parserOptions: {
-        ...config.languageOptions?.parserOptions,
-        projectService: true,
-        tsconfigRootDir: __dirname,
-      },
-    },
-  })),
-  // Angular config, formatting is left to Prettier
+  // ESLint, TypeScript, Angular and project specific configs, formatting is left to Prettier
   {
     files: ['**/*.ts'],
-    extends: [angular.configs.tsRecommended, eslintConfigPrettier],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      tseslint.configs.stylistic,
+      angular.configs.tsRecommended,
+      eslintConfigPrettier,
+    ],
     processor: angular.processInlineTemplates,
-  },
-  {
-    files: ['**/*.ts'],
     plugins: {
       '@ngrx': ngrx,
       'rxjs-x': rxjsX,
@@ -87,6 +77,7 @@ export default defineConfig([
           style: 'kebab-case',
         },
       ],
+      '@angular-eslint/computed-must-return': 'error',
       '@angular-eslint/directive-selector': [
         'error',
         {
@@ -97,9 +88,9 @@ export default defineConfig([
       ],
       // override lint rule, override schematic and dead files detection only support styleUrls arrays
       '@angular-eslint/consistent-component-styles': ['warn', 'array'],
-      '@angular-eslint/no-empty-lifecycle-method': 'warn',
-      '@angular-eslint/no-host-metadata-property': 'off',
+      '@angular-eslint/no-duplicates-in-metadata-arrays': 'error',
       '@angular-eslint/no-implicit-take-until-destroyed': 'error',
+      '@angular-eslint/no-uncalled-signals': 'error',
       '@angular-eslint/pipe-prefix': [
         'error',
         {
@@ -116,12 +107,10 @@ export default defineConfig([
       // NgRx best practices
       ...ngrx.configs.store.rules,
       ...ngrx.configs.effects.rules,
-      ...ngrx.configs['component-store'].rules,
       ...ngrx.configs.operators.rules,
       '@ngrx/avoid-combining-selectors': 'off',
       '@ngrx/avoid-mapping-selectors': 'off',
       '@ngrx/avoid-cyclic-effects': 'warn',
-      '@ngrx/no-multiple-actions-in-effects': 'off',
       '@ngrx/no-store-subscription': 'off',
       '@ngrx/prefer-effect-callback-in-block-statement': 'off',
       '@ngrx/prefix-selectors-with-select': 'off',
@@ -210,8 +199,6 @@ export default defineConfig([
         },
       ],
       '@typescript-eslint/no-shadow': 'warn',
-      // switch off rule that requires strictNullChecks
-      '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'off',
       '@typescript-eslint/no-unsafe-function-type': 'off',
       '@typescript-eslint/no-unused-expressions': [
         'warn',
@@ -725,6 +712,7 @@ export default defineConfig([
       'jsdoc/valid-types': 'warn',
 
       // RxJS best practices
+      ...rxjsX.configs.recommended.rules,
       'rxjs-angular/prefer-takeuntil': [
         'error',
         {
@@ -752,10 +740,8 @@ export default defineConfig([
       'rxjs-x/no-implicit-any-catch': 'off',
       'rxjs-x/no-sharereplay': 'off',
       'rxjs-x/no-subclass': 'error',
-      'rxjs-x/no-subject-unsubscribe': 'error',
       'rxjs-x/no-subject-value': 'error',
       'rxjs-x/no-unsafe-catch': 'error',
-      'rxjs-x/no-unsafe-subject-next': 'error',
       'rxjs-x/no-unsafe-switchmap': 'error',
       'rxjs-x/no-unsafe-takeuntil': [
         'error',
@@ -763,6 +749,8 @@ export default defineConfig([
           alias: ['takeUntilDestroyed'],
         },
       ],
+      'rxjs-x/prefer-root-operators': 'off',
+      'rxjs-x/throw-error': 'off',
 
       // JavaScript best practices
       'arrow-body-style': ['warn', 'as-needed'],
@@ -1186,10 +1174,13 @@ export default defineConfig([
     rules: {
       '@angular-eslint/template/attributes-order': ['warn', { alphabetical: true }],
       '@angular-eslint/template/button-has-type': 'warn',
+      '@angular-eslint/template/conditional-complexity': ['warn', { maxComplexity: 3 }],
       '@angular-eslint/template/cyclomatic-complexity': ['warn', { maxComplexity: 20 }],
       '@angular-eslint/template/eqeqeq': 'error',
+      '@angular-eslint/template/no-any': 'warn',
       '@angular-eslint/template/no-empty-control-flow': 'warn',
       '@angular-eslint/template/no-interpolation-in-attributes': ['warn', { allowSubstringInterpolation: true }],
+      '@angular-eslint/template/no-nested-tags': 'error',
       '@angular-eslint/template/no-positive-tabindex': 'error',
       '@angular-eslint/template/prefer-at-else': 'warn',
       '@angular-eslint/template/prefer-at-empty': 'warn',
