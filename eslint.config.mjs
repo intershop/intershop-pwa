@@ -34,27 +34,17 @@ export default defineConfig([
     'schematics/dist/**/*',
     'schematics/src/utils/lint-fix-mock.js',
   ]),
-  // ESLint recommended and TypeScript recommended + stylistic configs from typescript-eslint
-  ...[js.configs.recommended, ...tseslint.configs.recommended, ...tseslint.configs.stylistic].map(config => ({
-    ...config,
-    files: ['**/*.ts'],
-    languageOptions: {
-      ...config.languageOptions,
-      parserOptions: {
-        ...config.languageOptions?.parserOptions,
-        projectService: true,
-        tsconfigRootDir: __dirname,
-      },
-    },
-  })),
-  // Angular config, formatting is left to Prettier
+  // ESLint, TypeScript, Angular and project specific configs, formatting is left to Prettier
   {
     files: ['**/*.ts'],
-    extends: [angular.configs.tsRecommended, eslintConfigPrettier],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      tseslint.configs.stylistic,
+      angular.configs.tsRecommended,
+      eslintConfigPrettier,
+    ],
     processor: angular.processInlineTemplates,
-  },
-  {
-    files: ['**/*.ts'],
     plugins: {
       '@ngrx': ngrx,
       'rxjs-x': rxjsX,
@@ -209,8 +199,6 @@ export default defineConfig([
         },
       ],
       '@typescript-eslint/no-shadow': 'warn',
-      // switch off rule that requires strictNullChecks
-      '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'off',
       '@typescript-eslint/no-unsafe-function-type': 'off',
       '@typescript-eslint/no-unused-expressions': [
         'warn',
