@@ -40,7 +40,7 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      tseslint.configs.stylistic,
+      tseslint.configs.stylisticTypeChecked,
       angular.configs.tsRecommended,
       eslintConfigPrettier,
     ],
@@ -124,7 +124,7 @@ export default defineConfig([
           objectLiteralTypeAssertions: 'never',
         },
       ],
-      '@typescript-eslint/dot-notation': 'warn',
+      '@typescript-eslint/default-param-last': 'warn',
       '@typescript-eslint/explicit-member-accessibility': [
         'error',
         {
@@ -177,6 +177,7 @@ export default defineConfig([
         },
       ],
       '@typescript-eslint/no-deprecated': 'warn',
+      '@typescript-eslint/no-duplicate-type-constituents': 'warn',
       '@typescript-eslint/no-empty-interface': 'warn',
       '@typescript-eslint/no-empty-object-type': 'off',
       '@typescript-eslint/no-inferrable-types': [
@@ -185,6 +186,7 @@ export default defineConfig([
           ignoreParameters: true,
         },
       ],
+      '@typescript-eslint/no-redundant-type-constituents': 'warn',
       '@typescript-eslint/no-restricted-types': [
         'error',
         {
@@ -212,7 +214,14 @@ export default defineConfig([
           argsIgnorePattern: '^_',
         },
       ],
-      '@typescript-eslint/prefer-optional-chain': 'warn',
+      // requires strictNullChecks
+      '@typescript-eslint/prefer-nullish-coalescing': 'off',
+      '@typescript-eslint/prefer-promise-reject-errors': [
+        'warn',
+        { allowThrowingAny: true, allowThrowingUnknown: true },
+      ],
+      // String#match is as good as RegExp#exec for non-global regexes and more readable
+      '@typescript-eslint/prefer-regexp-exec': 'off',
 
       'perfectionist/sort-arrays': [
         'warn',
