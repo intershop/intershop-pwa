@@ -82,6 +82,10 @@ The `jest/*` rules no longer apply to other TypeScript files.
 `npm run lint` now runs ESLint and Stylelint, `npm run lint:fix` fixes the findings of both, and `npm run format` only formats with Prettier.
 Remove `prettier/prettier` from customized configurations and `eslint-disable` or `stylelint-disable` comments.
 
+**Renamed and moved files**
+
+The `CheckoutStepType` enum has been renamed to `CheckoutStep` and moved from `ish-core/models/checkout/checkout-step.type` to `ish-core/models/checkout-step/checkout-step.type`.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
