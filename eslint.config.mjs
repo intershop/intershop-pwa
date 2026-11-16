@@ -709,16 +709,13 @@ export default defineConfig([
       'ish-custom-rules/use-type-safe-injection-token': 'warn',
 
       // JSDoc best practices
-      'jsdoc/check-alignment': 'warn',
-      'jsdoc/check-types': 'warn',
-      'jsdoc/check-values': 'warn',
-      'jsdoc/empty-tags': 'warn',
-      'jsdoc/implements-on-classes': 'warn',
-      'jsdoc/require-property-description': 'warn',
-      'jsdoc/require-property-name': 'warn',
-      'jsdoc/require-property-type': 'warn',
-      'jsdoc/require-property': 'warn',
-      'jsdoc/valid-types': 'warn',
+      ...jsdoc.configs['flat/recommended-typescript'].rules,
+      'jsdoc/check-tag-names': ['warn', { definedTags: ['defaultWrappers', 'props', 'usageNotes'], typed: true }],
+      'jsdoc/no-multi-asterisks': ['warn', { allowWhitespace: true }],
+      'jsdoc/require-jsdoc': 'off',
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-returns': 'off',
+      'jsdoc/tag-lines': ['warn', 'any', { startLines: 1 }],
 
       // RxJS best practices
       ...rxjsX.configs.recommended.rules,
