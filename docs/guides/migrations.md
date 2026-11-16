@@ -64,6 +64,7 @@ Run `npm run lint:fix` and fix the remaining findings manually, the following ne
 - `@angular-eslint/no-implicit-take-until-destroyed`: pass a `DestroyRef` to `takeUntilDestroyed()` outside an injection context.
 - `@angular-eslint/prefer-host-metadata-property`: replace `@HostBinding()` and `@HostListener()` with the [`host` property](https://angular.dev/guide/components/host-elements).
 - `@angular-eslint/template/prefer-contextual-for-variables`: the auto-fix crashes on `@for` aliases in two-way bindings, replace them manually.
+- `ish-custom-rules/project-structure`: functional guards and model files have to follow the [naming conventions](../concepts/project-structure.md#file-name-conventions), add patterns for own file locations.
 
 **`takeUntil(destroy$)` no longer allowed**
 
