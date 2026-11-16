@@ -86,6 +86,7 @@ Remove `prettier/prettier` from customized configurations and `eslint-disable` o
 
 The `CheckoutStepType` enum has been renamed to `CheckoutStep` and moved from `ish-core/models/checkout/checkout-step.type` to `ish-core/models/checkout-step/checkout-step.type`.
 The `MetricsDetailLevel` enum has been moved from `ish-core/models/metrics/metrics-detail-level` to `ish-core/configurations/injection-keys`.
+The `PaypalClientConfig` interface has been moved from `ish-core/models/paypal-client-config/paypal-client-config` to `ish-core/models/paypal-config/paypal-config.model`.
 
 ## From 13.0.0 to 13.1.0
 
