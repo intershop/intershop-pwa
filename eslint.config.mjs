@@ -283,12 +283,6 @@ export default defineConfig([
             message: "use omit from 'ish-core/utils/functions'",
           },
           {
-            importNamePattern: 'CookiesService',
-            name: 'ngx-utils-cookies-port',
-            filePattern: '^((?!src/app/core/utils/cookies/cookies\\.service(\\.spec)?\\.ts).)*$',
-            message: 'Use CookiesService from ish-core instead.',
-          },
-          {
             name: '^(?!.*(\\.module|environments\\/environment)$)\\.\\..*$',
             filePattern: '^(?!.*-routing\\.module\\.ts$).*\\.module\\.ts$',
             message: 'Modules should only aggregate deeper lying artifacts.',
@@ -304,7 +298,7 @@ export default defineConfig([
             message: 'Imports from (other) extensions are not allowed here.',
           },
           {
-            name: '.*/projects/.*',
+            name: '(^|/)projects/',
             filePattern: '^((?!(module|spec)\\.ts).)*$',
             message: 'Imports from (other) projects are not allowed here.',
           },
@@ -330,64 +324,52 @@ export default defineConfig([
           {
             importNamePattern: '^(StoreModule|EffectsModule)$',
             name: 'ngrx',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message: 'Use the testing helpers "*StoreModule.forTesting" in tests instead.',
-          },
-          {
-            importNamePattern: '^Effect$',
-            name: '@ngrx/effects',
-            filePattern: '^.*(\\.spec|\\.effects)\\.ts*$',
-            message: 'The old way of declaring effects is deprecated, use "createEffect".',
-          },
-          {
-            importNamePattern: '^Action$',
-            name: '@ngrx/store',
-            filePattern: '^(?!.*\\.spec\\.ts$).*\\.actions\\.ts*$',
-            message: 'The old way of declaring actions is deprecated, use "createAction".',
           },
           {
             importNamePattern: '^props$',
             name: '@ngrx/store',
-            filePattern: '^.*\\.actions\\.ts*$',
+            filePattern: '^.*\\.actions\\.ts$',
             message:
               'Do not use "props" directly with "createAction", use our helper functions "payload" and "httpError" from "ish-core/utils/action-creators" instead.',
           },
           {
             importNamePattern: '^HttpError$',
             name: '.*http-error.model',
-            filePattern: '^.*\\.actions\\.ts*$',
+            filePattern: '^.*\\.actions\\.ts$',
             message:
               'Do not use "HttpError" explicitly, please use "httpError" from "ish-core/utils/action-creators" instead.',
           },
           {
             importNamePattern: '^FormsSharedModule$',
             name: 'ish-shared/forms/forms.module',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message: 'Performance: Use MockComponent for individual components in tests instead.',
           },
           {
             importNamePattern: '^NO_ERRORS_SCHEMA$',
             name: '@angular/core',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message: 'Use MockComponent for individual components in tests instead.',
           },
           {
             importNamePattern: '^MockComponents$',
             name: 'ng-mocks',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message: 'Use MockComponent for individual components in tests instead.',
           },
           {
             importNamePattern: '^PipesModule$',
             name: 'ish-core/pipes.module',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message: 'Performance: Use MockPipe or declare it individually in tests instead.',
           },
           {
-            importNamePattern: '.*',
-            name: '@ngx-meta.*',
+            importNamePattern: '^(Meta|Title)$',
+            name: '@angular/platform-browser',
             filePattern: '^(?!.*/extensions/seo/.*$).*$',
-            message: 'Imports from @ngx-meta are only allowed in SEO extension.',
+            message: 'Meta and title handling is only allowed in the SEO extension.',
           },
           {
             importNamePattern: '^createProductView$',
@@ -399,28 +381,28 @@ export default defineConfig([
           {
             importNamePattern: 'routerNavigatedAction|routerNavigationAction|ROUTER_NAVIGATED|ROUTER_NAVIGATION',
             name: '@ngrx/router-store',
-            filePattern: '^.*\\.spec\\.ts*$',
+            filePattern: '^.*\\.spec\\.ts$',
             message:
               'We customized the serialization of the router state. Use router actions from "ish-core/utils/dev/routing" in tests.',
           },
           {
             importNamePattern: 'tap',
-            name: 'rxjs/operators',
-            filePattern: '^(?!.*/store/(seo/seo|core/messages/messages|geo/geo)\\.effects\\.ts$).*\\.effects\\.ts*$',
+            name: '^rxjs(/operators)?$',
+            filePattern: '^(?!.*/store/(seo/seo|core/messages/messages|geo/geo)\\.effects\\.ts$).*\\.effects\\.ts$',
             message:
               'The usage of "tap" in effects, if not related to 3rd party integrations, can usually be transformed properly into RxJS stream code.',
           },
           {
             importNamePattern: '^DomService$',
             name: 'ish-core/utils/dom/dom.service',
-            filePattern: '^.*\\.(component|directive)\\.ts*$',
+            filePattern: '^.*\\.(component|directive)\\.ts$',
             message: 'The "DomService" should only be used in injectable classes. Use the Angular "Renderer2" instead.',
           },
           {
             // eslint-disable-next-line @cspell/spellchecker
             importNamePattern: '^(F|f)eatureToggle',
             name: 'ish-core/utils/feature-toggle/feature-toggle.service',
-            filePattern: '^.*\\.ts*$',
+            filePattern: '^.*\\.ts$',
             message: 'Feature toggle related functionality should only be imported from the FeatureToggleModule',
           },
         ],
@@ -764,53 +746,32 @@ export default defineConfig([
               message: "This operator is not type safe. Use 'mapToProperty' instead.",
             },
             {
-              name: '(?!.*environments/environment.model)(.*environments/environment).+',
-              message: 'Importing specific environments is not allowed. Use the default one.',
-            },
-            {
               name: '@ngrx/router-store',
               importNames: ['SerializedRouterStateSnapshot'],
               message:
                 "We customized the serialization of the router state. Use 'RouterState' from 'ish-core/store/core/router/router.reducer'.",
             },
             {
-              name: 'lodash.*',
-            },
-            {
               name: 'ts-mockito/lib/ts-mockito',
               message: "use import from 'ts-mockito'",
             },
+          ],
+          patterns: [
             {
-              name: '*/src/.*',
-              message: "Import with 'src' seems to be wrong. Transform into relative import, please.",
+              regex: 'environments/environment\\.(?!model$)[^/]+$',
+              message: 'Importing specific environments is not allowed. Use the default one.',
             },
             {
-              name: '.*node_modules/(.*)',
+              regex: '(^|/)node_modules/',
               message: "import with 'node_modules' seems to be wrong",
             },
             {
-              name: '^(app|src)/.*',
-              message: 'Transform into relative import, please.',
+              regex: '^(app|src)/',
+              message: 'Use an import alias like ish-core, ish-shared or ish-shell, or a relative import instead.',
             },
             {
-              name: '^[\\./]*/core/(.*)$',
-              message: 'Use import alias ish-core',
-            },
-            {
-              name: '(.*)/$',
-              message: "trailing '/' seems to be wrong",
-            },
-            {
-              name: '^\\.\\/(\\..*$)',
-              message: 'unnecessary local folder reference',
-            },
-            {
-              name: '^(.*store\\/)(.*)\\/\\2.(actions|selectors)$',
+              regex: '^(.*store/)(.*)/\\2\\.(actions|selectors)$',
               message: 'use aggregation import instead.',
-            },
-            {
-              name: 'rxjs(?!($|/operators$))',
-              message: "deep import from rxjs seems to be wrong, use 'rxjs' or 'rxjs/operators'",
             },
           ],
         },
