@@ -26,6 +26,11 @@
       "version": "14.0.0",
       "description": "Renames the basket/order property `externalOrderReference` to `customerOrderID` and `CheckoutFacade.updateBasketExternalOrderReference()` to `updateBasketCustomerOrderID()` in custom code.",
       "factory": "./customer-order-id/factory#migrateCustomerOrderId"
+    },
+    "align-with-project-structure": {
+      "version": "14.0.0",
+      "description": "Updates imports of files that Intershop PWA 14.0.0 renamed or moved to match the project-structure ESLint rule, and renames the exports renamed along with them.",
+      "factory": "./align-with-project-structure/factory#migrateAlignWithProjectStructure"
     }
   }
 }
