@@ -214,6 +214,7 @@ export default defineConfig([
           argsIgnorePattern: '^_',
         },
       ],
+      '@typescript-eslint/only-throw-error': 'warn',
       // requires strictNullChecks
       '@typescript-eslint/prefer-nullish-coalescing': 'off',
       '@typescript-eslint/prefer-promise-reject-errors': [
@@ -680,7 +681,6 @@ export default defineConfig([
 
       // JavaScript best practices
       'arrow-body-style': ['warn', 'as-needed'],
-      'arrow-parens': ['warn', 'as-needed'],
       complexity: [
         'warn',
         {
@@ -689,10 +689,9 @@ export default defineConfig([
         },
       ],
       curly: 'warn',
-      'dot-notation': 'off',
       eqeqeq: ['error', 'always'],
       'guard-for-in': 'error',
-      'id-blacklist': ['error', 'any', 'Number', 'String', 'string', 'Boolean', 'boolean', 'Undefined', 'undefined'],
+      'id-denylist': ['error', 'any', 'Number', 'String', 'string', 'Boolean', 'boolean', 'Undefined', 'undefined'],
       'max-classes-per-file': ['error', 1],
       'max-lines': [
         'warn',
@@ -707,11 +706,7 @@ export default defineConfig([
         },
       ],
       'no-duplicate-imports': 'error',
-      'no-empty': 'warn',
-      'no-extra-boolean-cast': 'error',
-      'no-irregular-whitespace': 'error',
       'no-lonely-if': 'warn',
-      'no-multiple-empty-lines': 'warn',
       'no-new-wrappers': 'error',
       'no-param-reassign': 'error',
       'no-restricted-globals': [
@@ -832,24 +827,9 @@ export default defineConfig([
         },
       ],
       'no-sequences': 'error',
-      'no-shadow': 'off',
       'no-template-curly-in-string': 'error',
-      'no-throw-literal': 'warn',
-      'no-unused-vars': [
-        'warn',
-        {
-          vars: 'all',
-          varsIgnorePattern: '[_]',
-          args: 'after-used',
-          argsIgnorePattern: '^_',
-          ignoreRestSiblings: false,
-          caughtErrors: 'none',
-        },
-      ],
-      'no-var': 'warn',
       'object-shorthand': 'error',
       'prefer-arrow-callback': 'warn',
-      'prefer-const': 'warn',
       'prefer-object-spread': 'error',
       'prefer-template': 'warn',
       // not the same as core eslint rule 'no-lonely-if'
@@ -876,8 +856,8 @@ export default defineConfig([
       'unused-imports/no-unused-imports': 'error',
 
       // Security
+      '@typescript-eslint/no-implied-eval': 'error',
       'no-eval': 'error',
-      'no-implied-eval': 'error',
     },
   },
   // facade overrides

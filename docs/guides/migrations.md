@@ -56,6 +56,9 @@ Unmaintained plugins and some custom rules have been replaced, so rename them in
 | `ish-custom-rules/no-object-literal-type-assertion` | `@typescript-eslint/consistent-type-assertions`                                               |
 | `ish-custom-rules/no-testbed-with-then`             | `no-restricted-syntax`                                                                        |
 | `ish-custom-rules/use-component-change-detection`   | `@angular-eslint/prefer-on-push-component-change-detection`                                   |
+| `id-blacklist`                                      | `id-denylist`                                                                                 |
+| `no-throw-literal`                                  | `@typescript-eslint/only-throw-error`                                                         |
+| `no-implied-eval`                                   | `@typescript-eslint/no-implied-eval`                                                          |
 
 The `ish-custom-rules/no-initialize-observables-directly` rule has been removed, and the options of `ish-custom-rules/ban-imports-file-pattern` are validated now.
 Additional rules have been enabled and existing custom rules report more cases.
