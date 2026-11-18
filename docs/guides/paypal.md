@@ -261,7 +261,7 @@ The namespace format is `PPCP_<payment_method_id>` for `Buttons` and `CardFields
 
 ```typescript
 // Namespace format: PPCP_<payment_method_id> or PPCP_MESSAGES
-const paypalObject = window['PPCP_FAST_CHECKOUT'];
+const paypalObject = window.PPCP_FAST_CHECKOUT;
 ```
 
 Loading is handled by the [`PaypalConfigService`][paypal-config.service.ts], which constructs the SDK URL with necessary parameters and uses the [`ScriptLoaderService`][script-loader.service.ts] to load the script dynamically.
@@ -286,7 +286,7 @@ The following example shows how to integrate the PayPal component on the product
 
 ```html
 @if ('payment.paypal.payLaterPreferences.PayLaterMessagingProductDetailsEnabled' | ishServerSetting) {
-<ish-payment-paypal [pageType]="'product-details'" />
+<ish-payment-paypal pageType="product-details" />
 }
 ```
 

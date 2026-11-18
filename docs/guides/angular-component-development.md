@@ -67,15 +67,15 @@ There is an exception for direct string value bindings where we use, for example
 
 ```html
 <div attr.data-testing-id="category-{{category.id}}">
-  <img src="{{base_url + category.images[0].effectiveUrl}}" />
+  <img alt="{{category.name}}" src="{{base_url + category.images[0].effectiveUrl}}" />
 </div>
 ```
 
 **Correct pattern**
 
 ```html
-<div [attr.data-testing-id]="'category-' + category.id">
-  <img [src]="base_url + category.images[0].effectiveUrl" />
+<div [attr.data-testing-id]="`category-${category.id}`">
+  <img [alt]="category.name" [src]="base_url + category.images[0].effectiveUrl" />
 </div>
 ```
 
@@ -84,7 +84,7 @@ See [CSS class and style property bindings](https://angular.dev/guide/templates/
 Use `ngClass` only where it is required, for example, for object keys containing multiple space-separated classes, which `[class]` does not support.
 
 ```html
-<div class="product-tile" [class.active]="isActive" [class]="cssClass" [style.width.px]="width"></div>
+<div class="product-tile" [class]="cssClass" [class.active]="isActive" [style.width.px]="width"></div>
 ```
 
 ## No Manual Unsubscribing
