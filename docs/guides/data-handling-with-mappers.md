@@ -47,21 +47,19 @@ In that case, you can declare it as an `Injectable` and use Angular's dependency
 ```typescript
 export class CategoryMapper {
   static fromData(categoryData: CategoryData): Category {
-    const category: Category = {
+    return {
       id: categoryData.id,
       name: categoryData.id,
       transformed: CategoryHelper.transform(categoryData.raw),
     };
-    return category;
   }
 
   static fromObject(category: Category): CategoryData {
-    const categoryData: CategoryData = {
+    return {
       id: category.id,
       name: category.id,
-      raw: CategoryHelper.raw(categoryData.transformed),
+      raw: CategoryHelper.raw(category.transformed),
     };
-    return categoryData;
   }
 }
 ```

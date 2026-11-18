@@ -54,16 +54,18 @@ Once all async tasks have been finished, the zone enters the **stable** status.
 The stability of the Angular zone can be used to make decisions in the code. `ApplicationRef.isStable` exposes an Observable stream which gives information about whether the zone is stable or not.
 
 ```typescript
-import { ApplicationRef } from '@angular/core';
+import { ApplicationRef, ChangeDetectionStrategy, Component } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   // ...
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MyComponent {
   constructor(private appRef: ApplicationRef) {
-    appRef.isStable.subscribe(stable => {
+    appRef.isStable.pipe(takeUntilDestroyed()).subscribe(stable => {
       if (stable) {
-        console.log('Zone is stable');
+        // the zone is stable, e.g., notify an external tool that rendering has finished
       }
     });
   }

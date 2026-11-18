@@ -90,8 +90,13 @@ An example field type could look like this:
 
 ```typescript
 // example-input-field.component.ts
+/**
+ * Type for a basic input field.
+ *
+ * @props **type** - the input type, e.g., `text` or `email`.
+ */
 @Component({
-  selector: 'example-input-field',
+  selector: 'ish-example-input-field',
   standalone: false,
   templateUrl: './example-input-field.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -120,8 +125,13 @@ These wrappers are components that extend `FieldWrapper` and contain a `<ng-temp
 A simple example wrapper that adds a label to the field could look like this:
 
 ```typescript
+/**
+ * Wrapper that adds a translated label to the field.
+ *
+ * @props **label** - the translation key of the label.
+ */
 @Component({
-  selector: 'example-label-wrapper',
+  selector: 'ish-example-label-wrapper',
   standalone: false,
   template: `
     <label [attr.for]="id">
@@ -159,6 +169,9 @@ This way, you can implement certain behaviors that are shared by all fields with
 A simple extension that ensures a `label` attribute is always set could look like this:
 
 ```typescript
+/**
+ * Extension that sets a default label for fields without a label.
+ */
 export const labelDefaultValueExtension: FormlyExtension = {
   prePopulate(field: FormlyFieldConfig): void {
     field.props = {
