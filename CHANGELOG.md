@@ -7,6 +7,74 @@ kb_everyone
 
 # Changelog
 
+## [13.1.0](https://github.com/intershop/intershop-pwa/releases/tag/13.1.0) (2026-11-30)
+
+> [!NOTE]
+> Intershop PWA 13.1.0 was developed and tested with Intershop Commerce Management (ICM) version ICM 14.4.0.
+> It will work with all versions from ICM 14.4.0 and later.
+> Other ICM versions may also work with some limitations, which are listed in the "CHANGES THAT REQUIRE MORE RECENT ICM VERSIONS" sections.
+>
+> _PWA 13.1.0 with the feature toggle `legacyEncoding` enabled should work as well with ICM 11 and ICM 7.10.x (versions newer than 7.10.38.0 should work). The "CHANGES THAT REQUIRE MORE RECENT ICM VERSIONS" sections list functionalities that are only available with ICM releases of the noted version or newer._
+>
+> The PWA was developed and tested using Node.js version 24.22.1 LTS (including npm 11.19.1), which is the recommended version.
+>
+> Intershop recommends using the [PWA Helm Chart](https://github.com/intershop/helm-charts/tree/main/charts/pwa) version 1.0.0 for PWA 13.1.0 deployments.
+
+> [!IMPORTANT]
+> For production deployments, set `config.allowedHosts` to the public hostname(s) under which the PWA is served (e.g., `shop.example.com,*.example.com`).
+> When unset, only `localhost` is accepted.
+> Restricting the allowed hosts ensures that only requests with a trusted `Host` header are rendered server-side.
+> Failing to configure the correct `config.allowedHosts` will result in the following error message:
+>
+> `URL with hostname "abc.xyz.com" is not allowed.`
+>
+> Example for the configuration via [PWA Helm Chart](https://github.com/intershop/helm-charts/tree/main/charts/pwa):
+>
+> ```yaml
+> config:
+>   allowedHosts: 'shop.example.com,*.example.com'
+> ```
+
+### Features
+
+- replace `javascript:` links with CSP-compliant handlers (#2232) ([e809eb1](https://github.com/intershop/intershop-pwa/commit/e809eb1))
+
+### Bug Fixes
+
+- restore the session with the refresh token of the apiToken cookie ([d713daa](https://github.com/intershop/intershop-pwa/commit/d713daa))
+- load CMS includes once with the personalization status (#2236) ([26d2b62](https://github.com/intershop/intershop-pwa/commit/26d2b62))
+- wait for the PGID of an Auth0 user session (#2236) ([053975f](https://github.com/intershop/intershop-pwa/commit/053975f))
+- discard the anonymous ICM session after the Auth0 login (#2236) ([890f9a3](https://github.com/intershop/intershop-pwa/commit/890f9a3))
+- remove session basket on every logout (#2236) ([07cf3c9](https://github.com/intershop/intershop-pwa/commit/07cf3c9))
+- skip previous session on punchout and co-browse login (#2236) ([c878141](https://github.com/intershop/intershop-pwa/commit/c878141))
+- remove invalid apiToken cookies (#2236) ([a4cb09a](https://github.com/intershop/intershop-pwa/commit/a4cb09a))
+- respect minimum order quantity in quote line items (#2238) ([1eea540](https://github.com/intershop/intershop-pwa/commit/1eea540))
+- adding multiple products simultaneously without a basket (#2245) ([51a2dca](https://github.com/intershop/intershop-pwa/commit/51a2dca))
+- keep ignored cache parameters out of SSR responses (#2237) ([e86a6b5](https://github.com/intershop/intershop-pwa/commit/e86a6b5))
+- apply HTML encoding to recent search term suggestions (#2240) ([a2cf97e](https://github.com/intershop/intershop-pwa/commit/a2cf97e))
+- show structured Copilot chatflow errors (#2241) ([b2e6730](https://github.com/intershop/intershop-pwa/commit/b2e6730))
+- do not announce order errors while submitting (#2241) ([e2b194e](https://github.com/intershop/intershop-pwa/commit/e2b194e))
+- validate the scheme of the OCI punchout `HOOK_URL` (#2231) ([79e20c5](https://github.com/intershop/intershop-pwa/commit/79e20c5))
+- run dead code script without module warning ([c52dfce](https://github.com/intershop/intershop-pwa/commit/c52dfce))
+- find specs in folders for cleanup-testbed and detect dead files consistently on Windows ([02ad109](https://github.com/intershop/intershop-pwa/commit/02ad109))
+- keep browser back from returning to the single search result and re-triggering the PDP redirect (#2234) ([0814ab5](https://github.com/intershop/intershop-pwa/commit/0814ab5))
+- redirect repeated single-result searches to the PDP again (#1676, #2234) ([bcd28bf](https://github.com/intershop/intershop-pwa/commit/bcd28bf))
+- show the display version in the footer again (#2228) ([26af148](https://github.com/intershop/intershop-pwa/commit/26af148))
+- **Design View:** restrict Design View messages to known IAP origins (#2233) ([df2681f](https://github.com/intershop/intershop-pwa/commit/df2681f))
+
+### Performance Improvements
+
+- prevent layout shift of the top homepage teaser images (#2225) ([1158145](https://github.com/intershop/intershop-pwa/commit/1158145))
+- prevent layout shift of list images (#2225) ([4ce0828](https://github.com/intershop/intershop-pwa/commit/4ce0828))
+
+### Dependencies
+
+- dependency updates including Prettier 3.10 and Stylelint 18 and formatting changes (#2242) ([5f5d5c4](https://github.com/intershop/intershop-pwa/commit/5f5d5c4))
+- update Node.js to version 24.22.3 (including npm 11.19.1) (#2242) ([722ce22](https://github.com/intershop/intershop-pwa/commit/722ce22))
+- update Formly to version 10 ([afd9a43](https://github.com/intershop/intershop-pwa/commit/afd9a43))
+- **nginx:** use Ubuntu's Brotli library for ngx_brotli (#2247) ([da3de7d](https://github.com/intershop/intershop-pwa/commit/da3de7d))
+- **nginx:** update OpenResty version to 1.31.9.1-1-jammy (#2247) ([262b300](https://github.com/intershop/intershop-pwa/commit/262b300))
+
 ## [13.0.0](https://github.com/intershop/intershop-pwa/releases/tag/13.0.0) (2026-10-30)
 
 > [!NOTE]
