@@ -4,7 +4,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { routerNavigatedAction } from '@ngrx/router-store';
 import { Store, select } from '@ngrx/store';
-import { from, merge } from 'rxjs';
+import { from, merge, of } from 'rxjs';
 import {
   concatMap,
   delay,
@@ -16,9 +16,11 @@ import {
   sample,
   startWith,
   switchMap,
+  takeUntil,
   withLatestFrom,
 } from 'rxjs/operators';
 
+import { IdentityProviderFactory } from 'ish-core/identity-provider/identity-provider.factory';
 import { CustomerRegistrationType } from 'ish-core/models/customer/customer.model';
 import { PaymentService } from 'ish-core/services/payment/payment.service';
 import { TokenService } from 'ish-core/services/token/token.service';
@@ -87,7 +89,8 @@ export class UserEffects {
     private paymentService: PaymentService,
     private router: Router,
     private apiTokenService: ApiTokenService,
-    private tokenService: TokenService
+    private tokenService: TokenService,
+    private identityProviderFactory: IdentityProviderFactory
   ) {}
 
   loginUser$ = createEffect(() =>
@@ -303,16 +306,36 @@ export class UserEffects {
   );
 
   /**
-   * This effect emits the 'personalizationStatusDetermined' action once a PGID is fetched or changed or if there is no user apiToken cookie.
+   * This effect emits the 'personalizationStatusDetermined' action once a PGID is fetched or changed or if the identity provider has no (longer a) user session to restore.
    * It also emits the 'personalizationStatusChanged' action when the PGID actually changes (this includes changes from an to 'undefined').
    */
   determinePersonalizationStatus$ = createEffect(() => {
     const pgid$ = this.store.pipe(select(getPGID));
 
-    const determined$ = pgid$.pipe(
-      map(pgid => !this.apiTokenService.hasUserApiTokenCookie() || pgid),
+    // a removed user apiToken cookie (e.g. rejected by the ICM or discarded on a directly opened /logout route) leaves the PGID unchanged,
+    // so the status needs to be re-evaluated
+    const pgidOnSessionEnd$ = merge(
+      this.apiTokenService.getCookieVanishes$(),
+      this.actions$.pipe(
+        // dispatched on every logout, also without revoking the apiToken (e.g. on a directly opened /logout route)
+        ofType(resetUserData),
+        map((): void => undefined)
+      )
+    ).pipe(
+      withLatestFrom(pgid$),
+      map(([, pgid]) => pgid),
+      takeUntil(this.actions$.pipe(ofType(personalizationStatusDetermined)))
+    );
+
+    const determined$ = merge(pgid$, pgidOnSessionEnd$).pipe(
+      // the delay inside switchMap lets a following notification (e.g. resetUserData after a cookie vanish) replace a pending one
+      switchMap(pgid =>
+        (pgid
+          ? of(true)
+          : this.identityProviderFactory.hasUserSession$().pipe(map(hasUserSession => !hasUserSession))
+        ).pipe(delay(100))
+      ),
       whenTruthy(),
-      delay(100),
       map(() => personalizationStatusDetermined())
     );
 

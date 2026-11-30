@@ -121,7 +121,8 @@ jobs:
         run: npm run dead-code
 
       - name: Find Unused TestBed declarations
-        run: npm exec npm-run-all "cleanup-testbed --related origin/develop" check-no-changes
+        # Check directly corresponding specs; dead-code.yml covers the full project.
+        run: npm exec npm-run-all "cleanup-testbed origin/develop" check-no-changes
 
   Schematics:
     needs: [Quality, Jest]
@@ -145,6 +146,10 @@ jobs:
           cache: npm
 
       - name: Install root dependencies
+        run: npm ci
+
+      - name: Install e2e dependencies
+        working-directory: e2e
         run: npm ci
 
       - name: Test Schematics
@@ -173,3 +178,6 @@ jobs:
 
       - name: Build Nginx Image
         run: docker compose build nginx
+
+      - name: Test Brotli with Cache
+        run: sh nginx/test/brotli-cache.sh intershophub/intershop-pwa-nginx

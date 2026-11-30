@@ -109,7 +109,7 @@ You can use these cases in your pluralizable translation definitions like this:
 "shopping_cart.ministatus.items.text": "{{0, plural, one{# item} other{# items}}}",
 ```
 
-Refer to [this explanation](https://www.gnu.org/savannah-checkouts/gnu/gettext/manual/html_node/Plural-forms.html) if you want to learn more about pluralization rules and why they are necessary for inclusive, multi-language applications.
+Refer to [this explanation](https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html) if you want to learn more about pluralization rules and why they are necessary for inclusive, multi-language applications.
 
 Have a look at the spec for [PWATranslateCompiler](../../src/app/core/utils/translate/pwa-translate-compiler.spec.ts) for an overview of supported methods.
 
