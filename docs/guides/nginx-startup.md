@@ -235,6 +235,8 @@ Alternatively, the source can be supplied by setting `ADDITIONAL_HEADERS_SOURCE`
 
 For every entry, NGINX will add this header to every possible response.
 
+Headers can also be configured per domain of the [multi-site configuration](#multi-site), see [Domain-Specific Headers](security-headers.md#domain-specific-headers).
+
 To make the additional headers available during build-time, the value for the environment variable `ADDITIONAL_HEADERS` can be put into the [_additional-headers.yaml_](../../nginx/additional-headers.yaml) file.
 
 #### Content Security Policy

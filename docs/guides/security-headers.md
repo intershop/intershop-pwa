@@ -20,6 +20,7 @@ kb_sync_latest_only
   - [Overriding Certain Values](#overriding-certain-values)
   - [Adding Configuration](#adding-configuration)
   - [Removing All Headers](#removing-all-headers)
+  - [Domain-Specific Headers](#domain-specific-headers)
 - [Common Third-Party Scenarios](#common-third-party-scenarios)
 - [Hardening for PCI DSS 4.0](#hardening-for-pci-dss-40)
 - [Further References](#further-references)
@@ -50,6 +51,7 @@ The default policy intentionally allows `https:` sources so that a typical store
 - `'unsafe-inline'` is kept for `script-src` and `style-src` because the PWA and common integrations (e.g., tag managers) rely on inline scripts and styles.
 - `'unsafe-eval'` for `script-src` is not included because the PWA production build does not require it.
   Features that evaluate strings at runtime are blocked, for example:
+
   - Formly string expressions: Use function expressions instead (see [Formly](./formly.md#formlyfieldconfig)).
   - The CMS "Product List (REST)" component with a "Product data mapper" function requires `'unsafe-eval'` to be allowed unless it is possible to configure a "Products REST endpoint" that already returns an array of SKUs.
 
@@ -88,7 +90,7 @@ script-src 'self';
 Allow specific third-party scripts by adding their explicit origins (see [Common Third-Party Scenarios](#common-third-party-scenarios)) or a per-request nonce or hash, but never by re-adding `'unsafe-inline'` or a bare `https:`.
 
 > [!NOTE]
-> `'unsafe-inline'` in `style-src` is far less dangerous than in `script-src` and is often kept, because the PWA and Bootstrap rely on inline styles.
+> Using `'unsafe-inline'` in `style-src` is far less dangerous than in `script-src` and is often kept, because the PWA and Bootstrap rely on inline styles.
 > Remove it from `script-src` first.
 
 ### Avoid Inline Event Handlers and `javascript:` URLs
@@ -125,13 +127,14 @@ At container start, [_nginx/docker-entrypoint.d/40-gomplate.sh_](../../nginx/doc
 
 1. `ADDITIONAL_HEADERS_SOURCE` if set (an explicit gomplate datasource URI), otherwise
 2. `ADDITIONAL_HEADERS` if set, the runtime value is used and the shipped file is ignored entirely, otherwise
-3. the built-in [_additional-headers.yaml_`_](../../nginx/additional-headers.yaml) file.
+3. the built-in [_additional-headers.yaml_](../../nginx/additional-headers.yaml) file.
 
 ### Whole-Source Replacement, Not Merge
 
 Setting `ADDITIONAL_HEADERS` replaces the complete header list.
 It does not merge with the shipped defaults.
 The winning source provides the full set of headers that NGINX emits.
+Within that source, [domain-specific headers](#domain-specific-headers) are merged with the global headers.
 There is no per-header override, which has direct consequences for the three use cases below.
 
 > [!NOTE]
@@ -207,6 +210,48 @@ nginx:
 ```
 
 For a permanent, image-level removal, reduce [_additional-headers.yaml_](../../nginx/additional-headers.yaml) to a single `headers:` line.
+
+### Domain-Specific Headers
+
+If one NGINX serves several shops (see [Multi-Site Configurations](multi-site-configurations.md)), each shop can get its own headers, for example, a strict CSP for one shop and a permissive one for another.
+Add a `domains:` map next to `headers:`.
+Its keys refer to the domain keys of the [multi-site configuration](nginx-startup.md#multi-site): A key applies to a domain if it is identical to the domain key or if it is a regular expression that matches the complete domain key.
+Because the domain keys are regular expressions themselves, copy them literally, including the escaped dots (`shop1\.example\.com`); the plain host name `shop1.example.com` does not match.
+A key such as `shop1` matches neither `shop1\.example\.com` nor `shop10\.example\.com`.
+Use `shop1.+` to address both.
+
+```yaml
+nginx:
+  environment:
+    MULTI_CHANNEL: |
+      shop1\.example\.com:
+        channel: inSPIRED-inTRONICS-Site
+      shop2\.example\.com:
+        channel: inSPIRED-inTRONICS_Business-Site
+    ADDITIONAL_HEADERS: |
+      headers:
+        - Content-Security-Policy: "default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; object-src 'none'"
+        - X-Content-Type-Options: 'nosniff'
+        - Cross-Origin-Opener-Policy: 'same-origin-allow-popups'
+      domains:
+        shop1\.example\.com:
+          - Content-Security-Policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://your-icm-host; connect-src 'self' https://your-icm-host; object-src 'none'; frame-ancestors 'self'"
+          - X-Frame-Options: 'SAMEORIGIN'
+          - Cross-Origin-Opener-Policy:
+```
+
+The domain-specific headers are merged with the global `headers:` by header name (case-insensitive):
+
+- A header with the same name as a global header takes the place of all global headers with this name for this domain.
+- A header with an empty value drops the global headers with this name for this domain.
+- All other global headers are kept, additional headers are added.
+
+In the example, `shop1.example.com` gets the strict CSP, `X-Frame-Options`, and `X-Content-Type-Options`, but no `Cross-Origin-Opener-Policy`.
+`shop2.example.com` gets the global headers only.
+If several keys match the same domain, they are applied in alphabetical order of the keys, so avoid overlapping keys that set the same header.
+The global `headers:` list can be omitted if only some domains need headers.
+
+The `domains:` map works with every header source, including the [_additional-headers.yaml_](../../nginx/additional-headers.yaml) file and the `proxy.additionalHeaders` value of the [PWA Helm Chart](https://github.com/intershop/helm-charts/tree/main/charts/pwa).
 
 ## Common Third-Party Scenarios
 
