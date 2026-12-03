@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpParams, HttpRequest, HttpResponse } from '@angular/common/http';
 import { ApplicationRef, DestroyRef, Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -52,6 +53,7 @@ import { whenTruthy } from 'ish-core/utils/operators';
 type ApiTokenCookieType = 'order' | 'user';
 
 export interface ApiTokenCookie {
+  // the refresh token, since the ICM accepts only refresh tokens to restore the session after a reload
   apiToken: string;
   type: ApiTokenCookieType;
   isAnonymous?: boolean;
@@ -65,9 +67,14 @@ const DEFAULT_EXPIRY_TIME = 3600000;
 @Injectable({ providedIn: 'root' })
 export class ApiTokenService {
   /**
-   * stores current apiToken information, will be used to add authentication header for each request
+   * stores the current access token, will be used to add authentication header for each request
    */
   apiToken$: BehaviorSubject<string>;
+
+  /**
+   * refresh token belonging to the current access token, will be saved as apiToken in the apiToken cookie
+   */
+  private refreshToken: string;
 
   /**
    * informs subscriber that cookie is unexpectedly removed (e.g. logout from another tab)
@@ -96,9 +103,10 @@ export class ApiTokenService {
     private appRef: ApplicationRef
   ) {
     // setup initial values
+    // the apiToken of the cookie is a refresh token, requests are sent without authentication until restore$() fetched new tokens
     const initialCookie = this.parseCookie();
     this.initialCookie$ = new BehaviorSubject<ApiTokenCookie>(!SSR ? initialCookie : undefined);
-    this.apiToken$ = new BehaviorSubject<string>(initialCookie?.apiToken);
+    this.apiToken$ = new BehaviorSubject<string>(undefined);
 
     if (!SSR) {
       const destroyRef = inject(DestroyRef);
@@ -147,17 +155,36 @@ export class ApiTokenService {
    * removes the current apiToken cookie
    */
   removeApiToken() {
+    this.refreshToken = undefined;
     this.apiToken$.next(undefined);
   }
 
   /**
-   * sets new apiToken and new apiToken cookie options when available
+   * sets the tokens of a new token response
+   *
+   * @param accessToken   authenticates the subsequent requests, it is kept in memory only
+   * @param options       options (expires, secure) of the apiToken cookie, without them the previous options are kept
+   * @param refreshToken  saved as apiToken in the apiToken cookie to restore the session after a reload,
+   *                      without it no apiToken cookie is saved
    */
-  setApiToken(apiToken: string, options?: CookieOptions) {
+  setApiToken(accessToken: string, options?: CookieOptions, refreshToken?: string) {
     if (options) {
       this.cookieOptions = options;
     }
-    this.apiToken$.next(apiToken);
+    // the refresh token is set first, since sessionRefreshToken$() reads it on the new access token
+    this.refreshToken = refreshToken;
+    this.apiToken$.next(accessToken);
+  }
+
+  /**
+   * discards the session of the apiToken cookie without restoring it, e.g. on a directly opened /logout route
+   */
+  discardApiToken() {
+    // the apiToken is removed before the cookie, so that the cookie removal is not handled as an unexpected cookie vanish
+    this.removeApiToken();
+    this.removeApiTokenCookie();
+    // the discarded session must not be restored
+    this.initialCookie$.next(undefined);
   }
 
   hasUserApiTokenCookie() {
@@ -166,7 +193,8 @@ export class ApiTokenService {
   }
 
   /**
-   * trigger actions to restore store information based on initial apiToken cookie
+   * trigger actions to restore store information based on initial apiToken cookie,
+   * the actions fetch new tokens with the refresh token of the cookie
    */
   restore$(types: ApiTokenCookieType[] = ['user', 'order']): Observable<boolean> {
     if (SSR) {
@@ -251,7 +279,13 @@ export class ApiTokenService {
                 return event;
               }),
               catchError(err => {
-                if (this.isAuthTokenError(err)) {
+                // the ICM rejected the refresh token of the apiToken cookie (e.g. on restore), so its session cannot be restored
+                if (this.isRejectedCookieTokenRefresh(request, err)) {
+                  this.invalidateApiToken(true);
+                  return throwError(() => err);
+                }
+                // token grants are sent without authentication header and are not retried
+                if (this.isAuthTokenError(err) && !this.isTokenGrant(request)) {
                   this.invalidateApiToken();
 
                   // retry request without auth token
@@ -272,15 +306,51 @@ export class ApiTokenService {
 
   /**
    * will remove apiToken and inform cookieVanishes$ listeners that cookie in not working as expected
+   *
+   * @param removeCookie  removes the apiToken cookie, e.g. if its refresh token was rejected
    */
-  private invalidateApiToken() {
+  private invalidateApiToken(removeCookie = false) {
     const cookie = this.parseCookie();
 
     this.removeApiToken();
 
     if (cookie) {
+      if (removeCookie) {
+        this.removeApiTokenCookie();
+        // the invalid session must not be restored
+        this.initialCookie$.next(undefined);
+      }
       this.cookieVanishes$.next(cookie?.type);
     }
+  }
+
+  /**
+   * checks whether the request fetches tokens from the token endpoint, which authenticates it by its grant only
+   */
+  private isTokenGrant(req: HttpRequest<unknown>): boolean {
+    return (
+      req.method === 'POST' &&
+      req.url.endsWith('/token') &&
+      req.body instanceof HttpParams &&
+      req.body.has('grant_type')
+    );
+  }
+
+  /**
+   * checks whether the ICM rejected a token refresh with the refresh token of the apiToken cookie,
+   * network or server errors do not indicate an invalid refresh token
+   */
+  private isRejectedCookieTokenRefresh(req: HttpRequest<unknown>, err: unknown): boolean {
+    if (
+      !(err instanceof HttpErrorResponse) ||
+      ![400, 401].includes(err.status) ||
+      !(req.body instanceof HttpParams) ||
+      req.body.get('grant_type') !== 'refresh_token'
+    ) {
+      return false;
+    }
+    const refreshToken = req.body.get('refresh_token');
+    return !!refreshToken && refreshToken === this.parseCookie()?.apiToken;
   }
 
   private isAuthTokenError(err: unknown) {
@@ -292,12 +362,13 @@ export class ApiTokenService {
   }
 
   /**
-   * append authentication header to current request in case an apiToken is available and specific header was not set before
+   * append authentication header to current request in case an apiToken is available and specific header was not set before,
+   * token grants are sent without it, since the access token is not needed to fetch new tokens
    */
   private appendAuthenticationHeader(req: HttpRequest<unknown>): Observable<HttpRequest<unknown>> {
     return this.apiToken$.pipe(
       map(apiToken =>
-        apiToken && !req.headers?.has(ApiService.TOKEN_HEADER_KEY)
+        apiToken && !req.headers?.has(ApiService.TOKEN_HEADER_KEY) && !this.isTokenGrant(req)
           ? req.clone({ headers: req.headers.set(ApiService.TOKEN_HEADER_KEY, apiToken) })
           : req
       ),
@@ -357,13 +428,20 @@ export class ApiTokenService {
       this.store.pipe(select(getLoggedInUser)),
       this.store.pipe(select(getCurrentBasket)),
       this.store.pipe(select(getSelectedOrderId)),
-      this.apiToken$,
+      this.sessionRefreshToken$(),
     ]).pipe(
       switchMap(value => of(value)),
       this.mapToApiTokenCookie(),
       filter(apiToken => !!apiToken?.apiToken),
       distinctUntilChanged<ApiTokenCookie>(isEqual)
     );
+  }
+
+  /**
+   * the refresh token for the apiToken cookie, emitted with every new access token, undefined without a session
+   */
+  private sessionRefreshToken$(): Observable<string> {
+    return this.apiToken$.pipe(map(accessToken => (accessToken ? this.refreshToken : undefined)));
   }
 
   /**
@@ -392,7 +470,7 @@ export class ApiTokenService {
    *
    * (4): filter stream values when calculated apiToken cookie value is not truthy --> cookie was added from another tab
    *
-   * (5): set new apiToken and initialCookie$ values with information from current apiToken cookie in order to fetch data via restore$
+   * (5): set initialCookie$ value with information from current apiToken cookie in order to fetch new tokens and data via restore$
    *
    */
   private tokenCreatedOnAnotherTab$(): Observable<boolean> {
@@ -403,7 +481,7 @@ export class ApiTokenService {
         this.store.pipe(select(getLoggedInUser)),
         this.store.pipe(select(getCurrentBasket)),
         this.store.pipe(select(getSelectedOrderId)),
-        this.apiToken$
+        this.sessionRefreshToken$()
       ),
       switchMap(([[, current], ...ctx]) =>
         of(ctx).pipe(
@@ -412,10 +490,7 @@ export class ApiTokenService {
           map(() => current)
         )
       ),
-      tap(cookieValue => {
-        this.setApiToken(cookieValue.apiToken);
-        this.initialCookie$.next(cookieValue);
-      }),
+      tap(cookieValue => this.initialCookie$.next(cookieValue)),
       switchMap(() => this.restore$())
     );
   }
@@ -423,22 +498,29 @@ export class ApiTokenService {
   private mapToApiTokenCookie(): OperatorFunction<[User, BasketView, string, string], ApiTokenCookie> {
     return (source$: Observable<[User, BasketView, string, string]>) =>
       source$.pipe(
-        map(([user, basket, orderId, apiToken]): ApiTokenCookie => {
+        map(([user, basket, orderId, refreshToken]): ApiTokenCookie => {
           if (user) {
-            return { apiToken, type: 'user', isAnonymous: false, creator: 'pwa' };
+            return { apiToken: refreshToken, type: 'user', isAnonymous: false, creator: 'pwa' };
           } else if (basket) {
-            return { apiToken, type: 'user', isAnonymous: true, creator: 'pwa' };
+            return { apiToken: refreshToken, type: 'user', isAnonymous: true, creator: 'pwa' };
           } else if (orderId) {
-            return { apiToken, type: 'order', orderId, creator: 'pwa' };
+            return { apiToken: refreshToken, type: 'order', orderId, creator: 'pwa' };
           }
 
           const apiTokenCookieString = this.cookiesService.get('apiToken');
           const apiTokenCookie: ApiTokenCookie = apiTokenCookieString ? JSON.parse(apiTokenCookieString) : undefined;
-          if (apiToken && apiTokenCookie) {
-            return { ...apiTokenCookie, apiToken }; // overwrite existing cookie information with new apiToken
+          if (refreshToken && apiTokenCookie) {
+            return { ...apiTokenCookie, apiToken: refreshToken }; // overwrite existing cookie information with new refresh token
           }
         })
       );
+  }
+
+  /**
+   * removes the apiToken cookie, path: '/' is needed within a multi-site configuration (e.g. configured /en, /fr, /de routes)
+   */
+  private removeApiTokenCookie() {
+    this.cookiesService.remove('apiToken', { path: '/' });
   }
 
   private parseCookie(): ApiTokenCookie {
