@@ -16,6 +16,7 @@ import {
   sample,
   startWith,
   switchMap,
+  takeUntil,
   withLatestFrom,
 } from 'rxjs/operators';
 
@@ -309,7 +310,15 @@ export class UserEffects {
   determinePersonalizationStatus$ = createEffect(() => {
     const pgid$ = this.store.pipe(select(getPGID));
 
-    const determined$ = pgid$.pipe(
+    // a discarded user apiToken cookie (e.g. on a directly opened /logout route) leaves the PGID unchanged, so the status needs to be re-evaluated
+    const pgidOnSessionEnd$ = this.actions$.pipe(
+      ofType(resetUserData),
+      concatLatestFrom(() => pgid$),
+      map(([, pgid]) => pgid),
+      takeUntil(this.actions$.pipe(ofType(personalizationStatusDetermined)))
+    );
+
+    const determined$ = merge(pgid$, pgidOnSessionEnd$).pipe(
       map(pgid => !this.apiTokenService.hasUserApiTokenCookie() || pgid),
       whenTruthy(),
       delay(100),

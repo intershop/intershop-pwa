@@ -5,7 +5,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { Action, Store } from '@ngrx/store';
 import { OAuthService, TokenResponse } from 'angular-oauth2-oidc';
 import { cold, hot } from 'jasmine-marbles';
-import { EMPTY, Observable, noop, of, throwError } from 'rxjs';
+import { EMPTY, Observable, Subject, noop, of, throwError } from 'rxjs';
 import { anyString, anything, instance, mock, verify, when } from 'ts-mockito';
 
 import { Credentials } from 'ish-core/models/credentials/credentials.model';
@@ -779,6 +779,24 @@ describe('User Effects', () => {
       tick(200);
 
       expect(actions.filter(a => a.type === personalizationStatusChanged.type).length).toBeGreaterThanOrEqual(1);
+    }));
+
+    it('should dispatch personalizationStatusDetermined when the user apiToken cookie is discarded by a logout before the PGID is set', fakeAsync(() => {
+      const logout$ = new Subject<Action>();
+      actions$ = logout$;
+      when(apiTokenServiceMock.hasUserApiTokenCookie()).thenReturn(true);
+
+      const actions: Action[] = [];
+      effects.determinePersonalizationStatus$.subscribe(action => actions.push(action));
+
+      tick(200);
+      expect(actions).not.toContainEqual(personalizationStatusDetermined());
+
+      when(apiTokenServiceMock.hasUserApiTokenCookie()).thenReturn(false);
+      logout$.next(resetUserData());
+
+      tick(200);
+      expect(actions).toContainEqual(personalizationStatusDetermined());
     }));
   });
 
