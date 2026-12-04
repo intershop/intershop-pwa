@@ -216,7 +216,8 @@ For a permanent, image-level removal, reduce [_additional-headers.yaml_](../../n
 If one NGINX serves several shops (see [Multi-Site Configurations](multi-site-configurations.md)), each shop can get its own headers, for example, a strict CSP for one shop and a permissive one for another.
 Add a `domains:` map next to `headers:`.
 Its keys refer to the domain keys of the [multi-site configuration](nginx-startup.md#multi-site): A key applies to a domain if it is identical to the domain key or if it is a regular expression that matches the complete domain key.
-Because the domain keys are regular expressions themselves, copy them literally, including the escaped dots (`shop1\.example\.com`); the plain host name `shop1.example.com` does not match.
+Because the domain keys are regular expressions themselves, copy them literally, including the escaped dots (`shop1\.example\.com`).
+The plain host name `shop1.example.com` does not match.
 A key such as `shop1` matches neither `shop1\.example\.com` nor `shop10\.example\.com`.
 Use `shop1.+` to address both.
 
@@ -242,13 +243,14 @@ nginx:
 
 The domain-specific headers are merged with the global `headers:` by header name (case-insensitive):
 
-- A header with the same name as a global header takes the place of all global headers with this name for this domain.
-- A header with an empty value drops the global headers with this name for this domain.
+- A header with the same name as a global header replaces all global headers with this name for this domain.
+- A header with an empty value removes the global headers with this name for this domain.
 - All other global headers are kept, additional headers are added.
 
 In the example, `shop1.example.com` gets the strict CSP, `X-Frame-Options`, and `X-Content-Type-Options`, but no `Cross-Origin-Opener-Policy`.
 `shop2.example.com` gets the global headers only.
-If several keys match the same domain, they are applied in alphabetical order of the keys, so avoid overlapping keys that set the same header.
+If several keys match the same domain, they are applied in alphabetical order of the keys.
+Avoid overlapping keys that set the same header.
 The global `headers:` list can be omitted if only some domains need headers.
 
 The `domains:` map works with every header source, including the [_additional-headers.yaml_](../../nginx/additional-headers.yaml) file and the `proxy.additionalHeaders` value of the [PWA Helm Chart](https://github.com/intershop/helm-charts/tree/main/charts/pwa).
