@@ -6,12 +6,12 @@ Read a linked file when its trigger applies.
 
 ## Every Task
 
-| Read                                                  | When                                                                     |
-| ----------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Working rules](../docs-ai/working-rules.md)          | before every task: scope, coding rules, mandatory checks, final report   |
-| [Knowledge base](../docs-ai/knowledge-base/README.md) | at session start, during the work, and at handover                       |
-| [Project overview](../docs-ai/project-overview.md)    | to build a mental model: stack, architecture, folder structure, commands |
-| [Overview of `docs-ai/`](../docs-ai/README.md)        | to find any other AI document                                            |
+| Read                                                  | When                                                                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Working rules](../docs-ai/working-rules.md)          | before every task: scope, coding rules, tests to write (Jest, browser test, Cypress), mandatory checks, final report |
+| [Knowledge base](../docs-ai/knowledge-base/README.md) | at session start, during the work, and at handover                                                                   |
+| [Project overview](../docs-ai/project-overview.md)    | to build a mental model: stack, architecture, folder structure, commands                                             |
+| [Overview of `docs-ai/`](../docs-ai/README.md)        | to find any other AI document                                                                                        |
 
 ## Tickets
 
@@ -26,21 +26,22 @@ Read a linked file when its trigger applies.
 Copilot applies these files automatically through their `applyTo` glob.
 Other agents read a file before editing files that match its glob.
 
-| Read                                                                                  | Applies to                                    |
-| ------------------------------------------------------------------------------------- | --------------------------------------------- |
-| [Naming patterns](./instructions/naming-patterns.instructions.md)                     | all files                                     |
-| [Commit style](./instructions/commit-style.instructions.md)                           | commits, commit messages, pull request titles |
-| [Component patterns](./instructions/component-patterns.instructions.md)               | `**/*.component.{ts,html}`                    |
-| [Service patterns](./instructions/service-patterns.instructions.md)                   | `**/*.service.ts`                             |
-| [State management patterns](./instructions/state-management-patterns.instructions.md) | `**/*.ts`                                     |
-| [Error handling](./instructions/error-handling.instructions.md)                       | `**/*.ts`                                     |
-| [Performance patterns](./instructions/performance-patterns.instructions.md)           | `**/*.ts`                                     |
-| [Anti-patterns](./instructions/negative-patterns.instructions.md)                     | `**/*.ts`                                     |
-| [Testing patterns](./instructions/testing-patterns.instructions.md)                   | `**/*.spec.ts`                                |
-| [Styles](./instructions/styles.instructions.md)                                       | `**/*.scss`, `**/*.html`                      |
-| [Migration notes](./instructions/migration-notes.instructions.md)                     | `docs/guides/migrations.md`                   |
-| [CI/CD workflows](./instructions/workflows.instructions.md)                           | `.github/workflows/*.yml`                     |
-| [Formly guide](../docs/guides/formly.md)                                              | forms with Formly and the PWA's `ish-*` types |
+| Read                                                                                  | Applies to                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [Naming patterns](./instructions/naming-patterns.instructions.md)                     | all files                                                          |
+| [Commit style](./instructions/commit-style.instructions.md)                           | commits, commit messages, pull request titles                      |
+| [Component patterns](./instructions/component-patterns.instructions.md)               | `**/*.component.{ts,html}`                                         |
+| [Service patterns](./instructions/service-patterns.instructions.md)                   | `**/*.service.ts`                                                  |
+| [State management patterns](./instructions/state-management-patterns.instructions.md) | `**/*.ts`                                                          |
+| [Error handling](./instructions/error-handling.instructions.md)                       | `**/*.ts`                                                          |
+| [Performance patterns](./instructions/performance-patterns.instructions.md)           | `**/*.ts`                                                          |
+| [Anti-patterns](./instructions/negative-patterns.instructions.md)                     | `**/*.ts`                                                          |
+| [Testing patterns](./instructions/testing-patterns.instructions.md)                   | `**/*.spec.ts`                                                     |
+| [Cypress patterns](./instructions/cypress-patterns.instructions.md)                   | `e2e/**/*.ts` (write a Cypress test for every feature and bug fix) |
+| [Styles](./instructions/styles.instructions.md)                                       | `**/*.scss`, `**/*.html`                                           |
+| [Migration notes](./instructions/migration-notes.instructions.md)                     | `docs/guides/migrations.md`                                        |
+| [CI/CD workflows](./instructions/workflows.instructions.md)                           | `.github/workflows/*.yml`                                          |
+| [Formly guide](../docs/guides/formly.md)                                              | forms with Formly and the PWA's `ish-*` types                      |
 
 ## APIs and Testing
 

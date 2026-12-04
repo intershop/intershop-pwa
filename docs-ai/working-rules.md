@@ -36,6 +36,23 @@ Binding rules for every AI agent working in this repository (Claude Code, GitHub
 - Write texts and comments without em dashes.
 - Skills for special tasks are listed in [`CLAUDE.md`](../CLAUDE.md) and [`.github/copilot-instructions.md`](../.github/copilot-instructions.md).
 
+## Tests to Write
+
+Every feature and every bug fix comes with all three kinds of tests:
+
+| Test                       | Where                                                              | Patterns                                                                     | Runs                                                       |
+| -------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Unit tests (Jest)          | `*.spec.ts` next to the changed file                               | [testing patterns](../.github/instructions/testing-patterns.instructions.md) | locally, as part of every check                            |
+| Browser test steps         | [`scripts/browser-test.mjs`](../scripts/browser-test.mjs)          | [browser tests](./testing/browser-tests.md)                                  | locally, after every change that affects the UI            |
+| End-to-end tests (Cypress) | `e2e/cypress/e2e/specs/`, page objects in `e2e/cypress/e2e/pages/` | [Cypress patterns](../.github/instructions/cypress-patterns.instructions.md) | in the CI pipeline only, or on the user's explicit request |
+
+- Extend an existing Cypress spec of the affected flow before creating a new one.
+  For a bug fix, cover the fixed behavior so that it cannot return unnoticed.
+- Cypress tests are written during development, but not run locally: neither at commit nor as part of the verification workflow below.
+  The CI pipeline (`.github/workflows/integration.yml`, job `Cypress`) runs them.
+  Run them locally only when the user explicitly asks for it.
+- When the e2e dependencies are installed (`e2e/node_modules`), type check new or changed Cypress specs with `npm run build` in `e2e/`; this compiles them without running them.
+
 ## Mandatory Verification Workflow
 
 ### 1. Determine the Existing Checks
@@ -55,8 +72,10 @@ After the implementation, run all checks that are relevant for the change and av
 - linting
 - type checking, if it is a separate step
 - matching unit and integration tests
-- end-to-end tests, if set up and relevant for the change
+- browser test (`scripts/browser-test.mjs`), when the change affects the UI
 - build, in particular the production build intended for the project
+
+Cypress end-to-end tests are excluded here: they run in the CI pipeline or on explicit request (see [Tests to Write](#tests-to-write)).
 
 Prefer the documented project commands.
 When a check fails, report it; replace it with a different check only with the user's consent.
@@ -91,6 +110,7 @@ At the end, report briefly and concretely:
 - which areas or files were changed
 - which format, lint, type, test, and build checks were actually run and whether they passed
 - whether the application was actually checked in the browser and which flows were checked (e.g. "Browser 12/12")
+- which Cypress specs were written or changed, marked as "not run locally, runs in the CI pipeline" unless the user asked for a local run
 - which checks could not be run and why
 - known limitations or remaining errors
 - the path of the session file in the knowledge base
