@@ -46,6 +46,21 @@ pwa:
       apiHost: "https://<FLOWISE-API-HOST>"
 ```
 
+Example via [PWA Helm Chart 1.0.0 or later](https://github.com/intershop/helm-charts/tree/main/charts/pwa):
+
+```yaml
+app:
+  env:
+    - name: FEATURES
+      value: copilotEmbedded
+    - name: COPILOT_EMBEDDED
+      value: |
+        {
+          "chatflowid": "xxxx-xxxx-xxxx-xxxx-xxxx",
+          "apiHost": "https://<FLOWISE-API-HOST>"
+        }
+```
+
 - `chatflowid` - the project-specific Flowise chatflow ID.
 - `apiHost` - the URL to the project-specific Flowise API host.
 
@@ -63,6 +78,43 @@ The header link and the page title use the localization key `copilot.embedded.li
 > [!NOTE]
 > The texts of the chat page, e.g., the starter prompts, are demo content of the Intershop B2B demo shop.
 > Adapt the `copilot.embedded.*` localizations to the project's catalog and chatflow.
+
+### Enable the Copilot Embedded for Selected Sites
+
+In a [multi-site configuration](./multi-site-configurations.md), you can enable the Copilot Embedded for selected sites only.
+Instead of the global `FEATURES` setting, add the `copilotEmbedded` feature to these sites via `addFeatures` in the NGINX multi-channel configuration.
+`addFeatures` extends the default features of the PWA, while `features` replaces them.
+The `COPILOT_EMBEDDED` configuration is still provided globally for the SSR container.
+
+Example via [PWA Helm Chart 1.0.0 or later](https://github.com/intershop/helm-charts/tree/main/charts/pwa) that enables the Copilot Embedded for the B2B site only:
+
+```yaml
+app:
+  env:
+    - name: COPILOT_EMBEDDED
+      value: |
+        {
+          "chatflowid": "xxxx-xxxx-xxxx-xxxx-xxxx",
+          "apiHost": "https://<FLOWISE-API-HOST>"
+        }
+
+proxy:
+  multiChannel: |
+    .+:
+      - baseHref: /b2b
+        channel: inSPIRED-inTRONICS_Business-Site
+        lang: en_US
+        theme: b2b
+        addFeatures: copilotEmbedded
+      - baseHref: /b2c
+        channel: inSPIRED-inTRONICS-Site
+        lang: en_US
+        theme: b2c
+```
+
+> [!IMPORTANT]
+> All sites share the same chatflow.
+> Enable the Copilot Embedded only for the sites whose channel matches the site of the chatflow, see [Chatflow Integration](#chatflow-integration).
 
 ## Chatflow Integration
 
