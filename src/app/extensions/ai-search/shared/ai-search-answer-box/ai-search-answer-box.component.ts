@@ -5,7 +5,6 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  HostListener,
   Injector,
   Input,
   OnChanges,
@@ -21,16 +20,28 @@ import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-laz
 
 import { AiSearchFacade } from '../../facades/ai-search.facade';
 import { AiSearchAnswerHelper } from '../../models/ai-search-answer/ai-search-answer.helper';
+import { AiSearchAnswerFailure } from '../../models/ai-search-answer/ai-search-answer.model';
+
+// UC-001 BR-015: The error message and the timeout notice have texts of their own.
+const FAILURE_MESSAGES: Record<AiSearchAnswerFailure, string> = {
+  error: 'ai_search.answer.error',
+  timeout: 'ai_search.answer.timeout',
+};
 
 interface AiSearchAnswerView {
   loading: boolean;
   html?: string;
+  /** Comma-separated SKUs of the named products, passed to the Product Advisor. */
+  skus?: string;
+  /** Localization key of the error message or the timeout notice that replaces the placeholder. */
+  failureMessage?: string;
 }
 
 /**
  * Displays the answer box with the AI answer to the search query above the product list of the search results page:
  * a placeholder while the AI answer is generated, then the shortened AI answer with "Read more", the AI-generated
- * notice, and the link to the AI Product Advisor. Shows nothing when the search query has no AI answer.
+ * notice, and the link to the Product Advisor, or the error message or the timeout notice instead of the AI answer.
+ * Shows nothing when the search query has no AI answer.
  *
  * @example
  * <ish-ai-search-answer-box [searchQuery]="searchTerm" />
@@ -41,6 +52,7 @@ interface AiSearchAnswerView {
   templateUrl: './ai-search-answer-box.component.html',
   styleUrls: ['./ai-search-answer-box.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(click)': 'openNamedProduct($event)' },
 })
 @GenerateLazyComponent()
 export class AiSearchAnswerBoxComponent implements OnChanges {
@@ -64,7 +76,7 @@ export class AiSearchAnswerBoxComponent implements OnChanges {
     this.destroyRef.onDestroy(() => this.resizeObserver?.disconnect());
   }
 
-  // UC-001 BR-006: "Read more" only when the AI answer is longer than the shortened text.
+  // UC-001 BR-006: The way to expand only when the AI answer is longer than the shortened text.
   @ViewChild('answerText') set answerText(element: ElementRef<HTMLElement>) {
     this.answerElement = element?.nativeElement;
     this.resizeObserver?.disconnect();
@@ -82,7 +94,12 @@ export class AiSearchAnswerBoxComponent implements OnChanges {
       tap(state => state?.answer && this.aiSearchFacade.keepAnswer(state.answer)),
       map(
         state =>
-          state && { loading: state.loading, html: AiSearchAnswerHelper.toHtml(state.answer?.text, this.baseHref) }
+          state && {
+            loading: state.loading,
+            html: AiSearchAnswerHelper.toHtml(state.answer?.text, this.baseHref),
+            skus: AiSearchAnswerHelper.namedProductSkus(state.answer?.text).join(','),
+            failureMessage: FAILURE_MESSAGES[state.failure],
+          }
       )
     );
   }
@@ -92,7 +109,6 @@ export class AiSearchAnswerBoxComponent implements OnChanges {
    * mouse button keeps the browser's link handling, e.g. to open the page in a new tab.
    */
   // UC-001 BR-008: A named product links to its product detail page (A8).
-  @HostListener('click', ['$event'])
   openNamedProduct(event: MouseEvent) {
     const link = (event.target as HTMLElement)?.closest?.('.ai-search-answer a[href]');
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {

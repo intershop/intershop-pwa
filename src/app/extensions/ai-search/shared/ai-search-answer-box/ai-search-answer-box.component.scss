@@ -49,6 +49,11 @@ $answer-line-height: $space-default * 1.6;
     padding-top: divide($space-default, 2);
   }
 
+  .ai-search-failure {
+    margin: 0;
+    line-height: $answer-line-height;
+  }
+
   .ai-search-placeholder-line {
     position: relative;
     height: divide($space-default, 1.5);

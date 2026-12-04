@@ -1,13 +1,22 @@
 @if (answer$ | async; as answer) {
   <section class="ai-search-answer-box" [attr.aria-label]="'ai_search.answer.label' | translate">
-    @if (answer.loading) {
-      <div aria-busy="true" class="ai-search-placeholder" role="status">
-        <span class="visually-hidden">{{ 'ai_search.answer.loading' | translate }}</span>
-        @for (line of [1, 2, 3, 4, 5]; track line) {
-          <div class="ai-search-placeholder-line"></div>
-        }
-      </div>
-    } @else {
+    <!-- UC-001 NFR-006: One status region announces the placeholder, the arrival of the AI answer, and its replacement. -->
+    <div class="ai-search-status" role="status" [attr.aria-busy]="answer.loading">
+      @if (answer.loading) {
+        <div class="ai-search-placeholder">
+          <span class="visually-hidden">{{ 'ai_search.answer.loading' | translate }}</span>
+          @for (line of [1, 2, 3, 4, 5]; track line) {
+            <div aria-hidden="true" class="ai-search-placeholder-line"></div>
+          }
+        </div>
+      } @else if (answer.failureMessage) {
+        <!-- UC-001 BR-015: The error message or the timeout notice replaces the placeholder (A2, A3). -->
+        <p class="ai-search-failure">{{ answer.failureMessage | translate }}</p>
+      } @else {
+        <span class="visually-hidden">{{ 'ai_search.answer.available' | translate }}</span>
+      }
+    </div>
+    @if (!answer.loading && !answer.failureMessage) {
       <!-- UC-001 BR-007: The AI answer is marked as AI-generated, also machine-readable. -->
       <div
         #answerText
@@ -31,9 +40,10 @@
         </button>
       }
       <p class="ai-search-notice" id="ai-search-notice">{{ 'ai_search.answer.notice' | translate }}</p>
-      <!-- UC-001 BR-010: The AI Product Advisor link only when the AI Product Advisor is offered. -->
+      <!-- UC-001 BR-010: The Product Advisor link only when the Product Advisor is offered. -->
       @if ('copilotEmbedded' | ishFeature) {
-        <a class="ai-search-advisor-link" routerLink="/copilot">
+        <!-- UC-002 BR-002: The link passes the SKUs of the named products to the Product Advisor. -->
+        <a class="ai-search-advisor-link" routerLink="/copilot" [queryParams]="{ skus: answer.skus }">
           <i aria-hidden="true" class="bi bi-forward"></i>{{ 'ai_search.answer.advisor_link' | translate }}
         </a>
       }

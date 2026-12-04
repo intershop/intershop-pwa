@@ -157,7 +157,7 @@ describe('Ai Search Answer Integration', () => {
 
     afterEach(() => httpController.verify());
 
-    it('should request the AI answer for the search query and keep it once it is shown (main success scenario)', fakeAsync(() => {
+    it('should request the AI answer for the search query and keep it once it is shown (main success scenario, BR-005, BR-009)', fakeAsync(() => {
       navigate(searchUrl(QUERY));
 
       // step 3: placeholder while the AI answer is generated
@@ -172,10 +172,17 @@ describe('Ai Search Answer Integration', () => {
         overrideConfig: { vars: { currentLocale: 'en_US' } },
       });
 
-      // steps 4 and 5
+      const dispatched: string[] = [];
+      TestBed.inject(ActionsSubject).subscribe(action => dispatched.push(action.type));
+      // the subscription replays the last action, which belongs to the search before the AI answer
+      dispatched.length = 0;
+
+      // steps 4 and 5, BR-009: the AI answer is shown as AI Search returned it
       request.flush({ text: ANSWER_TEXT });
       const shown = answerOf(QUERY);
       expect(shown).toEqual({ loading: false, answer: { searchQuery: QUERY, text: ANSWER_TEXT } });
+      // success postcondition: the product list is shown as it would be without AI Search
+      expect(dispatched).toEqual(['[AI Search Answer Internal] Load Answer Success']);
 
       aiSearchFacade.keepAnswer(shown.answer);
       expect(storedAnswer()).toEqual({ searchQuery: QUERY, text: ANSWER_TEXT });
@@ -228,24 +235,33 @@ describe('Ai Search Answer Integration', () => {
       );
     });
 
-    it('should show no AI answer when AI Search reports an error (A2)', fakeAsync(() => {
+    it('should replace the placeholder with the error message when AI Search reports an error (A2, BR-015)', fakeAsync(() => {
+      storeAnswer({ searchQuery: OTHER_QUERY, text: 'An earlier AI answer.' });
       navigate(searchUrl(QUERY));
 
       httpController.expectOne(PREDICTION_URL).flush('error', { status: 500, statusText: 'Server Error' });
 
-      expect(answerOf(QUERY)).toBeUndefined();
-      expect(storedAnswer()?.text).toBeUndefined();
+      expect(answerOf(QUERY)).toEqual({ loading: false, answer: undefined, failure: 'error' });
+      expect(storedAnswer()).toEqual({ searchQuery: OTHER_QUERY, text: 'An earlier AI answer.' });
     }));
 
-    it('should show no AI answer when AI Search returns an empty AI answer (A2)', fakeAsync(() => {
-      navigate(searchUrl(QUERY));
+    it.each([
+      ['an empty text', ''],
+      ['only white space', '  '],
+      ['no text at all', undefined],
+    ])(
+      'should replace the placeholder with the error message when AI Search returns an AI answer with %s (A2, BR-015)',
+      fakeAsync((_: string, text: string) => {
+        navigate(searchUrl(QUERY));
 
-      httpController.expectOne(PREDICTION_URL).flush({ text: '  ' });
+        httpController.expectOne(PREDICTION_URL).flush({ text });
 
-      expect(answerOf(QUERY)).toBeUndefined();
-    }));
+        expect(answerOf(QUERY)).toEqual({ loading: false, answer: undefined, failure: 'error' });
+      })
+    );
 
-    it('should drop the AI answer when it has not arrived within 15 seconds (A3, BR-003)', fakeAsync(() => {
+    it('should replace the placeholder with the timeout notice when the AI answer has not arrived within 15 seconds (A3, BR-003, BR-015)', fakeAsync(() => {
+      storeAnswer({ searchQuery: OTHER_QUERY, text: 'An earlier AI answer.' });
       navigate(searchUrl(QUERY));
       const request = httpController.expectOne(PREDICTION_URL);
 
@@ -253,9 +269,21 @@ describe('Ai Search Answer Integration', () => {
       expect(answerOf(QUERY)).toEqual({ loading: true, answer: undefined });
 
       tick(1);
-      expect(answerOf(QUERY)).toBeUndefined();
+      expect(answerOf(QUERY)).toEqual({ loading: false, answer: undefined, failure: 'timeout' });
       // a late AI answer cannot be shown anymore
       expect(request.cancelled).toBeTrue();
+      expect(storedAnswer()).toEqual({ searchQuery: OTHER_QUERY, text: 'An earlier AI answer.' });
+    }));
+
+    it('should request a new AI answer when the buyer searches again after an error (A2, BR-013)', fakeAsync(() => {
+      navigate(searchUrl(QUERY));
+      httpController.expectOne(PREDICTION_URL).flush('error', { status: 500, statusText: 'Server Error' });
+      navigate('/home');
+
+      navigate(searchUrl(QUERY));
+
+      httpController.expectOne(PREDICTION_URL).flush({ text: ANSWER_TEXT });
+      expect(answerOf(QUERY).answer.text).toEqual(ANSWER_TEXT);
     }));
 
     it('should discard the pending AI answer when the buyer starts another search (A4)', fakeAsync(() => {
@@ -357,7 +385,7 @@ describe('Ai Search Answer Integration', () => {
       expect(answerOf(OTHER_QUERY).answer.text).toEqual(ANSWER_TEXT);
     }));
 
-    it('should neither show nor keep an AI answer when the buyer leaves the search results page before it arrives', fakeAsync(() => {
+    it('should neither show nor keep an AI answer when the buyer leaves the search results page before it arrives (A11)', fakeAsync(() => {
       storeAnswer({ searchQuery: OTHER_QUERY, text: 'An earlier AI answer.' });
       navigate(searchUrl(QUERY));
       const request = httpController.expectOne(PREDICTION_URL);
@@ -455,22 +483,28 @@ describe('Ai Search Answer Integration', () => {
     }));
 
     describe('failure postconditions', () => {
-      it.each<[string, () => void]>([
+      it.each<[string, () => void, string]>([
         [
           'reports an error (A2)',
           () => httpController.expectOne(PREDICTION_URL).flush('error', { status: 500, statusText: 'Server Error' }),
+          'error',
         ],
-        ['returns an empty AI answer (A2)', () => httpController.expectOne(PREDICTION_URL).flush({ text: '' })],
+        [
+          'returns an empty AI answer (A2)',
+          () => httpController.expectOne(PREDICTION_URL).flush({ text: '' }),
+          'error',
+        ],
         [
           'returns no AI answer within the answer timeout (A3)',
           () => {
             httpController.expectOne(PREDICTION_URL);
             tick(15000);
           },
+          'timeout',
         ],
       ])(
-        'should leave the product list unchanged and show no error message when AI Search %s (NFR-004)',
-        fakeAsync((_: string, fail: () => void) => {
+        'should leave the product list unchanged, keep no AI answer, and replace the placeholder when AI Search %s (NFR-004, BR-015)',
+        fakeAsync((_: string, fail: () => void, failure: string) => {
           navigate(searchUrl(QUERY));
           const dispatched: string[] = [];
           TestBed.inject(ActionsSubject).subscribe(action => dispatched.push(action.type));
@@ -480,7 +514,8 @@ describe('Ai Search Answer Integration', () => {
           fail();
 
           expect(dispatched).toEqual(['[AI Search Answer Internal] Load Answer Fail']);
-          expect(answerOf(QUERY)).toBeUndefined();
+          expect(answerOf(QUERY)).toEqual({ loading: false, answer: undefined, failure });
+          expect(storedAnswer()?.text).toBeUndefined();
         })
       );
     });
@@ -636,7 +671,7 @@ describe('Ai Search Answer Integration', () => {
     }));
   });
 
-  describe('UC-001 without AI Search configuration', () => {
+  describe('UC-001 without AI Search configuration (BR-016)', () => {
     beforeEach(fakeAsync(() => setup({ apiHost: undefined, chatflowid: undefined })));
 
     afterEach(() => httpController.verify());
@@ -668,7 +703,7 @@ describe('Ai Search Answer Integration', () => {
       expect(answerOf(QUERY).answer.text).toEqual(ANSWER_TEXT);
     });
 
-    it('should not ask AI Search when only the AI Product Advisor feature toggles are on', async () => {
+    it('should not ask AI Search when only the Copilot for Buyers and Product Advisor feature toggles are on', async () => {
       await setupWithFeatureToggles(['copilot', 'copilotEmbedded']);
 
       await router.navigateByUrl(searchUrl(QUERY));

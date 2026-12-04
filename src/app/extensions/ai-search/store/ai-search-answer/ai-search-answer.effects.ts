@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Action, Store, select } from '@ngrx/store';
 import { isEqual } from 'lodash-es';
-import { EMPTY, Observable, defer, merge, of, timer } from 'rxjs';
+import { EMPTY, Observable, TimeoutError, defer, merge, of, timer } from 'rxjs';
 import {
   catchError,
   distinctUntilChanged,
@@ -12,6 +12,7 @@ import {
   pairwise,
   startWith,
   switchMap,
+  take,
   takeUntil,
   timeout,
   withLatestFrom,
@@ -28,6 +29,7 @@ import { AiSearchAnswer } from '../../models/ai-search-answer/ai-search-answer.m
 import { PageVisit } from '../../models/page-visit/page-visit.model';
 import { AiSearchService } from '../../services/ai-search/ai-search.service';
 import { AiSearchNavigationService } from '../../utils/ai-search-navigation/ai-search-navigation.service';
+import { getAiSearchConfig } from '../ai-search-config';
 import { AI_SEARCH_KEPT_ANSWER_STORAGE } from '../ai-search-store';
 
 import { aiSearchAnswerInternalActions } from './ai-search-answer.actions';
@@ -57,16 +59,16 @@ export class AiSearchAnswerEffects {
       mapToPayloadProperty('searchQuery'),
       filter(() => !SSR),
       switchMap(searchQuery =>
-        this.aiSearchService.getAnswer(searchQuery).pipe(
-          // UC-001 BR-003: The AI answer must arrive within 15 seconds after the search starts.
-          timeout(ANSWER_TIMEOUT),
-          map(answer =>
-            AiSearchAnswerHelper.isAnswered(answer)
-              ? aiSearchAnswerInternalActions.loadAnswerSuccess({ answer })
-              : aiSearchAnswerInternalActions.loadAnswerFail({ searchQuery })
-          ),
-          catchError(() => of(aiSearchAnswerInternalActions.loadAnswerFail({ searchQuery }))),
-          takeUntil(this.answerCancelled$(searchQuery))
+        this.store.pipe(
+          select(getAiSearchConfig),
+          whenTruthy(),
+          take(1),
+          switchMap(config =>
+            // UC-001 BR-016: Without its configuration, AI Search counts as not enabled and shows no answer box.
+            config.apiHost && config.chatflowid
+              ? this.requestAnswer$(searchQuery)
+              : of(aiSearchAnswerInternalActions.discardAnswer({ searchQuery }))
+          )
         )
       )
     )
@@ -147,6 +149,29 @@ export class AiSearchAnswerEffects {
       )
     )
   );
+
+  private requestAnswer$(searchQuery: string): Observable<Action> {
+    return this.aiSearchService.getAnswer(searchQuery).pipe(
+      // UC-001 BR-003: The AI answer must arrive within 15 seconds after the search starts.
+      timeout(ANSWER_TIMEOUT),
+      map(answer =>
+        AiSearchAnswerHelper.isAnswered(answer)
+          ? aiSearchAnswerInternalActions.loadAnswerSuccess({ answer })
+          : // UC-001 BR-015: An AI answer without text shows the error message (OQ-037).
+            aiSearchAnswerInternalActions.loadAnswerFail({ searchQuery, failure: 'error' })
+      ),
+      // UC-001 BR-015: A timeout shows the timeout notice, any other error the error message (A2, A3).
+      catchError(error =>
+        of(
+          aiSearchAnswerInternalActions.loadAnswerFail({
+            searchQuery,
+            failure: error instanceof TimeoutError ? 'timeout' : 'error',
+          })
+        )
+      ),
+      takeUntil(this.answerCancelled$(searchQuery))
+    );
+  }
 
   /**
    * Emits once the lifetime of the kept AI answer has ended. The storefront started in another browser tab starts the

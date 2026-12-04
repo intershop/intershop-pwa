@@ -60,6 +60,12 @@ Optionally, you can add the following values to the configuration:
 The Copilot Embedded is reachable at `/copilot`.
 The header link and the page title use the localization key `copilot.embedded.link`.
 
+The query parameter `skus` opens the Copilot Embedded with a new conversation that replaces the kept one, e.g., `/copilot?skus=915068,677755`.
+Its first message asks for more information on the given products (localization key `copilot.embedded.products_question`), so the chatflow should answer on these products.
+Only the first 5 SKUs of letters, digits, `-`, `_`, and `.` with at most 64 characters are used; other values are dropped.
+Without a valid SKU, e.g., `/copilot?skus=`, the new conversation stays empty and shows the starter prompts.
+The PWA removes the parameter from the URL, so a reload or a back navigation does not start the conversation again.
+
 > [!NOTE]
 > The texts of the chat page, e.g., the starter prompts, are demo content of the Intershop B2B demo shop.
 > Adapt the `copilot.embedded.*` localizations to the project's catalog and chatflow.

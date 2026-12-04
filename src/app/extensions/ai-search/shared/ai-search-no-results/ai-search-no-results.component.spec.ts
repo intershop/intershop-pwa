@@ -39,7 +39,7 @@ describe('Ai Search No Results Component', () => {
     element = fixture.nativeElement;
   }
 
-  describe('UC-001 with the AI Product Advisor offered', () => {
+  describe('UC-001 with the Product Advisor offered', () => {
     beforeEach(() => setup('copilotEmbedded'));
 
     it('should be created', () => {
@@ -48,12 +48,12 @@ describe('Ai Search No Results Component', () => {
       expect(() => fixture.detectChanges()).not.toThrow();
     });
 
-    it('should point the buyer to the AI Product Advisor (A1, BR-010)', () => {
+    it('should point the buyer to the Product Advisor (A1, BR-010)', () => {
       fixture.detectChanges();
 
       const link = element.querySelector('a');
-      expect(element.textContent.trim()).toEqual('Ask our AI Product Advisor for help with your search.');
-      expect(link.textContent).toEqual('AI Product Advisor');
+      expect(element.textContent.trim()).toEqual('Ask our Product Advisor for help with your search.');
+      expect(link.textContent).toEqual('Product Advisor');
       expect(link.getAttribute('href')).toEqual('/copilot');
     });
 
@@ -64,10 +64,10 @@ describe('Ai Search No Results Component', () => {
     });
   });
 
-  describe('UC-001 without the AI Product Advisor offered', () => {
+  describe('UC-001 without the Product Advisor offered', () => {
     beforeEach(() => setup());
 
-    it('should not point the buyer to the AI Product Advisor (BR-010, C-003)', () => {
+    it('should not point the buyer to the Product Advisor (BR-010, C-003)', () => {
       fixture.detectChanges();
 
       expect(element.textContent.trim()).toBeEmpty();

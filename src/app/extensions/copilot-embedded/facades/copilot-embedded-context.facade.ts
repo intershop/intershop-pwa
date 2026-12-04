@@ -101,6 +101,7 @@ export class CopilotEmbeddedContextFacade extends RxState<CopilotEmbeddedContext
   private send$ = new Subject<PendingMessage>();
   private reset$ = new Subject<void>();
   private streamingAvailable$: Observable<boolean>;
+  private conversationStarted = false;
 
   constructor(
     private copilotEmbeddedFacade: CopilotEmbeddedFacade,
@@ -127,7 +128,11 @@ export class CopilotEmbeddedContextFacade extends RxState<CopilotEmbeddedContext
         this.copilotEmbeddedFacade.chat$,
       ]).pipe(
         take(1),
-        map(([config, chat]) => ({ chatflowid: config.chatflowid, ...restoreChat(chat, config.chatflowid) }))
+        // a started conversation replaces the kept one, so the kept one is not restored
+        map(([config, chat]) => ({
+          chatflowid: config.chatflowid,
+          ...(this.conversationStarted ? {} : restoreChat(chat, config.chatflowid)),
+        }))
       )
     );
 
@@ -181,6 +186,23 @@ export class CopilotEmbeddedContextFacade extends RxState<CopilotEmbeddedContext
   }
 
   /**
+   * Starts a new conversation that replaces the kept one, once the kept one is restored.
+   * With products, the first message asks for more information on them; without, the conversation stays empty.
+   *
+   * @param skus  The SKUs of the products to ask about.
+   */
+  // UC-002 BR-001: The new conversation replaces the conversation kept so far.
+  startConversation(skus: string[]) {
+    this.conversationStarted = true;
+    this.hold(this.select('chatflowid').pipe(take(1)), () => {
+      this.reset();
+      if (skus?.length) {
+        this.send({ question: this.productsQuestion(skus) });
+      }
+    });
+  }
+
+  /**
    * Starts a fresh conversation: cancels a running request, clears the transcript, rotates the
    * session ID and drops the persisted chat (starts a new chatflow memory).
    */
@@ -196,6 +218,13 @@ export class CopilotEmbeddedContextFacade extends RxState<CopilotEmbeddedContext
       toolErrors: [],
       products: [],
     });
+  }
+
+  // UC-002 BR-002: The first message lists the SKUs in the language of the storefront.
+  private productsQuestion(skus: string[]): string {
+    const locale = this.translateService.getCurrentLang()?.replace('_', '-');
+    const products = new Intl.ListFormat(locale, { type: 'conjunction' }).format(skus);
+    return this.translateService.instant('copilot.embedded.products_question', { 0: products });
   }
 
   private answer$(message: PendingMessage): Observable<CopilotEmbeddedAnswer> {
@@ -255,6 +284,7 @@ export class CopilotEmbeddedContextFacade extends RxState<CopilotEmbeddedContext
     this.set({ error: 'copilot.embedded.error.generic', loading: false, pendingAnswer: '' });
   }
 
+  // UC-002 BR-004: Each browser tab writes its conversation; other tabs are not synchronized.
   private persistChat(messages: CopilotEmbeddedChatMessage[]) {
     const chatflowid = this.get('chatflowid');
     if (!chatflowid) {

@@ -62,7 +62,7 @@ describe('Search Result Component', () => {
   });
 
   describe('UC-001 Get AI Answer for Search', () => {
-    it('should show the answer box for the search query between the headline and the product list (step 3)', () => {
+    it('should show the answer box for the search query between the headline and the product list (step 3, BR-002)', () => {
       component.searchTerm = 'notebook for gaming';
       fixture.detectChanges();
 

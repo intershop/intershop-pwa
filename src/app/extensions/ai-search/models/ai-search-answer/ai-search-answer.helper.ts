@@ -29,6 +29,8 @@ const HORIZONTAL_RULE = /^\s*([-*_])(\s*\1){2,}\s*$/;
 
 const LINK = /\[([^\]]+)\]\(([^)]*)\)/g;
 
+const IMAGE = /!\[([^\]]*)\]\([^)]*\)/g;
+
 const PRODUCT_LINK_TARGET = /^\s*product:\/\/([^@\s]+)(@\S*)?\s*$/;
 
 const LINK_PLACEHOLDER = /\uE000(\d+)\uE000/g;
@@ -43,6 +45,18 @@ const UNESCAPED_CHARACTERS: Record<string, string> = Object.fromEntries(
 
 function unescapeHtml(text: string): string {
   return text.replace(/&(amp|lt|gt|quot|#39);/g, entity => UNESCAPED_CHARACTERS[entity]);
+}
+
+/**
+ * Removes HTML elements, comments, and tags, and the placeholder character of the links, from a Markdown text.
+ */
+function removeHtml(markdown: string): string {
+  return (markdown ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\uE000/g, '')
+    .replace(ELEMENTS_WITH_CONTENT, '')
+    .replace(HTML_COMMENTS, '')
+    .replace(HTML_TAGS, '');
 }
 
 /**
@@ -65,7 +79,7 @@ function renderEmphasis(text: string): string {
 function renderInline(text: string, baseHref: string): string {
   const productLinks: string[] = [];
   const withoutLinks = text
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(IMAGE, '$1')
     // UC-001 BR-008: Only named products (product://<SKU>) link to their product detail page.
     .replace(LINK, (_, label: string, target: string) => {
       const sku = PRODUCT_LINK_TARGET.exec(target)?.[1];
@@ -92,6 +106,21 @@ export class AiSearchAnswerHelper {
   }
 
   /**
+   * Reads the SKUs of the named products of an AI answer, without their domain suffix.
+   * An SKU with a comma is dropped, because the SKUs are passed on as a comma-separated list.
+   *
+   * @param markdown  The Markdown text of the AI answer.
+   * @returns         The SKUs in the order of the AI answer, each once.
+   */
+  // UC-002 BR-002: The first message lists the named products by SKU; an SKU with a comma is dropped.
+  static namedProductSkus(markdown: string): string[] {
+    const skus = [...removeHtml(markdown).replace(IMAGE, '$1').matchAll(LINK)]
+      .map(([, , target]) => PRODUCT_LINK_TARGET.exec(target)?.[1])
+      .filter(sku => !!sku && !sku.includes(','));
+    return [...new Set(skus)];
+  }
+
+  /**
    * Converts the Markdown of an AI answer to HTML with paragraphs, lists, bold and italic text, and links of the
    * named products to their product detail pages.
    * Every other element of the AI answer is shown as text without its Markdown marks.
@@ -102,12 +131,7 @@ export class AiSearchAnswerHelper {
    */
   // UC-001 BR-008: Formatting and named product links only; HTML, scripts, and other links are dropped.
   static toHtml(markdown: string, baseHref?: string): string {
-    const text = (markdown ?? '')
-      .replace(/\r\n?/g, '\n')
-      .replace(/\uE000/g, '')
-      .replace(ELEMENTS_WITH_CONTENT, '')
-      .replace(HTML_COMMENTS, '')
-      .replace(HTML_TAGS, '');
+    const text = removeHtml(markdown);
 
     const blocks: string[] = [];
     let paragraph: string[] = [];

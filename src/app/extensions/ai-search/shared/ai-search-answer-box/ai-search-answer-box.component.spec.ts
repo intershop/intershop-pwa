@@ -13,7 +13,7 @@ import germanTranslations from '../../../../../assets/i18n/de_DE.json';
 import translations from '../../../../../assets/i18n/en_US.json';
 import frenchTranslations from '../../../../../assets/i18n/fr_FR.json';
 import { AiSearchFacade } from '../../facades/ai-search.facade';
-import { AiSearchAnswer } from '../../models/ai-search-answer/ai-search-answer.model';
+import { AiSearchAnswer, AiSearchAnswerFailure } from '../../models/ai-search-answer/ai-search-answer.model';
 
 import { AiSearchAnswerBoxComponent } from './ai-search-answer-box.component';
 
@@ -24,14 +24,14 @@ describe('Ai Search Answer Box Component', () => {
   let fixture: ComponentFixture<AiSearchAnswerBoxComponent>;
   let element: HTMLElement;
   let aiSearchFacade: AiSearchFacade;
-  let answer$: BehaviorSubject<{ loading: boolean; answer: AiSearchAnswer }>;
+  let answer$: BehaviorSubject<{ loading: boolean; answer: AiSearchAnswer; failure?: AiSearchAnswerFailure }>;
   let resize: () => void;
 
   function answerWith(text: string): AiSearchAnswer {
     return { searchQuery: QUERY, text };
   }
 
-  function show(state: { loading: boolean; answer: AiSearchAnswer }) {
+  function show(state: { loading: boolean; answer: AiSearchAnswer; failure?: AiSearchAnswerFailure }) {
     answer$.next(state);
     fixture.detectChanges();
   }
@@ -97,7 +97,7 @@ describe('Ai Search Answer Box Component', () => {
 
   afterEach(() => delete (global as { ResizeObserver?: unknown }).ResizeObserver);
 
-  describe('UC-001 with the AI Product Advisor offered', () => {
+  describe('UC-001 with the Product Advisor offered', () => {
     beforeEach(() => setup(['copilotEmbedded']));
 
     it('should be created', () => {
@@ -106,7 +106,7 @@ describe('Ai Search Answer Box Component', () => {
       expect(() => fixture.detectChanges()).not.toThrow();
     });
 
-    it('should show no answer box when the search query has no AI answer (A2, A3, A9)', () => {
+    it('should show no answer box when the search query has no AI answer (A1, A9, A11)', () => {
       show(undefined);
 
       expect(element.querySelector('.ai-search-answer-box')).toBeFalsy();
@@ -127,7 +127,7 @@ describe('Ai Search Answer Box Component', () => {
 
       show({ loading: false, answer });
 
-      expect(element.querySelector('[role="status"]')).toBeFalsy();
+      expect(element.querySelector('.ai-search-placeholder')).toBeFalsy();
       expect(element.querySelector('.ai-search-answer').textContent).toEqual(
         'The Microsoft Surface Book 2 fits gaming and drawing.'
       );
@@ -221,18 +221,46 @@ describe('Ai Search Answer Box Component', () => {
       expect(element.querySelector('.ai-search-answer').getAttribute('data-ai-generated')).toEqual('true');
     });
 
-    it('should show the "Ask AI Product Advisor for more information" link (step 5, BR-010)', () => {
+    it('should show the "Ask Product Advisor for more information" link (step 5, BR-010)', () => {
       show({ loading: false, answer: answerWith('An AI answer.') });
 
       const link = element.querySelector('a.ai-search-advisor-link');
-      expect(link.textContent.trim()).toEqual('Ask AI Product Advisor for more information');
-      expect(link.getAttribute('href')).toEqual('/copilot');
+      expect(link.textContent.trim()).toEqual('Ask Product Advisor for more information');
+      // an AI answer without named products starts a new, empty conversation (UC-002 A2)
+      expect(link.getAttribute('href')).toEqual('/copilot?skus=');
     });
 
     it('should not show the advisor link while the AI answer is generated (step 3)', () => {
       show({ loading: true, answer: undefined });
 
       expect(element.querySelector('a.ai-search-advisor-link')).toBeFalsy();
+    });
+
+    describe('BR-015: placeholder always replaced', () => {
+      it.each<[string, AiSearchAnswerFailure, string]>([
+        [
+          'the error message when AI Search reports an error (A2)',
+          'error',
+          'Sorry, something went wrong. Please try again later.',
+        ],
+        [
+          'the timeout notice when the AI answer does not arrive in time (A3)',
+          'timeout',
+          'The answer is taking longer than expected. Please try again later.',
+        ],
+      ])('should replace the placeholder with %s', (_, failure, text) => {
+        show({ loading: true, answer: undefined });
+
+        show({ loading: false, answer: undefined, failure });
+
+        const message = element.querySelector('.ai-search-failure');
+        expect(message.textContent.trim()).toEqual(text);
+        expect(element.querySelector('.ai-search-placeholder')).toBeFalsy();
+        expect(element.querySelector('.ai-search-answer')).toBeFalsy();
+        expect(element.querySelector('.ai-search-notice')).toBeFalsy();
+        expect(element.querySelector('a.ai-search-advisor-link')).toBeFalsy();
+        verify(aiSearchFacade.keepAnswer(anything())).never();
+      });
     });
 
     describe('BR-006 and A6: shortened AI answer', () => {
@@ -275,6 +303,19 @@ describe('Ai Search Answer Box Component', () => {
 
         expect(document.activeElement).toBe(element.querySelector('.ai-search-answer'));
       });
+
+      it('should not shorten the expanded AI answer again when it is laid out anew', () => {
+        show({ loading: false, answer: answerWith('A long AI answer.') });
+        layOut(144);
+        (element.querySelector('.ai-search-read-more') as HTMLButtonElement).click();
+        fixture.detectChanges();
+
+        // e.g. the buyer resizes the browser window
+        layOut(144);
+
+        expect(element.querySelector('.ai-search-answer').classList).not.toContain('ai-search-answer-collapsed');
+        expect(element.querySelector('.ai-search-read-more')).toBeFalsy();
+      });
     });
 
     it('should show the answer box of a new search query shortened again', () => {
@@ -292,10 +333,66 @@ describe('Ai Search Answer Box Component', () => {
     });
   });
 
-  describe('UC-001 without the AI Product Advisor offered', () => {
+  describe('UC-002 with the Product Advisor offered', () => {
+    beforeEach(() => setup(['copilotEmbedded']));
+
+    function advisorLink(): string {
+      return element.querySelector('a.ai-search-advisor-link').getAttribute('href');
+    }
+
+    it('should pass the SKUs of the named products to the Product Advisor (step 1, BR-002)', () => {
+      show({
+        loading: false,
+        answer: answerWith(
+          'Take the [Surface Book 2](product://915068) or the [ThinkPad X1](product://677755@inSPIRED-inTRONICS).'
+        ),
+      });
+
+      expect(advisorLink()).toEqual('/copilot?skus=915068,677755');
+    });
+
+    it('should pass each named product once, in the order of the AI answer (BR-002)', () => {
+      show({
+        loading: false,
+        answer: answerWith(
+          'The [ThinkPad X1](product://677755) beats the [Surface Book 2](product://915068), but the [X1](product://677755) is heavier.'
+        ),
+      });
+
+      expect(advisorLink()).toEqual('/copilot?skus=677755,915068');
+    });
+
+    it('should pass no product name, no other link, and no search query, only the SKUs (BR-002)', () => {
+      show({
+        loading: false,
+        answer: answerWith(
+          'The **Surface Book 2** of [Microsoft](https://www.microsoft.com) or the [X1](product://677755).'
+        ),
+      });
+
+      expect(advisorLink()).toEqual('/copilot?skus=677755');
+    });
+
+    it('should drop a named product whose SKU has a comma instead of splitting it (BR-002)', () => {
+      show({
+        loading: false,
+        answer: answerWith('Take the [Cable](product://AB,CD) or the [X1](product://677755).'),
+      });
+
+      expect(advisorLink()).toEqual('/copilot?skus=677755');
+    });
+
+    it('should open the Product Advisor without SKUs when the AI answer has no named product (A2)', () => {
+      show({ loading: false, answer: answerWith('The **Surface Book 2** fits gaming and drawing.') });
+
+      expect(advisorLink()).toEqual('/copilot?skus=');
+    });
+  });
+
+  describe('UC-001 without the Product Advisor offered', () => {
     beforeEach(() => setup());
 
-    it('should not show the "Ask AI Product Advisor for more information" link (BR-010, C-003)', () => {
+    it('should not show the "Ask Product Advisor for more information" link (BR-010, C-003)', () => {
       show({ loading: false, answer: answerWith('An AI answer.') });
 
       expect(element.querySelector('.ai-search-answer')).toBeTruthy();

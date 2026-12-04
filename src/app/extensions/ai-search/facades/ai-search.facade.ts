@@ -16,20 +16,21 @@ export class AiSearchFacade {
   configuration$: Observable<AiSearchConfig> = this.store.pipe(select(getAiSearchConfig));
 
   /**
-   * The state of the AI answer to a search query: loading while it is generated, with the AI answer once it arrived.
+   * The state of the AI answer to a search query: loading while it is generated, with the AI answer once it arrived,
+   * or with the failure when AI Search reported an error or the AI answer did not arrive in time.
    * Emits `undefined` when the search query has no AI answer.
    *
    * @param searchQuery The search query of the search results page.
    */
-  answer$(searchQuery: string): Observable<Pick<AiSearchAnswerState, 'answer' | 'loading'>> {
+  answer$(searchQuery: string): Observable<Pick<AiSearchAnswerState, 'answer' | 'failure' | 'loading'>> {
     return this.store.pipe(
       select(getAiSearchAnswerState),
       map(state =>
-        state?.searchQuery === searchQuery && (state.loading || state.answer)
-          ? { loading: state.loading, answer: state.answer }
+        state?.searchQuery === searchQuery && (state.loading || state.answer || state.failure)
+          ? { loading: state.loading, answer: state.answer, failure: state.failure }
           : undefined
       ),
-      distinctUntilChanged((a, b) => a?.loading === b?.loading && a?.answer === b?.answer)
+      distinctUntilChanged((a, b) => a?.loading === b?.loading && a?.answer === b?.answer && a?.failure === b?.failure)
     );
   }
 
