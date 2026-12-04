@@ -1,4 +1,4 @@
-const { sync: spawnSync } = require('cross-spawn');
+const { spawnSync } = require('cross-spawn');
 const { readFileSync, writeFileSync } = require('fs');
 
 const configurations = (process.env.ACTIVE_THEMES || JSON.parse(readFileSync('package.json')).activeThemes)
