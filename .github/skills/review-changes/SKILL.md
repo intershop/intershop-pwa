@@ -28,14 +28,14 @@ Look for the originating spec, in this order:
 
 1. Issue or pull request references in the commit messages (`#123`, `Closes #45`), fetched from GitHub `intershop/intershop-pwa`. If you cannot fetch them, ask the user to paste the issue text.
 2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature, or a filled-in ticket in `docs-ai/ticket-handling/`.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
 ### 3. Identify the standards sources
 
 This repo documents how code should be written in:
 
-- `.github/copilot-instructions.md`
+- `.github/copilot-instructions.md` (table of contents) and the documents it links in `docs-ai/`, in particular `docs-ai/project-overview.md` and `docs-ai/working-rules.md`
 - `.github/instructions/*.instructions.md`: apply each file only to changed paths matching its `applyTo` glob.
 - `CONTRIBUTING.md`
 
