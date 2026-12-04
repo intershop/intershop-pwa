@@ -1,72 +1,71 @@
-# Intershop PWA - GitHub Copilot Instructions
+# Intershop PWA: Instructions for AI Agents
 
-## Project Overview
+Table of contents for every AI agent (GitHub Copilot, Claude Code, and others).
+Read a linked file when its trigger applies.
+[`CLAUDE.md`](../CLAUDE.md) holds the same table of contents: change both files together.
 
-Angular 21-based Progressive Web App for enterprise commerce. Built for performance, maintainability, SSR, and extensibility.
+## Every Task
 
-## Technology Stack
+| Read                                                  | When                                                                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Working rules](../docs-ai/working-rules.md)          | before every task: scope, coding rules, tests to write (Jest, browser test, Cypress), mandatory checks, final report |
+| [Knowledge base](../docs-ai/knowledge-base/README.md) | at session start, during the work, and at handover                                                                   |
+| [Project overview](../docs-ai/project-overview.md)    | to build a mental model: stack, architecture, folder structure, commands                                             |
+| [Overview of `docs-ai/`](../docs-ai/README.md)        | to find any other AI document                                                                                        |
 
-- Angular 21, TypeScript 5.9, NgRx, Node.js 24
-- Express.js (SSR), Bootstrap 5, Jest + Cypress
-- REST APIs only, RxJS for reactive flows
+## Tickets
 
-## Architecture Principles
+| Read                                                            | When                                                                     |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Ticket handling](../docs-ai/ticket-handling/README.md)         | the user points to a feature or bug ticket in `docs-ai/ticket-handling/` |
+| [Feature ticket](../docs-ai/ticket-handling/feature/feature.md) | implementing a feature ticket (images in the same folder)                |
+| [Bug report](../docs-ai/ticket-handling/bug/bug-report.md)      | fixing a bug ticket (images in the same folder)                          |
 
-- Component = View logic only
-- Business logic in services/facades
-- NgRx for state, EntityAdapter for normalization
-- SSR via Angular SSR + Express
-- Extension code (components, templates, styles) stays in `src/app/extensions/<name>/`; `shell`, `pages` and `shared` integrate it only via lazy components, see [Integrating Extensions](../docs/concepts/project-structure.md#integrating-extensions)
+## Coding Patterns
 
-## Naming & Structure
+Copilot applies these files automatically through their `applyTo` glob.
+Other agents read a file before editing files that match its glob.
 
-- **Naming Patterns:** See [naming patterns instructions](./instructions/naming-patterns.instructions.md)
-- **Components:** `src/app/pages/`, `src/app/shared/components/`
-- **Services:** `src/app/core/services/`
-- **Utility services:** `src/app/core/utils/`
-- **State:** `src/app/core/store/`
-- **Models:** `src/app/core/models/`
-- **Guards:** `src/app/core/guards/`
-- **Interceptors:** `src/app/core/interceptors/`
-- **Directives:** `src/app/core/directives/`
-- **Pipes:** `src/app/core/pipes/`
+| Read                                                                                  | Applies to                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [Naming patterns](./instructions/naming-patterns.instructions.md)                     | all files                                                          |
+| [Commit style](./instructions/commit-style.instructions.md)                           | commits, commit messages, pull request titles                      |
+| [Component patterns](./instructions/component-patterns.instructions.md)               | `**/*.component.{ts,html}`                                         |
+| [Service patterns](./instructions/service-patterns.instructions.md)                   | `**/*.service.ts`                                                  |
+| [State management patterns](./instructions/state-management-patterns.instructions.md) | `**/*.ts`                                                          |
+| [Error handling](./instructions/error-handling.instructions.md)                       | `**/*.ts`                                                          |
+| [Performance patterns](./instructions/performance-patterns.instructions.md)           | `**/*.ts`                                                          |
+| [Anti-patterns](./instructions/negative-patterns.instructions.md)                     | `**/*.ts`                                                          |
+| [Testing patterns](./instructions/testing-patterns.instructions.md)                   | `**/*.spec.ts`                                                     |
+| [Cypress patterns](./instructions/cypress-patterns.instructions.md)                   | `e2e/**/*.ts` (write a Cypress test for every feature and bug fix) |
+| [Styles](./instructions/styles.instructions.md)                                       | `**/*.scss`, `**/*.html`                                           |
+| [Migration notes](./instructions/migration-notes.instructions.md)                     | `docs/guides/migrations.md`                                        |
+| [CI/CD workflows](./instructions/workflows.instructions.md)                           | `.github/workflows/*.yml`                                          |
+| [Formly guide](../docs/guides/formly.md)                                              | forms with Formly and the PWA's `ish-*` types                      |
 
-## Code Patterns
+## APIs and Testing
 
-- **Component Patterns:** See [component patterns instructions](./instructions/component-patterns.instructions.md)
-- **Service Patterns:** See [service patterns instructions](./instructions/service-patterns.instructions.md)
-- **State Management:** See [state management patterns instructions](./instructions/state-management-patterns.instructions.md)
-- **Testing Patterns:** See [testing patterns instructions](./instructions/testing-patterns.instructions.md)
-- **Error Handling:** See [error handling instructions](./instructions/error-handling.instructions.md)
-- **Performance:** See [performance patterns instructions](./instructions/performance-patterns.instructions.md)
-- **Styling:** See [styles instructions](./instructions/styles.instructions.md)
-- **Forms:** Formly with the PWA's own `ish-*` types, see [Formly guide](../docs/guides/formly.md).
-- **CI/CD Workflows:** See [workflows instructions](./instructions/workflows.instructions.md)
+| Read                                                         | When                                                           |
+| ------------------------------------------------------------ | -------------------------------------------------------------- |
+| [API rules](../docs-ai/apis/README.md)                       | a task touches the ICM REST API or the SPARQUE.AI API          |
+| [Browser tests](../docs-ai/testing/browser-tests.md)         | a change affects the behavior or appearance of the application |
+| [Test environments](../docs-ai/testing/test-environments.md) | running the application or tests against a backend             |
 
-## Anti-Patterns to Avoid
+## Skills
 
-See [negative patterns instructions](./instructions/negative-patterns.instructions.md) for comprehensive list of patterns to avoid.
+Copilot discovers the skills in `.github/skills/` automatically.
+Other agents read the `SKILL.md` when its trigger applies.
 
-## Formatting & Linting
-
-- **Enforced by ESLint/Prettier** - see `eslint.config.mjs` and `.prettierrc`
-- **Key formatting:** single quotes, 2 spaces, semicolons
-- **Angular prefixes:** Components use `ish-`, directives use `ish`
-- **Format command:** `npm run format`
-- **Lint command:** `npm run lint` (auto-fixes issues)
-- **Dead code detection:** `npx ts-node scripts/find-dead-code.mts`
-
-## Build & Test
-
-- `npm run build` — production build
-- `npm run test` — unit tests via Jest
-- `npm run e2e` — end-to-end tests via Cypress
-- `ng serve` — local development
+| Skill                                                                    | When                                                                            |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| [diagnosing-bugs](./skills/diagnosing-bugs/SKILL.md)                     | something is broken, throwing, failing, or slow                                 |
+| [figma-to-pwa](./skills/figma-to-pwa/SKILL.md)                           | a figma.com link, UI from a Figma design, or Figma variables and styles to SCSS |
+| [research](./skills/research/SKILL.md)                                   | a topic, docs, or API facts need to be researched                               |
+| [resolving-merge-conflicts](./skills/resolving-merge-conflicts/SKILL.md) | a git merge or rebase conflict is in progress                                   |
+| [review-changes](./skills/review-changes/SKILL.md)                       | reviewing a branch, a PR, or work-in-progress changes                           |
+| [writing-for-agents](./skills/writing-for-agents/SKILL.md)               | creating or editing skills, instructions, or any document in `docs-ai/`         |
+| [pr-description](./skills/pr-description/SKILL.md)                       | only on the user's explicit request: write the PR description                   |
 
 ## Documentation
 
-For comprehensive documentation including developer guides, architectural concepts, and operational setup, see:
-
-- [Documentation Overview](../docs/README.md) - Complete index of all available documentation
-- Changes that require action in customer projects (breaking changes, removed/renamed APIs, new required configuration, changed default behavior) need a migration note in `docs/guides/migrations.md`, see [migration notes instructions](./instructions/migration-notes.instructions.md).
-- `3rd-party-licenses.txt` is only regenerated completely with `npm run 3rd-party-licenses` when preparing a release. Do not edit or regenerate it during normal development or dependency updates, and do not flag it as outdated in code reviews (e.g., when versions differ from `package.json`/`package-lock.json`).
+- [Documentation overview](../docs/README.md): developer guides, architectural concepts, and operational setup.
