@@ -12,8 +12,10 @@ kb_sync_latest_only
 **Customer order ID replaces external order reference**
 
 The basket and order models now expose `customerOrderID` instead of `externalOrderReference`, and basket updates send `customerOrderID`.
-The mappers still accept `externalOrderReference` from older API responses when `customerOrderID` is absent; the deprecated API field is scheduled for removal with PWA 15.0.0.
-To rename the property and `CheckoutFacade.updateBasketExternalOrderReference()` to `updateBasketCustomerOrderID()` in custom code, run the PWA migration schematics (see [Performing a Migration](./migrations-how-to.md#run-the-provided-migration-schematics)) or run this migration on its own:
+The mappers still accept `externalOrderReference` from older API responses if `customerOrderID` is absent.
+The deprecated API field is scheduled for removal with PWA 15.0.0.
+To rename the property `externalOrderReference` to `customerOrderID`, and the method `CheckoutFacade.updateBasketExternalOrderReference()` to `updateBasketCustomerOrderID()` in custom code, run the PWA migration schematics (see [Performing a Migration](./migrations-how-to.md#run-the-provided-migration-schematics)).
+Alternatively, run this migration on its own:
 
 ```bash
 ng g ./schematics/dist/migrations/migrations.json:customer-order-id
