@@ -93,7 +93,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Download baseline Lighthouse reports
-        uses: dawidd6/action-download-artifact@v23
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: lighthouse-performance-baseline.yml
           branch: ${{ github.event_name == 'workflow_dispatch' && inputs.baseline_branch || github.ref_name }}
