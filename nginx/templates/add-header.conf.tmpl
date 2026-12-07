@@ -1,6 +1,7 @@
 # add-header.conf
 
-{{ $headers := (datasource "additionalHeaders").headers -}}
+{{ $config := datasource "additionalHeaders" -}}
+{{ $headers := coll.Slice }}{{ if and $config (has $config "headers") }}{{ $headers = $config.headers }}{{ end -}}
 
 {{- range $headers }}
   {{- range $key, $val := (.) }}

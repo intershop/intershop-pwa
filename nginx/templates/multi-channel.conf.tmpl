@@ -77,6 +77,50 @@
     rewrite '^((.*){{ .path }})$' '$1{{$identityProvider}}';
 {{- end}}
 
+{{- define "ADDITIONAL_HEADERS_TEMPLATE" }}
+    {{- $domain := . }}
+    {{- $config := ds "additionalHeaders" }}
+    {{- $globalHeaders := coll.Slice }}
+    {{- $domainHeaders := coll.Slice }}
+    {{- if $config }}
+      {{- if and (has $config "headers") $config.headers }}{{ $globalHeaders = $config.headers }}{{ end }}
+      {{- if and (has $config "domains") $config.domains }}
+        {{- range $pattern, $headers := $config.domains }}
+          {{- if or (eq $domain $pattern) ($domain | regexp.Match (print "^(?:" $pattern ")$")) }}
+            {{- range $headers }}{{ $domainHeaders = coll.Append . $domainHeaders }}{{ end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- if eq (len $domainHeaders) 0 }}
+        include /etc/nginx/conf.d/add-header.conf;
+    {{- else }}
+      {{- /* a domain-specific header takes the place of all global headers with the same name, an empty value drops them */}}
+      {{- $names := coll.Slice }}
+      {{- $values := dict }}
+      {{- range $domainHeaders }}
+        {{- range $name, $value := . }}
+          {{- $key := strings.ToLower $name }}
+          {{- if not (has $values $key) }}{{ $names = coll.Append $key $names }}{{ end }}
+          {{- $_ := coll.Set $key (dict "name" $name "value" $value) $values }}
+        {{- end }}
+      {{- end }}
+      {{- range $globalHeaders }}
+        {{- range $name, $value := . }}
+          {{- if not (has $values (strings.ToLower $name)) }}
+        add_header {{ $name }} "{{ $value }}" always;
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- range $names }}
+        {{- $header := index $values . }}
+        {{- if and (ne $header.value nil) (ne (conv.ToString $header.value) "") }}
+        add_header {{ $header.name }} "{{ $header.value }}" always;
+        {{- end }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+
 {{- define "LOCATION_TEMPLATE_FOR_SITEMAP" }}
         {{- $icmBaseUrl := getenv "ICM_BASE_URL" }}
         {{- $baseHref := ""}}{{ if (has . "baseHref")}}{{ $baseHref = .baseHref }}{{end}}
@@ -222,7 +266,7 @@ server {
   {{ if (has $mapping "channel") }}
     location / {
         {{- tmpl.Exec "LOCATION_TEMPLATE" $mapping }}
-        include /etc/nginx/conf.d/add-header.conf;
+        {{- tmpl.Exec "ADDITIONAL_HEADERS_TEMPLATE" $domain }}
     }
     location ^~ /sitemap_ {
         {{- tmpl.Exec "LOCATION_TEMPLATE_FOR_SITEMAP" $mapping }}
@@ -231,7 +275,7 @@ server {
     {{ range $mapping }}
     location {{ .baseHref }} {
         {{- tmpl.Exec "LOCATION_TEMPLATE" . }}
-        include /etc/nginx/conf.d/add-header.conf;
+        {{- tmpl.Exec "ADDITIONAL_HEADERS_TEMPLATE" $domain }}
     }
     location ^~ {{ .baseHref }}{{if not ( .baseHref | strings.HasSuffix "/")}}/{{end}}sitemap_ {
         {{- tmpl.Exec "LOCATION_TEMPLATE_FOR_SITEMAP" . }}
