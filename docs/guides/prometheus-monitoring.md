@@ -10,6 +10,7 @@ kb_sync_latest_only
 The PWA can be monitored using [Prometheus](https://prometheus.io).
 
 Activating the feature Prometheus for the nginx or SSR container exposes metrics on port 9113 on the `/metrics` URL.
+The default SSR metrics include event-loop utilization as a histogram.
 The SSR container also offers the configuration parameter `METRICS_DETAIL_LEVEL` to control the granularity of collected metrics:
 
 Value `DEFAULT`:
@@ -21,6 +22,7 @@ Value `DETAILED`:
 
 - SSR metrics are split by http method, path, response status code, pm2_id (process id) and theme
 - REST client metrics (ICM requests) are enabled
+- event-loop utilization is additionally reported as a summary per process
 
 After activating the features on both containers, add tasks to prometheus:
 

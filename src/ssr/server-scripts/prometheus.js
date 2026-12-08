@@ -2,7 +2,7 @@ const express = require('express');
 const pm2 = require('pm2');
 const ports = require('./ecosystem-ports.json');
 
-const client = require('prom-client');
+const client = require('@prometheus-io/client');
 const metricsPerWorker = {};
 const up = new client.Gauge({
   name: 'up',
@@ -55,7 +55,7 @@ app.get('/metrics', (_, res) => {
     .getMetricsAsJSON()
     .then(pm2Metrics => {
       metricsArr.push(pm2Metrics);
-      const registry = client.AggregatorRegistry.aggregate(metricsArr);
+      const registry = client.Registry.aggregate(metricsArr);
       registry
         .metrics()
         .then(content => {

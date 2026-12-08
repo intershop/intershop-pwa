@@ -36,6 +36,11 @@ Customizations of these components that change the displayed state outside of in
 The ESLint rule `@angular-eslint/prefer-on-push-component-change-detection` now reports components without `OnPush`, except in _\*.spec.ts_ and _\*.module.ts_ files, and replaces the custom rule `ish-custom-rules/use-component-change-detection`.
 Switch custom components to `OnPush` or disable the rule for the affected line with a reason.
 
+**Use official Prometheus client**
+
+The PWA uses `@prometheus-io/client` instead of `prom-client`.
+Custom code importing `prom-client` must update its dependency and imports; see the [Prometheus client changelog](https://github.com/prometheus/client_js/blob/main/CHANGELOG.md#0160---2026-08-24) for other changes.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
