@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 
 import { CoreModule } from 'ish-core/core.module';
@@ -16,10 +15,6 @@ import { LoginComponent } from './login.component';
   imports: [
     BrowserModule,
     CoreModule,
-    // NoopAnimationsModule is still required by ngx-toastr's default animated toast component
-    // TODO: Keep until ngx-toastr no longer depends on @angular/animations, then this and the dependency can be removed.
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    NoopAnimationsModule,
     RequisitionManagementModule,
     RouterModule.forRoot([
       {

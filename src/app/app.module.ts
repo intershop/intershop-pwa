@@ -1,6 +1,5 @@
 import { APP_ID, NgModule, TransferState } from '@angular/core';
 import { BrowserModule, provideClientHydration, withNoHttpTransferCache } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UrlSerializer } from '@angular/router';
 
 import { COOKIE_CONSENT_VERSION } from 'ish-core/configurations/state-keys';
@@ -31,10 +30,6 @@ import { ShellModule } from './shell/shell.module';
   imports: [
     ZoneChangeDetectionModule,
     AppRoutingModule,
-    // BrowserAnimationsModule is still required by ngx-toastr's default animated toast component
-    // TODO: Keep until ngx-toastr no longer depends on @angular/animations, then this and the dependency can be removed.
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
-    BrowserAnimationsModule,
     BrowserModule,
     CompareRoutingModule,
     ContactUsRoutingModule,
