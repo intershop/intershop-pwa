@@ -125,6 +125,18 @@ describe('Line Item List Element Component', () => {
     expect(element.querySelectorAll('.details-tooltip')).toHaveLength(0);
   });
 
+  it('should not display the surcharge details popover button if the surcharge has no description', () => {
+    const pli = BasketMockData.getBasketItem();
+    component.pli = {
+      ...pli,
+      itemSurcharges: pli.itemSurcharges.map(surcharge => ({ ...surcharge, description: undefined as string })),
+    };
+    fixture.detectChanges();
+
+    expect(element.textContent).toContain(pli.itemSurcharges[0].displayName);
+    expect(element.querySelectorAll('.details-tooltip')).toHaveLength(0);
+  });
+
   it('should display standard elements for normal products', () => {
     fixture.detectChanges();
     expect(findAllCustomElements(element)).toMatchInlineSnapshot(`
