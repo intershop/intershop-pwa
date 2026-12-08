@@ -10,7 +10,7 @@ const tsConfig = require('comment-json').parse(fs.readFileSync('./tsconfig.json'
 
 const esModules = ['lodash-es/.*', 'uuid', 'rxjs', '@angular/common/locales/.*\\.js$', '.*\\.mjs$'];
 
-const preset = createCjsPreset();
+const preset = createCjsPreset({ testEnvironment: 'jest-preset-angular/environments/jest-jsdom-env' });
 
 export default {
   globals: {
