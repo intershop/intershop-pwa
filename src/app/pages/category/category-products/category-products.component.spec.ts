@@ -23,7 +23,7 @@ describe('Category Products Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslatePipe],
+      imports: [MockDirective(NgbCollapse), TranslatePipe],
       declarations: [
         CategoryProductsComponent,
         MockComponent(BreadcrumbComponent),
@@ -31,7 +31,6 @@ describe('Category Products Component', () => {
         MockComponent(FilterNavigationComponent),
         MockComponent(ProductListingComponent),
         MockComponent(SkipContentLinkComponent),
-        MockDirective(NgbCollapse),
       ],
       providers: [provideTranslateService()],
     }).compileComponents();

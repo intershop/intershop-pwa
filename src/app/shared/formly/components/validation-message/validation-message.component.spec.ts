@@ -11,7 +11,8 @@ describe('Validation Message Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockPipe(TranslatePipe), ValidationMessageComponent],
+      imports: [MockPipe(TranslatePipe)],
+      declarations: [ValidationMessageComponent],
     }).compileComponents();
   });
 

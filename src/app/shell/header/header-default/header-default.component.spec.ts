@@ -28,6 +28,7 @@ describe('Header Default Component', () => {
       imports: [
         FeatureToggleModule.forTesting('compare'),
         MockComponent(SearchBoxComponent),
+        MockDirective(NgbCollapse),
         NgTemplateOutlet,
         TranslatePipe,
       ],
@@ -40,7 +41,6 @@ describe('Header Default Component', () => {
         MockComponent(LoginStatusComponent),
         MockComponent(MiniBasketComponent),
         MockComponent(UserInformationMobileComponent),
-        MockDirective(NgbCollapse),
       ],
       providers: [provideTranslateService()],
     }).compileComponents();

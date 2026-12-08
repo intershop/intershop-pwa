@@ -26,11 +26,10 @@ describe('Basket Cost Summary Component', () => {
       declarations: [
         BasketCostSummaryComponent,
         MockComponent(PaymentPaypalComponent),
-        MockDirective(NgbPopover),
         MockPipe(ServerSettingPipe, () => true),
         PricePipe,
       ],
-      imports: [TranslatePipe],
+      imports: [MockDirective(NgbPopover), TranslatePipe],
       providers: [{ provide: AccountFacade, useFactory: () => instance(accountFacade) }, provideTranslateService()],
     }).compileComponents();
   });

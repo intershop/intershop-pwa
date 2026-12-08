@@ -17,12 +17,8 @@ describe('Payment Concardis Directdebit Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        MockComponent(FormlyForm),
-        MockComponent(PaymentSaveCheckboxComponent),
-        PaymentConcardisDirectdebitComponent,
-      ],
-      imports: [TranslatePipe],
+      declarations: [MockComponent(PaymentSaveCheckboxComponent), PaymentConcardisDirectdebitComponent],
+      imports: [MockComponent(FormlyForm), TranslatePipe],
       providers: [provideTranslateService()],
     }).compileComponents();
   });

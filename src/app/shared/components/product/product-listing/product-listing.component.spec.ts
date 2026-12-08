@@ -35,11 +35,11 @@ describe('Product Listing Component', () => {
     );
 
     await TestBed.configureTestingModule({
+      imports: [MockDirective(InfiniteScrollDirective)],
       declarations: [
         MockComponent(ProductListComponent),
         MockComponent(ProductListPagingComponent),
         MockComponent(ProductListToolbarComponent),
-        MockDirective(InfiniteScrollDirective),
         ProductListingComponent,
       ],
       providers: [{ provide: ShoppingFacade, useFactory: () => instance(shoppingFacade) }, provideRouter([])],

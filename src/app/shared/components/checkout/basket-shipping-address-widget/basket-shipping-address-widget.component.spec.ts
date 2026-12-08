@@ -38,14 +38,18 @@ describe('Basket Shipping Address Widget Component', () => {
     when(accountFacade.isLoggedIn$).thenReturn(of(true));
 
     await TestBed.configureTestingModule({
-      imports: [FeatureToggleModule.forTesting('addressDoctor'), FormlyTestingModule, TranslatePipe],
+      imports: [
+        FeatureToggleModule.forTesting('addressDoctor'),
+        FormlyTestingModule,
+        MockDirective(NgbCollapse),
+        TranslatePipe,
+      ],
       declarations: [
         BasketShippingAddressWidgetComponent,
         MockComponent(AddressComponent),
         MockComponent(FormlyCustomerAddressFormComponent),
         MockComponent(LazyAddressDoctorComponent),
         MockComponent(ModalDialogComponent),
-        MockDirective(NgbCollapse),
       ],
       providers: [
         { provide: AccountFacade, useFactory: () => instance(accountFacade) },

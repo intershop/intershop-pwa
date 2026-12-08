@@ -13,7 +13,8 @@ describe('Confirm Leave Modal Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ConfirmLeaveModalComponent, MockPipe(TranslatePipe)],
+      imports: [MockPipe(TranslatePipe)],
+      declarations: [ConfirmLeaveModalComponent],
       providers: [{ provide: NgbActiveModal, useFactory: () => instance(mock(NgbActiveModal)) }],
     }).compileComponents();
   });

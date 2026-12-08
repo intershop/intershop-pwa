@@ -21,8 +21,8 @@ describe('Cxml Configuration Form Component', () => {
   beforeEach(async () => {
     punchoutFacade = mock(PunchoutFacade);
     await TestBed.configureTestingModule({
-      imports: [FormlyTestingModule, RouterModule, TranslatePipe],
-      declarations: [CxmlConfigurationFormComponent, MockComponent(FormlyForm)],
+      imports: [FormlyTestingModule, MockComponent(FormlyForm), RouterModule, TranslatePipe],
+      declarations: [CxmlConfigurationFormComponent],
       providers: [
         { provide: PunchoutFacade, useFactory: () => instance(punchoutFacade) },
         provideRouter([]),

@@ -16,12 +16,13 @@ describe('Registration Heading Field Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockPipe(TranslatePipe), RegistrationHeadingFieldComponent],
+      declarations: [RegistrationHeadingFieldComponent],
       imports: [
         FormlyModule.forRoot({
           types: [{ name: 'heading', component: RegistrationHeadingFieldComponent }],
         }),
         FormlyTestingComponentsModule,
+        MockPipe(TranslatePipe),
       ],
     }).compileComponents();
   });

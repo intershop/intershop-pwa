@@ -66,8 +66,8 @@ describe('Payment Paypal Component', () => {
     when(router.url).thenReturn('/checkout/payment');
 
     await TestBed.configureTestingModule({
-      imports: [TranslatePipe],
-      declarations: [MockDirective(NgbPopover), MockDirective(PaypalErrorDirective), PaymentPaypalComponent],
+      imports: [MockDirective(NgbPopover), TranslatePipe],
+      declarations: [MockDirective(PaypalErrorDirective), PaymentPaypalComponent],
       providers: [
         { provide: AppFacade, useFactory: () => instance(appFacade) },
         { provide: PaypalConfigService, useFactory: () => instance(paypalConfigService) },

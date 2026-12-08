@@ -14,9 +14,9 @@ describe('Punchout User Form Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, RouterModule, TranslatePipe],
+      imports: [MockComponent(FormlyForm), ReactiveFormsModule, RouterModule, TranslatePipe],
       providers: [provideRouter([]), provideTranslateService()],
-      declarations: [MockComponent(FormlyForm), PunchoutUserFormComponent],
+      declarations: [PunchoutUserFormComponent],
     }).compileComponents();
   });
 

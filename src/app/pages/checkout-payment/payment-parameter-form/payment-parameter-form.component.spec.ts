@@ -17,12 +17,11 @@ describe('Payment Parameter Form Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormlyModule.forRoot({ types: [{ name: 'example', component: FormlyTestingExampleComponent }] })],
-      declarations: [
-        MockComponent(PaymentSaveCheckboxComponent),
+      imports: [
+        FormlyModule.forRoot({ types: [{ name: 'example', component: FormlyTestingExampleComponent }] }),
         MockPipe(TranslatePipe),
-        PaymentParameterFormComponent,
       ],
+      declarations: [MockComponent(PaymentSaveCheckboxComponent), PaymentParameterFormComponent],
     }).compileComponents();
   });
 

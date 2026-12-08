@@ -25,12 +25,13 @@ describe('Date Range Picker Field Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DateRangePickerFieldComponent, MockDirective(NgbInputDatepicker)],
+      declarations: [DateRangePickerFieldComponent],
       imports: [
         FormlyModule.forRoot({
           types: [{ name: 'ish-date-range-picker-field', component: DateRangePickerFieldComponent }],
         }),
         FormlyTestingComponentsModule,
+        MockDirective(NgbInputDatepicker),
         TranslatePipe,
       ],
       providers: [provideTranslateService()],

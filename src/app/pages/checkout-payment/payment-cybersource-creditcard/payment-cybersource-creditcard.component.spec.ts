@@ -23,11 +23,10 @@ describe('Payment Cybersource Creditcard Component', () => {
       declarations: [
         MockComponent(FormControlFeedbackComponent),
         MockComponent(PaymentSaveCheckboxComponent),
-        MockDirective(NgbPopover),
         MockDirective(ShowFormFeedbackDirective),
         PaymentCybersourceCreditcardComponent,
       ],
-      imports: [ReactiveFormsModule, TranslatePipe],
+      imports: [MockDirective(NgbPopover), ReactiveFormsModule, TranslatePipe],
       providers: [provideTranslateService()],
     }).compileComponents();
   });

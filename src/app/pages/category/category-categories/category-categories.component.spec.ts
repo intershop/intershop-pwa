@@ -23,14 +23,13 @@ describe('Category Categories Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslatePipe],
+      imports: [MockDirective(NgbCollapse), TranslatePipe],
       declarations: [
         CategoryCategoriesComponent,
         MockComponent(BreadcrumbComponent),
         MockComponent(CategoryListComponent),
         MockComponent(CategoryNavigationComponent),
         MockComponent(SkipContentLinkComponent),
-        MockDirective(NgbCollapse),
         MockPipe(ServerSettingPipe),
       ],
       providers: [provideTranslateService()],

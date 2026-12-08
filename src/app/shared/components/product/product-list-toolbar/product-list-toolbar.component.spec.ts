@@ -12,8 +12,8 @@ describe('Product List Toolbar Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MockPipe(TranslatePipe), ProductListToolbarComponent],
-      imports: [RouterModule],
+      declarations: [ProductListToolbarComponent],
+      imports: [MockPipe(TranslatePipe), RouterModule],
       providers: [provideRouter([])],
     }).compileComponents();
   });
