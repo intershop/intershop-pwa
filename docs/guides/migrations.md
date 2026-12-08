@@ -41,6 +41,11 @@ Switch custom components to `OnPush` or disable the rule for the affected line w
 The PWA uses `@prometheus-io/client` instead of `prom-client`.
 Custom code importing `prom-client` must update its dependency and imports; see the [Prometheus client changelog](https://github.com/prometheus/client_js/blob/main/CHANGELOG.md#0160---2026-08-24) for other changes.
 
+**Legacy Angular animations removed**
+
+The PWA no longer includes `@angular/animations` or configures the legacy animation engine.
+Customizations using legacy animations must add the dependency and configure its providers, or migrate to [Angular CSS animations](https://angular.dev/guide/animations).
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**

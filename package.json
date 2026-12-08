@@ -57,7 +57,6 @@
   },
   "dependencies": {
     "@angular-devkit/schematics": "^21.2.32",
-    "@angular/animations": "^21.2.27",
     "@angular/cdk": "^21.2.14",
     "@angular/common": "^21.2.27",
     "@angular/compiler": "^21.2.27",
@@ -65,7 +64,6 @@
     "@angular/forms": "^21.2.27",
     "@angular/localize": "^21.2.27",
     "@angular/platform-browser": "^21.2.27",
-    "@angular/platform-browser-dynamic": "^21.2.27",
     "@angular/platform-server": "^21.2.27",
     "@angular/router": "^21.2.27",
     "@angular/ssr": "^21.2.32",
