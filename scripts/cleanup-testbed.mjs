@@ -5,7 +5,7 @@ import { minimatch } from 'minimatch';
 import runAll from 'npm-run-all2';
 import { cpus } from 'os';
 import { basename, dirname, join, normalize, posix, sep } from 'path';
-import rimraf from 'rimraf';
+import { rimrafSync } from 'rimraf';
 import { Node, Project } from 'ts-morph';
 
 const args = process.argv.splice(2).filter(a => !a.startsWith('--'));
@@ -244,8 +244,8 @@ if (!files.length) {
     }
   }
 
-  rimraf.sync(copyPath);
-  rimraf.sync(copySnapshotPath);
+  rimrafSync(copyPath);
+  rimrafSync(copySnapshotPath);
 
   if (foundSomething) {
     try {
