@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
-import { MockComponent, MockDirective, MockPipe } from 'ng-mocks';
+import { MockComponent, MockPipe } from 'ng-mocks';
 import { EMPTY, of } from 'rxjs';
 import { instance, mock, when } from 'ts-mockito';
 
@@ -12,6 +11,7 @@ import { ProductView } from 'ish-core/models/product-view/product-view.model';
 import { ServerSettingPipe } from 'ish-core/pipes/server-setting.pipe';
 import { BasketMockData } from 'ish-core/utils/dev/basket-mock-data';
 import { findAllCustomElements } from 'ish-core/utils/dev/html-query-utils';
+import { BasketSurchargeDetailsComponent } from 'ish-shared/components/basket/basket-surcharge-details/basket-surcharge-details.component';
 import { LineItemInformationEditComponent } from 'ish-shared/components/line-item/line-item-information-edit/line-item-information-edit.component';
 import { LineItemWarrantyComponent } from 'ish-shared/components/line-item/line-item-warranty/line-item-warranty.component';
 import { ProductBundleDisplayComponent } from 'ish-shared/components/product/product-bundle-display/product-bundle-display.component';
@@ -41,9 +41,10 @@ describe('Line Item List Element Component', () => {
     when(context.select('quantity')).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
-      imports: [MockComponent(ProductImageComponent), MockDirective(NgbPopover), TranslatePipe],
+      imports: [MockComponent(ProductImageComponent), TranslatePipe],
       declarations: [
         LineItemListElementComponent,
+        MockComponent(BasketSurchargeDetailsComponent),
         MockComponent(LazyProductAddToOrderTemplateComponent),
         MockComponent(LazyProductAddToWishlistComponent),
         MockComponent(LineItemInformationEditComponent),
@@ -115,13 +116,13 @@ describe('Line Item List Element Component', () => {
 
   it('should hold itemSurcharges for the line item', () => {
     fixture.detectChanges();
-    expect(element.querySelectorAll('.details-tooltip')).toHaveLength(1);
+    expect(element.querySelectorAll('ish-basket-surcharge-details')).toHaveLength(1);
   });
 
   it('should not display itemSurcharges for the line item if not available', () => {
     component.pli = { ...BasketMockData.getBasketItem(), itemSurcharges: undefined };
     expect(() => fixture.detectChanges()).not.toThrow();
-    expect(element.querySelectorAll('.details-tooltip')).toHaveLength(0);
+    expect(element.querySelectorAll('ish-basket-surcharge-details')).toHaveLength(0);
   });
 
   it('should display standard elements for normal products', () => {
@@ -135,6 +136,7 @@ describe('Line Item List Element Component', () => {
         "ish-product-bundle-display",
         "ish-product-inventory",
         "ish-product-shipment",
+        "ish-basket-surcharge-details",
         "ish-product-quantity-label",
         "ish-product-quantity",
         "ish-product-quantity",

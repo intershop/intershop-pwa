@@ -60,17 +60,8 @@
           <!-- surcharges -->
           @for (surcharge of pli.itemSurcharges; track $index) {
             {{ surcharge.displayName }}
-            <span class="text-nowrap"> {{ surcharge.amount | ishPrice }} </span>
-            <ng-template #SurchargeDescription> <span [innerHTML]="surcharge.description"></span> </ng-template>
-            <button
-              class="btn btn-link details-tooltip"
-              placement="top"
-              type="button"
-              [ngbPopover]="SurchargeDescription"
-              [popoverTitle]="surcharge.displayName"
-            >
-              <i class="bi bi-info-circle-fill"></i>
-            </button>
+            <span class="text-nowrap"> {{ surcharge.amount | ishPrice }}</span>
+            <ish-basket-surcharge-details [surcharge]="surcharge" />
           }
         }
       }
