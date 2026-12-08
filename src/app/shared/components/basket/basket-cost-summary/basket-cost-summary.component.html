@@ -80,15 +80,17 @@
   <ng-template #SurchargeDescription> <span [innerHTML]="surcharge.description"></span> </ng-template>
   <dt class="col-6">
     {{ surcharge.displayName }}
-    <button
-      class="btn btn-link details-tooltip"
-      placement="top"
-      type="button"
-      [ngbPopover]="SurchargeDescription"
-      [popoverTitle]="surcharge.displayName"
-    >
-      {{ 'shopping_cart.detail.text' | translate }}<i class="bi bi-info-circle-fill"></i>
-    </button>
+    @if (surcharge.description) {
+      <button
+        class="btn btn-link details-tooltip"
+        placement="top"
+        type="button"
+        [ngbPopover]="SurchargeDescription"
+        [popoverTitle]="surcharge.displayName"
+      >
+        {{ 'shopping_cart.detail.text' | translate }}<i class="bi bi-info-circle-fill"></i>
+      </button>
+    }
   </dt>
   <dd class="col-6">{{ surcharge.amount | ishPrice }}</dd>
 </ng-template>
