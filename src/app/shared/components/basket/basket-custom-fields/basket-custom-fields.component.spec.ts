@@ -28,12 +28,11 @@ describe('Basket Custom Fields Component', () => {
     );
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslatePipe],
+      imports: [MockDirective(NgbCollapse), ReactiveFormsModule, TranslatePipe],
       declarations: [
         BasketCustomFieldsComponent,
         MockComponent(CustomFieldsFormlyComponent),
         MockComponent(CustomFieldsViewComponent),
-        MockDirective(NgbCollapse),
       ],
       providers: [{ provide: CheckoutFacade, useFactory: () => instance(checkoutFacade) }, provideTranslateService()],
     }).compileComponents();

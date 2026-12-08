@@ -34,10 +34,9 @@ describe('Product Notification Edit Dialog Component', () => {
     appFacade = mock(AppFacade);
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslatePipe],
+      imports: [MockComponent(ProductImageComponent), ReactiveFormsModule, TranslatePipe],
       declarations: [
         MockComponent(ModalDialogComponent),
-        MockComponent(ProductImageComponent),
         MockComponent(ProductNotificationEditFormComponent),
         ProductNotificationEditDialogComponent,
       ],

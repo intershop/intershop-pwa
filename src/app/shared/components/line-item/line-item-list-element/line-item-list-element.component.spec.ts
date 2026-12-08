@@ -41,7 +41,7 @@ describe('Line Item List Element Component', () => {
     when(context.select('quantity')).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
-      imports: [MockComponent(ProductImageComponent), TranslatePipe],
+      imports: [MockComponent(ProductImageComponent), MockDirective(NgbPopover), TranslatePipe],
       declarations: [
         LineItemListElementComponent,
         MockComponent(LazyProductAddToOrderTemplateComponent),
@@ -56,7 +56,6 @@ describe('Line Item List Element Component', () => {
         MockComponent(ProductQuantityLabelComponent),
         MockComponent(ProductShipmentComponent),
         MockComponent(ProductVariationDisplayComponent),
-        MockDirective(NgbPopover),
         MockPipe(PricePipe),
         MockPipe(ServerSettingPipe, () => true),
       ],

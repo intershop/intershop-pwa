@@ -32,9 +32,10 @@ describe('Cxml Help Text Wrapper Component', () => {
           wrappers: [{ name: 'description', component: CxmlHelpTextWrapperComponent }],
         }),
         FormlyTestingComponentsModule,
+        MockDirective(NgbCollapse),
         TranslatePipe,
       ],
-      declarations: [CxmlHelpTextWrapperComponent, MockDirective(NgbCollapse), MockDirective(ServerHtmlDirective)],
+      declarations: [CxmlHelpTextWrapperComponent, MockDirective(ServerHtmlDirective)],
       providers: [provideTranslateService()],
     }).compileComponents();
   });

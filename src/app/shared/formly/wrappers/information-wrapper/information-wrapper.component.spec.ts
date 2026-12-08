@@ -29,11 +29,9 @@ describe('Information Wrapper Component', () => {
           wrappers: [{ name: 'information', component: InformationWrapperComponent }],
         }),
         FormlyTestingComponentsModule,
-      ],
-      declarations: [
-        InformationWrapperComponent,
         MockPipe(TranslatePipe, (value, args) => `value:${value} args:${JSON.stringify(args)}`),
       ],
+      declarations: [InformationWrapperComponent],
     }).compileComponents();
   });
 

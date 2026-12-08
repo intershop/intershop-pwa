@@ -23,12 +23,12 @@ describe('Account Navigation Component', () => {
       declarations: [
         AccountNavigationComponent,
         MockComponent(AccountUserInfoComponent),
-        MockDirective(NgbCollapse),
         MockPipe(FeatureTogglePipe, () => true),
         MockPipe(ServerSettingPipe, () => true),
       ],
       imports: [
         AuthorizationToggleModule.forTesting('APP_B2B_MANAGE_USERS', 'APP_B2B_PURCHASE'),
+        MockDirective(NgbCollapse),
         RoleToggleModule.forTesting(),
         RouterModule,
         TranslatePipe,

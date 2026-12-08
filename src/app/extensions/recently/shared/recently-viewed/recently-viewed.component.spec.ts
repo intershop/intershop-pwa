@@ -28,11 +28,10 @@ describe('Recently Viewed Component', () => {
     shoppingFacade = mock(ShoppingFacade);
 
     await TestBed.configureTestingModule({
-      imports: [RouterModule],
+      imports: [MockPipe(TranslatePipe), RouterModule],
       declarations: [
         MockComponent(ProductsListComponent),
         MockComponent(SkipContentLinkComponent),
-        MockPipe(TranslatePipe),
         RecentlyViewedComponent,
       ],
       providers: [

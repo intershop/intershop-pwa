@@ -21,8 +21,8 @@ describe('Basket Promotion Code Component', () => {
     when(checkoutFacade.basket$).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslatePipe],
-      declarations: [BasketPromotionCodeComponent, MockComponent(ErrorMessageComponent), MockDirective(NgbCollapse)],
+      imports: [MockDirective(NgbCollapse), ReactiveFormsModule, TranslatePipe],
+      declarations: [BasketPromotionCodeComponent, MockComponent(ErrorMessageComponent)],
       providers: [{ provide: CheckoutFacade, useFactory: () => instance(checkoutFacade) }, provideTranslateService()],
     }).compileComponents();
   });

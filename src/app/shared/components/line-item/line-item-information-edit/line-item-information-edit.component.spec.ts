@@ -32,12 +32,11 @@ describe('Line Item Information Edit Component', () => {
     );
 
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslatePipe],
+      imports: [MockDirective(NgbCollapse), ReactiveFormsModule, TranslatePipe],
       declarations: [
         LineItemInformationEditComponent,
         MockComponent(CustomFieldsFormlyComponent),
         MockComponent(LineItemCustomFieldsComponent),
-        MockDirective(NgbCollapse),
       ],
       providers: [provideTranslateService()],
     })

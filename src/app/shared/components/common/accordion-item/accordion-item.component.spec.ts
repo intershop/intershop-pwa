@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { MockDirective } from 'ng-mocks';
 
@@ -11,7 +12,8 @@ describe('Accordion Item Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AccordionItemComponent, MockDirective(NgbCollapse)],
+      declarations: [AccordionItemComponent],
+      imports: [MockDirective(NgbCollapse)],
     }).compileComponents();
   });
 
@@ -21,10 +23,20 @@ describe('Accordion Item Component', () => {
     element = fixture.nativeElement;
   });
 
+  function isPanelCollapsed() {
+    return fixture.debugElement.query(By.directive(NgbCollapse))?.injector.get(NgbCollapse).collapsed;
+  }
+
   it('should be created', () => {
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
     expect(() => fixture.detectChanges()).not.toThrow();
+  });
+
+  it('should collapse panel body initially', () => {
+    fixture.detectChanges();
+
+    expect(isPanelCollapsed()).toBeTrue();
   });
 
   it('should show panel body when click on panel header', () => {
@@ -36,6 +48,7 @@ describe('Accordion Item Component', () => {
 
     expect(element.querySelector('i[class="fs-2 bi bi-dash"]')).toBeTruthy();
     expect(component.isCollapsed).toBeFalse();
+    expect(isPanelCollapsed()).toBeFalse();
   });
 
   it('should hide panel body when click on panel header again', () => {

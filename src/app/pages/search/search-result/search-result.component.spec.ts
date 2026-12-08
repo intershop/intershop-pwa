@@ -19,14 +19,13 @@ describe('Search Result Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TranslatePipe],
+      imports: [MockDirective(NgbCollapse), TranslatePipe],
       declarations: [
         MockComponent(BreadcrumbComponent),
         MockComponent(ContentIncludeComponent),
         MockComponent(FilterNavigationComponent),
         MockComponent(ProductListingComponent),
         MockComponent(SkipContentLinkComponent),
-        MockDirective(NgbCollapse),
         SearchResultComponent,
       ],
       providers: [provideTranslateService()],

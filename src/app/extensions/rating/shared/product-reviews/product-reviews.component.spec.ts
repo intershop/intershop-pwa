@@ -50,13 +50,12 @@ describe('Product Reviews Component', () => {
     when(accountFacade.isLoggedIn$).thenReturn(of(true));
 
     await TestBed.configureTestingModule({
-      imports: [NgbModule, RoleToggleModule.forTesting(), RouterModule],
+      imports: [MockPipe(TranslatePipe), NgbModule, RoleToggleModule.forTesting(), RouterModule],
       declarations: [
         MockComponent(ErrorMessageComponent),
         MockComponent(ModalDialogComponent),
         MockComponent(ProductReviewCreateDialogComponent),
         MockPipe(DatePipe),
-        MockPipe(TranslatePipe),
         ProductReviewsComponent,
       ],
       providers: [
