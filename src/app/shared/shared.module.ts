@@ -83,6 +83,7 @@ import { BasketPromotionCodeComponent } from './components/basket/basket-promoti
 import { BasketPromotionComponent } from './components/basket/basket-promotion/basket-promotion.component';
 import { BasketRecurrenceSummaryComponent } from './components/basket/basket-recurrence-summary/basket-recurrence-summary.component';
 import { BasketShippingMethodComponent } from './components/basket/basket-shipping-method/basket-shipping-method.component';
+import { BasketSurchargeDetailsComponent } from './components/basket/basket-surcharge-details/basket-surcharge-details.component';
 import { BasketValidationItemsComponent } from './components/basket/basket-validation-items/basket-validation-items.component';
 import { BasketValidationProductsComponent } from './components/basket/basket-validation-products/basket-validation-products.component';
 import { BasketValidationResultsComponent } from './components/basket/basket-validation-results/basket-validation-results.component';
@@ -212,6 +213,7 @@ const standaloneComponents = [ProductImageComponent];
 
 const declaredComponents = [
   Auth0SignInComponent,
+  BasketSurchargeDetailsComponent,
   BasketValidationItemsComponent,
   BasketValidationProductsComponent,
   CMSCarouselComponent,
