@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-require-imports, max-lines */
 import { REQUEST } from '@angular/core';
 import { CommonEngine, createWebRequestFromNodeRequest } from '@angular/ssr/node';
+import * as client from '@prometheus-io/client';
 import { randomUUID } from 'crypto';
 import express from 'express';
 import proxy from 'express-http-proxy';
 import robots from 'express-robots-txt';
 import * as fs from 'fs';
 import { join } from 'path';
-import * as client from 'prom-client';
 import { getGlobalDispatcher, install, interceptors, setGlobalDispatcher } from 'undici';
 import { writeHeapSnapshot } from 'v8';
 import 'zone.js/node';
@@ -652,7 +652,8 @@ if (/^(on|1|true|yes)$/i.test(process.env.PROMETHEUS)) {
         process.send({
           type: 'process:msg',
           data: {
-            body: data,
+            // summary quantiles of workers without per-worker labels cannot be aggregated
+            body: collectDetailedMetrics ? data : data.filter(metric => metric.type !== 'summary'),
             topic: 'returnMetrics',
           },
         });
