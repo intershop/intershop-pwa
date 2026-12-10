@@ -5,4 +5,4 @@
 
   ng g lazy-component <%= originalPath %>
 -->
-<ng-template #anchor></ng-template>
+<ng-template #anchor />
