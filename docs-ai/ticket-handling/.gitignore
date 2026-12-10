@@ -1,0 +1,6 @@
+# Filled-in tickets and their images are local working files.
+# Only the templates are versioned (restore them with 'git restore docs-ai/ticket-handling').
+feature/*
+!feature/feature.md
+bug/*
+!bug/bug-report.md

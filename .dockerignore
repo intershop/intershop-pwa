@@ -38,6 +38,12 @@
 !/dist/entrypoint.sh
 !/dist/robots.txt
 
+# from docs-ai/ticket-handling/.gitignore
+/docs-ai/ticket-handling/feature/*
+!/docs-ai/ticket-handling/feature/feature.md
+/docs-ai/ticket-handling/bug/*
+!/docs-ai/ticket-handling/bug/bug-report.md
+
 # from e2e/.gitignore
 /e2e/node_modules
 /e2e/reports
@@ -129,6 +135,7 @@
 e2e
 nginx
 docs
+docs-ai
 reports
 *.md
 *.txt

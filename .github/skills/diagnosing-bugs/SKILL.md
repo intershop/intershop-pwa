@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, build a mental model of the relevant modules from `.github/copilot-instructions.md` and the matching guides in `docs/concepts/` and `docs/guides/`.
+When exploring the codebase, build a mental model of the relevant modules from `docs-ai/project-overview.md` and the matching guides in `docs/concepts/` and `docs/guides/`.
 
 ## Redact
 
