@@ -54,6 +54,12 @@ The [`eslint.config.mjs`](../../eslint.config.mjs) no longer uses `FlatCompat`, 
 The unmaintained `@smarttools/eslint-plugin-rxjs` is replaced by [`eslint-plugin-rxjs-x`](https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x), so rename `rxjs/` rules to `rxjs-x/` in customized configurations and `eslint-disable` comments.
 The unmaintained `eslint-plugin-ban` is replaced by the ESLint core rules `no-restricted-properties`, `no-restricted-globals`, and `prefer-object-spread`, which only reports `Object.assign` calls with an object literal as first argument (the outdated `atob`/`btoa` ban has been dropped), so replace or remove `ban/ban` in `eslint-disable` comments accordingly.
 
+**Formatting no longer checked by ESLint and Stylelint**
+
+`eslint-plugin-prettier` and `stylelint-prettier` have been removed, as recommended in [Prettier - Integrating with Linters](https://prettier.io/docs/integrating-with-linters), so `npm run lint` and Stylelint no longer check or fix formatting.
+Prettier formats the code itself, e.g., with `npm run format`, on save in the editor, or in the pre-commit hook.
+Remove `prettier/prettier` from customized configurations and `eslint-disable` or `stylelint-disable` comments.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**

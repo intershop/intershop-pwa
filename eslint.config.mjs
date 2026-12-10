@@ -2,10 +2,10 @@ import cspellESLintPluginRecommended from '@cspell/eslint-plugin/recommended';
 import js from '@eslint/js';
 import ngrx from '@ngrx/eslint-plugin';
 import angular from 'angular-eslint';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import jest from 'eslint-plugin-jest';
 import jsdoc from 'eslint-plugin-jsdoc';
 import perfectionist from 'eslint-plugin-perfectionist';
-import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import rxjsAngular from 'eslint-plugin-rxjs-angular-x';
 import rxjsX from 'eslint-plugin-rxjs-x';
 import unicorn from 'eslint-plugin-unicorn';
@@ -47,10 +47,10 @@ export default defineConfig([
       },
     },
   })),
-  // Angular and Prettier configs
+  // Angular config, formatting is left to Prettier
   {
     files: ['**/*.ts'],
-    extends: [angular.configs.tsRecommended, prettierRecommended],
+    extends: [angular.configs.tsRecommended, eslintConfigPrettier],
     processor: angular.processInlineTemplates,
   },
   {
@@ -957,7 +957,6 @@ export default defineConfig([
       'prefer-const': 'warn',
       'prefer-object-spread': 'error',
       'prefer-template': 'warn',
-      'prettier/prettier': 'warn',
       'unicorn/no-null': [
         'warn',
         {
@@ -1061,7 +1060,7 @@ export default defineConfig([
   //
   {
     files: ['**/*.js'],
-    extends: [js.configs.recommended, prettierRecommended],
+    extends: [js.configs.recommended, eslintConfigPrettier],
 
     languageOptions: {
       globals: {
@@ -1075,12 +1074,11 @@ export default defineConfig([
     rules: {
       'arrow-body-style': ['warn', 'as-needed'],
       'prefer-arrow-callback': 'warn',
-      'prettier/prettier': 'warn',
     },
   },
   {
     files: ['**/*.mjs'],
-    extends: [js.configs.recommended, prettierRecommended],
+    extends: [js.configs.recommended, eslintConfigPrettier],
 
     plugins: {
       'ish-custom-rules': ishCustomRules,
@@ -1100,12 +1098,11 @@ export default defineConfig([
       'ish-custom-rules/ordered-imports': 'warn',
       'prefer-arrow-callback': 'warn',
       'prefer-template': 'warn',
-      'prettier/prettier': 'warn',
     },
   },
   {
     files: ['**/*.mts'],
-    extends: [...tseslint.configs.recommended, prettierRecommended],
+    extends: [...tseslint.configs.recommended, eslintConfigPrettier],
 
     plugins: {
       'ish-custom-rules': ishCustomRules,
@@ -1130,7 +1127,6 @@ export default defineConfig([
       'ish-custom-rules/ordered-imports': 'warn',
       'prefer-arrow-callback': 'warn',
       'prefer-template': 'warn',
-      'prettier/prettier': 'warn',
     },
   },
   {
@@ -1149,20 +1145,6 @@ export default defineConfig([
       '@angular-eslint/template/prefer-control-flow': 'warn',
       '@angular-eslint/template/prefer-self-closing-tags': 'error',
       '@angular-eslint/template/prefer-template-literal': 'warn',
-    },
-  },
-  {
-    files: ['**/*.html'],
-    ignores: ['**/*inline-template-*.component.html'],
-    extends: [prettierRecommended],
-
-    rules: {
-      'prettier/prettier': [
-        'warn',
-        {
-          parser: 'angular',
-        },
-      ],
     },
   },
 ]);

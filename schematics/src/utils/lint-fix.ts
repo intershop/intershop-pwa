@@ -12,7 +12,7 @@ const registerLintAtEnd = once((root: string) => {
     if (process.env.CI !== 'true') {
       if (lintFiles.length) {
         process.stdout.write(
-          `\n${lintFiles.length} file(s) updated. Formatting and linting, this may take a while...\n`
+          `\n${lintFiles.length} file(s) updated. Linting and formatting, this may take a while...\n`
         );
         try {
           const absolutePaths = lintFiles.map(file => join(root, file));
@@ -24,13 +24,25 @@ const registerLintAtEnd = once((root: string) => {
             batches.push(absolutePaths.slice(i, i + batchSize));
           }
 
+          // Prettier runs after ESLint, since ESLint fixes like import sorting can leave unformatted code
+          let lintFailed = false;
           for (const batch of batches) {
+            try {
+              execSync(`npx eslint --fix ${batch.join(' ')}`, { cwd: root });
+            } catch (error) {
+              // fixable changes are still applied when eslint exits non-zero
+              lintFailed = true;
+              process.stderr.write(`${error}\n`);
+            }
             execSync(`npx prettier --write --log-level warn ${batch.join(' ')}`, { cwd: root });
-            execSync(`npx eslint --fix ${batch.join(' ')}`, { cwd: root });
           }
-          process.stdout.write('Formatting and linting finished.\n');
+          process.stdout.write(
+            lintFailed
+              ? 'Linting and formatting finished, but linting reported unfixable issues.\n'
+              : 'Linting and formatting finished.\n'
+          );
         } catch (error) {
-          process.stderr.write(`Formatting and linting failed: ${error}\n`);
+          process.stderr.write(`Linting and formatting failed: ${error}\n`);
         }
       }
     } else {

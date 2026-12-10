@@ -2,8 +2,7 @@
   "extends": [
     "stylelint-config-standard",
     "stylelint-config-recommended-scss",
-    "stylelint-config-recess-order",
-    "stylelint-prettier/recommended"
+    "stylelint-config-recess-order"
   ],
   "ignoreFiles": ["**/node_modules/**", "**/dist/**"],
   "rules": {
