@@ -254,5 +254,6 @@ if (!files.length) {
       // fixable changes are still applied when eslint exits non-zero
       console.warn(`eslint --fix reported unfixable issues in ${filePath}`);
     }
+    execSync(`npx prettier --write --log-level warn ${filePath}`, { stdio: 'ignore' });
   }
 }
