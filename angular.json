@@ -124,6 +124,10 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
+            "cache": true,
+            "cacheLocation": ".angular/cache/eslint",
+            "cacheStrategy": "content",
+            "concurrency": 4,
             "lintFilePatterns": [
               "**/*.ts",
               "**/*.mts",
