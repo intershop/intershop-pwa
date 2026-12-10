@@ -121,7 +121,7 @@ Within the PWA project we supply configuration files for VS Code that suggest do
 
 If your editor or IDE provides no support for the formatting and linting, make sure the rules are applied otherwise.
 For instance, the project provides npm tasks that perform code style checks as well.
-Use `npm run lint` to run a static code analysis.
+Use `npm run lint` to run a static code analysis with ESLint and Stylelint, and `npm run lint:fix` to fix findings automatically where possible.
 Use `npm run format` to perform a formatting run on the code base.
 
 ### Pre-Commit Check

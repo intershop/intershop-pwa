@@ -53,7 +53,7 @@ See [negative patterns instructions](./instructions/negative-patterns.instructio
 - **Key formatting:** single quotes, 2 spaces, semicolons
 - **Angular prefixes:** Components use `ish-`, directives use `ish`
 - **Format command:** `npm run format`
-- **Lint command:** `npm run lint` (auto-fixes issues)
+- **Lint command:** `npm run lint` (ESLint and Stylelint, `npm run lint:fix` auto-fixes issues)
 - **Dead code detection:** `npx ts-node scripts/find-dead-code.mts`
 
 ## Build & Test

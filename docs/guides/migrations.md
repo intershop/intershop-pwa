@@ -60,6 +60,10 @@ The unmaintained `eslint-plugin-ban` is replaced by the ESLint core rules `no-re
 Prettier formats the code itself, e.g., with `npm run format`, on save in the editor, or in the pre-commit hook.
 Remove `prettier/prettier` from customized configurations and `eslint-disable` or `stylelint-disable` comments.
 
+**Stylelint runs with `npm run lint`**
+
+`npm run lint` now runs Stylelint in addition to ESLint, and `npm run lint:fix` fixes the findings of both, while `npm run format` only formats with Prettier.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
