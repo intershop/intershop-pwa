@@ -14,7 +14,7 @@ async function createNewComponents(host: Tree, options: Options) {
     if (file.endsWith('.component.ts')) {
       const componentContent = host.read(file).toString('utf-8');
       if (componentContent.includes('@GenerateLazyComponent')) {
-        operations.push(schematic('lazy-component', { ...options, path: file.substring(1) }));
+        operations.push(schematic('lazy-component', { ...options, path: file.substring(1), skipLintFix: true }));
       }
     }
     try {

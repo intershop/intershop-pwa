@@ -31,6 +31,12 @@
       "alias": "m",
       "visible": false
     },
+    "skipLintFix": {
+      "type": "boolean",
+      "description": "Skip linting the generated files, used when synchronizing all lazy components.",
+      "default": false,
+      "visible": false
+    },
     "path": {
       "type": "string",
       "format": "path",

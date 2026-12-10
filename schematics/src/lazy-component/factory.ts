@@ -97,6 +97,7 @@ export function createLazyComponent(options: Options): Rule {
     const gitignoreExists = host.exists(`/${options.path}/.gitignore`);
 
     let componentImportPath: string;
+    let typeImportPath: string;
     if (isProject) {
       componentImportPath = '../../components';
     } else if (isShared) {
@@ -104,9 +105,11 @@ export function createLazyComponent(options: Options): Rule {
       pathFragments.pop();
       pathFragments.pop();
       componentImportPath = `../../../${pathFragments.join('/')}`;
+      typeImportPath = `ish-${originalPath.replace(/\.ts$/, '')}`;
     } else {
       componentImportPath = '../../shared';
     }
+    typeImportPath ??= `${componentImportPath}/${originalName}/${originalName}.component`;
 
     const operations = [];
 
@@ -163,6 +166,7 @@ export function createLazyComponent(options: Options): Rule {
             isShared,
             guardDisplay,
             componentImportPath,
+            typeImportPath,
             declaringModule,
           }),
           move(options.path),
@@ -179,7 +183,10 @@ export function createLazyComponent(options: Options): Rule {
       )
     );
 
-    operations.push(applyLintFix());
+    // the synchronization of all lazy components skips linting, as their template already produces lint-free code
+    if (!options.skipLintFix) {
+      operations.push(applyLintFix());
+    }
 
     return chain(operations);
   };

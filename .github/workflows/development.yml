@@ -37,9 +37,6 @@ jobs:
 
       - name: Install root dependencies
         run: npm ci
-        # disable CI mode so lazy components are linted
-        env:
-          CI: false
 
       - name: Install e2e dependencies
         run: cd e2e && npm i
