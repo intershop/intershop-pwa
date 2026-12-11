@@ -83,4 +83,20 @@ describe('Basket Cost Summary Component', () => {
 
     expect(element.textContent).not.toContain('checkout.cart.payment_cost.label');
   }));
+
+  it('should not display the surcharge details popover button if no surcharge description is provided', fakeAsync(() => {
+    const totals = BasketMockData.getTotals();
+    component.totals = {
+      ...totals,
+      itemSurchargeTotalsByType: totals.itemSurchargeTotalsByType.map(surcharge => ({
+        ...surcharge,
+        description: undefined as string,
+      })),
+    };
+    fixture.detectChanges();
+    tick(500);
+
+    expect(element.textContent).toContain('Battery Deposit Surcharge');
+    expect(element.querySelectorAll('.details-tooltip')).toHaveLength(0);
+  }));
 });
