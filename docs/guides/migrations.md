@@ -101,6 +101,11 @@ To update the imports in custom code, run the PWA migration schematics (see [Per
 ng g ./schematics/dist/migrations/migrations.json:align-with-project-structure
 ```
 
+**Basket surcharge model**
+
+Basket, order, and line item surcharges now use the new `BasketSurcharge` model.
+The never mapped property `text` of `LineItem.itemSurcharges` has been removed, use `displayName` instead.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
