@@ -1,5 +1,6 @@
 import { BasketRebateData } from 'ish-core/models/basket-rebate/basket-rebate.interface';
 import { BasketRebateMapper } from 'ish-core/models/basket-rebate/basket-rebate.mapper';
+import { BasketSurchargeMapper } from 'ish-core/models/basket-surcharge/basket-surcharge.mapper';
 import { BasketWarrantyData } from 'ish-core/models/basket-warranty/basket-warranty.interface';
 import { BasketWarrantyMapper } from 'ish-core/models/basket-warranty/basket-warranty.mapper';
 import { CustomFieldMapper } from 'ish-core/models/custom-field/custom-field.mapper';
@@ -27,13 +28,7 @@ export class LineItemMapper {
         undiscountedSingleBasePrice: data.pricing
           ? PriceItemMapper.fromPriceItem(data.pricing.undiscountedSingleBasePrice)
           : undefined,
-        itemSurcharges: data.surcharges
-          ? data.surcharges.map(surcharge => ({
-              amount: PriceItemMapper.fromPriceItem(surcharge.amount),
-              description: surcharge.description,
-              displayName: surcharge.name,
-            }))
-          : undefined,
+        itemSurcharges: data.surcharges?.map(BasketSurchargeMapper.fromData),
         valueRebates:
           data.discounts && rebateData
             ? data.discounts.map(discountId => BasketRebateMapper.fromData(rebateData[discountId]))

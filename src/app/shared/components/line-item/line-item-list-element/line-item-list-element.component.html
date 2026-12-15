@@ -60,9 +60,6 @@
           <!-- surcharges -->
           @for (surcharge of pli.itemSurcharges; track $index) {
             {{ surcharge.displayName }}
-            @if (!surcharge.displayName) {
-              <span>{{ surcharge.text }}</span>
-            }
             <span class="text-nowrap"> {{ surcharge.amount | ishPrice }} </span>
             <ng-template #SurchargeDescription> <span [innerHTML]="surcharge.description"></span> </ng-template>
             <button

@@ -1,6 +1,7 @@
 import { AddressMapper } from 'ish-core/models/address/address.mapper';
 import { BasketRebateData } from 'ish-core/models/basket-rebate/basket-rebate.interface';
 import { BasketRebateMapper } from 'ish-core/models/basket-rebate/basket-rebate.mapper';
+import { BasketSurchargeMapper } from 'ish-core/models/basket-surcharge/basket-surcharge.mapper';
 import { BasketTotal } from 'ish-core/models/basket-total/basket-total.model';
 import { BasketBaseData, BasketData } from 'ish-core/models/basket/basket.interface';
 import { CustomFieldMapper } from 'ish-core/models/custom-field/custom-field.mapper';
@@ -115,20 +116,8 @@ export class BasketMapper {
                 )
               : undefined,
 
-          itemSurchargeTotalsByType: data.surcharges?.itemSurcharges
-            ? data.surcharges.itemSurcharges.map(surcharge => ({
-                amount: PriceItemMapper.fromPriceItem(surcharge.amount),
-                displayName: surcharge.name,
-                description: surcharge.description,
-              }))
-            : undefined,
-          bucketSurchargeTotalsByType: data.surcharges?.bucketSurcharges
-            ? data.surcharges.bucketSurcharges.map(surcharge => ({
-                amount: PriceItemMapper.fromPriceItem(surcharge.amount),
-                displayName: surcharge.name,
-                description: surcharge.description,
-              }))
-            : undefined,
+          itemSurchargeTotalsByType: data.surcharges?.itemSurcharges?.map(BasketSurchargeMapper.fromData),
+          bucketSurchargeTotalsByType: data.surcharges?.bucketSurcharges?.map(BasketSurchargeMapper.fromData),
           isEstimated: false,
         }
       : undefined;
