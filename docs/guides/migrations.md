@@ -64,6 +64,11 @@ Remove `prettier/prettier` from customized configurations and `eslint-disable` o
 
 `npm run lint` now runs Stylelint in addition to ESLint, and `npm run lint:fix` fixes the findings of both, while `npm run format` only formats with Prettier.
 
+**Basket surcharge model**
+
+Basket, order, and line item surcharges now use the new `BasketSurcharge` model.
+The never mapped property `text` of `LineItem.itemSurcharges` has been removed, use `displayName` instead.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**

@@ -1,5 +1,6 @@
 import { BasketFeedback } from 'ish-core/models/basket-feedback/basket-feedback.model';
 import { BasketRebate } from 'ish-core/models/basket-rebate/basket-rebate.model';
+import { BasketSurcharge } from 'ish-core/models/basket-surcharge/basket-surcharge.model';
 import { BasketWarranty } from 'ish-core/models/basket-warranty/basket-warranty.model';
 import { CustomFields } from 'ish-core/models/custom-field/custom-field.model';
 import { PriceItem } from 'ish-core/models/price-item/price-item.model';
@@ -18,12 +19,7 @@ export interface LineItem {
   price: PriceItem;
   singleBasePrice: PriceItem;
   undiscountedSingleBasePrice?: PriceItem;
-  itemSurcharges?: {
-    amount: PriceItem;
-    description?: string;
-    displayName?: string;
-    text?: string;
-  }[];
+  itemSurcharges?: BasketSurcharge[];
   valueRebates?: BasketRebate[];
   totals: {
     salesTaxTotal?: Price;

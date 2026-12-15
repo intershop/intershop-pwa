@@ -3,6 +3,7 @@ import { Attribute } from 'ish-core/models/attribute/attribute.model';
 import { BasketApproval } from 'ish-core/models/basket-approval/basket-approval.model';
 import { BasketInfo } from 'ish-core/models/basket-info/basket-info.model';
 import { BasketRebateData } from 'ish-core/models/basket-rebate/basket-rebate.interface';
+import { BasketSurchargeData } from 'ish-core/models/basket-surcharge/basket-surcharge.interface';
 import { BasketTotalData } from 'ish-core/models/basket-total/basket-total.interface';
 import { BasketWarrantyData } from 'ish-core/models/basket-warranty/basket-warranty.interface';
 import { CustomFieldData } from 'ish-core/models/custom-field/custom-field.interface';
@@ -10,7 +11,6 @@ import { LineItemData } from 'ish-core/models/line-item/line-item.interface';
 import { PaymentInstrument } from 'ish-core/models/payment-instrument/payment-instrument.model';
 import { PaymentMethodBaseData } from 'ish-core/models/payment-method/payment-method.interface';
 import { PaymentData } from 'ish-core/models/payment/payment.interface';
-import { PriceItemData } from 'ish-core/models/price-item/price-item.interface';
 import { Recurrence } from 'ish-core/models/recurrence/recurrence.model';
 import { ShippingMethodData } from 'ish-core/models/shipping-method/shipping-method.interface';
 
@@ -40,16 +40,8 @@ export interface BasketBaseData {
   totals: BasketTotalData;
   totalProductQuantity?: number;
   surcharges?: {
-    itemSurcharges?: {
-      amount: PriceItemData;
-      description: string;
-      name: string;
-    }[];
-    bucketSurcharges?: {
-      amount: PriceItemData;
-      description: string;
-      name: string;
-    }[];
+    itemSurcharges?: BasketSurchargeData[];
+    bucketSurcharges?: BasketSurchargeData[];
   };
   approval?: BasketApproval;
   attributes?: Attribute[];
