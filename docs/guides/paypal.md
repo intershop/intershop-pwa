@@ -57,6 +57,7 @@ To use PayPal payment methods in the Intershop PWA, ensure that the following pr
 | ICM                                                                      | > 14.2.2 |
 | Google Pay JS API                                                        | 2.0      |
 | Apple Pay JS API                                                         | 4        |
+| PayPal JavaScript SDK                                                    | 5        |
 
 ## Architecture
 
