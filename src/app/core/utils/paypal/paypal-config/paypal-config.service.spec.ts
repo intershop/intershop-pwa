@@ -214,11 +214,12 @@ describe('Paypal Config Service', () => {
       service.loadPaypalScript('checkout', mockPaymentMethod).subscribe(() => {
         const [url] = capture(scriptLoader.load).last();
         expect(url).toContain('enable-funding=paylater');
+        expect(new URL(url).searchParams.getAll('disable-funding')).toEqual(['card,sepa']);
         done();
       });
     });
 
-    it('should not include enable-funding=paylater when Pay Later is disabled', done => {
+    it('should disable paylater funding instead of enabling it when Pay Later is disabled', done => {
       when(appFacade.serverSetting$<PaypalConfig>('payment.paypal')).thenReturn(
         of({
           clientId: 'test',
@@ -237,6 +238,7 @@ describe('Paypal Config Service', () => {
       service.loadPaypalScript('checkout', mockPaymentMethod).subscribe(() => {
         const [url] = capture(scriptLoader.load).last();
         expect(url).not.toContain('enable-funding=paylater');
+        expect(new URL(url).searchParams.getAll('disable-funding')).toEqual(['card,sepa,paylater']);
         done();
       });
     });
