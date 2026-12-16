@@ -342,14 +342,13 @@ export class PaypalConfigService {
     if (!param.capabilities.includes('RedirectAfterCheckout')) {
       params = `${params}&commit=false`;
     }
-    if (
-      param.paypalConfig.payLaterPreferences.PayLaterEnabled &&
-      !param.capabilities.includes('PaypalExperienceContext')
-    ) {
-      params = `${params}&enable-funding=paylater`;
-    }
     if (!param.capabilities.includes('PaypalExperienceContext')) {
-      params = `${params}&disable-funding=card,sepa`;
+      const payLaterEnabled = param.paypalConfig.payLaterPreferences.PayLaterEnabled;
+      if (payLaterEnabled) {
+        params = `${params}&enable-funding=paylater`;
+      }
+      // PayPal may show Pay Later to eligible buyers without enable-funding, only disable-funding hides it reliably
+      params = `${params}&disable-funding=card,sepa${payLaterEnabled ? '' : ',paylater'}`;
     }
 
     return params;
