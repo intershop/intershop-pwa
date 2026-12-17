@@ -406,6 +406,7 @@ export class BasketEffects {
 
   /**
    * Reload basket information on basket route to ensure that rendered page is correct.
+   * Without a basket there is nothing to reload, the ICM would respond with a 'basket not found' error.
    */
   loadBasketOnBasketPage$ =
     !SSR &&
@@ -418,6 +419,8 @@ export class BasketEffects {
             ofType(routerNavigatedAction),
             mapToRouterState(),
             filter(routerState => routerState.url.startsWith('/basket')),
+            concatLatestFrom(() => this.store.pipe(select(getCurrentBasketId))),
+            filter(([, basketId]) => !!basketId),
             map(() => loadBasket())
           )
         )
