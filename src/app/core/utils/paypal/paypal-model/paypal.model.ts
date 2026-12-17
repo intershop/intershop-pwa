@@ -98,7 +98,7 @@ interface PaypalCardFieldCardFieldData {
 
 export interface PaypalStateObject {
   dispatching: boolean;
-  error: null | string;
+  error: string | undefined;
   rejected: boolean;
   resolved: boolean;
   value: PaypalCardFieldsStateObject;
