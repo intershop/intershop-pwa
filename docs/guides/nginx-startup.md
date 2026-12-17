@@ -51,6 +51,11 @@ For further information, please refer to [the official OpenResty Docker image pa
 ### HTTPS or SSL
 
 You can switch on HTTPS for the NGINX container to execute a production-like setup locally, or for demo purposes by overriding the image default `SSL=off` with `SSL=on` in _docker-compose.yml_ and adjusting the port mapping accordingly.
+NGINX then accepts TLS 1.2 and TLS 1.3 connections only.
+
+> [!WARNING]
+> `SSL=on` is a development and demo setting, and NGINX logs a warning on startup when it is set.
+> In production, terminate TLS in front of the NGINX container, for example, in the ingress controller or load balancer.
 
 To use HTTPS, provide your own SSL certificates by volume mounting them into the NGINX container.
 For local development, you can generate locally trusted development certificates using [mkcert](https://github.com/FiloSottile/mkcert), or self-signed certificates using OpenSSL on your host machine.
