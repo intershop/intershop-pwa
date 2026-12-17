@@ -69,13 +69,15 @@ export class BasketPromotionCodeComponent implements OnInit {
    * submit promotion code when add promotion code was clicked.
    */
   submitPromotionCode() {
+    // like the disabled submit button, the enter key submits only a valid promotion code
+    if (this.codeInput.invalid) {
+      return;
+    }
     // prevent success message if the user enters the same promo code twice
     if (!this.basketPromoCodes?.includes(this.codeInput.value)) {
       this.lastEnteredPromoCode = this.codeInput.value;
     }
     this.checkoutFacade.addPromotionCodeToBasket(this.codeInput.value);
-    // prevent further form submit
-    return false;
   }
   get displaySuccessMessage(): boolean {
     return this.basketPromoCodes?.includes(this.lastEnteredPromoCode);
