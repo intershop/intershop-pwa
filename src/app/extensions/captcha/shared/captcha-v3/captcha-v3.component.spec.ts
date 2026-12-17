@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockDirective } from 'ng-mocks';
 import { RECAPTCHA_V3_SITE_KEY, ReCaptchaV3Service, RecaptchaV3Module } from 'ng-recaptcha-2';
-import { of } from 'rxjs';
+import { from } from 'rxjs';
 import { instance, mock, when } from 'ts-mockito';
 
 import { ServerHtmlDirective } from 'ish-core/directives/server-html.directive';
@@ -82,7 +82,8 @@ describe('Captcha V3 Component', () => {
 
     beforeEach(async () => {
       recaptchaV3Service = mock(ReCaptchaV3Service);
-      when(recaptchaV3Service.execute('testAction')).thenReturn(of('mock-token-123'));
+      // resolve asynchronously like grecaptcha, requestSubmit() is ignored while a submit event is dispatched
+      when(recaptchaV3Service.execute('testAction')).thenReturn(from(Promise.resolve('mock-token-123')));
 
       await TestBed.configureTestingModule({
         declarations: [CaptchaV3Component, MockDirective(ServerHtmlDirective), WrapperComponent],
@@ -149,7 +150,7 @@ describe('Captcha V3 Component', () => {
 
       // Reset captcha and submit again
       wrapper.form.get('captcha').setValue('');
-      when(recaptchaV3Service.execute('testAction')).thenReturn(of('mock-token-456'));
+      when(recaptchaV3Service.execute('testAction')).thenReturn(from(Promise.resolve('mock-token-456')));
 
       submitButton.click();
       flush();

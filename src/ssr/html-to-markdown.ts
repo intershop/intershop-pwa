@@ -39,7 +39,7 @@ const REMOVED_TAGS = new Set([
 const ELEMENT_NODE = 1;
 
 interface ElementLike {
-  getAttribute(name: string): null | string;
+  getAttribute(name: string): string | undefined;
   hasAttribute(name: string): boolean;
 }
 
