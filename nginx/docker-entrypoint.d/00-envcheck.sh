@@ -18,6 +18,11 @@ then
   echo "ICM_BASE_URL is not set. Cannot use sitemap proxy feature."
 fi
 
+if [ -n "$TRUST_ICM" ]
+then
+  echo "WARNING: Ignoring TLS certificate verification of the ICM as 'TRUST_ICM' variable is set - use this only for local development, never in production!" >&2
+fi
+
 if [ -z "$OVERRIDE_IDENTITY_PROVIDERS" ]
 then
   echo "OVERRIDE_IDENTITY_PROVIDERS is not set. Cannot use override identity provider feature."

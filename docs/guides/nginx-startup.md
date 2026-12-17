@@ -155,6 +155,9 @@ proxy_pass https://develop.icm.intershop.de/INTERSHOP/static/WFS/inSPIRED-inTRON
 }
 ```
 
+For an `https` ICM base URL, NGINX verifies the ICM certificate against the trusted certificate authorities of the container.
+For local development with a self-signed ICM certificate, set `TRUST_ICM=true` to disable this verification, never use it in production.
+
 The process will utilize your [multi-site configuration](../guides/multi-site-configurations.md#Syntax).
 Be sure to include `application` if you deviate from standard `rest` application.
 
@@ -266,6 +269,7 @@ Built-in features can be enabled and disabled:
 - `LOGFORMAT=json` to define the log format (`text` or default `json`).
 - `DEBUG=on` to log extra information like path matching.
 - `CACHE_CLEARER=on` to enable caching per ICM sites and do cache clearing when ICM page cache is invalidated (default `off`)
+- `TRUST_ICM=true` disables the TLS certificate verification for the [ICM sitemap](#access-icm-sitemap), only for local development.
 
 ## Features
 
