@@ -47,6 +47,22 @@ Describe "envcheck behavior"
     End
   End
 
+  Describe "TRUST_ICM"
+    It 'Should issue a warning if value is set'
+      BeforeRun "export UPSTREAM_PWA=a ICM_BASE_URL=b OVERRIDE_IDENTITY_PROVIDERS=c TRUST_ICM=true"
+      When run script 00-envcheck.sh
+      The status should be success
+      The error should include "'TRUST_ICM' variable is set"
+    End
+
+    It 'Should not issue a warning if value is false'
+      BeforeRun "export UPSTREAM_PWA=a ICM_BASE_URL=b OVERRIDE_IDENTITY_PROVIDERS=c TRUST_ICM=false"
+      When run script 00-envcheck.sh
+      The status should be success
+      The error should not include "'TRUST_ICM' variable is set"
+    End
+  End
+
   Describe "Default NGinx Config File"
     It 'Should be removed if existing to prevent defaults being applied'
       BeforeRun "mkdir -p /etc/nginx/conf.d && touch /etc/nginx/conf.d/default.conf && export UPSTREAM_PWA=a ICM_BASE_URL=b OVERRIDE_IDENTITY_PROVIDERS=c"

@@ -131,6 +131,11 @@
       {{- if ($icmBaseUrl | strings.ToLower | regexp.Match "^https://") }}
       proxy_ssl_server_name on;
       proxy_ssl_name $proxy_host;
+      {{- if not (getenv "TRUST_ICM" | strings.ToLower | regexp.Match "^(on|1|true|yes)$") }}
+      proxy_ssl_verify on;
+      proxy_ssl_verify_depth 3;
+      proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+      {{- end }}
       {{- end }}
       proxy_pass {{ $icmBaseUrl }}/INTERSHOP/static/WFS/{{ $channel }}/{{ $application }}/{{ $channel | strings.ReplaceAll "-Site" "" }}/{{ $lang }}/sitemaps/pwa/sitemap_;
       {{- else }}
