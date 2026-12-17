@@ -6,8 +6,9 @@ import { Observable, noop } from 'rxjs';
 import { filter, map, switchMap, take, tap, withLatestFrom } from 'rxjs/operators';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
+import { CheckoutStep } from 'ish-core/models/checkout-step/checkout-step.type';
 import { TokenService } from 'ish-core/services/token/token.service';
-import { selectQueryParam } from 'ish-core/store/core/router';
+import { selectQueryParam, selectRouteData } from 'ish-core/store/core/router';
 import { ApiTokenService } from 'ish-core/utils/api-token/api-token.service';
 
 import { IdentityProvider, TriggerReturnType } from './identity-provider.interface';
@@ -38,16 +39,32 @@ export class ICMIdentityProvider implements IdentityProvider {
 
     this.apiTokenService
       .getCookieVanishes$()
-      .pipe(withLatestFrom(this.accountFacade.isLoggedIn$))
-      .subscribe(([, isLoggedIn]) => {
+      .pipe(
+        withLatestFrom(
+          this.accountFacade.isLoggedIn$,
+          this.store.pipe(select(selectRouteData<CheckoutStep>('checkoutStep')))
+        )
+      )
+      .subscribe(([, isLoggedIn, checkoutStep]) => {
         this.accountFacade.logoutUser({ revokeApiToken: false });
-        // only a lost login session requires a new login, an anonymous user continues with a new anonymous session
-        if (isLoggedIn) {
-          this.router.navigate(['/login'], {
-            queryParams: { returnUrl: this.router.url, messageKey: 'session_timeout' },
-          });
-        }
+        void this.routeAfterSessionLoss(isLoggedIn, checkoutStep);
       });
+  }
+
+  private async routeAfterSessionLoss(isLoggedIn: boolean, checkoutStep: CheckoutStep) {
+    let returnUrl = this.router.url;
+
+    // the logout removes the basket, so the checkout restarts from the cart,
+    // which is opened before the login dialog, since the dialog keeps the current page open
+    if (checkoutStep >= CheckoutStep.Addresses && checkoutStep < CheckoutStep.Receipt) {
+      returnUrl = '/basket';
+      await this.router.navigate([returnUrl]);
+    }
+
+    // only a lost login session requires a new login, an anonymous user continues with a new anonymous session
+    if (isLoggedIn) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl, messageKey: 'session_timeout' } });
+    }
   }
 
   triggerLogin(): TriggerReturnType {

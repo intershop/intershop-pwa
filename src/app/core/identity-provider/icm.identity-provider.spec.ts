@@ -5,6 +5,7 @@ import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
 import { anything, deepEqual, instance, mock, resetCalls, verify, when } from 'ts-mockito';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
+import { CheckoutStep } from 'ish-core/models/checkout-step/checkout-step.type';
 import { TokenService } from 'ish-core/services/token/token.service';
 import { selectQueryParam } from 'ish-core/store/core/router';
 import { ApiTokenService } from 'ish-core/utils/api-token/api-token.service';
@@ -81,6 +82,40 @@ describe('Icm Identity Provider', () => {
 
       verify(accountFacade.logoutUser(anything())).once();
       expect(routerSpy).not.toHaveBeenCalled();
+    });
+
+    describe('during the checkout', () => {
+      beforeEach(() => {
+        store$.setState({ router: { state: { data: { checkoutStep: CheckoutStep.Shipping } } } });
+      });
+
+      it('should route an anonymous user to the cart page', async () => {
+        isLoggedIn$.next(false);
+        cookieVanishes$.next('user');
+        await routerSpy.mock.results[0].value;
+
+        verify(accountFacade.logoutUser(anything())).once();
+        expect(routerSpy.mock.calls).toEqual([[['/basket']]]);
+      });
+
+      it('should route a logged in user to the cart page and then to the login with the cart as return url', async () => {
+        isLoggedIn$.next(true);
+        cookieVanishes$.next('user');
+        await routerSpy.mock.results[0].value;
+
+        expect(routerSpy.mock.calls).toEqual([
+          [['/basket']],
+          [['/login'], { queryParams: { returnUrl: '/basket', messageKey: 'session_timeout' } }],
+        ]);
+      });
+
+      it('should not leave the receipt page', () => {
+        store$.setState({ router: { state: { data: { checkoutStep: CheckoutStep.Receipt } } } });
+        isLoggedIn$.next(false);
+        cookieVanishes$.next('user');
+
+        expect(routerSpy).not.toHaveBeenCalled();
+      });
     });
   });
 
