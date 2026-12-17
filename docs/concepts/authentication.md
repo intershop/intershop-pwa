@@ -120,6 +120,7 @@ When the cookie vanishes, the PWA emits a new value for the [`getCookieVanishes$
 The identity provider implementation defines how the application behaves in such a case.
 With the ICM identity provider, for example, the user is automatically logged out and, if the user was logged in, routed to the `/login` page.
 An anonymous user continues without login, and the PWA requests a new anonymous token when needed.
+Since the logout removes the basket, a user on a checkout step before the receipt page continues on the cart page, and a user who was logged in is asked to log in again first.
 
 ## Further References
 
