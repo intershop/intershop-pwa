@@ -4,7 +4,7 @@ import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockComponent, MockDirective } from 'ng-mocks';
 import { of } from 'rxjs';
-import { instance, mock, when } from 'ts-mockito';
+import { anything, instance, mock, spy, verify, when } from 'ts-mockito';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -101,5 +101,16 @@ describe('Line Item Information Edit Component', () => {
   it('should render the form if there are custom fields', () => {
     fixture.detectChanges();
     expect(element.querySelector('form')).toBeTruthy();
+  });
+
+  it('should emit the update and collapse the form when the custom fields are saved', () => {
+    const emitter = spy(component.updateItem);
+    component.collapsed = false;
+    fixture.detectChanges();
+
+    component.save();
+
+    verify(emitter.emit(anything())).once();
+    expect(component.collapsed).toBeTrue();
   });
 });
