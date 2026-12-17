@@ -87,6 +87,7 @@ export class LineItemInformationEditComponent extends RxState<ComponentState> im
       itemId: this.getLineItemId(),
       customFields: Object.keys(customFields).length > 0 ? customFields : undefined,
     });
+    this.collapsed = true;
   }
   cancel() {
     this.collapsed = true;

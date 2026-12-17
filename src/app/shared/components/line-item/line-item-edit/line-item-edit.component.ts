@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, takeUntil } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
 import { LineItemUpdate } from 'ish-core/models/line-item-update/line-item-update.model';
@@ -32,16 +32,17 @@ export class LineItemEditComponent implements OnInit {
   show() {
     this.modalDialogRef.show();
 
-    this.context.hold(this.context.select('inventory'), inventory => {
+    // the line item component outlives the dialog, so the subscription ends when the dialog is closed
+    this.context.hold(this.context.select('inventory').pipe(takeUntil(this.modalDialogRef.closed)), inventory => {
       this.modalDialogRef.options.confirmDisabled = !inventory?.inStock;
     });
+  }
 
-    this.context.hold(this.modalDialogRef.confirmed, () =>
-      this.updateItem.emit({
-        itemId: this.itemId,
-        sku: this.context.get('sku'),
-        quantity: this.context.get('quantity'),
-      })
-    );
+  confirm() {
+    this.updateItem.emit({
+      itemId: this.itemId,
+      sku: this.context.get('sku'),
+      quantity: this.context.get('quantity'),
+    });
   }
 }
