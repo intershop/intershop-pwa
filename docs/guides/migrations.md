@@ -101,6 +101,11 @@ To update the imports in custom code, run the PWA migration schematics (see [Per
 ng g ./schematics/dist/migrations/migrations.json:align-with-project-structure
 ```
 
+**NGINX verifies the ICM certificate for sitemaps**
+
+The NGINX container now verifies the TLS certificate of an `https` `ICM_BASE_URL` when proxying sitemap requests.
+For local development with a self-signed ICM certificate, set `TRUST_ICM=true` on the NGINX container, see [Access ICM Sitemap](./nginx-startup.md#access-icm-sitemap).
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**

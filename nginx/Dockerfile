@@ -54,7 +54,7 @@ RUN if [ -n "$UBUNTU_MIRROR" ]; then \
     fi; \
   fi && \
   apt-get update \
-  && apt-get install --no-install-recommends --no-install-suggests -y apache2-utils libbrotli1 \
+  && apt-get install --no-install-recommends --no-install-suggests -y apache2-utils ca-certificates libbrotli1 \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=nginx:mainline /docker-entrypoint.sh /
