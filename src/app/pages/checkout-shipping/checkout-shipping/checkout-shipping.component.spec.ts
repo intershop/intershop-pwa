@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FORMLY_CONFIG, FieldWrapper } from '@ngx-formly/core';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import { anything, capture, instance, mock, verify, when } from 'ts-mockito';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -61,6 +61,16 @@ describe('Checkout Shipping Component', () => {
   it('should render available shipping methods on page', () => {
     fixture.detectChanges();
     expect(element.querySelectorAll('formly-group formly-field')).toHaveLength(1);
+  });
+
+  it('should not fail when the shipping methods are removed on logout', () => {
+    const shippingMethods$ = new BehaviorSubject([BasketMockData.getShippingMethod()]);
+    when(checkoutFacade.eligibleShippingMethodsNoFetch$).thenReturn(shippingMethods$);
+    fixture.detectChanges();
+
+    shippingMethods$.next(undefined);
+
+    expect(() => fixture.detectChanges()).not.toThrow();
   });
 
   it('should throw updateShippingMethod event when the user changes payment selection', () => {

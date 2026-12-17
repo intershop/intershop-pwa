@@ -40,6 +40,7 @@ export class CheckoutShippingComponent implements OnInit {
 
   private setupFormConfigConstruction() {
     this.shippingConfig$ = this.shippingMethods$.pipe(
+      whenTruthy(),
       map(methods =>
         methods.map(method => ({
           type: 'ish-radio-field',

@@ -698,6 +698,7 @@ describe('Basket Effects', () => {
 
   describe('loadBasketOnBasketPage$', () => {
     it('should fire LoadBasket when route basket is navigated', () => {
+      store.dispatch(loadBasketSuccess({ basket: { id: 'BID' } as Basket }));
       router.navigateByUrl('/basket');
 
       const action = routerTestNavigatedAction({
@@ -710,6 +711,17 @@ describe('Basket Effects', () => {
       const expected$ = cold('--c', { c: completion });
 
       expect(effects.loadBasketOnBasketPage$).toBeObservable(expected$);
+    });
+
+    it('should not fire LoadBasket when route basket is navigated without a basket', () => {
+      router.navigateByUrl('/basket');
+
+      const action = routerTestNavigatedAction({
+        routerState: { url: '/basket' },
+      });
+      actions$ = hot('b-a', { a: action, b: personalizationStatusDetermined() });
+
+      expect(effects.loadBasketOnBasketPage$).toBeObservable(cold('---'));
     });
 
     it('should not fire LoadBasket when route /something is navigated', () => {
