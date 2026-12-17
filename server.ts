@@ -152,17 +152,21 @@ export function app() {
 
   const ICM_BASE_URL_SSR = process.env.ICM_BASE_URL_SSR || ICM_BASE_URL;
 
+  const TRUST_ICM = /^(on|1|true|yes)$/i.test(process.env.TRUST_ICM);
+
   if (!ICM_BASE_URL) {
     logger.fatal('ICM_BASE_URL not set');
     process.exit(1);
   }
 
-  if (process.env.TRUST_ICM) {
+  if (TRUST_ICM) {
     // trust https certificate if self-signed
     // see also https://medium.com/nodejs-tips/ssl-certificate-explained-fc86f8aa43d4
     // and https://github.com/angular/universal/issues/856#issuecomment-436364729
     process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-    logger.warn("Ignoring all TLS verification as 'TRUST_ICM' variable is set - never use this in production!");
+    logger.warn(
+      "Ignoring all TLS certificate verification of the SSR process as 'TRUST_ICM' variable is set - use this only for local development, never in production!"
+    );
   } else {
     const [icmProtocol, icmBase] = ICM_BASE_URL.split('://');
     // check for ssl certificate should be done, if https is used
@@ -215,7 +219,7 @@ export function app() {
               url: { original: ICM_BASE_URL },
               labels: {
                 suggestion:
-                  "Please set 'TRUST_ICM' variable to avoid further errors for all requests to the ICM_BASE_URL - never use this in production!",
+                  "Use an ICM with a valid certificate, or set 'TRUST_ICM' for local development only - never use this in production!",
               },
             },
             'The given ICM_BASE_URL has a certificate problem.'
@@ -387,7 +391,7 @@ export function app() {
     proxyReqPathResolver: req => req.originalUrl,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     proxyReqOptDecorator: (options: any) => {
-      if (process.env.TRUST_ICM) {
+      if (TRUST_ICM) {
         // https://github.com/villadora/express-http-proxy#q-how-to-ignore-self-signed-certificates-
         options.rejectUnauthorized = false;
       }

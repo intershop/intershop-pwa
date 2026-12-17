@@ -111,6 +111,12 @@ The never mapped property `text` of `LineItem.itemSurcharges` has been removed, 
 The NGINX container now verifies the TLS certificate of an `https` `ICM_BASE_URL` when proxying sitemap requests.
 For local development with a self-signed ICM certificate, set `TRUST_ICM=true` on the NGINX container, see [Access ICM Sitemap](./nginx-startup.md#access-icm-sitemap).
 
+**`TRUST_ICM` is a switch**
+
+The SSR server only disables the TLS certificate verification if `TRUST_ICM` is set to `on`, `1`, `true` or `yes` (case-insensitive), like the NGINX container.
+Before, any non-empty value disabled it, including `false`.
+Logging and documentation emphasize the development only nature of this setting.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
