@@ -23,6 +23,10 @@ import { markAsDirtyRecursive } from 'ish-shared/forms/utils/form-utils';
 /* eslint-disable @typescript-eslint/no-explicit-any -- allows access to cybersource js functionality */
 declare let Flex: any;
 
+// spell-checker: words testflex
+// origins of the Cybersource Microform client library (sandbox and production)
+const CLIENT_LIBRARY_ORIGINS = ['https://testflex.cybersource.com', 'https://flex.cybersource.com'];
+
 @Component({
   selector: 'ish-payment-cybersource-creditcard',
   standalone: false,
@@ -127,6 +131,12 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
         const payload = JSON.parse(window.atob(parts[1]));
         const ctxData = payload.ctx[0].data;
 
+        // the capture context signature is not verified, so only load the client library from Cybersource
+        if (!this.isCybersourceUrl(ctxData.clientLibrary)) {
+          this.errorMessage.general.message = 'checkout.credit_card.config.error.notFound';
+          return;
+        }
+
         this.scriptLoader
           .load(ctxData.clientLibrary, { type: 'module', integrity: ctxData.clientLibraryIntegrity })
           .pipe(takeUntilDestroyed(this.destroyRef))
@@ -144,6 +154,14 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
             securityCode.load('#securityCode-container');
           });
       }
+    }
+  }
+
+  private isCybersourceUrl(url: string): boolean {
+    try {
+      return CLIENT_LIBRARY_ORIGINS.includes(new URL(url).origin);
+    } catch {
+      return false;
     }
   }
 

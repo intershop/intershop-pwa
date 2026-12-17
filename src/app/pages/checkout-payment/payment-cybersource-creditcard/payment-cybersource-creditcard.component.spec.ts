@@ -3,9 +3,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockComponent, MockDirective } from 'ng-mocks';
-import { anything, spy, verify } from 'ts-mockito';
+import { EMPTY } from 'rxjs';
+import { anything, instance, mock, spy, verify, when } from 'ts-mockito';
 
 import { PaymentMethod } from 'ish-core/models/payment-method/payment-method.model';
+import { ScriptLoaderService } from 'ish-core/utils/script-loader/script-loader.service';
 import { FormControlFeedbackComponent } from 'ish-shared/forms/components/form-control-feedback/form-control-feedback.component';
 import { ShowFormFeedbackDirective } from 'ish-shared/forms/directives/show-form-feedback.directive';
 
@@ -17,8 +19,12 @@ describe('Payment Cybersource Creditcard Component', () => {
   let component: PaymentCybersourceCreditcardComponent;
   let fixture: ComponentFixture<PaymentCybersourceCreditcardComponent>;
   let element: HTMLElement;
+  let scriptLoader: ScriptLoaderService;
 
   beforeEach(async () => {
+    scriptLoader = mock(ScriptLoaderService);
+    when(scriptLoader.load(anything(), anything())).thenReturn(EMPTY);
+
     await TestBed.configureTestingModule({
       declarations: [
         MockComponent(FormControlFeedbackComponent),
@@ -27,7 +33,10 @@ describe('Payment Cybersource Creditcard Component', () => {
         PaymentCybersourceCreditcardComponent,
       ],
       imports: [MockDirective(NgbPopover), ReactiveFormsModule, TranslatePipe],
-      providers: [provideTranslateService()],
+      providers: [
+        { provide: ScriptLoaderService, useFactory: () => instance(scriptLoader) },
+        provideTranslateService(),
+      ],
     }).compileComponents();
   });
 
@@ -126,5 +135,35 @@ describe('Payment Cybersource Creditcard Component', () => {
     component.submitCallback({ details: [{ location: 'number', message: 'error in card number' }] }, undefined);
 
     expect(component.errorMessage.number.message).toEqual('checkout.credit_card.number.error.invalid');
+  });
+
+  describe('loadScript', () => {
+    function activateWithClientLibrary(clientLibrary: string) {
+      const payload = window.btoa(
+        JSON.stringify({ ctx: [{ data: { clientLibrary, clientLibraryIntegrity: 'sha256-abc' } }] })
+      );
+      component.paymentMethod = {
+        ...component.paymentMethod,
+        hostedPaymentPageParameters: [{ name: 'flexkeyId', value: `header.${payload}.signature` }],
+      };
+      component.activated = true;
+      component.ngOnChanges();
+    }
+
+    it('should load the client library from Cybersource with its integrity hash', () => {
+      activateWithClientLibrary('https://flex.cybersource.com/microform/bundle/v2.0/flex-microform.min.js');
+
+      verify(
+        scriptLoader.load('https://flex.cybersource.com/microform/bundle/v2.0/flex-microform.min.js', anything())
+      ).once();
+      expect(component.errorMessage.general.message).toBeFalsy();
+    });
+
+    it('should not load a client library from another origin', () => {
+      activateWithClientLibrary('https://flex.cybersource.com.example.com/flex-microform.min.js');
+
+      verify(scriptLoader.load(anything(), anything())).never();
+      expect(component.errorMessage.general.message).toEqual('checkout.credit_card.config.error.notFound');
+    });
   });
 });
