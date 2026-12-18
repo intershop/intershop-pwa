@@ -28,21 +28,40 @@ describe('Suggest Service', () => {
   });
 
   it('should return the matched terms when search term is executed', done => {
-    when(apiService.get(anything(), anything())).thenReturn(of({ elements: [{ type: undefined, term: 'Goods' }] }));
+    when(apiService.get(anything(), anything())).thenReturn(
+      of({ elements: [{ type: undefined, term: 'Goods' }, { term: 'Goodies' }] })
+    );
 
     suggestService.searchSuggestions('g').subscribe(res => {
       expect(res).toMatchInlineSnapshot(`
         {
           "suggestions": {
+            "brands": [],
+            "categories": [],
             "keywords": [
               {
                 "keyword": "Goods",
               },
+              {
+                "keyword": "Goodies",
+              },
             ],
+            "products": [],
           },
         }
       `);
       verify(apiService.get(anything(), anything())).once();
+      done();
+    });
+  });
+
+  it('should return category references in suggestions', done => {
+    when(apiService.get(anything(), anything())).thenReturn(
+      of({ elements: [{ term: '/Cameras/Webcams', suggestType: 'category', reference: '577@catalog' }] })
+    );
+
+    suggestService.searchSuggestions('cam').subscribe(result => {
+      expect(result.suggestions.categories).toEqual(['577@catalog']);
       done();
     });
   });

@@ -3,6 +3,7 @@ import { Router, provideRouter } from '@angular/router';
 
 import { Category, CategoryCompletenessLevel } from 'ish-core/models/category/category.model';
 import { Product } from 'ish-core/models/product/product.model';
+import { SuggestionsMapper } from 'ish-core/models/suggestions/suggestions.mapper';
 import { CoreStoreModule } from 'ish-core/store/core/core-store.module';
 import { loadProductSuccess } from 'ish-core/store/shopping/products';
 import { ShoppingStoreModule } from 'ish-core/store/shopping/shopping-store.module';
@@ -106,6 +107,16 @@ describe('Categories Selectors', () => {
       it('should return the category information when used', () => {
         expect(getCategoryEntities(store$.state)).toHaveProperty(catA.uniqueId);
         expect(getCategory(catA.uniqueId)(store$.state).uniqueId).toEqual(catA.uniqueId);
+      });
+
+      it('should resolve a suggested category reference from the store', () => {
+        const categoryRef = '577@catalog';
+        store$.dispatch(loadCategorySuccess({ categories: categoryTree([{ ...catA1, categoryRef }]) }));
+        const suggestions = SuggestionsMapper.fromData([
+          { term: '/Cameras/Webcams', suggestType: 'category', reference: categoryRef },
+        ]);
+
+        expect(getCategory(suggestions.categories[0])(store$.state).uniqueId).toEqual(catA1.uniqueId);
       });
 
       it('should not select the irrelevant category when used', () => {

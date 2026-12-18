@@ -96,6 +96,14 @@ describe('Search Box Component', () => {
       const ul = fixture.nativeElement.querySelector('.search-suggest-terms ul');
       expect(ul.querySelectorAll('li')).toHaveLength(2);
     });
+
+    it('should display all supplied category suggestions', () => {
+      searchResults$.next({ keywords: [], products: [], brands: [], categories: ['1', '2', '3', '4', '5'] });
+      component.inputSearchTerms$.next('cam');
+      fixture.detectChanges();
+
+      expect(element.querySelectorAll('ish-suggest-categories-tile')).toHaveLength(5);
+    });
   });
 
   describe('with inputs', () => {
