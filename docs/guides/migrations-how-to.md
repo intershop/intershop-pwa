@@ -178,6 +178,21 @@ ng update intershop-schematics --migrate-only --from=11.0.0 --to=12.0.0
 > `ng update` requires a clean working tree.
 > Commit the imported changes first, or append `--allow-dirty` to run the migration alongside uncommitted changes.
 
+#### Migrations Added in Later Releases
+
+Migration schematics for older releases can be added with later Intershop PWA releases.
+`ng update` only runs the migrations of the schematics your project contains, so such migrations are not available there.
+Their availability is noted with the respective release in the [Migration Notes](./migrations.md).
+
+To run them, check out a current Intershop PWA version next to your project and run `npm install` there, which builds the schematics.
+Then run the migrations by name from your project folder, using a relative path to that checkout:
+
+```
+ng g ../intershop-pwa/schematics/dist/migrations/migrations.json:<migration-name>
+```
+
+When migrating across several releases, run the migrations of each release after integrating its changes.
+
 ### Verify the Project
 
 Run the combined check to format the code, auto-fix lint issues, compile, build, and execute the tests.

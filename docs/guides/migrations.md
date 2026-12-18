@@ -918,7 +918,8 @@ Several dependencies (including NgRx and `@ngx-translate`) have been updated.
 
 Key changes:
 
-- Migrated from structural directives (`ngIf`, `ngFor`, `ngSwitch`) to the new control flow syntax (`@if`, `@for`, `@switch`) for improved performance and readability. Use the [Angular migration control-flow schematic](https://angular.dev/reference/migrations/control-flow) `ng generate @angular/core:control-flow` to automate the migration process.
+- Migrated from structural directives (`ngIf`, `ngFor`, `ngSwitch`) to the new control flow syntax (`@if`, `@for`, `@switch`) for improved performance and readability.
+  To migrate custom templates, run the PWA migration schematics `control-flow` and `control-flow-override-templates` (see below).
 - Migrated `trackBy` functions of `for` loops to the new syntax, e.g., `@for (item of items; track item.id)`.
 - Introduced the mandatory `track` expression for all `@for` loops.
 
@@ -934,6 +935,17 @@ Key changes:
 - Removed extra closing tags for empty elements in HTML templates
 - Updated Angular compiler options in `tsconfig.json`
 
+The `control-flow` migration wraps the [Angular control flow migration](https://angular.dev/reference/migrations/control-flow).
+Since the Angular migration only covers templates referenced by a component, the `control-flow-override-templates` migration additionally migrates theme override templates (e.g., `foo.component.brand.html`).
+
+```bash
+ng g ../intershop-pwa/schematics/dist/migrations/migrations.json:control-flow
+ng g ../intershop-pwa/schematics/dist/migrations/migrations.json:control-flow-override-templates
+```
+
+> [!NOTE]
+> These migration schematics were added after Intershop PWA 10.0.0, so they have to be run from the schematics of a current Intershop PWA checkout (see [Migrations Added in Later Releases](./migrations-how-to.md#migrations-added-in-later-releases)).
+
 For more details about the Angular 17 update, see [Angular Update Guide](https://angular.dev/update-guide?v=16.0-17.0&l=3).
 
 **Bootstrap Icons**
@@ -948,6 +960,15 @@ To migrate your custom code, replace Font Awesome `<fa-icon>` components with Bo
 | `<fa-icon [icon]="['fas', 'print']" />` | `<i class="bi bi-printer-fill"></i>` |
 
 The file `src/app/core/icon.module.ts` is no longer needed and can be removed.
+
+The `bootstrap-icons` migration schematic automates most of these changes and reports dynamic icon bindings, unknown icons, and a customized `icon.module.ts` for a manual migration.
+
+```bash
+ng g ../intershop-pwa/schematics/dist/migrations/migrations.json:bootstrap-icons
+```
+
+> [!NOTE]
+> This migration schematic was added after Intershop PWA 10.0.0, so it has to be run from the schematics of a current Intershop PWA checkout (see [Migrations Added in Later Releases](./migrations-how-to.md#migrations-added-in-later-releases)).
 
 The size of Bootstrap Icons is determined by font size which is inherited from their parent element.
 Therefore, the styling for all icons must be checked.
