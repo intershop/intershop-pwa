@@ -1,19 +1,21 @@
-import { AsyncPipe, DOCUMENT } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  Inject,
   Input,
   OnDestroy,
   OnInit,
   ViewChild,
+  afterNextRender,
+  signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, ReplaySubject, map, shareReplay } from 'rxjs';
 
+import { DirectivesModule } from 'ish-core/directives.module';
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
 import { SearchBoxConfiguration } from 'ish-core/models/search-box-configuration/search-box-configuration.model';
 import { Suggestions } from 'ish-core/models/suggestions/suggestions.model';
@@ -24,23 +26,12 @@ import { SuggestKeywordsComponent } from 'ish-shared/components/search/suggest-k
 import { SuggestProductsComponent } from 'ish-shared/components/search/suggest-products/suggest-products.component';
 import { SuggestSearchTermsComponent } from 'ish-shared/components/search/suggest-search-terms/suggest-search-terms.component';
 
-/**
- * The SearchBoxComponent is responsible for handling the search box functionality,
- * including managing the search input, handling focus and blur events, and interacting
- * with the shopping facade to fetch search suggestions and results.
- *
- * @remarks
- * This component uses Angular's lifecycle hooks to initialize and manage the search box.
- * It also listens to various events such as transition end and window scroll to handle
- * the search box's behavior appropriately.
- *
- * @example
- * <app-search-box [configuration]="searchBoxConfig" />
- */
+/** Manages the search input and suggestion panel. */
 @Component({
   selector: 'ish-search-box',
   imports: [
     AsyncPipe,
+    DirectivesModule,
     SuggestBrandsComponent,
     SuggestCategoriesComponent,
     SuggestKeywordsComponent,
@@ -54,14 +45,9 @@ import { SuggestSearchTermsComponent } from 'ish-shared/components/search/sugges
     '(transitionend)': 'onTransitionEnd($event)',
     '(window:scroll)': 'onWindowScroll()',
     '(document:keydown.escape)': 'onEscape($event)',
-    '(document:click)': 'onClick($event.target)',
-    '(document:focusin)': 'onFocusIn($event.target)',
   },
 })
 export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
-  /**
-   * the search box configuration for this component
-   */
   @Input() configuration: SearchBoxConfiguration;
   @Input() deviceType: DeviceType;
 
@@ -73,28 +59,28 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   inputSearchTerms$ = new ReplaySubject<string>(1);
   suggestions$: Observable<Suggestions>;
 
-  // check if suggest has results to show the suggest layer
   searchBoxResults$: Observable<boolean>;
-
-  // check if there are recent searched terms
   searchedTerms$: Observable<boolean>;
-
-  // check if the input search term has more than 3 characters
   hasMinimumCharCount$: Observable<boolean>;
 
-  // searchbox focus handling
   searchBoxFocus = false;
   searchBoxScaledUp = false;
+  readonly viewportRemainingHeight = signal<string>(undefined);
   private searchBoxInitialWidth: number;
-
-  // search suggest layer height
+  private browserWindow: Window;
   private resizeTimeout: ReturnType<typeof setTimeout>;
 
   constructor(
     private shoppingFacade: ShoppingFacade,
-    private router: Router,
-    @Inject(DOCUMENT) private document: Document
-  ) {}
+    private router: Router
+  ) {
+    afterNextRender(() => {
+      this.browserWindow = window;
+      if (this.searchBoxFocus) {
+        this.updateMobileSuggestLayerHeight();
+      }
+    });
+  }
 
   get usedIcon(): string {
     return this.configuration?.icon || 'search';
@@ -141,110 +127,71 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
     clearTimeout(this.resizeTimeout);
   }
 
-  // add event listener for transition end to check if search box has scaled up
-  // to show the suggest layer only if the input has scaled up
+  // Show suggestions after the width transition has expanded the search box.
   onTransitionEnd(event: TransitionEvent) {
     if (event.propertyName === 'width' && event.target === this.searchBox.nativeElement) {
-      const newWidth = this.searchInput.nativeElement.offsetWidth;
-      if (newWidth > this.searchBoxInitialWidth) {
-        // check if search box has scaled up
-        this.searchBoxScaledUp = true;
-      } else {
-        this.searchBoxScaledUp = false;
-      }
+      this.searchBoxScaledUp = this.searchInput.nativeElement.offsetWidth > this.searchBoxInitialWidth;
     }
   }
 
-  // if searchbox has focus - scale down and remove focus when scrolling the document
   onWindowScroll() {
     if (this.searchBoxFocus) {
       this.blur();
     }
   }
 
-  // reset input when ESC key is pressed and element is focused within the search box
   onEscape(event: Event) {
     if (this.searchBox.nativeElement.contains(event.target)) {
-      event.preventDefault(); // Optional: Prevent default behavior
+      event.preventDefault();
       this.resetInput();
     }
   }
 
-  // remove focus when clicking outside the search box
-  onClick(targetElement: EventTarget): void {
-    this.blurIfOutside(targetElement);
-  }
-
-  // remove focus when focused outside the search box
-  onFocusIn(targetElement: EventTarget): void {
-    this.blurIfOutside(targetElement);
-  }
-
-  // check if the target element is outside the search box
-  private blurIfOutside(targetElement: EventTarget): void {
-    const clickedOrFocusedInside = this.searchBox.nativeElement.contains(targetElement);
-    if (!clickedOrFocusedInside) {
-      this.blur();
-    }
-  }
-
-  // simple blur method to remove focus from search input
-  private blur() {
+  blur() {
     this.handleFocus(false);
     this.searchInput.nativeElement.blur();
   }
 
-  // handle focus status of search box
   handleFocus(scaleUp: boolean) {
     this.updateMobileSuggestLayerHeight();
 
-    if (scaleUp) {
-      this.searchBoxFocus = true;
-      // this.searchBoxScaledUp is set using transitionend event
-    } else {
-      this.searchBoxFocus = false;
+    this.searchBoxFocus = scaleUp;
+    if (!scaleUp) {
       this.searchBoxScaledUp = false;
     }
   }
 
-  // manually set focus on search input
-  // the explicit function call in the component is needed to get the focus working in iOS devices
+  // Explicit focus is needed on iOS.
   setFocusOnSearchInput() {
     this.searchInput.nativeElement.focus();
   }
 
-  // handle the user input
   handleInput(source: EventTarget) {
     const inputValue = (source as HTMLInputElement).value;
     this.inputSearchTerms$.next(inputValue);
     if (inputValue === '') {
-      // clear suggestions in state when input is set to empty
       this.shoppingFacade.clearSuggestSearchSuggestions();
     }
   }
 
-  // reset all and blur the input
   resetInput(term?: string) {
     this.blur();
     this.inputSearchTerms$.next(term || '');
     this.shoppingFacade.clearSuggestSearchSuggestions();
   }
 
-  // handle the reset button
   handleResetButton(event: Event) {
     event.stopPropagation(); // important to prevent any other event listeners from firing
     this.inputSearchTerms$.next('');
     this.shoppingFacade.clearSuggestSearchSuggestions();
   }
 
-  // submit the search form
   submitSearch(suggestedTerm: string) {
     if (!suggestedTerm) {
       this.setFocusOnSearchInput();
       return false;
     }
 
-    // add the suggested term to the input field
     this.inputSearchTerms$.next(suggestedTerm);
 
     this.router.navigate(['/search', suggestedTerm]);
@@ -252,15 +199,14 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
     return false; // prevent form submission
   }
 
-  // set CSS variable for suggest layer height on mobile devices to prevent keyboard overlay issues
   private updateMobileSuggestLayerHeight = () => {
-    if (this.deviceType === 'mobile') {
+    if (this.deviceType === 'mobile' && this.browserWindow) {
       clearTimeout(this.resizeTimeout);
 
       // timeout to wait for keyboard animation to finish
       this.resizeTimeout = setTimeout(() => {
-        const remainingHeight = window.visualViewport?.height || window.innerHeight;
-        this.document.documentElement.style.setProperty('--viewport-remaining-height', `${remainingHeight}px`);
+        const remainingHeight = this.browserWindow.visualViewport?.height || this.browserWindow.innerHeight;
+        this.viewportRemainingHeight.set(`${remainingHeight}px`);
       }, 300);
     }
   };

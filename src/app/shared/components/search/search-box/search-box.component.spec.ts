@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ReplaySubject, Subject, of } from 'rxjs';
@@ -15,13 +15,15 @@ describe('Search Box Component', () => {
   let element: HTMLElement;
   let searchResults$: Subject<Suggestions>;
   let searchTerm$: Subject<string>;
+  let recentSearchTerms$: ReplaySubject<string[]>;
 
   beforeEach(async () => {
     const shoppingFacade = mock(ShoppingFacade);
 
     when(shoppingFacade.suggestResults$).thenReturn(() => searchResults$);
     when(shoppingFacade.searchTerm$).thenReturn(searchTerm$);
-    when(shoppingFacade.recentSearchTerms$).thenReturn(new ReplaySubject<string[]>(1));
+    recentSearchTerms$ = new ReplaySubject<string[]>(1);
+    when(shoppingFacade.recentSearchTerms$).thenReturn(recentSearchTerms$);
     when(shoppingFacade.searchSuggestLoading$).thenReturn(of(false));
 
     searchResults$ = new ReplaySubject(1);
@@ -54,9 +56,116 @@ describe('Search Box Component', () => {
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 
+  it('should update the expanded state only for the search box width transition', () => {
+    const searchBox = element.querySelector<HTMLElement>('.search');
+    const input = element.querySelector<HTMLInputElement>('.searchTerm');
+    Object.defineProperty(searchBox, 'offsetWidth', { configurable: true, value: 100 });
+    Object.defineProperty(input, 'offsetWidth', { configurable: true, value: 150 });
+    fixture.detectChanges();
+
+    const transition = new Event('transitionend', { bubbles: true });
+    Object.defineProperty(transition, 'propertyName', { value: 'width' });
+    searchBox.dispatchEvent(transition);
+    expect(component.searchBoxScaledUp).toBeTrue();
+
+    Object.defineProperty(input, 'offsetWidth', { configurable: true, value: 100 });
+    input.dispatchEvent(transition);
+    expect(component.searchBoxScaledUp).toBeTrue();
+
+    const opacityTransition = new Event('transitionend', { bubbles: true });
+    Object.defineProperty(opacityTransition, 'propertyName', { value: 'opacity' });
+    searchBox.dispatchEvent(opacityTransition);
+    expect(component.searchBoxScaledUp).toBeTrue();
+
+    searchBox.dispatchEvent(transition);
+    expect(component.searchBoxScaledUp).toBeFalse();
+  });
+
+  it('should preserve the expanded state on focus and clear it on blur', () => {
+    component.searchBoxScaledUp = true;
+
+    component.handleFocus(true);
+    expect(component.searchBoxFocus).toBeTrue();
+    expect(component.searchBoxScaledUp).toBeTrue();
+
+    component.handleFocus(false);
+    expect(component.searchBoxFocus).toBeFalse();
+    expect(component.searchBoxScaledUp).toBeFalse();
+  });
+
+  it('should set the mobile viewport height on the search box, not the document', fakeAsync(() => {
+    const rootHeight = document.documentElement.style.getPropertyValue('--viewport-remaining-height');
+    component.deviceType = 'mobile';
+    component.handleFocus(true);
+    fixture.detectChanges();
+
+    const searchBox = element.querySelector<HTMLElement>('.search');
+    tick(299);
+    fixture.detectChanges();
+    expect(searchBox.style.getPropertyValue('--viewport-remaining-height')).toBeEmpty();
+
+    tick(1);
+    fixture.detectChanges();
+    const height = window.visualViewport?.height || window.innerHeight;
+    expect(searchBox.style.getPropertyValue('--viewport-remaining-height')).toBe(`${height}px`);
+    expect(document.documentElement.style.getPropertyValue('--viewport-remaining-height')).toBe(rootHeight);
+  }));
+
+  it.each(['click', 'focusin'])('should close on %s outside the search box, but not inside', eventType => {
+    component.inputSearchTerms$.next('camera');
+    fixture.detectChanges();
+    component.searchBoxScaledUp = true;
+
+    element.querySelector('.searchTerm').dispatchEvent(new Event(eventType, { bubbles: true }));
+    expect(component.searchBoxFocus).toBeTrue();
+    expect(component.searchBoxScaledUp).toBeTrue();
+
+    element.querySelector('.search-suggest-backdrop').dispatchEvent(new Event(eventType, { bubbles: true }));
+    expect(component.searchBoxFocus).toBeFalse();
+    expect(component.searchBoxScaledUp).toBeFalse();
+    expect(element.querySelector<HTMLInputElement>('.searchTerm').value).toBe('camera');
+  });
+
   describe('with no results', () => {
     beforeEach(() => {
       searchResults$.next(undefined);
+    });
+
+    describe('suggestion panel states', () => {
+      it.each([
+        { results: undefined, term: 'cam', noResults: false, recent: true, keywords: false, live: false },
+        { results: { keywords: [] }, term: 'cam', noResults: true, recent: true, keywords: false, live: true },
+        { results: { keywords: [] }, term: 'ca', noResults: false, recent: true, keywords: false, live: true },
+        {
+          results: { keywords: [{ keyword: 'Camera' }] },
+          term: 'cam',
+          noResults: false,
+          recent: false,
+          keywords: true,
+          live: false,
+        },
+      ])('should preserve panel behavior for $results and input $term', state => {
+        searchResults$.next(state.results);
+        recentSearchTerms$.next(['Previous search']);
+        component.inputSearchTerms$.next(state.term);
+        fixture.detectChanges();
+
+        const panel = element.querySelector('.search-suggest-container');
+        expect(panel?.getAttribute('aria-live') ?? undefined).toBe(state.live ? 'polite' : undefined);
+        expect(!!panel?.querySelector('p')).toBe(state.noResults);
+        expect(!!panel?.querySelector('ish-suggest-search-terms')).toBe(state.recent);
+        expect(!!panel?.querySelector('ish-suggest-keywords')).toBe(state.keywords);
+      });
+
+      it('should hide suggestions and recent searches when auto suggest is disabled', () => {
+        component.configuration = { autoSuggest: false };
+        recentSearchTerms$.next(['Previous search']);
+        component.inputSearchTerms$.next('cam');
+        searchResults$.next({ keywords: [{ keyword: 'Camera' }] });
+        fixture.detectChanges();
+
+        expect(element.querySelector('.search-suggest-container')).toBeNull();
+      });
     });
 
     it('should show no results when no suggestions are found', () => {

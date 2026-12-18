@@ -1,4 +1,13 @@
-<div #searchBox class="search clearfix" [class]="{ focus: searchBoxFocus, 'scaled-up': searchBoxScaledUp }">
+<div
+  #searchBox
+  class="search clearfix"
+  ishClickOutside
+  ishFocusOutside
+  [class]="{ focus: searchBoxFocus, 'scaled-up': searchBoxScaledUp }"
+  [style.--viewport-remaining-height]="viewportRemainingHeight()"
+  (isClickedOutside)="blur()"
+  (isFocusedOutside)="blur()"
+>
   @let inputSearchTerm = inputSearchTerms$ | async;
   <input
     #searchInput
@@ -14,8 +23,9 @@
     (keydown.enter)="submitSearch(searchInput.value)"
   />
 
-  @if (configuration?.autoSuggest && suggestions$ | async; as results) {
-    @if ((searchBoxResults$ | async) && (hasMinimumCharCount$ | async)) {
+  @if (configuration?.autoSuggest) {
+    @let results = suggestions$ | async;
+    @if (results && (searchBoxResults$ | async) && (hasMinimumCharCount$ | async)) {
       <div aria-labelledby="header-search-input" class="search-suggest-container" id="search-suggest-layer">
         <div class="col-12 d-flex flex-column" [class.col-md-5]="results.products?.length">
           @if (results.keywords?.length) {
@@ -74,10 +84,10 @@
         </div>
       </div>
     } @else {
-      @let hasMinCharCount = hasMinimumCharCount$ | async;
+      @let hasMinCharCount = results && (hasMinimumCharCount$ | async);
       @let searchedTerms = searchedTerms$ | async;
       @if (hasMinCharCount || searchedTerms) {
-        <div aria-live="polite" class="search-suggest-container">
+        <div class="search-suggest-container" [attr.aria-live]="results ? 'polite' : null">
           @if (hasMinCharCount) {
             <div class="col-12">
               <div class="d-flex justify-content-start headline">{{ 'suggest.no_results.headline' | translate }}</div>
@@ -95,18 +105,6 @@
           }
         </div>
       }
-    }
-  } @else {
-    @if ((searchedTerms$ | async) && configuration?.autoSuggest) {
-      <div class="search-suggest-container">
-        <div class="col-12">
-          <ish-suggest-search-terms
-            [inputTerms$]="inputSearchTerms$"
-            [maxRecentlySearchedWords]="5"
-            (submitSearch)="submitSearch($event)"
-          />
-        </div>
-      </div>
     }
   }
   @if (searchSuggestLoading$ | async) {
