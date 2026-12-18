@@ -219,6 +219,19 @@ A file that only appears in the second list was changed unintentionally during t
 Restore it from the release with `git checkout 1.1.0 -- <file>` unless the deviation is intended.
 A file that only appears in the first list lost its customization; check whether the new release made it obsolete.
 
+Theme overrides (see [Theme-Specific Overrides](./customizations.md#theme-specific-overrides)) replace their original file completely, so changes of the new release to the original file do not reach the override.
+List the overrides whose original file changed with the release and apply these changes to the overrides:
+
+```
+node scripts/check-theme-overrides.mjs 1.0.0 1.1.0
+```
+
+If your project does not contain the script yet, run it from the current Intershop PWA checkout described in [Migrations Added in Later Releases](#migrations-added-in-later-releases):
+
+```
+node ../intershop-pwa/scripts/check-theme-overrides.mjs 1.0.0 1.1.0
+```
+
 ## Troubleshooting
 
 ### Migrating Across Several Releases

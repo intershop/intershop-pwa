@@ -139,6 +139,9 @@ As an example, imagine the following files/overrides exist:
 - In a build for theme `foobar`, the file `my.component.all.html` will be swapped in.
 - The file `my.component.html` will not be used for any builds.
 
+Since an override replaces its original file completely, changes to the original file in new Intershop PWA releases do not reach the override.
+Keep overrides as small as possible and check them when migrating, see [Check for Unintended Deviations](./migrations-how-to.md#check-for-unintended-deviations).
+
 ##### Schematic Support
 
 You can use the `override` schematic to introduce custom theme overrides:
