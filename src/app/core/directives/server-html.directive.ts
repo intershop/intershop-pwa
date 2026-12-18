@@ -50,10 +50,11 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
 
   @Input() set ishServerHtml(val: string) {
     const element = this.elementRef.nativeElement as HTMLElement;
-    const reuseServerContent = !SSR && !this.initialized && element.hasChildNodes();
+    const reuseServerContent = !SSR && !this.initialized && element.hasChildNodes() && this.hasSameText(element, val);
     this.initialized = true;
 
     // Keep the DOM nodes produced by SSR so hydration does not turn unchanged HTML into a new LCP candidate.
+    // Only reuse them for unchanged content, because SSR renders without user context (e.g. customer type).
     if (reuseServerContent) {
       return;
     }
@@ -62,6 +63,18 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
       element.removeChild(element.firstChild);
     }
     element.insertAdjacentHTML('afterbegin', val);
+  }
+
+  /**
+   * Compares the text of the server rendered nodes with the new HTML.
+   * The text is compared instead of the HTML, because SSR has already patched 'href' and 'src' attributes.
+   * The new HTML is parsed in an inert template, so no scripts are executed and no images are loaded.
+   */
+  private hasSameText(element: HTMLElement, html: string): boolean {
+    const template = this.document.createElement('template');
+    template.innerHTML = html ?? '';
+    const normalize = (text: string) => (text ?? '').replace(/\s+/g, ' ').trim();
+    return normalize(element.textContent) === normalize(template.content.textContent);
   }
 
   ngOnChanges(changes: SimpleChanges<ServerHtmlDirective>): void {

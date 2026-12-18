@@ -1,6 +1,7 @@
 import { APP_BASE_HREF, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { TranslatePipe, TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { instance, mock, when } from 'ts-mockito';
@@ -314,6 +315,52 @@ describe('Server Html Directive', () => {
 
       expect(customCallback).toHaveBeenCalledTimes(1);
       expect(event.defaultPrevented).toBeTrue();
+    });
+  });
+
+  describe('with server rendered content', () => {
+    let fixture: ComponentFixture<unknown>;
+    let host: HTMLElement;
+    let serverNode: Node;
+
+    const createWithServerContent = (serverHtml: string, clientHtml: string) => {
+      @Component({
+        standalone: false,
+        template: ` <div [ishServerHtml]="html"></div> `,
+        changeDetection: ChangeDetectionStrategy.OnPush,
+      })
+      class TestComponent {
+        html = clientHtml;
+      }
+
+      TestBed.configureTestingModule({
+        declarations: [ServerHtmlDirective, TestComponent],
+        providers: [
+          { provide: APP_BASE_HREF, useValue: '/' },
+          { provide: AppFacade, useFactory: () => instance(mock(AppFacade)) },
+        ],
+      }).compileComponents();
+
+      fixture = TestBed.createComponent(TestComponent);
+      host = fixture.debugElement.query(By.directive(ServerHtmlDirective)).nativeElement;
+      // simulate the DOM nodes delivered by SSR before hydration
+      host.innerHTML = serverHtml;
+      serverNode = host.firstChild;
+      fixture.detectChanges();
+    };
+
+    it('should keep the server rendered nodes if the text content is unchanged', () => {
+      createWithServerContent('<a href="/basket">Basket</a>', '<a href="route://basket">Basket</a>');
+
+      expect(host.firstChild).toBe(serverNode);
+      expect(host.innerHTML).toMatchInlineSnapshot(`"<a href="/basket">Basket</a>"`);
+    });
+
+    it('should replace the server rendered nodes if the text content differs', () => {
+      createWithServerContent('<span>Prices include VAT</span>', '<span>Prices exclude VAT</span>');
+
+      expect(host.firstChild).not.toBe(serverNode);
+      expect(host.textContent).toEqual('Prices exclude VAT');
     });
   });
 });
