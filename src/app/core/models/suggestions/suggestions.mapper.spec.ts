@@ -66,6 +66,30 @@ describe('Suggestions Mapper', () => {
       ).toEqual(['577@catalog', '578@catalog']);
     });
 
+    it('should map content suggestions to page links without changing keyword order', () => {
+      expect(
+        SuggestionsMapper.fromData([
+          { term: 'Ordering' },
+          {
+            term: 'Ordering, Shipping and Payment',
+            suggestType: 'content',
+            reference: 'page.helpdesk.orderingShippingPayment',
+          },
+          { term: 'Payment' },
+        ]).keywords
+      ).toEqual([
+        { keyword: 'Ordering' },
+        { keyword: 'Ordering, Shipping and Payment', contentPageId: 'page.helpdesk.orderingShippingPayment' },
+        { keyword: 'Payment' },
+      ]);
+    });
+
+    it('should reject content without a page reference', () => {
+      expect(() => SuggestionsMapper.fromData([{ term: 'Ordering', suggestType: 'content' }])).toThrow(
+        'cannot map suggested content without page reference'
+      );
+    });
+
     it('should reject a category without a reference', () => {
       expect(() => SuggestionsMapper.fromData([{ term: '/Cameras', suggestType: 'category' }])).toThrow(
         'cannot map suggested category without reference'

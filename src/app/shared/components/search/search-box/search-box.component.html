@@ -23,6 +23,7 @@
               [inputTerms$]="inputSearchTerms$"
               [keywords]="results.keywords"
               [maxAutoSuggests]="configuration?.maxAutoSuggests"
+              (routeChange)="resetInput()"
               (submitSearch)="submitSearch($event)"
             />
           }

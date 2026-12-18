@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ReplaySubject, Subject, of } from 'rxjs';
 import { instance, mock, when } from 'ts-mockito';
@@ -29,7 +30,11 @@ describe('Search Box Component', () => {
     searchTerm$.next(undefined);
 
     await TestBed.configureTestingModule({
-      providers: [{ provide: ShoppingFacade, useFactory: () => instance(shoppingFacade) }, provideTranslateService()],
+      providers: [
+        { provide: ShoppingFacade, useFactory: () => instance(shoppingFacade) },
+        provideRouter([]),
+        provideTranslateService(),
+      ],
     }).compileComponents();
   });
 
@@ -103,6 +108,24 @@ describe('Search Box Component', () => {
       fixture.detectChanges();
 
       expect(element.querySelectorAll('ish-suggest-categories-tile')).toHaveLength(5);
+    });
+
+    it('should reset the input when a content suggestion is selected', () => {
+      searchResults$.next({
+        keywords: [{ keyword: 'Help', contentPageId: 'page.helpdesk' }],
+        products: [],
+        brands: [],
+        categories: [],
+      });
+      component.inputSearchTerms$.next('help');
+      const resetInput = jest.spyOn(component, 'resetInput');
+      const navigate = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      fixture.detectChanges();
+
+      element.querySelector<HTMLAnchorElement>('ish-suggest-keywords a').click();
+
+      expect(resetInput).toHaveBeenCalledTimes(1);
+      expect(navigate).toHaveBeenCalledTimes(1);
     });
   });
 

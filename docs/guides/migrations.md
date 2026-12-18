@@ -12,6 +12,7 @@ kb_sync_latest_only
 **ICM search suggestions**
 
 The search suggestion widget now also displays product, category, and brand suggestions from ICM Solr search.
+Content suggestions are displayed as links to their CMS pages under search suggestions.
 Search suggestions now provide at most five categories, instead of limiting the default display to three.
 Projects can display fewer categories by setting `maxAutoSuggests` on the category suggestions component.
 
