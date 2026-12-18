@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { SuggestKeywordsComponent } from './suggest-keywords.component';
@@ -10,7 +11,7 @@ describe('Suggest Keywords Component', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideTranslateService()],
+      providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
   });
 
@@ -39,5 +40,31 @@ describe('Suggest Keywords Component', () => {
     const keywordElements = element.querySelectorAll('ul li button');
     expect(keywordElements[0].textContent).toContain('Test1');
     expect(keywordElements[1].textContent).toContain('Test2');
+  });
+
+  it('should navigate to a suggested content page and emit a route change', () => {
+    component.keywords = [{ keyword: 'Ordering, Shipping and Payment', contentPageId: 'page.helpdesk.ordering' }];
+    const navigate = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const routeChange = jest.spyOn(component.routeChange, 'emit');
+    const submitSearch = jest.spyOn(component.submitSearch, 'emit');
+    fixture.detectChanges();
+
+    const link = element.querySelector('a');
+    expect(link.getAttribute('href')).toBe('/page/page.helpdesk.ordering');
+    expect(link.textContent).toContain('Ordering, Shipping and Payment');
+    link.click();
+
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(routeChange).toHaveBeenCalledTimes(1);
+    expect(submitSearch).not.toHaveBeenCalled();
+  });
+
+  it('should submit ordinary keyword suggestions as searches', () => {
+    const submitSearch = jest.spyOn(component.submitSearch, 'emit');
+    fixture.detectChanges();
+
+    element.querySelector('button').click();
+
+    expect(submitSearch).toHaveBeenCalledWith('Test1');
   });
 });

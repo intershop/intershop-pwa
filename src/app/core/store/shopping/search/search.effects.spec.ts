@@ -3,29 +3,38 @@ import { Router, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { anyString, anything, capture, instance, mock, spy, verify, when } from 'ts-mockito';
 
+import { Category, CategoryCompletenessLevel } from 'ish-core/models/category/category.model';
 import { ProductsServiceProvider } from 'ish-core/service-provider/products.service-provider';
-import { SuggestionsServiceProvider } from 'ish-core/service-provider/suggestions.service-provider';
+import {
+  SuggestionsServiceInterface,
+  SuggestionsServiceProvider,
+} from 'ish-core/service-provider/suggestions.service-provider';
+import { CategoriesService } from 'ish-core/services/categories/categories.service';
 import { ProductsService } from 'ish-core/services/products/products.service';
-import { SuggestService } from 'ish-core/services/suggest/suggest.service';
 import { CoreStoreModule } from 'ish-core/store/core/core-store.module';
 import { CustomerStoreModule } from 'ish-core/store/customer/customer-store.module';
 import { personalizationStatusDetermined } from 'ish-core/store/customer/user';
+import { getCategory, loadCategorySuccess } from 'ish-core/store/shopping/categories';
+import { CategoriesEffects } from 'ish-core/store/shopping/categories/categories.effects';
 import { loadMoreProducts, setProductListingPageSize } from 'ish-core/store/shopping/product-listing';
 import { ProductListingEffects } from 'ish-core/store/shopping/product-listing/product-listing.effects';
 import { ShoppingStoreModule } from 'ish-core/store/shopping/shopping-store.module';
 import { makeHttpError } from 'ish-core/utils/dev/api-service-utils';
 import { StoreWithSnapshots, provideStoreSnapshots } from 'ish-core/utils/dev/ngrx-testing';
+import { categoryTree } from 'ish-core/utils/dev/test-data-utils';
 import { HttpStatusCodeService } from 'ish-core/utils/http-status-code/http-status-code.service';
 
 import { searchProductsFail, suggestSearch } from './search.actions';
 import { SearchEffects } from './search.effects';
+import { getSuggestSearchResults } from './search.selectors';
 
 describe('Search Effects', () => {
   let store$: StoreWithSnapshots;
   let effects: SearchEffects;
   let router: Router;
   let productsServiceMock: ProductsService;
-  let suggestServiceMock: SuggestService;
+  let suggestServiceMock: SuggestionsServiceInterface;
+  let categoriesServiceMock: CategoriesService;
   let productsServiceProviderMock: ProductsServiceProvider;
   let suggestionsServiceProviderMock: SuggestionsServiceProvider;
   let httpStatusCodeService: HttpStatusCodeService;
@@ -33,7 +42,8 @@ describe('Search Effects', () => {
   const suggests = { suggestions: { keywords: [{ keyword: 'Goods' }] } };
 
   beforeEach(() => {
-    suggestServiceMock = mock(SuggestService);
+    suggestServiceMock = mock<SuggestionsServiceInterface>();
+    categoriesServiceMock = mock(CategoriesService);
     when(suggestServiceMock.searchSuggestions(anyString())).thenReturn(of(suggests));
     productsServiceMock = mock(ProductsService);
     productsServiceProviderMock = mock(ProductsServiceProvider);
@@ -59,11 +69,15 @@ describe('Search Effects', () => {
 
     TestBed.configureTestingModule({
       imports: [
-        CoreStoreModule.forTesting(['router', 'configuration'], [ProductListingEffects, SearchEffects]),
+        CoreStoreModule.forTesting(
+          ['router', 'configuration'],
+          [CategoriesEffects, ProductListingEffects, SearchEffects]
+        ),
         CustomerStoreModule.forTesting('user'),
-        ShoppingStoreModule.forTesting('productListing'),
+        ShoppingStoreModule.forTesting('productListing', 'categories', 'search'),
       ],
       providers: [
+        { provide: CategoriesService, useFactory: () => instance(categoriesServiceMock) },
         { provide: ProductsServiceProvider, useFactory: () => instance(productsServiceProviderMock) },
         { provide: SuggestionsServiceProvider, useFactory: () => instance(suggestionsServiceProviderMock) },
         provideRouter([
@@ -104,6 +118,80 @@ describe('Search Effects', () => {
   });
 
   describe('suggestSearch$', () => {
+    it('should limit category suggestions and detail requests to the first five', fakeAsync(() => {
+      const refs = ['1@catalog', '2@catalog', '3@catalog', '4@catalog', '5@catalog', '6@catalog'];
+      when(suggestServiceMock.searchSuggestions(anyString())).thenReturn(of({ suggestions: { categories: refs } }));
+      when(categoriesServiceMock.getCategory(anyString())).thenCall((ref: string) =>
+        of(categoryTree([{ uniqueId: ref, categoryRef: ref, categoryPath: [ref] } as Category]))
+      );
+
+      store$.dispatch(suggestSearch({ searchTerm: 'cam' }));
+      tick();
+
+      expect(getSuggestSearchResults(store$.state).categories).toEqual(refs.slice(0, 5));
+      verify(categoriesServiceMock.getCategory(anyString())).times(5);
+      verify(categoriesServiceMock.getCategory(refs[5])).never();
+    }));
+
+    it('should load missing or incomplete suggested categories, once per reference', fakeAsync(() => {
+      const partial = { uniqueId: 'partial', categoryRef: 'partial@catalog', categoryPath: ['partial'] } as Category;
+      const complete = {
+        ...partial,
+        uniqueId: 'complete',
+        categoryRef: 'complete@catalog',
+        completenessLevel: CategoryCompletenessLevel.Max,
+      };
+      const missing = { ...partial, uniqueId: 'missing', categoryRef: 'missing@catalog' };
+      const image = {
+        effectiveUrl: '/webcams.jpg',
+        name: 'front M',
+        type: 'Image',
+        typeID: 'M',
+        viewID: 'front',
+        imageActualHeight: 270,
+        imageActualWidth: 270,
+        primaryImage: true,
+      };
+      store$.dispatch(loadCategorySuccess({ categories: categoryTree([partial, complete]) }));
+      when(suggestServiceMock.searchSuggestions(anyString())).thenReturn(
+        of({
+          suggestions: {
+            categories: [partial.categoryRef, complete.categoryRef, missing.categoryRef, partial.categoryRef],
+          },
+        })
+      );
+      when(categoriesServiceMock.getCategory(partial.categoryRef)).thenReturn(
+        of(categoryTree([{ ...partial, images: [image], completenessLevel: CategoryCompletenessLevel.Max }]))
+      );
+      when(categoriesServiceMock.getCategory(missing.categoryRef)).thenReturn(
+        of(categoryTree([{ ...missing, completenessLevel: CategoryCompletenessLevel.Max }]))
+      );
+
+      store$.dispatch(suggestSearch({ searchTerm: 'cam' }));
+      tick();
+
+      verify(categoriesServiceMock.getCategory(partial.categoryRef)).once();
+      verify(categoriesServiceMock.getCategory(missing.categoryRef)).once();
+      verify(categoriesServiceMock.getCategory(complete.categoryRef)).never();
+      expect(getCategory(missing.categoryRef)(store$.state).uniqueId).toBe('missing');
+      expect(getCategory(partial.categoryRef)(store$.state).images[0].effectiveUrl).toBe('/webcams.jpg');
+    }));
+
+    it('should not load categories when the provider supplies its own category tree', fakeAsync(() => {
+      const category = { uniqueId: 'sparque', categoryPath: ['sparque'], completenessLevel: 0 } as Category;
+      const ids = ['sparque', 'two', 'three', 'four', 'five', 'six'];
+      when(suggestServiceMock.searchSuggestions(anyString())).thenReturn(
+        of({ suggestions: { categories: ids }, categories: categoryTree([category]) })
+      );
+
+      store$.dispatch(suggestSearch({ searchTerm: 'cam' }));
+      tick();
+
+      expect(getCategory('sparque')(store$.state).uniqueId).toBe('sparque');
+      expect(getSuggestSearchResults(store$.state).categories).toEqual(ids.slice(0, 5));
+      verify(categoriesServiceMock.getCategory(anyString())).never();
+    }));
+
     it('should return search terms when available', fakeAsync(() => {
       const action = suggestSearch({ searchTerm: 'g' });
       store$.dispatch(action);
