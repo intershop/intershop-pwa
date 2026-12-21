@@ -1,4 +1,12 @@
-import { arraySlices, decamelizeString, isArrayEqual, mergeDeep, omit, parseTimeToSeconds } from './functions';
+import {
+  arraySlices,
+  decamelizeString,
+  hashString,
+  isArrayEqual,
+  mergeDeep,
+  omit,
+  parseTimeToSeconds,
+} from './functions';
 
 describe('Functions', () => {
   describe('arraySlices', () => {
@@ -226,6 +234,18 @@ describe('Functions', () => {
     it('should throw if value does not match format', () => {
       expect(() => parseTimeToSeconds('20x')).toThrowErrorMatchingInlineSnapshot(`"Cannot parse "20x" as time."`);
       expect(() => parseTimeToSeconds('asdf')).toThrowErrorMatchingInlineSnapshot(`"Cannot parse "asdf" as time."`);
+    });
+  });
+
+  describe('hashString', () => {
+    // test vectors of the FNV specification (https://datatracker.ietf.org/doc/html/draft-eastlake-fnv)
+    it.each`
+      str         | fnv1a
+      ${''}       | ${0x811c9dc5}
+      ${'a'}      | ${0xe40c292c}
+      ${'foobar'} | ${0xbf9cf968}
+    `('should return the FNV-1a hash $fnv1a in base 36 for "$str"', ({ str, fnv1a }) => {
+      expect(hashString(str)).toEqual(fnv1a.toString(36));
     });
   });
 
