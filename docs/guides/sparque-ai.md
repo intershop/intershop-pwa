@@ -74,8 +74,8 @@ app:
           "workspaceName": "<name of the workspace>",
           "apiName": "<used sparque api>",
           "config": "<optional parameter => default>",
-          "channelId": "<channel configured in sparque workspace>"
-          "features": "['search', 'suggestions', 'recommendations']"
+          "channelId": "<channel configured in sparque workspace>",
+          "features": ["search", "suggestions", "recommendations"]
         }
 ```
 
@@ -116,26 +116,9 @@ Example for the specification of multiple domain configuration in an NGINX Docke
 ### Versioning of SPARQUE Service Requests
 
 It is possible to specify the request API version to be used for each individual SPARQUE REST call.
-To change to another API version, the affected get method API parameter has to be adapted.
+Each SPARQUE service passes its API version as a parameter to the `get` method of the [SPARQUE API service](../../src/app/core/services/sparque-api/sparque-api.service.ts) and defines this version in its `apiVersion` property, see for example the [SPARQUE suggestions service](../../src/app/core/services/sparque-suggestions/sparque-suggestions.service.ts).
+To change to another API version, adapt this property of the affected service.
 If a version other than the recommended PWA version is used, the interfaces and mapper used for the request may have to be adapted.
-
-The following example shows the provided `SparqueSuggestionsService` which uses the v4 API version in the `searchSuggestions` method:
-
-```ts
-export class SparqueSuggestionsService implements SuggestionsServiceInterface {
-  // API version for SPARQUE API.
-  private readonly apiVersion = 'v4';
-  ...
-  searchSuggestions(
-    searchTerm: string
-  ): Observable<{ suggestions: Suggestions; categories?: CategoryTree; products?: Partial<Product>[] }> {
-    ...
-    return this.sparqueApiService
-      .get<SparqueSuggestions>(`suggestions`, this.apiVersion, { params, skipApiErrorHandling: true })
-    ...
-  }
-}
-```
 
 ### Feature Toggle Behavior
 
@@ -169,54 +152,9 @@ Each provider is bound to an interface.
 The actual service has to implement this interface.
 The service must implement the methods defined in the interface.
 
-```ts
-// example SuggestionsServiceProvider
-@Injectable({ providedIn: 'root' })
-export class SuggestionsServiceProvider {
-  ...
-  get(): SuggestionsServiceInterface {
-    ...
-    return isSparque ? this.sparqueSuggestionsService : this.suggestService;
-  }
-}
-
-// example SuggestionsServiceInterface
-@Injectable({ providedIn: 'root' })
-export interface SuggestionsServiceInterface {
-  ...
-  searchSuggestions(
-    searchTerm: string
-  ): Observable<{ suggestions: Suggestions; categories?: CategoryTree; products?: Partial<Product>[] }>;
-}
-
-
-// example SparqueSuggestionsService implementation
-@Injectable({ providedIn: 'root' })
-export class SparqueSuggestionsService implements SuggestionsServiceInterface {
-  ...
-  searchSuggestions(
-    searchTerm: string
-  ): Observable<{ suggestions: Suggestions; categories?: CategoryTree; products?: Partial<Product>[] }> {
-    ...
-  }
-}
-
-// usage in the search.effects.ts effect
-suggestSearch$ =
-    !SSR &&
-    createEffect(() =>
-      this.actions$.pipe(
-        ofType(suggestSearch),
-        mapToPayloadProperty('searchTerm'),
-        switchMap(searchTerm =>
-          this.suggestionsServiceProvider
-            .get()
-            .searchSuggestions(searchTerm)
-              ....
-      )
-  ...
-);
-```
+The providers and their interfaces are located in the [service-provider](../../src/app/core/service-provider) folder.
+The [suggestions service provider](../../src/app/core/service-provider/suggestions.service-provider.ts), for example, returns the SPARQUE suggestions service if the `suggestions` feature is enabled in the SPARQUE configuration, and the ICM suggest service otherwise.
+The [search effects](../../src/app/core/store/shopping/search/search.effects.ts) call the `searchSuggestions` method on the service returned by the provider and do not need to know which search engine is used.
 
 ## Search Suggestions Feature
 
@@ -246,11 +184,8 @@ The Search Box Component consists of several components that work together to pr
 > [!NOTE]
 > A brand search will search for the selected brand and set the brand filter.
 
-The number of objects to be displayed can be configured individually for each component:
-
-```ts
-@Input() maxAutoSuggests: number;
-```
+The keyword, brand, and product suggestion components limit the number of displayed objects with their `maxAutoSuggests` input, which is set in the [Search Box Component template](../../src/app/shared/components/search/search-box/search-box.component.html).
+The maximum number of keyword suggestions is taken from the `maxAutoSuggests` property of the search box configuration.
 
 ### Recent Search Terms
 
@@ -273,18 +208,4 @@ For more details, refer to the [Knowledge Base](https://knowledge.intershop.com/
 The implementation in the PWA is developed with the help of the [CMS](../concepts/cms-integration.md).
 This allows for a high degree of flexibility in terms of where and how recommendations are displayed in the application.
 The CMS component to be used in ICM is called _Product List (SPARQUE Recommendations)_ with the qualified name `app_sf_base_cm:component.common.productListRecommendations.pagelet2-Component`.
-
-```ts
-// CMS Module
-...
-{
-provide: CMS_COMPONENT,
-useValue: {
-definitionQualifiedName: 'app_sf_base_cm:component.common.productListRecommendations.pagelet2-Component',
-class: CMSProductListRecommendationsComponent,
-},
-multi: true,
-},...
-
-`
-```
+The [CMS module](../../src/app/shared/cms/cms.module.ts) maps this CMS component to the PWA component that renders the recommendations.

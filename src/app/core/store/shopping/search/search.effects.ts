@@ -7,13 +7,15 @@ import { Action, Store, select } from '@ngrx/store';
 import { from } from 'rxjs';
 import { concatMap, map, sample, switchMap, withLatestFrom } from 'rxjs/operators';
 
+import { createCategoryView } from 'ish-core/models/category-view/category-view.model';
+import { CategoryHelper } from 'ish-core/models/category/category.model';
 import { ProductListingMapper } from 'ish-core/models/product-listing/product-listing.mapper';
 import { generateProductUrl } from 'ish-core/routing/product/product.route';
 import { ProductsServiceProvider } from 'ish-core/service-provider/products.service-provider';
 import { SuggestionsServiceProvider } from 'ish-core/service-provider/suggestions.service-provider';
 import { ofUrl, selectRouteParam } from 'ish-core/store/core/router';
 import { personalizationStatusDetermined } from 'ish-core/store/customer/user';
-import { loadCategorySuccess } from 'ish-core/store/shopping/categories';
+import { getCategoryTree, loadCategoryByRef, loadCategorySuccess } from 'ish-core/store/shopping/categories';
 import { loadFilterSuccess } from 'ish-core/store/shopping/filter';
 import {
   getProductListingItemsPerPage,
@@ -41,6 +43,8 @@ import {
 
 @Injectable()
 export class SearchEffects {
+  private readonly maxSuggestedCategories = 5;
+
   constructor(
     private actions$: Actions,
     private store: Store,
@@ -134,10 +138,19 @@ export class SearchEffects {
             .get()
             .searchSuggestions(searchTerm)
             .pipe(
-              concatMap(({ suggestions, categories, products }) => {
-                const actions: Action[] = [suggestSearchSuccess({ suggestions })];
+              concatLatestFrom(() => this.store.pipe(select(getCategoryTree))),
+              concatMap(([{ suggestions, categories, products }, categoryTree]) => {
+                const limitedSuggestions = suggestions.categories
+                  ? { ...suggestions, categories: suggestions.categories.slice(0, this.maxSuggestedCategories) }
+                  : suggestions;
+                const actions: Action[] = [suggestSearchSuccess({ suggestions: limitedSuggestions })];
                 if (categories) {
                   actions.push(loadCategorySuccess({ categories }));
+                } else if (limitedSuggestions.categories) {
+                  // Without a supplied tree, category suggestions are ICM references.
+                  [...new Set(limitedSuggestions.categories)]
+                    .filter(ref => !CategoryHelper.isCategoryCompletelyLoaded(createCategoryView(categoryTree, ref)))
+                    .forEach(categoryId => actions.push(loadCategoryByRef({ categoryId })));
                 }
                 if (products) {
                   products.map(product => actions.push(loadProductSuccess({ product })));

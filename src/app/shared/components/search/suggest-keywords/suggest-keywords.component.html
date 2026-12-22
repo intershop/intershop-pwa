@@ -3,11 +3,19 @@
   <ul>
     @for (keyword of keywords | slice: 0 : maxAutoSuggests; track keyword.keyword) {
       <li>
-        <button
-          type="button"
-          [innerHTML]="keyword.keyword | ishHighlight: (inputTerms$ | async)"
-          (click)="submit(keyword.keyword)"
-        ></button>
+        @if (keyword.contentPageId) {
+          <a
+            [innerHTML]="keyword.keyword | ishHighlight: (inputTerms$ | async)"
+            [routerLink]="['/page', keyword.contentPageId]"
+            (click)="routeChange.emit()"
+          ></a>
+        } @else {
+          <button
+            type="button"
+            [innerHTML]="keyword.keyword | ishHighlight: (inputTerms$ | async)"
+            (click)="submit(keyword.keyword)"
+          ></button>
+        }
       </li>
     }
   </ul>
