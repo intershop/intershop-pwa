@@ -110,6 +110,9 @@ If 20% of the component has to be changed, it is already a good idea to duplicat
 That way, incoming changes will not affect your customizations.
 Typical hot-spots where copying is a good idea are header-related or product-detail-page-related customizations.
 
+Copied components no longer receive the changes and bug fixes of new Intershop PWA releases.
+Note the original component in a comment of the copy, and check the changes of the original when migrating, for example, with `git diff 1.0.0 1.1.0 -- src/app/shared/components/product/product-tile`.
+
 #### Theme-Specific Overrides
 
 The [customized webpack build](./optimizations.md) supports replacing any file with an environment suffix in front of the file extension.
@@ -135,6 +138,9 @@ As an example, imagine the following files/overrides exist:
 - In a build for theme `bar`, the file `my.component.bar.baz.html` will be swapped in.
 - In a build for theme `foobar`, the file `my.component.all.html` will be swapped in.
 - The file `my.component.html` will not be used for any builds.
+
+Since an override replaces its original file completely, changes to the original file in new Intershop PWA releases do not reach the override.
+Keep overrides as small as possible and check them when migrating, see [Check for Unintended Deviations](./migrations-how-to.md#check-for-unintended-deviations).
 
 ##### Schematic Support
 
@@ -162,6 +168,9 @@ When adding new independent features to the PWA, it might be a good idea to **ad
 Use the provided schematics `ng g extension <name>` to scaffold the extension.
 Adding all related pages, components, models, and services there is less intrusive than adding them to the existing folder structure.
 Add additional artifacts to extensions by supplying the `--extension` flag to schematics calls.
+
+Put project-specific configuration and feature toggles of new features in the theme-specific environment file `environment.<theme-prefix>.ts` instead of the standard environment files.
+Changes of the standard environment files in new Intershop PWA releases then do not conflict with your configuration, and a lost feature toggle, which only shows at runtime, is less likely.
 
 ### Data
 
@@ -244,6 +253,8 @@ After that run `npm install` to regenerate the file.
 
 We currently do not support specific adaptions for customizing Cypress tests in projects.
 In theory, the customized PWA project can re-use our Page Objects without much adaptions if the customized PWA also uses the same selectors for CSS classes and data-testing-ids.
+Therefore, keep the `data-testing-id` attributes when customizing templates or copying components.
+External tools that test a project before and after a migration rely on them as well.
 
 Specs should be copied and adapted for the project to use correct demo data.
 When executing tests, the test itself requires an appropriate demo server to be launched before the run.

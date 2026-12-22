@@ -1,6 +1,21 @@
 {
   "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
   "schematics": {
+    "control-flow": {
+      "version": "10.0.0",
+      "description": "Runs Angular's control flow migration on the project's custom templates.",
+      "factory": "./control-flow/factory#migrateControlFlow"
+    },
+    "control-flow-override-templates": {
+      "version": "10.0.0",
+      "description": "Runs Angular's control flow migration on theme override templates, which Angular's migration skips.",
+      "factory": "./control-flow-override-templates/factory#migrateControlFlowOverrideTemplates"
+    },
+    "bootstrap-icons": {
+      "version": "10.0.0",
+      "description": "Migrates custom code from Font Awesome icons to Bootstrap Icons.",
+      "factory": "./bootstrap-icons/factory#migrateBootstrapIcons"
+    },
     "explicit-standalone-flag": {
       "version": "12.0.0",
       "description": "Runs Angular's explicit-standalone-flag migration on the project's in-program (NgModule-declared) custom artifacts.",
