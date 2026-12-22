@@ -78,6 +78,21 @@ export function parseTimeToSeconds(timeString: string): number {
 }
 
 /**
+ * Returns a short, non-cryptographic hash (32-bit FNV-1a over the UTF-16 code units) of the given string, e.g. to detect changed content.
+ */
+export function hashString(str: string): string {
+  // start value defined by FNV-1a ("offset basis")
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    // multiply by the FNV prime; Math.imul keeps the exact 32-bit result, '*' would lose precision beyond 2^53
+    hash = Math.imul(hash, 0x01000193);
+  }
+  // '>>> 0' turns the signed 32-bit result into a positive number, base 36 keeps the string short (max. 7 characters)
+  return (hash >>> 0).toString(36);
+}
+
+/**
  * If a camelized string is given the string is returned as separate capitalized words, e.g. 'lowerCase' will be 'Lower Case'
  */
 export function decamelizeString(str: string): string {

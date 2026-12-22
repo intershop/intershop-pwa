@@ -1,45 +1,59 @@
 import { APP_BASE_HREF, Location } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { TranslatePipe, TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { instance, mock, when } from 'ts-mockito';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
+import { hashString } from 'ish-core/utils/functions';
 
 import { ServerHtmlDirective } from './server-html.directive';
 
+@Component({
+  standalone: false,
+  template: ` <div [callbacks]="callbacks" [ishServerHtml]="html()"></div> `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class TestComponent {
+  html = signal('');
+  callbacks: Record<string, () => void>;
+}
+
 describe('Server Html Directive', () => {
+  let fixture: ComponentFixture<TestComponent>;
+  let element: HTMLElement;
+  let host: HTMLElement;
+
+  beforeEach(async () => {
+    const appFacade = mock(AppFacade);
+    when(appFacade.icmBaseUrl).thenReturn('http://example.org');
+
+    await TestBed.configureTestingModule({
+      declarations: [ServerHtmlDirective, TestComponent],
+      providers: [
+        { provide: APP_BASE_HREF, useValue: '/' },
+        { provide: AppFacade, useFactory: () => instance(appFacade) },
+        provideRouter([{ path: '**', component: TestComponent }]),
+      ],
+    }).compileComponents();
+  });
+
+  // the input is applied with the first change detection
+  const createComponent = (html: string) => {
+    fixture = TestBed.createComponent(TestComponent);
+    fixture.componentInstance.html.set(html);
+    element = fixture.nativeElement;
+    host = fixture.debugElement.query(By.directive(ServerHtmlDirective)).nativeElement;
+  };
+
   describe('transforming links', () => {
-    let element: HTMLElement;
-
     beforeEach(() => {
-      const appFacade = mock(AppFacade);
-      when(appFacade.icmBaseUrl).thenReturn('http://example.org');
-
-      @Component({
-        standalone: false,
-        template: ` <div [ishServerHtml]="html"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {
-        html = `<div><a href="product://8182790134362@inSPIRED-inTRONICS">Product</a></div>
+      createComponent(`<div><a href="product://8182790134362@inSPIRED-inTRONICS">Product</a></div>
         <div><a href="http://google.de">Google</a></div>
         <div><a href="route://basket">Basket</a></div>
-        <div><a href="/INTERSHOP/static/WFS/channel/test.pdf">Relative Pdf link</a></div>`;
-      }
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          { provide: AppFacade, useFactory: () => instance(appFacade) },
-        ],
-      }).compileComponents();
-
-      const fixture = TestBed.createComponent(TestComponent);
+        <div><a href="/INTERSHOP/static/WFS/channel/test.pdf">Relative Pdf link</a></div>`);
       fixture.detectChanges();
-      element = fixture.nativeElement;
     });
 
     it('should transform the given links to routing links', () => {
@@ -57,33 +71,10 @@ describe('Server Html Directive', () => {
   });
 
   describe('transforming media objects', () => {
-    let element: HTMLElement;
-
     beforeEach(() => {
-      @Component({
-        standalone: false,
-        template: ` <div [ishServerHtml]="html"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {
-        html = `<img src="https://./?[ismediaobject]isfile://inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png|/INTERSHOP/static/WFS/inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png[/ismediaobject]" alt="logo" width="100" height="100"/>
-          <img src="/INTERSHOP/static/WFS/inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png" alt="logo" width="100" height="100"/>`;
-      }
-
-      const appFacade = mock(AppFacade);
-      when(appFacade.icmBaseUrl).thenReturn('http://example.org');
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          { provide: AppFacade, useFactory: () => instance(appFacade) },
-        ],
-      }).compileComponents();
-
-      const fixture = TestBed.createComponent(TestComponent);
+      createComponent(`<img src="https://./?[ismediaobject]isfile://inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png|/INTERSHOP/static/WFS/inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png[/ismediaobject]" alt="logo" width="100" height="100"/>
+          <img src="/INTERSHOP/static/WFS/inSPIRED-Site/inTRONICS_Business/inSPIRED/en_US/logo.png" alt="logo" width="100" height="100"/>`);
       fixture.detectChanges();
-      element = fixture.nativeElement;
     });
 
     it('should transform the given media object source to the correct source', () => {
@@ -107,29 +98,9 @@ describe('Server Html Directive', () => {
   });
 
   describe('transforming normal content', () => {
-    let element: HTMLElement;
-
     beforeEach(() => {
-      @Component({
-        standalone: false,
-        template: ` <div [ishServerHtml]="html"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {
-        html = `<img src="https://google.de/logo.png" alt="LOGO" />`;
-      }
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          { provide: AppFacade, useFactory: () => instance(mock(AppFacade)) },
-        ],
-      }).compileComponents();
-
-      const fixture = TestBed.createComponent(TestComponent);
+      createComponent(`<img src="https://google.de/logo.png" alt="LOGO" />`);
       fixture.detectChanges();
-      element = fixture.nativeElement;
     });
 
     it('should transform the given media object source to the correct source', () => {
@@ -137,40 +108,16 @@ describe('Server Html Directive', () => {
     });
   });
 
-  describe('with links in translations', () => {
-    let element: HTMLElement;
+  describe('with page links', () => {
     let location: Location;
 
     beforeEach(() => {
-      @Component({
-        standalone: false,
-        template: ` <div [ishServerHtml]="'get.help.at' | translate: { '0': 'page://page.helpdesk' }"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {}
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        imports: [TranslatePipe],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          { provide: AppFacade, useFactory: () => instance(mock(AppFacade)) },
-          provideRouter([{ path: '**', component: TestComponent }]),
-          provideTranslateService(),
-        ],
-      }).compileComponents();
-
-      const translate = TestBed.inject(TranslateService);
-      translate.use('en');
-      translate.set('get.help.at', 'Get help at <a href="{{0}}">our HelpDesk</a>. We are there for you!');
-
-      const fixture = TestBed.createComponent(TestComponent);
+      createComponent('Get help at <a href="page://page.helpdesk">our HelpDesk</a>. We are there for you!');
       fixture.detectChanges();
-      element = fixture.nativeElement;
       location = TestBed.inject(Location);
     });
 
-    it('should transform the links within translated input to routing links', () => {
+    it('should transform page links to routing links', () => {
       expect(element).toMatchInlineSnapshot(
         `<div>Get help at <a href="/page/page.helpdesk">our HelpDesk</a>. We are there for you!</div>`
       );
@@ -185,40 +132,17 @@ describe('Server Html Directive', () => {
     }));
   });
 
-  describe('with links in translations and baseHref', () => {
-    let element: HTMLElement;
+  describe('with page links and baseHref', () => {
     let location: Location;
 
     beforeEach(() => {
-      @Component({
-        standalone: false,
-        template: ` <div [ishServerHtml]="'get.help.at' | translate: { '0': 'page://page.helpdesk' }"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {}
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        imports: [TranslatePipe],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/americas' },
-          { provide: AppFacade, useFactory: () => instance(mock(AppFacade)) },
-          provideRouter([{ path: '**', component: TestComponent }]),
-          provideTranslateService(),
-        ],
-      }).compileComponents();
-
-      const translate = TestBed.inject(TranslateService);
-      translate.use('en');
-      translate.set('get.help.at', 'Get help at <a href="{{0}}">our HelpDesk</a>. We are there for you!');
-
-      const fixture = TestBed.createComponent(TestComponent);
+      TestBed.overrideProvider(APP_BASE_HREF, { useValue: '/americas' });
+      createComponent('Get help at <a href="page://page.helpdesk">our HelpDesk</a>. We are there for you!');
       fixture.detectChanges();
-      element = fixture.nativeElement;
       location = TestBed.inject(Location);
     });
 
-    it('should transform the links within translated input to routing links', () => {
+    it('should transform page links to routing links', () => {
       expect(element).toMatchInlineSnapshot(`
         <div>
           Get help at <a href="/americas/page/page.helpdesk">our HelpDesk</a>. We are there for you!
@@ -236,7 +160,6 @@ describe('Server Html Directive', () => {
   });
 
   describe('with callbacks', () => {
-    let element: HTMLElement;
     let customCallback: jest.Mock;
 
     const clickLink = (selector: string) => {
@@ -248,29 +171,11 @@ describe('Server Html Directive', () => {
     beforeEach(() => {
       customCallback = jest.fn();
 
-      @Component({
-        standalone: false,
-        template: ` <div [callbacks]="callbacks" [ishServerHtml]="html"></div> `,
-        changeDetection: ChangeDetectionStrategy.OnPush,
-      })
-      class TestComponent {
-        html = `<a id="back" callback="navigateBack">Back</a>
+      createComponent(`<a id="back" callback="navigateBack">Back</a>
           <a id="reload" callback="reloadPage">Reload</a>
-          <a id="custom" callback="custom">Custom</a>`;
-        callbacks = { custom: customCallback, reloadPage: customCallback };
-      }
-
-      TestBed.configureTestingModule({
-        declarations: [ServerHtmlDirective, TestComponent],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          { provide: AppFacade, useFactory: () => instance(mock(AppFacade)) },
-        ],
-      }).compileComponents();
-
-      const fixture = TestBed.createComponent(TestComponent);
+          <a id="custom" callback="custom">Custom</a>`);
+      fixture.componentInstance.callbacks = { custom: customCallback, reloadPage: customCallback };
       fixture.detectChanges();
-      element = fixture.nativeElement;
     });
 
     it('should call the default navigateBack callback', () => {
@@ -314,6 +219,80 @@ describe('Server Html Directive', () => {
 
       expect(customCallback).toHaveBeenCalledTimes(1);
       expect(event.defaultPrevented).toBeTrue();
+    });
+  });
+
+  describe('with server rendered content', () => {
+    let serverNode: Node;
+
+    const hydrate = (clientHtml: string, server?: { dom: string; hash?: string }) => {
+      createComponent(clientHtml);
+      if (server) {
+        // simulate the DOM nodes delivered by SSR before hydration
+        host.innerHTML = server.dom;
+        if (server.hash) {
+          host.setAttribute('data-server-html-hash', server.hash);
+        }
+        serverNode = host.firstChild;
+      }
+      fixture.detectChanges();
+    };
+
+    describe.onSSREnvironment('during SSR', () => {
+      it('should mark the host with the hash of the rendered HTML', () => {
+        hydrate('<span>Server</span>');
+
+        expect(host.getAttribute('data-server-html-hash')).toEqual(hashString('<span>Server</span>'));
+        expect(host.innerHTML).toEqual('<span>Server</span>');
+      });
+    });
+
+    it('should keep the server rendered nodes if the client renders the same HTML', () => {
+      const html = '<a href="route://basket">Basket</a>';
+      hydrate(html, { dom: '<a href="/basket">Basket</a>', hash: hashString(html) });
+
+      expect(host.firstChild).toBe(serverNode);
+      expect(host.innerHTML).toEqual('<a href="/basket">Basket</a>');
+      expect(host.hasAttribute('data-server-html-hash')).toBeFalse();
+    });
+
+    it('should render later values after keeping the server rendered nodes', () => {
+      const html = '<span>Server</span>';
+      hydrate(html, { dom: html, hash: hashString(html) });
+
+      fixture.componentInstance.html.set('<span>Client</span>');
+      fixture.detectChanges();
+      fixture.componentInstance.html.set(html);
+      fixture.detectChanges();
+
+      expect(host.innerHTML).toEqual(html);
+    });
+
+    it('should replace the server rendered nodes if the text differs', () => {
+      hydrate('<span>Prices exclude VAT</span>', {
+        dom: '<span>Prices include VAT</span>',
+        hash: hashString('<span>Prices include VAT</span>'),
+      });
+
+      expect(host.firstChild).not.toBe(serverNode);
+      expect(host.innerHTML).toEqual('<span>Prices exclude VAT</span>');
+    });
+
+    it('should replace the server rendered nodes if only the markup differs', () => {
+      hydrate('<a href="route://account">Continue</a>', {
+        dom: '<a href="/basket">Continue</a>',
+        hash: hashString('<a href="route://basket">Continue</a>'),
+      });
+
+      expect(host.firstChild).not.toBe(serverNode);
+      expect(host.innerHTML).toEqual('<a href="/account">Continue</a>');
+    });
+
+    it('should render the HTML if the existing nodes are not marked as server rendered', () => {
+      hydrate('<span>Content</span>', { dom: '<span>Content</span>' });
+
+      expect(host.firstChild).not.toBe(serverNode);
+      expect(host.innerHTML).toEqual('<span>Content</span>');
     });
   });
 });

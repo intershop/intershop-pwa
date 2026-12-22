@@ -14,7 +14,10 @@ import {
 import { Router } from '@angular/router';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
+import { hashString } from 'ish-core/utils/functions';
 import { LinkParser } from 'ish-core/utils/link-parser';
+
+const SERVER_HTML_HASH_ATTRIBUTE = 'data-server-html-hash';
 
 @Directive({
   selector: '[ishServerHtml]',
@@ -28,7 +31,6 @@ import { LinkParser } from 'ish-core/utils/link-parser';
 export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnChanges {
   @Input() callbacks: Record<string, (event?: MouseEvent) => void>;
 
-  private initialized = false;
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
 
@@ -50,18 +52,26 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
 
   @Input() set ishServerHtml(val: string) {
     const element = this.elementRef.nativeElement as HTMLElement;
-    const reuseServerContent = !SSR && !this.initialized && element.hasChildNodes();
-    this.initialized = true;
+    // insertAdjacentHTML converts the value to a string, so the hash has to be computed for the same string
+    const html = `${val}`;
 
-    // Keep the DOM nodes produced by SSR so hydration does not turn unchanged HTML into a new LCP candidate.
-    if (reuseServerContent) {
-      return;
+    if (SSR) {
+      this.renderer.setAttribute(element, SERVER_HTML_HASH_ATTRIBUTE, hashString(html));
+    } else if (element.hasAttribute(SERVER_HTML_HASH_ATTRIBUTE)) {
+      // only the first value after SSR finds the attribute, because it is removed here
+      const serverHash = element.getAttribute(SERVER_HTML_HASH_ATTRIBUTE);
+      this.renderer.removeAttribute(element, SERVER_HTML_HASH_ATTRIBUTE);
+      // Keep the DOM nodes produced by SSR so hydration does not turn unchanged HTML into a new LCP candidate.
+      // Changed HTML is rendered again, because SSR renders without user context (e.g. customer type).
+      if (serverHash === hashString(html)) {
+        return;
+      }
     }
 
     while (element.firstChild) {
       element.removeChild(element.firstChild);
     }
-    element.insertAdjacentHTML('afterbegin', val);
+    element.insertAdjacentHTML('afterbegin', html);
   }
 
   ngOnChanges(changes: SimpleChanges<ServerHtmlDirective>): void {
