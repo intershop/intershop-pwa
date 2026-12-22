@@ -18,4 +18,6 @@ then
     echo "Mount the certificate and key into /var/nginx/certs before starting NGINX." >&2
     exit 1
   fi
+
+  echo "WARNING: SSL is enabled - use this only for local development or demo purposes, never in production!" >&2
 fi

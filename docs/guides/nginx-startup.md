@@ -51,6 +51,11 @@ For further information, please refer to [the official OpenResty Docker image pa
 ### HTTPS or SSL
 
 You can switch on HTTPS for the NGINX container to execute a production-like setup locally, or for demo purposes by overriding the image default `SSL=off` with `SSL=on` in _docker-compose.yml_ and adjusting the port mapping accordingly.
+NGINX then accepts TLS 1.2 and TLS 1.3 connections only.
+
+> [!WARNING]
+> `SSL=on` is a development and demo setting, and NGINX logs a warning on startup when it is set.
+> In production, terminate TLS in front of the NGINX container, for example, in the ingress controller or load balancer.
 
 To use HTTPS, provide your own SSL certificates by volume mounting them into the NGINX container.
 For local development, you can generate locally trusted development certificates using [mkcert](https://github.com/FiloSottile/mkcert), or self-signed certificates using OpenSSL on your host machine.
@@ -149,6 +154,9 @@ location /sitemap_ {
 proxy_pass https://develop.icm.intershop.de/INTERSHOP/static/WFS/inSPIRED-inTRONICS-Site/rest/inSPIRED-inTRONICS/en_US/sitemaps/pwa/sitemap_;
 }
 ```
+
+For an `https` ICM base URL, NGINX verifies the ICM certificate against the trusted certificate authorities of the container.
+For local development with a self-signed ICM certificate, set `TRUST_ICM=true` to disable this verification, never use it in production.
 
 The process will utilize your [multi-site configuration](../guides/multi-site-configurations.md#Syntax).
 Be sure to include `application` if you deviate from standard `rest` application.
@@ -261,6 +269,7 @@ Built-in features can be enabled and disabled:
 - `LOGFORMAT=json` to define the log format (`text` or default `json`).
 - `DEBUG=on` to log extra information like path matching.
 - `CACHE_CLEARER=on` to enable caching per ICM sites and do cache clearing when ICM page cache is invalidated (default `off`)
+- `TRUST_ICM=true` disables the TLS certificate verification for the [ICM sitemap](#access-icm-sitemap), only for local development.
 
 ## Features
 

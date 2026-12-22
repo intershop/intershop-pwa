@@ -181,3 +181,6 @@ jobs:
 
       - name: Test Domain-Specific Additional Headers
         run: sh nginx/test/additional-headers.sh intershophub/intershop-pwa-nginx
+
+      - name: Test TLS Protocols and Ciphers
+        run: sh nginx/test/tls-protocols.sh intershophub/intershop-pwa-nginx

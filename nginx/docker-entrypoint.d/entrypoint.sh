@@ -5,7 +5,7 @@ set -e
 
 if [ -n "$BASIC_AUTH" ]
 then
-  htpasswd -bc /etc/nginx/.htpasswd $(echo "$BASIC_AUTH" | sed 's/:/ /')
+  htpasswd -bcB /etc/nginx/.htpasswd $(echo "$BASIC_AUTH" | sed 's/:/ /')
 fi
 
 if env | grep -iqE "^DEBUG=(on|1|true|yes)$"
