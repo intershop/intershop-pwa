@@ -71,26 +71,27 @@ export class SSRCacheInterceptor implements HttpInterceptor {
   constructor(private zone: NgZone) {}
 
   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    const seconds = cacheTime(req.urlWithParams);
-    if (CACHE_CONFIG && seconds && req.method === 'GET') {
-      const cached = icmCallsCache.get(req.urlWithParams);
-      if (cached) {
-        return of(cached);
-      } else {
-        const cacheFn = (r: HttpEvent<unknown>) => {
-          if (r instanceof HttpResponse) {
-            icmCallsCache.set(req.urlWithParams, r);
-
-            // schedule deletion
-            this.zone.runOutsideAngular(() => {
-              setTimeout(() => {
-                icmCallsCache.delete(req.urlWithParams);
-              }, seconds * 1000);
-            });
-          }
-          return r;
-        };
-        return next.handle(req).pipe(tap(cacheFn));
+    if (CACHE_CONFIG && req.method === 'GET') {
+      const seconds = cacheTime(req.urlWithParams);
+      if (seconds) {
+        const cached = icmCallsCache.get(req.urlWithParams);
+        if (cached) {
+          return of(cached);
+        } else {
+          const cacheFn = (r: HttpEvent<unknown>) => {
+            if (r instanceof HttpResponse) {
+              icmCallsCache.set(req.urlWithParams, r);
+              // schedule deletion
+              this.zone.runOutsideAngular(() => {
+                setTimeout(() => {
+                  icmCallsCache.delete(req.urlWithParams);
+                }, seconds * 1000);
+              });
+            }
+            return r;
+          };
+          return next.handle(req).pipe(tap(cacheFn));
+        }
       }
     }
     return next.handle(req);
