@@ -35,6 +35,7 @@ Angular 21-based Progressive Web App for enterprise commerce. Built for performa
 
 - **Component Patterns:** See [component patterns instructions](./instructions/component-patterns.instructions.md)
 - **Service Patterns:** See [service patterns instructions](./instructions/service-patterns.instructions.md)
+- **ICM REST API:** See [REST API instructions](./instructions/rest-api.instructions.md)
 - **State Management:** See [state management patterns instructions](./instructions/state-management-patterns.instructions.md)
 - **Testing Patterns:** See [testing patterns instructions](./instructions/testing-patterns.instructions.md)
 - **Error Handling:** See [error handling instructions](./instructions/error-handling.instructions.md)
