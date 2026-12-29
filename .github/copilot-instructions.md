@@ -44,6 +44,7 @@ Angular 21-based Progressive Web App for enterprise commerce. Built for performa
 - **Styling:** See [styles instructions](./instructions/styles.instructions.md)
 - **Forms:** Formly with the PWA's own `ish-*` types, see [Formly guide](../docs/guides/formly.md).
 - **CI/CD Workflows:** See [workflows instructions](./instructions/workflows.instructions.md)
+- **Documentation:** See [documentation instructions](./instructions/documentation.instructions.md)
 - **Commits:** See [commit style instructions](./instructions/commit-style.instructions.md)
 
 ## Anti-Patterns to Avoid
