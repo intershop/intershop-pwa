@@ -13,6 +13,7 @@ kb_sync_latest_only
   - [Integrating Extensions](#integrating-extensions)
 - [Modules](#modules)
   - [Extending Modules](#extending-modules)
+- [Agent Instructions and Skills](#agent-instructions-and-skills)
 
 ## File Name Conventions
 
@@ -141,3 +142,13 @@ As a developer who adds **new standalone features**:
 - `src/app/extensions/<name>/exports/<name>-exports.module` - aggregation of lazy components that lazily load the extension module
 
 When you use `ng generate` with the PWA custom schematics, it automatically declares the components in the correct modules.
+
+## Agent Instructions and Skills
+
+GitHub Copilot and Claude Code work from the same instructions and skills:
+
+- [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) holds the rules for every task; [`CLAUDE.md`](../../CLAUDE.md) imports it for Claude Code.
+- `.github/instructions/*.instructions.md` holds rules for specific files, applied by their `applyTo` glob.
+- `.claude/skills/<name>/SKILL.md` holds skills for specific tasks; it is the only skill folder both tools discover.
+
+To change these files, let the agent use the [`writing-for-agents`](../../.claude/skills/writing-for-agents/SKILL.md) skill, which keeps them working in both tools.

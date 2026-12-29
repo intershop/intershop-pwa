@@ -14,6 +14,7 @@ applyTo: '**/*.scss,**/*.html'
 
 - Before adding a rule, check whether global element styles (`h1`, `p`, `body`) already provide it and don't redefine inherited values. For new values, use SCSS variables and theme tokens instead of hardcoded values.
 - Express spacing with `$space-default` multiples/divisions (e.g. `$space-default * 1.5`, `divide($space-default, 3)`) instead of hardcoded pixels; approximate values are acceptable.
+- In the theme files (`src/styles/themes/<theme>/`), check for a variable with the same purpose or value before adding one, and add a new variable in the matching block, next to related variables. Rename existing theme variables only on request, then list every affected place: customer projects use them.
 
 ### Utility vs. custom styling
 
@@ -32,6 +33,8 @@ applyTo: '**/*.scss,**/*.html'
 - Use the Bootstrap grid (`row` + `col-*` / `col-{bp}-*`, or `row-cols-*`) for responsive multi-column layouts instead of hand-rolled flex rows with wrapper divs; pin the horizontal gap with `--bs-gutter-x: #{$space-default}` rather than the default `1.5rem`.
 - Do not use Bootstrap grid gutter classes (`g-*` / `gy-*`) for spacing — their negative margins break alignment. The vertical gutter defaults to `0`; when grid rows wrap, add row-to-row spacing with a small custom rule (`margin-bottom` on the columns, zeroed on the last row via `:nth-last-child(-n + <cols>)`) rather than a `gy-*` class.
 - Between flex items, prefer `padding` over `gap` / `row-gap` / `column-gap`.
+- Pages get their top offset from the global `h1` margin (`margin-top: $space-default`); when a page starts without a heading, give its first block `margin-top: $space-default`.
+- `justify-content: space-between` leaves no gap when the content already fills the container height; add an explicit `margin-top` so there is always separation.
 
 ### Misc
 

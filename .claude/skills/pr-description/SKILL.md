@@ -4,7 +4,7 @@ description: Write the pull request description for the current branch, followin
 disable-model-invocation: true
 ---
 
-Write the description of the pull request for the current branch. Its structure is [`.github/pull_request_template.md`](../../pull_request_template.md): read it first, its comments say what each section holds.
+Write the description of the pull request for the current branch. Its structure is [`.github/pull_request_template.md`](../../../.github/pull_request_template.md): read it first, its comments say what each section holds.
 
 ## 1. Gather the change
 
@@ -29,4 +29,4 @@ Remove the template's HTML comments.
 
 ## 3. Hand over
 
-Suggest a PR title following the Conventional Commits prefixes and the subject line length rules in [`commit-style.instructions.md`](../../instructions/commit-style.instructions.md). Then return the description as one fenced `markdown` block, ready to paste; use a four-backtick outer fence when the description contains code blocks.
+Suggest a PR title following the Conventional Commits prefixes and the subject line length rules in [`commit-style.instructions.md`](../../../.github/instructions/commit-style.instructions.md). Then return the description as one fenced `markdown` block, ready to paste; use a four-backtick outer fence when the description contains code blocks.

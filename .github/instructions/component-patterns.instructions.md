@@ -17,6 +17,8 @@ applyTo: '**/*.component.{ts,html}'
 - Keep templates simple - delegate business logic to facades
 - Prefer `async` pipe over manual subscriptions
 - Use `formly` forms when creating forms
+- By default, localize visible text with the `translate` pipe and add each new key to the appropriate namespace in `en_US.json`, `de_DE.json`, and `fr_FR.json` in `src/assets/i18n/`; skip localization only when the user explicitly says the text needs none
+- Use `AppFacade.deviceType$` for structural differences between breakpoints (different DOM, stateful components, content that must render correctly for SSR/SEO), and Bootstrap responsive classes (`d-none d-lg-*`) only to show or hide a single block
 - Avoid using getters in templates for performance reasons
 
 ## Examples

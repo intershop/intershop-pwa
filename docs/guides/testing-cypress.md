@@ -20,12 +20,12 @@ kb_sync_latest_only
 
 With Angular most of the functionality of simple components or artifacts of the state management can be tested with [Unit Tests][guide-unit-tests].
 However, when testing multiple artifacts at once, the `TestBed` definition can take a big amount of work.
-Also considering, that not the real runtime modules are used in unit and module tests, it might be better to write short and concise [Cypress][cypress] tests for this functionality.
+For big features, short and concise [Cypress][cypress] tests can cover this functionality with the real runtime modules.
 
 Testing issues with timing and interaction between many artifacts is also quite hard to implement as a unit test.
 
 All in all, cypress testing should not be exhausting.
-As a general rule only happy path and smoke tests should be implemented.
+As a general rule only happy-path smoke tests for big features should be implemented.
 
 ## Rules for Developing Cypress Tests
 

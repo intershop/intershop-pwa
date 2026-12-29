@@ -1,11 +1,25 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, custom instructions (copilot-instructions.md, *.instructions.md), prompt files, or custom agents.
+description: Writing documents for agents. Use when creating or editing skills, custom instructions (copilot-instructions.md, CLAUDE.md, *.instructions.md), prompt files, or custom agents.
 ---
 
 Reference for writing any document an agent consumes: a skill, `.github/copilot-instructions.md` or a `*.instructions.md` file, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
+
+## Claude Code and Copilot
+
+Every document must work in both tools; they reach the documents differently:
+
+| Document                                 | Copilot             | Claude Code                                    |
+| ---------------------------------------- | ------------------- | ---------------------------------------------- |
+| `.github/copilot-instructions.md`        | always loaded       | imported by `CLAUDE.md`                        |
+| `.github/instructions/*.instructions.md` | loaded by `applyTo` | read through the `applyTo` rule in `CLAUDE.md` |
+| `.claude/skills/*/SKILL.md`              | discovered natively | discovered natively                            |
+
+- Write shared instructions into `.github/` and skills into `.claude/skills/`, the only skill folder both tools discover; keep `CLAUDE.md` to the import and the `applyTo` rule.
+- Make `applyTo` and `description` carry the trigger: they are the pointers both tools read.
+- A feature only one tool supports (`excludeAgent`, prompt files, custom agents, tool names) needs a behavior that still works in the other tool.
 
 ## Context pointers
 
