@@ -1,6 +1,6 @@
 ---
 name: figma-to-pwa
-description: 'Design-to-code: translate a Figma design into Intershop PWA Angular components. Use when the user shares a figma.com link, asks to implement UI from a Figma design, or to make an existing view match one.'
+description: 'Design-to-code: translate a Figma design into Intershop PWA Angular components, or Figma variables and styles (design tokens) into the theme. Use when the user shares a figma.com link, asks to implement UI from a Figma design, to make an existing view match one, or to align the theme with Figma.'
 ---
 
 # Figma → Intershop PWA (design-to-code)
@@ -10,6 +10,8 @@ conventions of this Intershop-PWA-style project. The generated Figma code
 (React/Tailwind) is a **reference to adapt**, never something to copy verbatim.
 
 > General SCSS rules — component vs. global stylesheets, reusing tokens, global styles and existing class recipes, the utility-vs-custom policy, selectors, `$space-default` spacing, the Bootstrap grid/gutter rules, and the component-SCSS Bootstrap `@import` nuance — live in [`.github/instructions/styles.instructions.md`](../../../.github/instructions/styles.instructions.md) and are **not** repeated here. The points below are specific to translating a Figma design.
+
+When the task is only to transfer design values (variables, styles, tokens) without building a view, follow [Design tokens](#design-tokens-figma-variables-and-styles) at the end of this skill.
 
 ## Procedure
 
@@ -61,3 +63,44 @@ conventions of this Intershop-PWA-style project. The generated Figma code
 - [ ] Visible text localized in en/de/fr (unless told otherwise)?
 - [ ] Proportions and spacing match the design?
 - [ ] `npm run format` run, and `npm run lint` reports no errors?
+
+## Design Tokens (Figma Variables and Styles)
+
+Transfer design values from Figma (colors, typography, spacing, radii, shadows, variables) into the theme of the project.
+Write only values from the Figma MCP server, an export, or the user into project files.
+
+### 1. Clarify the source
+
+- **Primary source: the Figma MCP server** for variables and collections (names, modes, values), styles (text, color, effects), and the properties of single frames or components.
+  Use the file and node from the link the user gives (`node-id`); ask when there is no link or selection.
+- **Fallback when the MCP server is unavailable:** say so and ask for Dev Mode CSS (inspect panel), a variables export (JSON or table with collections and modes), or a screenshot.
+  A screenshot only gives orientation.
+- Several sources may be combined.
+  When they contradict each other, name both values and ask which one applies.
+
+### 2. Read the theme
+
+- Read the theme files of the affected themes: SCSS variables in `src/styles/themes/<theme>/variables.scss` and, where present, CSS custom properties in `src/styles/themes/<theme>/properties.scss` (e.g. b2c), plus `src/styles/global/` for element styles.
+
+### 3. Map
+
+- Figma variables become variables in the existing naming scheme of the theme (e.g. `$CORPORATE-PRIMARY`, `--corporate-primary`, `$space-default`); a Figma name with slashes (e.g. `color/primary/500`) only hints at the target name.
+- Figma modes become the theme variants the project uses; ask when the project has no matching variant.
+- Figma text styles map to the font variables (weight to `$font-family-*`, see above) and existing heading or element styles.
+- Convert units only where the project requires it (e.g. `rem` instead of `px`) and name each conversion in the summary.
+
+### 4. Apply
+
+- **New variables:** add them in the matching block of the theme file, next to related variables.
+- **No duplicates:** check for a variable with the same purpose or value before adding one.
+- **Renaming** existing variables only on request, then list every affected place.
+
+### 5. Report
+
+1. **Source:** which Figma data was used and which was not reachable.
+2. **Change list:** variable or property, old value, new value, file.
+3. **New variables:** name, value, theme.
+4. **Template changes:** what and why.
+5. **Open points:** missing values, styles without a match, unused variables.
+
+For larger changes, show the change list first and ask whether to apply it before editing files.
