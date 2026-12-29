@@ -9,7 +9,7 @@ Translate Figma designs into Angular + SCSS + Bootstrap code that matches the
 conventions of this Intershop-PWA-style project. The generated Figma code
 (React/Tailwind) is a **reference to adapt**, never something to copy verbatim.
 
-> General SCSS rules — component vs. global stylesheets, reusing tokens, global styles and existing class recipes, the utility-vs-custom policy, selectors, `$space-default` spacing, the Bootstrap grid/gutter rules, and the component-SCSS Bootstrap `@import` nuance — live in [`.github/instructions/styles.instructions.md`](../../instructions/styles.instructions.md) and are **not** repeated here. The points below are specific to translating a Figma design.
+> General SCSS rules — component vs. global stylesheets, reusing tokens, global styles and existing class recipes, the utility-vs-custom policy, selectors, `$space-default` spacing, the Bootstrap grid/gutter rules, and the component-SCSS Bootstrap `@import` nuance — live in [`.github/instructions/styles.instructions.md`](../../../.github/instructions/styles.instructions.md) and are **not** repeated here. The points below are specific to translating a Figma design.
 
 ## Procedure
 
@@ -37,7 +37,7 @@ conventions of this Intershop-PWA-style project. The generated Figma code
 - Choose the switch mechanism deliberately and explain it:
   - **`deviceType`** (`AppFacade.deviceType$`) for _structural_ differences — different DOM per breakpoint, stateful components, or anything that must render correctly for SSR/SEO. Avoids duplicate component instances.
   - **Bootstrap responsive classes** (`d-none d-lg-*`) for _pure presentational_ show/hide of a single block.
-- **Responsive stacking for a component's own layout** follows the utility-class rule in the [SCSS instructions](../../instructions/styles.instructions.md). Note the Bootstrap spacer scale differs slightly from the theme (`3` = 1rem ≈ 16px vs `$space-default` 15px) — keep spacing in SCSS when you need exact `$space-default` values.
+- **Responsive stacking for a component's own layout** follows the utility-class rule in the [SCSS instructions](../../../.github/instructions/styles.instructions.md). Note the Bootstrap spacer scale differs slightly from the theme (`3` = 1rem ≈ 16px vs `$space-default` 15px) — keep spacing in SCSS when you need exact `$space-default` values.
 - **`justify-content: space-between` collapses to a zero gap** when the content already fills the container height (e.g. a bottom-pinned input row jammed against the block above). Add an explicit `margin-top`/min-gap so there is always separation, while `space-between` still pins to the bottom on taller viewports.
 
 ### 4. Localization
@@ -48,11 +48,11 @@ conventions of this Intershop-PWA-style project. The generated Figma code
 ### 5. Architecture & components
 
 - Follow existing page/module patterns: lazy-loaded feature modules using `SharedModule`, with `standalone: false` components.
-- Component conventions (`OnPush`, `ish-` selector, facades, `async` pipe, control-flow syntax) and file naming follow the [component-patterns](../../instructions/component-patterns.instructions.md) and [naming-patterns](../../instructions/naming-patterns.instructions.md) instructions.
+- Component conventions (`OnPush`, `ish-` selector, facades, `async` pipe, control-flow syntax) and file naming follow the [component-patterns](../../../.github/instructions/component-patterns.instructions.md) and [naming-patterns](../../../.github/instructions/naming-patterns.instructions.md) instructions.
 
 ### 6. Self-review checklist before finishing
 
-- [ ] Every rule in the [styles instructions](../../instructions/styles.instructions.md) applied to the changed `.scss` and `.html` files?
+- [ ] Every rule in the [styles instructions](../../../.github/instructions/styles.instructions.md) applied to the changed `.scss` and `.html` files?
 - [ ] No blindly-reused `var(--bs/...)` / `var(--color/...)` from the export?
 - [ ] Icons via Bootstrap Icons (no inline SVG), correctly centered (`vertical-align: 0`) and oriented (rotated if needed)?
 - [ ] Flex used only where the layout needs it (no leftover redundant flex wrappers from the export)?

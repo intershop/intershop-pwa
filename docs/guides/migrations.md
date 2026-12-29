@@ -106,6 +106,11 @@ ng g ./schematics/dist/migrations/migrations.json:align-with-project-structure
 Basket, order, and line item surcharges now use the new `BasketSurcharge` model.
 The never mapped property `text` of `LineItem.itemSurcharges` has been removed, use `displayName` instead.
 
+**Shared agent instructions for GitHub Copilot and Claude Code**
+
+The agent skills moved from `.github/skills` to `.claude/skills`, the only project skill folder that both GitHub Copilot and Claude Code discover; move custom skills there as well.
+The new `CLAUDE.md` imports `.github/copilot-instructions.md`, so both tools follow the same instructions.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**
