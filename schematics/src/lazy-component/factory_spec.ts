@@ -89,7 +89,7 @@ describe('Lazy Component Schematic', () => {
 
     it('should have anchor reference and use it in component', async () => {
       expect(htmlContent).toContain('#anchor');
-      expect(componentContent).toContain("@ViewChild('anchor'");
+      expect(componentContent).toContain("viewChild.required('anchor', { read: ViewContainerRef })");
     });
 
     it('should dynamically import component which is lazy loaded', async () => {
@@ -229,27 +229,79 @@ export class DummyComponent {
     });
 
     it('should delegate input types', () => {
-      expect(componentContent).toContain("@Input() simpleTyped: OriginalComponent['simpleTyped'];");
+      expect(componentContent).toContain("readonly simpleTyped = input<InputValue<'simpleTyped'>>();");
       expect(componentContent).toContain(
-        "@Input() simpleTypedInitialized: OriginalComponent['simpleTypedInitialized'];"
+        "readonly simpleTypedInitialized = input<InputValue<'simpleTypedInitialized'>>();"
       );
-      expect(componentContent).toContain("@Input() complexTyped: OriginalComponent['complexTyped'];");
+      expect(componentContent).toContain("readonly complexTyped = input<InputValue<'complexTyped'>>();");
       expect(componentContent).toContain(
-        "@Input() complexTypedInitialized: OriginalComponent['complexTypedInitialized'];"
+        "readonly complexTypedInitialized = input<InputValue<'complexTypedInitialized'>>();"
       );
-      expect(componentContent).toContain("@Input() importTyped: OriginalComponent['importTyped'];");
-      expect(componentContent).toContain("@Input() importComplexTyped: OriginalComponent['importComplexTyped'];");
-      expect(componentContent).toContain("@Input() importGenericTyped: OriginalComponent['importGenericTyped'];");
+      expect(componentContent).toContain("readonly importTyped = input<InputValue<'importTyped'>>();");
+      expect(componentContent).toContain("readonly importComplexTyped = input<InputValue<'importComplexTyped'>>();");
+      expect(componentContent).toContain("readonly importGenericTyped = input<InputValue<'importGenericTyped'>>();");
     });
 
-    it('should transfer inputs', () => {
-      expect(componentContent).toContain("component.setInput('simpleTyped', this.simpleTyped)");
-      expect(componentContent).toContain("component.setInput('simpleTypedInitialized', this.simpleTypedInitialized)");
-      expect(componentContent).toContain("component.setInput('complexTyped', this.complexTyped)");
-      expect(componentContent).toContain("component.setInput('complexTypedInitialized', this.complexTypedInitialized)");
-      expect(componentContent).toContain("component.setInput('importTyped', this.importTyped)");
-      expect(componentContent).toContain("component.setInput('importComplexTyped', this.importComplexTyped)");
-      expect(componentContent).toContain("component.setInput('importGenericTyped', this.importGenericTyped)");
+    it('should bind inputs when creating the component', () => {
+      expect(componentContent).toContain("inputBinding('simpleTyped', this.simpleTyped)");
+      expect(componentContent).toContain("inputBinding('simpleTypedInitialized', this.simpleTypedInitialized)");
+      expect(componentContent).toContain("inputBinding('complexTyped', this.complexTyped)");
+      expect(componentContent).toContain("inputBinding('complexTypedInitialized', this.complexTypedInitialized)");
+      expect(componentContent).toContain("inputBinding('importTyped', this.importTyped)");
+      expect(componentContent).toContain("inputBinding('importComplexTyped', this.importComplexTyped)");
+      expect(componentContent).toContain("inputBinding('importGenericTyped', this.importGenericTyped)");
+    });
+  });
+
+  describe('component with signal inputs', () => {
+    let componentContent: string;
+
+    beforeEach(async () => {
+      appTree.overwrite(
+        '/src/app/extensions/ext/shared/dummy/dummy.component.ts',
+        `import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
+
+@Component({
+  selector: 'ish-dummy',
+  templateUrl: './dummy.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DummyComponent {
+  readonly optional = input<string>();
+  readonly initialized = input('a');
+  readonly transformed = input(false, { transform: booleanAttribute });
+  readonly aliased = input(0, { alias: 'optionsAlias' });
+  readonly required = input.required<number>();
+  readonly requiredAliased = input.required<number>({ alias: 'requiredAlias' });
+  readonly notAnInput = 'input()';
+}
+`
+      );
+      const tree = await schematicRunner.runSchematic(
+        'lazy-component',
+        { ...defaultOptions, path: 'extensions/ext/shared/dummy/dummy.component.ts' },
+        appTree
+      );
+
+      componentContent = tree.readContent('/src/app/extensions/ext/exports/lazy-dummy/lazy-dummy.component.ts');
+    });
+
+    it('should declare inputs under their property names with the bindable value type', () => {
+      expect(componentContent).toContain(
+        'OriginalComponent[K] extends InputSignalWithTransform<unknown, infer W> ? W : OriginalComponent[K]'
+      );
+      for (const name of ['optional', 'initialized', 'transformed', 'aliased', 'required', 'requiredAliased']) {
+        expect(componentContent).toContain(`readonly ${name} = input<InputValue<'${name}'>>();`);
+      }
+      expect(componentContent).not.toContain('notAnInput');
+    });
+
+    it('should bind inputs via their public names', () => {
+      expect(componentContent).toContain("inputBinding('optional', this.optional)");
+      expect(componentContent).toContain("inputBinding('transformed', this.transformed)");
+      expect(componentContent).toContain("inputBinding('optionsAlias', this.aliased)");
+      expect(componentContent).toContain("inputBinding('required', this.required)");
+      expect(componentContent).toContain("inputBinding('requiredAlias', this.requiredAliased)");
     });
   });
 
@@ -315,9 +367,9 @@ export class DummyComponent implements OnChanges {
     });
 
     it('should transfer inputs via their public names', () => {
-      expect(componentContent).toContain("component.setInput('input', this.input)");
-      expect(componentContent).toContain("component.setInput('stringAlias', this.stringAliased)");
-      expect(componentContent).toContain("component.setInput('objectAlias', this.objectAliased)");
+      expect(componentContent).toContain("inputBinding('input', this.input)");
+      expect(componentContent).toContain("inputBinding('stringAlias', this.stringAliased)");
+      expect(componentContent).toContain("inputBinding('objectAlias', this.objectAliased)");
     });
   });
 });

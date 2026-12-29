@@ -1,10 +1,12 @@
 import {
-  ChangeDetectionStrategy, Component, ComponentRef,
+  ChangeDetectionStrategy, Component,
   <% if (guardDisplay) { %>DestroyRef,<% } %>
   Injector,
-  <% if (inputs.length) { %>Input, OnChanges, <% } %>
-  OnInit, Type, ViewChild, ViewContainerRef, createNgModule,
+  <% if (inputs.length) { %>InputSignalWithTransform,<% } %>
+  OnInit, Type, ViewContainerRef, createNgModule,
   <% if (guardDisplay) { %>inject,<% } %>
+  <% if (inputs.length) { %>input, inputBinding,<% } %>
+  viewChild,
 } from '@angular/core';
 <% if(guardDisplay) { %>import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { from, of } from 'rxjs';
@@ -14,14 +16,18 @@ import { FeatureToggleService } from 'ish-core/feature-toggle.module';
 <% } %>
 
 import type { <%= classify(originalName) %>Component as OriginalComponent } from '<%= typeImportPath %>';
-
+<% if (inputs.length) { %>
+// value type that can be bound to an input of the original component (decorator or signal input)
+type InputValue<K extends keyof OriginalComponent> =
+  OriginalComponent[K] extends InputSignalWithTransform<unknown, infer W> ? W : OriginalComponent[K];
+<% } %>
 @Component({
   selector: '<%= selector %>',
   standalone: false,
   templateUrl: './<%= dasherize(name) %>.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class <%= classify(name) %>Component implements OnInit <% if (inputs.length) { %>, OnChanges <% } %>{
+export class <%= classify(name) %>Component implements OnInit {
   /*
    * WARNING!
    *
@@ -32,13 +38,10 @@ export class <%= classify(name) %>Component implements OnInit <% if (inputs.leng
    *
    */
 
-  @ViewChild('anchor', { read: ViewContainerRef, static: true }) anchor: ViewContainerRef;
+  readonly anchor = viewChild.required('anchor', { read: ViewContainerRef });
 
-<% for (let input of inputs) { %>
-  @Input() <%= input.name %>: OriginalComponent['<%= input.name %>'];
+<% for (let input of inputs) { %>  readonly <%= input.name %> = input<InputValue<'<%= input.name %>'>>();
 <% } %>
-
-  private component: ComponentRef<OriginalComponent>;
   <% if (guardDisplay) { %> private destroyRef = inject(DestroyRef);<% } %>
 
   constructor(
@@ -58,7 +61,7 @@ export class <%= classify(name) %>Component implements OnInit <% if (inputs.leng
           if (loaded) {
             this.renderComponent(loaded.module, loaded.originalComponent);
           } else {
-            this.anchor.clear();
+            this.anchor().clear();
           }
         });
     <% } else { %>
@@ -78,20 +81,12 @@ export class <%= classify(name) %>Component implements OnInit <% if (inputs.leng
   private renderComponent(module: Type<unknown>, originalComponent: Type<OriginalComponent>) {
     const ngModuleRef = createNgModule(module, this.injector);
 
-    this.component = this.anchor.createComponent(originalComponent, { ngModuleRef });
-  <% if (inputs.length) { %>
-    this.ngOnChanges();
-  <% } %>
-    this.component.changeDetectorRef.markForCheck();
+    const component = this.anchor().createComponent(originalComponent, {
+      ngModuleRef,<% if (inputs.length) { %>
+      bindings: [<% for (let input of inputs) { %>
+        inputBinding('<%= input.alias %>', this.<%= input.name %>),<% } %>
+      ],<% } %>
+    });
+    component.changeDetectorRef.markForCheck();
   }
-
-<% if (inputs.length) { %>
-  ngOnChanges() {
-    if (this.component) {
-      <% for (let input of inputs) { %>
-        this.component.setInput('<%= input.alias %>', this.<%= input.name %>);
-      <% } %>
-    }
-  }
-<% } %>
 }
