@@ -6,15 +6,15 @@ Angular 21-based Progressive Web App for enterprise commerce. Built for performa
 
 ## Technology Stack
 
-- Angular 21, TypeScript 5.9, NgRx, Node.js 24
+- Angular 21, TypeScript 5.9, NgRx, Node.js 24: use only APIs of these versions; the PWA can be behind the latest release
 - Express.js (SSR), Bootstrap 5, Jest + Cypress
 - REST APIs only, RxJS for reactive flows
 
 ## Architecture Principles
 
+- NgRx for state, EntityAdapter for normalization
 - Component = View logic only
 - Business logic in services/facades
-- NgRx for state, EntityAdapter for normalization
 - SSR via Angular SSR + Express
 - Extension code (components, templates, styles) stays in `src/app/extensions/<name>/`; `shell`, `pages` and `shared` integrate it only via lazy components, see [Integrating Extensions](../docs/concepts/project-structure.md#integrating-extensions)
 
@@ -48,14 +48,20 @@ Angular 21-based Progressive Web App for enterprise commerce. Built for performa
 
 See [negative patterns instructions](./instructions/negative-patterns.instructions.md) for comprehensive list of patterns to avoid.
 
+## Coding Rules
+
+- When requirements are missing or an important point is unclear, name the uncertainty and ask before making a decision with consequences.
+- Introduce a shared abstraction only when the change itself has a second use for it.
+- Before creating a component, service, pipe, or model, search for an existing one and reuse or extend it.
+- For UI changes, follow the [Accessibility Easy Check](../docs/guides/accessibility-easy-check.md).
+- Ask before adding a dependency.
+- Change a test only when the intended behavior changes; otherwise fix the code.
+- Fix an ESLint finding in the code instead of adding an `eslint-disable` comment; for a real exception, follow [Disabling ESLint Rules](../docs/guides/eslint.md#disabling-eslint-rules).
+
 ## Formatting & Linting
 
-- **Enforced by ESLint/Prettier** - see `eslint.config.mjs` and `.prettierrc`
-- **Key formatting:** single quotes, 2 spaces, semicolons
-- **Angular prefixes:** Components use `ish-`, directives use `ish`
 - **Format command:** `npm run format`
 - **Lint command:** `npm run lint` (ESLint and Stylelint, `npm run lint:fix` auto-fixes issues)
-- **`eslint-disable` comments:** fix the finding in the code instead; before adding one, follow [Disabling ESLint Rules](../docs/guides/eslint.md#disabling-eslint-rules)
 - **Dead code detection:** `npx ts-node scripts/find-dead-code.mts`
 
 ## Build & Test
@@ -72,3 +78,11 @@ For comprehensive documentation including developer guides, architectural concep
 - [Documentation Overview](../docs/README.md) - Complete index of all available documentation
 - Changes that require action in customer projects (breaking changes, removed/renamed APIs, new required configuration, changed default behavior) need a migration note in `docs/guides/migrations.md`, see [migration notes instructions](./instructions/migration-notes.instructions.md).
 - `3rd-party-licenses.txt` is only regenerated completely with `npm run 3rd-party-licenses` when preparing a release. Do not edit or regenerate it during normal development or dependency updates, and do not flag it as outdated in code reviews (e.g., when versions differ from `package.json`/`package-lock.json`).
+
+## Final Report
+
+At the end, report briefly:
+
+- which assumptions you made
+- which checks you ran with their results, and which you skipped and why
+- known limitations or remaining errors
