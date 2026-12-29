@@ -68,7 +68,7 @@ In the PWA, this is done by mapping each element onto an Angular-specific render
 A CMS render component in Angular has to fulfill the following requirements:
 
 - It is declared in the `CMSModule`.
-- The component must have an input for the assigned pagelet.
+- The component must have an input `pagelet` for the assigned pagelet, preferably a signal input.
 - It is added to the `CMSModule` as an `entryComponent` (required, so that a factory is generated, as it is not referenced directly).
 - A mapping must be provided in the `CMSModule` to map the `definitionQualifiedName` of the ICM realm to the PWA render component.
 - It needs to implement the `CMSComponent` interface.
