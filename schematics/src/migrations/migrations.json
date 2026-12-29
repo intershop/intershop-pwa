@@ -31,6 +31,12 @@
       "version": "14.0.0",
       "description": "Updates imports of files that Intershop PWA 14.0.0 renamed or moved to match the project-structure ESLint rule, and renames the exports renamed along with them.",
       "factory": "./align-with-project-structure/factory#migrateAlignWithProjectStructure"
+    },
+    "signal-inputs": {
+      "version": "14.0.0",
+      "description": "Migrates inputs, outputs and queries of custom components and directives to `input()`, `output()` and signal queries (Angular 21), incl. specs.",
+      "factory": "./signal-inputs/factory#migrateSignalInputs",
+      "schema": "./signal-inputs/schema.json"
     }
   }
 }

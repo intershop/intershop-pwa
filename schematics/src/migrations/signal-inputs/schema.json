@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "SchematicsPWASignalInputsMigration",
+  "title": "Signal Inputs Migration",
+  "description": "Migrates inputs, outputs and queries of components and directives to the signal-based APIs.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "type": "string",
+      "description": "Directory relative to the workspace root whose inputs, outputs and queries are migrated.",
+      "default": "./"
+    }
+  }
+}
