@@ -111,6 +111,7 @@ The never mapped property `text` of `LineItem.itemSurcharges` has been removed, 
 The new feature toggle `onePageCheckout` displays all checkout steps on a single page.
 It is disabled by default.
 The URLs of the checkout steps stay valid and all lead to the one page checkout if the feature is enabled.
+In B2B applications (feature toggle `businessCustomerRegistration`) anonymous users are sent to the login page first and return to the checkout after the login.
 
 The terms and conditions checkbox and the submit button of the `CheckoutReviewComponent` have been moved to the new `CheckoutReviewSubmitComponent`.
 Customizations of this part of the review page need to be adapted.

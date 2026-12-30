@@ -13,6 +13,7 @@ import { CheckoutShippingPageModule } from '../checkout-shipping/checkout-shippi
 import { CheckoutPageComponent } from './checkout-page.component';
 import { checkoutPageGuard } from './checkout-page.guard';
 import { CheckoutProgressBarComponent } from './checkout-progress-bar/checkout-progress-bar.component';
+import { onePageCheckoutLoginGuard } from './one-page-checkout-login.guard';
 import { matchOnePageCheckoutRoute, onePageCheckoutGuard } from './one-page-checkout.guard';
 import { OnePageCheckoutComponent } from './one-page-checkout/one-page-checkout.component';
 
@@ -26,7 +27,7 @@ const checkoutPageRoutes: Routes = [
         // a single route for all steps, so that navigating between their URLs does not recreate the page
         matcher: matchOnePageCheckoutRoute,
         canMatch: [onePageCheckoutGuard],
-        canActivate: [checkoutPageGuard],
+        canActivate: [onePageCheckoutLoginGuard, checkoutPageGuard],
         data: {
           checkoutStep: 1,
           meta: {
