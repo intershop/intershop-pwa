@@ -10,6 +10,11 @@
       "type": "string",
       "description": "Directory relative to the workspace root whose inputs, outputs and queries are migrated.",
       "default": "./"
+    },
+    "specsOnly": {
+      "type": "boolean",
+      "description": "Only set inputs via setInput() in specs, without migrating inputs, outputs and queries.",
+      "default": false
     }
   }
 }
