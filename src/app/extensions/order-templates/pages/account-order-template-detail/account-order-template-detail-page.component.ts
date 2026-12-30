@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -28,7 +28,7 @@ export class AccountOrderTemplateDetailPageComponent implements OnInit {
   model: { title: string };
   fields: FormlyFieldConfig[];
 
-  @ViewChild('moveDialog') moveDialog: SelectOrderTemplateModalComponent;
+  readonly moveDialog = viewChild<SelectOrderTemplateModalComponent>('moveDialog');
 
   private currentOrderTemplate: OrderTemplate;
   moveItem: OrderTemplateItem;
@@ -91,7 +91,7 @@ export class AccountOrderTemplateDetailPageComponent implements OnInit {
   showMoveDialog(orderTemplateItemId: string) {
     this.moveItem = this.currentOrderTemplate.items.find(item => item.id === orderTemplateItemId);
     if (this.moveItem) {
-      this.moveDialog.show();
+      this.moveDialog().show();
     }
   }
 

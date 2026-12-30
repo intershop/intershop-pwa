@@ -1,13 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  inject,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnChanges, inject, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs/operators';
@@ -32,11 +23,11 @@ export class AccountWishlistListComponent implements OnChanges {
   /**
    * The list of wishlists of the customer.
    */
-  @Input() wishlists: Wishlist[];
+  readonly wishlists = input<Wishlist[]>(undefined);
   /**
    * Emits the id of the wishlist, which is to be deleted.
    */
-  @Output() readonly deleteWishlist = new EventEmitter<string>();
+  readonly deleteWishlist = output<string>();
 
   preferredWishlist: Wishlist;
 
@@ -46,7 +37,8 @@ export class AccountWishlistListComponent implements OnChanges {
 
   ngOnChanges() {
     // determine preferred wishlist
-    this.preferredWishlist = this.wishlists?.length ? this.wishlists.find(wishlist => wishlist.preferred) : undefined;
+    const wishlists = this.wishlists();
+    this.preferredWishlist = wishlists?.length ? wishlists.find(wishlist => wishlist.preferred) : undefined;
   }
 
   /** Emits the id of the wishlist to delete. */

@@ -71,7 +71,7 @@ describe('Product Notification Edit Form Component', () => {
         type: 'price',
       } as ProductNotification);
 
-      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification, true)))
+      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification(), true)))
         .toMatchInlineSnapshot(`
         [
           "alertType",
@@ -88,7 +88,7 @@ describe('Product Notification Edit Form Component', () => {
         type: 'stock',
       } as ProductNotification);
 
-      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification, false)))
+      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification(), false)))
         .toMatchInlineSnapshot(`
         [
           "alertType",

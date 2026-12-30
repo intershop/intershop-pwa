@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -24,8 +24,8 @@ import { ProductNotification } from '../../models/product-notification/product-n
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductNotificationDeleteComponent implements OnInit {
-  @Input({ required: true }) productNotification: ProductNotification;
-  @Input() cssClass: string;
+  readonly productNotification = input.required<ProductNotification>();
+  readonly cssClass = input<string>(undefined);
 
   productName$: Observable<string>;
 
@@ -45,8 +45,8 @@ export class ProductNotificationDeleteComponent implements OnInit {
   // delete the notification
   deleteProductNotification() {
     const sku = this.context.get('sku');
-    const productNotificationType = this.productNotification.type;
-    const productNotificationId = this.productNotification.id;
+    const productNotificationType = this.productNotification().type;
+    const productNotificationId = this.productNotification().id;
 
     this.productNotificationsFacade.deleteProductNotification(sku, productNotificationType, productNotificationId);
   }

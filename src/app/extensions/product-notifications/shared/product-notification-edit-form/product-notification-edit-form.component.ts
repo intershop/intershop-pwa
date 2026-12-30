@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -31,9 +31,9 @@ import { ProductNotification } from '../../models/product-notification/product-n
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductNotificationEditFormComponent implements OnChanges {
-  @Input({ required: true }) form: FormGroup;
-  @Input() productNotification: ProductNotification;
-  @Input() userEmail: string;
+  readonly form = input.required<FormGroup>();
+  readonly productNotification = input<ProductNotification>(undefined);
+  readonly userEmail = input<string>(undefined);
 
   model: {
     alertType?: string;
@@ -50,27 +50,30 @@ export class ProductNotificationEditFormComponent implements OnChanges {
   ) {}
 
   ngOnChanges() {
-    if (this.userEmail && this.form) {
+    const userEmail = this.userEmail();
+    if (userEmail && this.form()) {
       const inStock = this.context.get('inventory', 'inStock');
       const productPrices = this.context.get('prices');
 
       // fill the form values in the form model, this.productNotification can be "undefined" if no notification exists
-      this.model = this.productNotification
+      const productNotification = this.productNotification();
+      this.model = productNotification
         ? {
-            alertType: this.productNotification.type,
-            email: this.productNotification.notificationMailAddress,
-            priceValue: this.productNotification.price?.value,
-            productNotificationId: this.productNotification.id,
+            alertType: productNotification.type,
+            email: productNotification.notificationMailAddress,
+            priceValue: productNotification.price?.value,
+            productNotificationId: productNotification.id,
           }
         : {
             alertType: undefined,
-            email: this.userEmail,
+            email: userEmail,
             priceValue: productPrices?.salePrice?.value || 99.99,
           };
 
       // differentiate form with or without a product notification
-      this.fields = this.productNotification
-        ? this.getFieldsForProductNotification(this.productNotification, inStock)
+      const productNotificationValue = this.productNotification();
+      this.fields = productNotificationValue
+        ? this.getFieldsForProductNotification(productNotificationValue, inStock)
         : this.getFieldsForNoProductNotification(inStock);
     }
   }

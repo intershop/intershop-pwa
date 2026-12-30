@@ -8,7 +8,7 @@
   @if (showForm) {
     <form body ishFormSubmit novalidate [formGroup]="formGroup" (ngSubmit)="submitForm()">
       <div class="modal-body">
-        <ish-select-wishlist-form [addMoveProduct]="addMoveProduct" [formGroup]="formGroup" />
+        <ish-select-wishlist-form [addMoveProduct]="addMoveProduct()" [formGroup]="formGroup" />
       </div>
       <div class="modal-footer">
         <button class="btn btn-primary" type="submit">

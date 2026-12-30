@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Observable, combineLatest } from 'rxjs';
 import { map, switchMap, tap } from 'rxjs/operators';
@@ -33,7 +33,7 @@ export class ProductCompareListComponent implements OnInit {
   /**
    * The maximum number of products to be compared on one page
    */
-  @Input() itemsPerPage = 3;
+  readonly itemsPerPage = input(3);
 
   private compareProductSKUs$ = toObservable(this.compareProducts);
   compareProducts$: Observable<ProductView[]>;
@@ -54,7 +54,7 @@ export class ProductCompareListComponent implements OnInit {
     this.compareProducts$ = this.compareProductSKUs$.pipe(
       tap(skus => {
         // decrease the current page value if the current page would be empty because of removing a product from compare
-        if ((this.currentPage - 1) * this.itemsPerPage >= skus.length) {
+        if ((this.currentPage - 1) * this.itemsPerPage() >= skus.length) {
           this.currentPage = this.currentPage - 1;
         }
       }),
@@ -75,11 +75,11 @@ export class ProductCompareListComponent implements OnInit {
   }
 
   get start(): number {
-    return (this.currentPage - 1) * this.itemsPerPage;
+    return (this.currentPage - 1) * this.itemsPerPage();
   }
 
   get end(): number {
-    return this.currentPage * this.itemsPerPage;
+    return this.currentPage * this.itemsPerPage();
   }
 
   /**

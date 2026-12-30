@@ -2,21 +2,23 @@
 <div class="d-grid">
   @if (visible$ | async) {
     @let addToOrderTemplateLabel =
-      displayType === 'icon' ? ('account.order_template.add_to_template.button.add_to_template.label' | translate) : '';
+      displayType() === 'icon'
+        ? ('account.order_template.add_to_template.button.add_to_template.label' | translate)
+        : '';
     <button
       class="btn"
       data-testing-id="addToOrderTemplateButton"
       name="addProduct"
       type="button"
-      [attr.aria-hidden]="ariaHidden"
+      [attr.aria-hidden]="ariaHidden()"
       [attr.aria-label]="addToOrderTemplateLabel"
-      [class]="cssClass"
+      [class]="cssClass()"
       [disabled]="disabled$ | async"
-      [tabindex]="ariaHidden ? -1 : 0"
+      [tabindex]="ariaHidden() ? -1 : 0"
       [title]="addToOrderTemplateLabel"
       (click)="openModal(modal)"
     >
-      @switch (displayType) {
+      @switch (displayType()) {
         @case ('animated') {
           <i aria-hidden="true" class="bi bi-list-ul"></i>
           <span class="share-label">{{

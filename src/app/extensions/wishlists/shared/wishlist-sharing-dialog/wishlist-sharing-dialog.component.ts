@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -26,12 +26,12 @@ export class WishlistSharingDialogComponent implements OnInit {
   /**
    * Wishlist that should be shared
    */
-  @Input({ required: true }) wishlist: Wishlist;
+  readonly wishlist = input.required<Wishlist>();
 
   /**
    * Emits the data of the wishlist sharing.
    */
-  @Output() readonly submitWishlistSharing = new EventEmitter<WishlistSharing>();
+  readonly submitWishlistSharing = output<WishlistSharing>();
 
   wishListForm = new FormGroup({});
   fields: FormlyFieldConfig[];
@@ -39,7 +39,7 @@ export class WishlistSharingDialogComponent implements OnInit {
   primaryButton = 'account.wishlists.wishlist_sharing_form.send_button.text';
   modalHeader = 'account.wishlists.wishlist_sharing_form.heading';
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   ngOnInit() {
     this.fields = [
@@ -87,8 +87,9 @@ export class WishlistSharingDialogComponent implements OnInit {
         message: this.wishListForm.get('personalMessage').value,
       });
 
-      if (this.modalDialog) {
-        this.modalDialog.hide();
+      const modalDialog = this.modalDialog();
+      if (modalDialog) {
+        modalDialog.hide();
       }
     }
   }
@@ -96,6 +97,6 @@ export class WishlistSharingDialogComponent implements OnInit {
   /** Opens the modal. */
   show() {
     this.wishListForm.reset();
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 }

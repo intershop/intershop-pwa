@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-lazy-component.decorator';
@@ -13,7 +13,7 @@ import { CompareFacade } from '../../facades/compare.facade';
 })
 @GenerateLazyComponent()
 export class ProductCompareStatusComponent implements OnInit {
-  @Input() view: 'auto' | 'full' | 'small' = 'auto';
+  readonly view = input<'auto' | 'full' | 'small'>('auto');
 
   productCompareCount$: Observable<number>;
 

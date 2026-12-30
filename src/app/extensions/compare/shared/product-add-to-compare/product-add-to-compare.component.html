@@ -2,15 +2,15 @@
   <button
     class="btn add-to-compare"
     type="button"
-    [attr.aria-hidden]="ariaHidden"
-    [attr.aria-label]="displayType === 'icon' ? ('product.compare.link' | translate) : ''"
-    [class]="cssClass"
+    [attr.aria-hidden]="ariaHidden()"
+    [attr.aria-label]="displayType() === 'icon' ? ('product.compare.link' | translate) : ''"
+    [class]="cssClass()"
     [class.is-selected]="isInCompareList$ | async"
-    [tabindex]="ariaHidden ? -1 : 0"
-    [title]="displayType === 'icon' ? ('product.compare.link' | translate) : ''"
+    [tabindex]="ariaHidden() ? -1 : 0"
+    [title]="displayType() === 'icon' ? ('product.compare.link' | translate) : ''"
     (click)="toggleCompare()"
   >
-    @if (displayType === 'icon') {
+    @if (displayType() === 'icon') {
       <i aria-hidden="true" class="bi bi-arrow-left-right"></i>
     } @else {
       {{ 'product.compare.link' | translate }}

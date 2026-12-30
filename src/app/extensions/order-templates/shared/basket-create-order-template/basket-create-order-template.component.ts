@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { take } from 'rxjs/operators';
@@ -23,8 +23,8 @@ import { OrderTemplatePreferencesDialogComponent } from '../order-template-prefe
 
 @GenerateLazyComponent()
 export class BasketCreateOrderTemplateComponent {
-  @Input() products: LineItemView[];
-  @Input() cssClass: string;
+  readonly products = input<LineItemView[]>(undefined);
+  readonly cssClass = input<string>(undefined);
   private destroyRef = inject(DestroyRef);
 
   constructor(
@@ -48,6 +48,6 @@ export class BasketCreateOrderTemplateComponent {
   }
 
   createOrderTemplate(orderTemplate: OrderTemplate) {
-    this.orderTemplatesFacade.createOrderTemplateFromLineItems(orderTemplate, this.products);
+    this.orderTemplatesFacade.createOrderTemplateFromLineItems(orderTemplate, this.products());
   }
 }

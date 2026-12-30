@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { pick } from 'lodash-es';
@@ -26,12 +26,12 @@ export class WishlistPreferencesDialogComponent implements OnInit {
   /**
    * Predefined wishlist to fill the form with, if there is no wishlist a new wishlist will be created
    */
-  @Input() wishlist: Wishlist;
+  readonly wishlist = input<Wishlist>(undefined);
 
   /**
    * Emits the data of the new wishlist to create.
    */
-  @Output() readonly submitWishlist = new EventEmitter<Wishlist>();
+  readonly submitWishlist = output<Wishlist>();
 
   wishListForm = new FormGroup({});
   model: Partial<Wishlist> = { preferred: false };
@@ -46,7 +46,7 @@ export class WishlistPreferencesDialogComponent implements OnInit {
   private wishlistTitle = 'account.wishlists.choose_wishlist.new_wishlist_name.initial_value';
   modalHeader = 'account.wishlists.new_wishlist_dialog.header';
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   ngOnInit() {
     this.fields = [
@@ -85,9 +85,10 @@ export class WishlistPreferencesDialogComponent implements OnInit {
       },
     ];
 
-    if (this.wishlist) {
+    const wishlist = this.wishlist();
+    if (wishlist) {
       this.primaryButton = 'account.wishlists.edit_wishlist_form.save_button.text';
-      this.wishlistTitle = this.wishlist.title;
+      this.wishlistTitle = wishlist.title;
       this.modalHeader = 'account.wishlist.list.edit';
     }
   }
@@ -96,13 +97,14 @@ export class WishlistPreferencesDialogComponent implements OnInit {
   submitWishlistForm() {
     if (this.wishListForm.valid) {
       this.submitWishlist.emit({
-        id: !this.wishlist ? this.model.title : this.wishlistTitle,
+        id: !this.wishlist() ? this.model.title : this.wishlistTitle,
         preferred: this.model.preferred,
         title: this.model.title,
         public: false,
       });
-      if (this.modalDialog) {
-        this.modalDialog.hide();
+      const modalDialog = this.modalDialog();
+      if (modalDialog) {
+        modalDialog.hide();
       }
     }
   }
@@ -110,11 +112,12 @@ export class WishlistPreferencesDialogComponent implements OnInit {
   /** Opens the modal. */
   show() {
     this.wishListForm.reset();
-    if (!this.wishlist) {
+    const wishlist = this.wishlist();
+    if (!wishlist) {
       this.model = { preferred: false };
     } else {
-      this.model = pick(this.wishlist, 'title', 'preferred');
+      this.model = pick(wishlist, 'title', 'preferred');
     }
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { pick } from 'lodash-es';
@@ -25,13 +25,13 @@ export class OrderTemplatePreferencesDialogComponent implements OnInit {
   /**
    * Predefined order template to fill the form with, if there is no order template a new order template will be created
    */
-  @Input() orderTemplate: OrderTemplate;
+  readonly orderTemplate = input<OrderTemplate>(undefined);
 
-  @Input() modalTitle: string;
+  readonly modalTitle = input<string>(undefined);
   /**
    * Emits the data of the new order template to create.
    */
-  @Output() readonly submitOrderTemplate = new EventEmitter<OrderTemplate>();
+  readonly submitOrderTemplate = output<OrderTemplate>();
 
   orderTemplateForm = new FormGroup({});
   model: Partial<OrderTemplate>;
@@ -42,7 +42,7 @@ export class OrderTemplatePreferencesDialogComponent implements OnInit {
   private orderTemplateTitle = 'account.order_template.new_order_template.text';
   modalHeader = 'account.order_template.list.button.add_template.label';
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   ngOnInit() {
     this.fields = [
@@ -67,11 +67,12 @@ export class OrderTemplatePreferencesDialogComponent implements OnInit {
       },
     ];
 
-    this.model = pick(this.orderTemplate, 'title');
+    this.model = pick(this.orderTemplate(), 'title');
 
-    if (this.orderTemplate) {
+    const orderTemplate = this.orderTemplate();
+    if (orderTemplate) {
       this.primaryButton = 'account.order_templates.edit_form.save_button.text';
-      this.orderTemplateTitle = this.orderTemplate.title;
+      this.orderTemplateTitle = orderTemplate.title;
       this.modalHeader = 'account.order_template.edit.heading';
     }
   }
@@ -80,18 +81,18 @@ export class OrderTemplatePreferencesDialogComponent implements OnInit {
   submitOrderTemplateForm() {
     if (this.orderTemplateForm.valid) {
       this.submitOrderTemplate.emit({
-        id: !this.orderTemplate ? this.model.title : this.orderTemplateTitle,
+        id: !this.orderTemplate() ? this.model.title : this.orderTemplateTitle,
         title: this.model.title,
       });
 
-      this.modalDialog.hide();
+      this.modalDialog().hide();
     }
   }
 
   /** Opens the modal. */
   show() {
     this.orderTemplateForm.reset();
-    this.model = pick(this.orderTemplate, 'title');
-    this.modalDialog.show();
+    this.model = pick(this.orderTemplate(), 'title');
+    this.modalDialog().show();
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input, output } from '@angular/core';
 
 /**
  * The Product Compare Paging Component
@@ -23,31 +23,31 @@ export class ProductComparePagingComponent implements OnChanges {
   /**
    * The total items number to be considered for paging
    */
-  @Input({ required: true }) totalItems: number;
+  readonly totalItems = input.required<number>();
 
   /**
    * The maximum number of items that should be displayed on one page
    */
-  @Input({ required: true }) itemsPerPage: number;
+  readonly itemsPerPage = input.required<number>();
 
   /**
    * The current page number
    */
-  @Input({ required: true }) currentPage: number;
+  readonly currentPage = input.required<number>();
 
   /**
    * Trigger an event to change the page to the given page number
    */
-  @Output() readonly changePage = new EventEmitter<number>();
+  readonly changePage = output<number>();
 
   showNext = false;
   showPrevious = false;
 
   ngOnChanges() {
     // determine whether to show next button
-    this.showNext = (Math.ceil(this.totalItems / this.itemsPerPage) || 0) !== this.currentPage;
+    this.showNext = (Math.ceil(this.totalItems() / this.itemsPerPage()) || 0) !== this.currentPage();
     // determine whether to show previous button
-    this.showPrevious = 1 !== this.currentPage;
+    this.showPrevious = 1 !== this.currentPage();
   }
 
   /**

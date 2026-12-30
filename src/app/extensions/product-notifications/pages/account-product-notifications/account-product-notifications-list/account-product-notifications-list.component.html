@@ -1,9 +1,9 @@
-@if (productNotifications?.length > 0) {
+@if (productNotifications()?.length > 0) {
   <table
     cdk-table
     class="table table-lg mobile-optimized"
     data-testing-id="notification-list"
-    [dataSource]="productNotifications"
+    [dataSource]="productNotifications()"
   >
     <!-- Product -->
     <ng-container cdkColumnDef="productImage">
@@ -79,8 +79,8 @@
       </td>
     </ng-container>
     <!-- Header and Row Declarations -->
-    <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-    <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row data-testing-id="product-notification-list-item"></tr>
+    <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+    <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row data-testing-id="product-notification-list-item"></tr>
   </table>
 } @else {
   <p data-testing-id="emptyList">{{ 'account.notifications.no_items_message' | translate }}</p>

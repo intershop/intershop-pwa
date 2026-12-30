@@ -1,7 +1,7 @@
-@if (wishlists?.length > 0) {
+@if (wishlists()?.length > 0) {
   <div class="list-body">
     <ng-container *ngTemplateOutlet="wishlistRow; context: { wishlist: preferredWishlist }" />
-    @for (wishlist of wishlists; track wishlist.id) {
+    @for (wishlist of wishlists(); track wishlist.id) {
       @if (!preferredWishlist || wishlist.id !== preferredWishlist.id) {
         <ng-container *ngTemplateOutlet="wishlistRow; context: { wishlist: wishlist }" />
       }

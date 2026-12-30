@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -17,12 +17,12 @@ import { CompareFacade } from '../../facades/compare.facade';
 })
 @GenerateLazyComponent()
 export class ProductAddToCompareComponent implements OnInit {
-  @Input() displayType: 'button' | 'icon' = 'button';
-  @Input() cssClass: string;
+  readonly displayType = input<'button' | 'icon'>('button');
+  readonly cssClass = input<string>(undefined);
   /**
    * hidden for screen readers
    */
-  @Input() ariaHidden = false;
+  readonly ariaHidden = input(false);
 
   isInCompareList$: Observable<boolean>;
   visible$: Observable<boolean>;

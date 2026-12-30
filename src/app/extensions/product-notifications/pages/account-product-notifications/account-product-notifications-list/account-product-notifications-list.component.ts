@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { ProductNotification } from '../../../models/product-notification/product-notification.model';
 
@@ -12,12 +12,12 @@ type ProductNotificationsColumnsType = 'notification' | 'notificationEditDelete'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountProductNotificationsListComponent {
-  @Input() productNotifications: ProductNotification[];
+  readonly productNotifications = input<ProductNotification[]>(undefined);
 
-  @Input() columnsToDisplay: ProductNotificationsColumnsType[] = [
+  readonly columnsToDisplay = input<ProductNotificationsColumnsType[]>([
     'productImage',
     'product',
     'notification',
     'notificationEditDelete',
-  ];
+  ]);
 }

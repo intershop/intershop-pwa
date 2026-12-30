@@ -2,12 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnInit,
-  Output,
-  ViewChild,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -34,12 +33,15 @@ export class SelectOrderTemplateModalComponent implements OnInit {
   /**
    * changes the some logic and the translations keys between add or move a product (default: 'add')
    */
-  @Input() addMoveProduct: 'add' | 'move' = 'add';
+  readonly addMoveProduct = input<'add' | 'move'>('add');
 
   /**
    * submit success event
    */
-  @Output() readonly submitEmitter = new EventEmitter<{ id: string; title: string }>();
+  readonly submitEmitter = output<{
+    id: string;
+    title: string;
+  }>();
 
   private orderTemplateOptions$: Observable<SelectOption[]>;
 
@@ -52,12 +54,14 @@ export class SelectOrderTemplateModalComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   constructor(private orderTemplatesFacade: OrderTemplatesFacade) {}
 
   ngOnInit() {
-    this.orderTemplateOptions$ = this.orderTemplatesFacade.orderTemplatesSelectOptions$(this.addMoveProduct === 'move');
+    this.orderTemplateOptions$ = this.orderTemplatesFacade.orderTemplatesSelectOptions$(
+      this.addMoveProduct() === 'move'
+    );
   }
 
   /** emit results when the form is valid */
@@ -100,14 +104,14 @@ export class SelectOrderTemplateModalComponent implements OnInit {
 
   /** close modal */
   hide() {
-    this.modalDialog.hide();
+    this.modalDialog().hide();
     this.formGroup.reset();
   }
 
   /** open modal */
   show() {
     this.showForm = true;
-    this.modalDialog.show();
+    this.modalDialog().show();
 
     // set default values after init (for example after closing and reopening the modal)
     this.orderTemplateOptions$
@@ -164,21 +168,21 @@ export class SelectOrderTemplateModalComponent implements OnInit {
 
   /** translation key for the modal header */
   get headerTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'account.order_template.add_to_template.button.add_to_template.label'
       : 'account.order_template.table.options.move_to_template';
   }
 
   /** translation key for the submit button */
   get submitButtonTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'account.order_template.add_to_template.button.add_to_template.label'
       : 'account.order_template.table.options.move_to_template';
   }
 
   /** translation key for the success text */
   get successTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'account.order_template.added.confirmation'
       : 'account.order_template.move.added.text';
   }

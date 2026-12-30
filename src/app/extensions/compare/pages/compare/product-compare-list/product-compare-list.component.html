@@ -1,7 +1,7 @@
 @if (compareProducts$ | async; as compareProducts) {
   <ish-product-compare-paging
     [currentPage]="currentPage"
-    [itemsPerPage]="itemsPerPage"
+    [itemsPerPage]="itemsPerPage()"
     [totalItems]="compareProducts.length"
     (changePage)="changeCurrentPage($event)"
   />
@@ -134,7 +134,7 @@
   </div>
   <ish-product-compare-paging
     [currentPage]="currentPage"
-    [itemsPerPage]="itemsPerPage"
+    [itemsPerPage]="itemsPerPage()"
     [totalItems]="compareProducts.length"
     (changePage)="changeCurrentPage($event)"
   />

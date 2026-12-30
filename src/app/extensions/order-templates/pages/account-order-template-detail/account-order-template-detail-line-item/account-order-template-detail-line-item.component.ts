@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { map } from 'rxjs';
 
@@ -14,10 +14,10 @@ import { OrderTemplate, OrderTemplateItem } from '../../../models/order-template
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountOrderTemplateDetailLineItemComponent implements OnInit {
-  @Input() orderTemplateItemData: OrderTemplateItem;
-  @Input() currentOrderTemplate: OrderTemplate;
+  readonly orderTemplateItemData = input<OrderTemplateItem>(undefined);
+  readonly currentOrderTemplate = input<OrderTemplate>(undefined);
 
-  @Output() readonly moveClicked = new EventEmitter<string>();
+  readonly moveClicked = output<string>();
 
   checkBox = new FormControl();
 
@@ -44,18 +44,18 @@ export class AccountOrderTemplateDetailLineItemComponent implements OnInit {
   }
 
   emitMoveClicked() {
-    this.moveClicked.emit(this.orderTemplateItemData.id);
+    this.moveClicked.emit(this.orderTemplateItemData().id);
   }
 
   private updateProductQuantity(sku: string, quantity: number) {
     this.orderTemplatesFacade.addProductToOrderTemplate(
-      this.currentOrderTemplate.id,
+      this.currentOrderTemplate().id,
       sku,
-      quantity - this.orderTemplateItemData.desiredQuantity.value
+      quantity - this.orderTemplateItemData().desiredQuantity.value
     );
   }
 
   removeProductFromOrderTemplate(sku: string) {
-    this.orderTemplatesFacade.removeProductFromOrderTemplate(this.currentOrderTemplate.id, sku);
+    this.orderTemplatesFacade.removeProductFromOrderTemplate(this.currentOrderTemplate().id, sku);
   }
 }
