@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BehaviorSubject, combineLatest, of } from 'rxjs';
+import { ChangeDetectorRef, Directive, TemplateRef, ViewContainerRef, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { combineLatest, of } from 'rxjs';
 import { distinctUntilChanged, switchMap } from 'rxjs/operators';
 
 import { FeatureToggleService, FeatureToggleType } from 'ish-core/feature-toggle.module';
@@ -25,9 +25,8 @@ import { FeatureToggleService, FeatureToggleType } from 'ish-core/feature-toggle
   standalone: false,
 })
 export class FeatureToggleDirective {
-  private otherTemplateRef: TemplateRef<unknown>;
-  private feature$ = new BehaviorSubject<'always' | 'never' | FeatureToggleType>(undefined);
-  private elseSet$ = new BehaviorSubject<boolean>(false);
+  readonly ishFeature = input<'always' | 'never' | FeatureToggleType>();
+  readonly ishFeatureElse = input<TemplateRef<unknown>>();
 
   constructor(
     private templateRef: TemplateRef<unknown>,
@@ -36,30 +35,21 @@ export class FeatureToggleDirective {
     private cdRef: ChangeDetectorRef
   ) {
     combineLatest([
-      this.feature$.pipe(
+      toObservable(this.ishFeature).pipe(
         switchMap(feature => (feature ? this.featureToggle.enabled$(feature) : of(false))),
         distinctUntilChanged()
       ),
-      this.elseSet$,
+      toObservable(this.ishFeatureElse),
     ])
       .pipe(takeUntilDestroyed())
-      .subscribe(([enabled, elseSet]) => {
+      .subscribe(([enabled, otherTemplateRef]) => {
         this.viewContainer.clear();
         if (enabled) {
           this.viewContainer.createEmbeddedView(this.templateRef);
-        } else if (elseSet && this.otherTemplateRef) {
-          this.viewContainer.createEmbeddedView(this.otherTemplateRef);
+        } else if (otherTemplateRef) {
+          this.viewContainer.createEmbeddedView(otherTemplateRef);
         }
         this.cdRef.markForCheck();
       });
-  }
-
-  @Input() set ishFeature(feature: 'always' | 'never' | FeatureToggleType) {
-    this.feature$.next(feature);
-  }
-
-  @Input() set ishFeatureElse(otherTemplateRef: TemplateRef<unknown>) {
-    this.otherTemplateRef = otherTemplateRef;
-    this.elseSet$.next(true);
   }
 }

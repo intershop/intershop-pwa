@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BehaviorSubject, of } from 'rxjs';
+import { ChangeDetectorRef, Directive, TemplateRef, ViewContainerRef, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { of } from 'rxjs';
 import { distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 
 import { FeatureToggleService, FeatureToggleType } from 'ish-core/feature-toggle.module';
@@ -21,7 +21,7 @@ import { FeatureToggleService, FeatureToggleType } from 'ish-core/feature-toggle
   standalone: false,
 })
 export class NotFeatureToggleDirective {
-  private feature$ = new BehaviorSubject<'always' | 'never' | FeatureToggleType>(undefined);
+  readonly ishNotFeature = input<'always' | 'never' | FeatureToggleType>();
 
   constructor(
     private templateRef: TemplateRef<unknown>,
@@ -29,7 +29,7 @@ export class NotFeatureToggleDirective {
     private featureToggle: FeatureToggleService,
     private cdRef: ChangeDetectorRef
   ) {
-    this.feature$
+    toObservable(this.ishNotFeature)
       .pipe(
         switchMap(val => (val ? this.featureToggle.enabled$(val) : of(false))),
         map(value => !value),
@@ -44,9 +44,5 @@ export class NotFeatureToggleDirective {
         }
         this.cdRef.markForCheck();
       });
-  }
-
-  @Input() set ishNotFeature(val: 'always' | 'never' | FeatureToggleType) {
-    this.feature$.next(val);
   }
 }

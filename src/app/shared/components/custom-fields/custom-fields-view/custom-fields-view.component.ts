@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Observable, ReplaySubject, combineLatest, filter, map, of, switchMap } from 'rxjs';
+import { ChangeDetectionStrategy, Component, Input, OnInit, input } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { Observable, combineLatest, filter, map, of, switchMap } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 import { CustomFieldDefinition } from 'ish-core/models/custom-field-definition/custom-field-definition.model';
@@ -16,15 +17,12 @@ import { CustomFieldsComponentInput } from 'ish-core/models/custom-field/custom-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomFieldsViewComponent implements OnInit {
-  @Input({ required: true })
-  set fields(val: CustomFieldsComponentInput[]) {
-    this.fields$.next(val);
-  }
+  readonly fields = input.required<CustomFieldsComponentInput[]>();
   @Input() showEmpty = false;
 
   data$: Observable<(CustomFieldsComponentInput & Pick<CustomFieldDefinition, 'displayName'>)[]>;
 
-  private fields$ = new ReplaySubject<CustomFieldsComponentInput[]>(1);
+  private fields$ = toObservable(this.fields);
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { Requisition } from 'requisition-management';
-import { Observable, ReplaySubject, combineLatest, map } from 'rxjs';
+import { Observable, combineLatest, map } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 import { Basket } from 'ish-core/models/basket/basket.model';
@@ -18,21 +19,16 @@ import { RecurringOrder } from 'ish-core/models/recurring-order/recurring-order.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketCustomFieldsViewComponent implements OnInit {
-  @Input({ required: true }) set data(val: Basket | Order | RecurringOrder | Requisition) {
-    this.customFields$.next(val.customFields || {});
-  }
+  readonly data = input.required<Basket | Order | RecurringOrder | Requisition>();
 
-  private customFields$ = new ReplaySubject<CustomFields>(1);
+  private customFields$ = toObservable(this.data).pipe(map((data): CustomFields => data.customFields || {}));
   fields$: Observable<CustomFieldsComponentInput[]>;
   visible$: Observable<boolean>;
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 
   ngOnInit(): void {
-    this.fields$ = combineLatest([
-      this.customFields$.asObservable(),
-      this.checkoutFacade.customFieldsForScope$('Basket'),
-    ]).pipe(
+    this.fields$ = combineLatest([this.customFields$, this.checkoutFacade.customFieldsForScope$('Basket')]).pipe(
       map(([customFields, customFieldsForScope]) =>
         customFieldsForScope.map(({ name, editable }) => ({ name, value: customFields[name], editable }))
       )

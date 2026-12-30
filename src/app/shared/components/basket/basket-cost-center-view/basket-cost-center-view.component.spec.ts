@@ -22,6 +22,7 @@ describe('Basket Cost Center View Component', () => {
     fixture = TestBed.createComponent(BasketCostCenterViewComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('data', {} as Basket);
   });
 
   it('should be created', () => {

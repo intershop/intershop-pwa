@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BehaviorSubject, of } from 'rxjs';
+import { ChangeDetectorRef, Directive, TemplateRef, ViewContainerRef, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { of } from 'rxjs';
 import { distinctUntilChanged, map, switchMap } from 'rxjs/operators';
 
 import { RoleToggleService } from 'ish-core/utils/role-toggle/role-toggle.service';
@@ -23,7 +23,7 @@ import { RoleToggleService } from 'ish-core/utils/role-toggle/role-toggle.servic
   standalone: false,
 })
 export class NotRoleToggleDirective {
-  private roleId$ = new BehaviorSubject<string | string[]>(undefined);
+  readonly ishHasNotRole = input<string | string[]>();
 
   constructor(
     private templateRef: TemplateRef<unknown>,
@@ -31,7 +31,7 @@ export class NotRoleToggleDirective {
     private roleToggleService: RoleToggleService,
     private cdRef: ChangeDetectorRef
   ) {
-    this.roleId$
+    toObservable(this.ishHasNotRole)
       .pipe(
         switchMap(roleId => (roleId ? this.roleToggleService.hasRole(roleId) : of(false))),
         map(val => !val),
@@ -46,9 +46,5 @@ export class NotRoleToggleDirective {
         }
         this.cdRef.markForCheck();
       });
-  }
-
-  @Input() set ishHasNotRole(roleId: string | string[]) {
-    this.roleId$.next(roleId);
   }
 }

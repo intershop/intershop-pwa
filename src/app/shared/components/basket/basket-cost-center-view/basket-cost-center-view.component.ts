@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 import { AttributeHelper } from 'ish-core/models/attribute/attribute.helper';
 import { Basket } from 'ish-core/models/basket/basket.model';
@@ -17,8 +17,11 @@ import { RecurringOrder } from 'ish-core/models/recurring-order/recurring-order.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketCostCenterViewComponent {
-  @Input({ required: true }) set data(val: Basket | Order | RecurringOrder) {
-    this.costCenter = val?.costCenter
+  readonly data = input.required<Basket | Order | RecurringOrder>();
+
+  readonly costCenter = computed((): Partial<CostCenter> => {
+    const val = this.data();
+    return val?.costCenter
       ? {
           costCenterId: val.costCenter,
           name:
@@ -29,7 +32,5 @@ export class BasketCostCenterViewComponent {
             (val as RecurringOrder).costCenterName,
         }
       : undefined;
-  }
-
-  costCenter: Partial<CostCenter>;
+  });
 }
