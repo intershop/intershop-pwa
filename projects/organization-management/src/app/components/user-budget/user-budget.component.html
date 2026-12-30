@@ -1,27 +1,27 @@
-@if (budget) {
+@if (budget()) {
   <div>
     <dl class="row dl-horizontal dl-separator">
       <dt class="col-7">{{ 'account.user.new.order_spend_limit.label' | translate }}</dt>
-      @if (budget.orderSpentLimit) {
+      @if (budget().orderSpentLimit) {
         <dd class="col-5 fw-bold text-end">
-          {{ budget.orderSpentLimit | ishPrice }}
+          {{ budget().orderSpentLimit | ishPrice }}
         </dd>
       } @else {
         <dd class="col-5 fw-bold text-end">{{ 'account.budget.unlimited' | translate }}</dd>
       }
     </dl>
 
-    @if (budget.budget) {
+    @if (budget().budget) {
       <dl class="row dl-horizontal dl-separator">
-        <dt class="col-7">{{ 'account.budget.label' | translate: { '0': budget.budgetPeriod } }}</dt>
-        <dd class="col-5 fw-bold text-end">{{ budget.budget | ishPrice }}</dd>
+        <dt class="col-7">{{ 'account.budget.label' | translate: { '0': budget().budgetPeriod } }}</dt>
+        <dd class="col-5 fw-bold text-end">{{ budget().budget | ishPrice }}</dd>
       </dl>
       <dl class="row dl-horizontal dl-separator">
         <dt class="col-7">{{ 'account.budget.already_spent.label' | translate }}</dt>
         <dd class="col-5 fw-bold text-end">{{ usedBudget | ishPrice }}</dd>
       </dl>
       <div data-testing-id="user-budget-popover" placement="top" triggers="hover" [ngbPopover]="BudgetPopover">
-        <div class="progress" [class]="progressBarClass">
+        <div class="progress" [class]="progressBarClass()">
           <div
             class="progress-bar"
             role="progressbar"
@@ -33,8 +33,10 @@
             <span class="progress-display">{{ usedBudgetPercentage | percent }}</span>
             <ng-template #BudgetPopover>
               <div class="row">
-                <div class="col-md-6 mb-2">{{ 'account.budget.label' | translate: { '0': budget.budgetPeriod } }}:</div>
-                <div class="col-md-6 text-end">{{ budget.budget | ishPrice }}</div>
+                <div class="col-md-6 mb-2">
+                  {{ 'account.budget.label' | translate: { '0': budget().budgetPeriod } }}:
+                </div>
+                <div class="col-md-6 text-end">{{ budget().budget | ishPrice }}</div>
               </div>
               <div class="row">
                 <div class="col-md-6 mb-2">{{ 'account.budget.already_spent.label' | translate }}:</div>
@@ -43,7 +45,7 @@
               <div class="row">
                 <div class="col-md-6 mb-2">{{ 'account.budget.left.label' | translate }}:</div>
                 <div class="col-md-6 text-end">
-                  {{ budget.remainingBudget | ishPrice }} ({{ remainingBudgetPercentage | percent }})
+                  {{ budget().remainingBudget | ishPrice }} ({{ remainingBudgetPercentage | percent }})
                 </div>
               </div>
             </ng-template>

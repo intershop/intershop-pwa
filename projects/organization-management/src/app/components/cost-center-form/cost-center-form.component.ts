@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable, combineLatest } from 'rxjs';
@@ -20,8 +20,8 @@ import { OrganizationManagementFacade } from '../../facades/organization-managem
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostCenterFormComponent implements OnInit {
-  @Input({ required: true }) form: FormGroup;
-  @Input() costCenter: CostCenter;
+  readonly form = input.required<FormGroup>();
+  readonly costCenter = input<CostCenter>(undefined);
 
   fields$: Observable<FormlyFieldConfig[]>;
   model$: Observable<{ budgetValue?: number; currency: string; costCenterManager?: string } & Partial<CostCenterBase>>;
@@ -34,7 +34,7 @@ export class CostCenterFormComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    if (!this.form) {
+    if (!this.form()) {
       throw new Error('required input parameter <form> is missing for CostCenterFormComponent');
     }
 
@@ -53,13 +53,14 @@ export class CostCenterFormComponent implements OnInit {
   }
 
   private getModel(currentCurrency: string, defaultManagerLogin: string) {
-    return this.costCenter
+    const costCenter = this.costCenter();
+    return costCenter
       ? {
-          ...this.costCenter,
-          currency: this.costCenter.budget?.currency,
-          budgetValue: this.costCenter.budget.value,
-          budgetPeriod: this.costCenter.budgetPeriod,
-          costCenterManager: this.costCenter?.costCenterOwner?.login,
+          ...costCenter,
+          currency: costCenter.budget?.currency,
+          budgetValue: costCenter.budget.value,
+          budgetPeriod: costCenter.budgetPeriod,
+          costCenterManager: costCenter?.costCenterOwner?.login,
         }
       : {
           costCenterManager: defaultManagerLogin,
@@ -70,11 +71,12 @@ export class CostCenterFormComponent implements OnInit {
   }
 
   private getFields(currentCurrency: string, managerOptions: { label: string; value: string }[]) {
+    const costCenter = this.costCenter();
     return [
       {
         type: 'ish-fieldset-field',
         props: {
-          legend: this.costCenter ? 'account.costcenter.details.edit.heading' : 'account.costcenter.create.heading',
+          legend: this.costCenter() ? 'account.costcenter.details.edit.heading' : 'account.costcenter.create.heading',
         },
         fieldGroup: [
           {
@@ -92,7 +94,7 @@ export class CostCenterFormComponent implements OnInit {
               label: 'account.costcenter.id.label',
               required: true,
               hideRequiredMarker: true,
-              readonly: !!(this.costCenter?.pendingOrders + this.costCenter?.approvedOrders),
+              readonly: !!(costCenter?.pendingOrders + costCenter?.approvedOrders),
             },
             validators: {
               validation: [SpecialValidators.noSpecialChars],
@@ -176,9 +178,9 @@ export class CostCenterFormComponent implements OnInit {
         type: 'ish-fieldset-field',
         props: {
           // hide active flag for new cost centers
-          fieldsetClass: !this.costCenter ? 'd-none' : undefined,
+          fieldsetClass: !costCenter ? 'd-none' : undefined,
           props: {
-            legend: this.costCenter ? 'account.costCenter.active.label' : undefined,
+            legend: costCenter ? 'account.costCenter.active.label' : undefined,
           },
         },
         fieldGroup: [

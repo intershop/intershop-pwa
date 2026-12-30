@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { Price } from 'ish-core/models/price/price.model';
 
@@ -15,7 +15,7 @@ import { Requisition } from '../../../models/requisition/requisition.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RequisitionBuyerApprovalComponent implements OnChanges {
-  @Input({ required: true }) requisition: Requisition;
+  readonly requisition = input.required<Requisition>();
 
   orderTotal: Price;
   spentPercentage: number;
@@ -29,27 +29,28 @@ export class RequisitionBuyerApprovalComponent implements OnChanges {
   /**  calculates all displayed prices and percentages */
   // eslint-disable-next-line complexity
   private calculate() {
-    if (this.requisition) {
+    const requisition = this.requisition();
+    if (requisition) {
       this.orderTotal = {
         type: 'Money',
         value:
-          this.requisition.userBudget?.budgetPriceType === 'gross'
-            ? this.requisition.totals?.total?.gross
-            : this.requisition.totals?.total?.net,
-        currency: this.requisition.totals.total.currency,
+          requisition.userBudget?.budgetPriceType === 'gross'
+            ? requisition.totals?.total?.gross
+            : requisition.totals?.total?.net,
+        currency: requisition.totals.total.currency,
       };
 
       this.spentPercentage =
-        this.requisition.userBudget?.spentBudget?.value && this.requisition.userBudget.budget?.value
-          ? this.requisition.userBudget.spentBudget.value / this.requisition.userBudget.budget.value
+        requisition.userBudget?.spentBudget?.value && requisition.userBudget.budget?.value
+          ? requisition.userBudget.spentBudget.value / requisition.userBudget.budget.value
           : 0;
       this.leftPercentage = this.spentPercentage < 1 ? 1 - this.spentPercentage : 0;
 
-      const spentBudgetIncludingThisOrder = this.requisition.userBudget?.spentBudgetIncludingThisRequisition;
+      const spentBudgetIncludingThisOrder = requisition.userBudget?.spentBudgetIncludingThisRequisition;
 
       this.spentPercentageIncludingThisRequisition =
-        spentBudgetIncludingThisOrder?.value && this.requisition.userBudget?.budget?.value
-          ? spentBudgetIncludingThisOrder.value / this.requisition.userBudget?.budget.value
+        spentBudgetIncludingThisOrder?.value && requisition.userBudget?.budget?.value
+          ? spentBudgetIncludingThisOrder.value / requisition.userBudget?.budget.value
           : 0;
     }
   }

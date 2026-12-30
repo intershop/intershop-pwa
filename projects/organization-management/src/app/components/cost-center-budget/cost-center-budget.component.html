@@ -1,11 +1,13 @@
-@if (costCenter) {
+@if (costCenter()) {
   <div>
     <div data-testing-id="cost-center-budget-popover" placement="top" triggers="hover" [ngbPopover]="BudgetPopover">
-      <div class="progress" [class]="progressBarClass">
+      <div class="progress" [class]="progressBarClass()">
         <div
           class="progress-bar"
           role="progressbar"
-          [attr.aria-label]="'account.budget.already_spent.costcenter.aria_label' | translate: { '0': costCenter.name }"
+          [attr.aria-label]="
+            'account.budget.already_spent.costcenter.aria_label' | translate: { '0': costCenter().name }
+          "
           [attr.aria-valuetext]="spentBudgetPercentage | percent"
           [class.bg-danger]="spentBudgetPercentage * 100 > 90"
           [style.width]="progressBarWidth | percent"
@@ -14,32 +16,32 @@
           <ng-template #BudgetPopover>
             <div class="row">
               <div class="col-md-6 mb-2">
-                {{ 'account.budget.label' | translate: { '0': costCenter.budgetPeriod } }}:
+                {{ 'account.budget.label' | translate: { '0': costCenter().budgetPeriod } }}:
               </div>
-              <div class="col-md-6 text-end">{{ costCenter.budget | ishPrice }}</div>
+              <div class="col-md-6 text-end">{{ costCenter().budget | ishPrice }}</div>
             </div>
             <div class="row">
               <div class="col-md-6 mb-2">{{ 'account.budget.already_spent.label' | translate }}:</div>
               <div class="col-md-6 text-end">
-                {{ costCenter.spentBudget | ishPrice }} ({{ spentBudgetPercentage | percent }})
+                {{ costCenter().spentBudget | ishPrice }} ({{ spentBudgetPercentage | percent }})
               </div>
             </div>
             <div class="row">
               <div class="col-md-6 mb-2">{{ 'account.budget.left.label' | translate }}:</div>
               <div class="col-md-6 text-end">
-                {{ costCenter.remainingBudget | ishPrice }} ({{ remainingBudgetPercentage | percent }})
+                {{ costCenter().remainingBudget | ishPrice }} ({{ remainingBudgetPercentage | percent }})
               </div>
             </div>
             <div class="row">
               <div class="col-md-6 mb-2">{{ 'account.budget.pending_orders.label' | translate }}:</div>
               <div class="col-md-6 text-end">
-                {{ costCenter.pendingOrders }}
+                {{ costCenter().pendingOrders }}
               </div>
             </div>
             <div class="row">
               <div class="col-md-6 mb-2">{{ 'account.budget.approved_orders.label' | translate }}:</div>
               <div class="col-md-6 text-end">
-                {{ costCenter.approvedOrders }}
+                {{ costCenter().approvedOrders }}
               </div>
             </div>
           </ng-template>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, SimpleChanges, input } from '@angular/core';
 
 import { CostCenter } from 'ish-core/models/cost-center/cost-center.model';
 
@@ -9,8 +9,8 @@ import { CostCenter } from 'ish-core/models/cost-center/cost-center.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostCenterBudgetComponent implements OnChanges {
-  @Input({ required: true }) costCenter: CostCenter;
-  @Input() progressBarClass: string;
+  readonly costCenter = input.required<CostCenter>();
+  readonly progressBarClass = input<string>(undefined);
 
   spentBudgetPercentage: number;
   remainingBudgetPercentage: number;
@@ -22,11 +22,12 @@ export class CostCenterBudgetComponent implements OnChanges {
   }
 
   private calculate() {
-    if (this.costCenter) {
+    const costCenter = this.costCenter();
+    if (costCenter) {
       this.spentBudgetPercentage =
-        this.costCenter.budget.value === 0 ? 0 : this.costCenter.spentBudget?.value / this.costCenter.budget.value;
+        costCenter.budget.value === 0 ? 0 : costCenter.spentBudget?.value / costCenter.budget.value;
       this.remainingBudgetPercentage =
-        this.costCenter.budget.value === 0 ? 0 : this.costCenter.remainingBudget.value / this.costCenter.budget.value;
+        costCenter.budget.value === 0 ? 0 : costCenter.remainingBudget.value / costCenter.budget.value;
     }
   }
 

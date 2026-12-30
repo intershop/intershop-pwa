@@ -36,7 +36,7 @@ describe('Checkout Receipt Requisition Component', () => {
     element = fixture.nativeElement;
     fixture.componentRef.setInput('basket', BasketMockData.getBasket());
 
-    when(reqFacade.requisition$(component.basket.id)).thenReturn(of({ requisitionNo: 'req001' } as Requisition));
+    when(reqFacade.requisition$(component.basket().id)).thenReturn(of({ requisitionNo: 'req001' } as Requisition));
   });
 
   it('should be created', () => {

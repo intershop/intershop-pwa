@@ -90,7 +90,7 @@ describe('Requisition Cost Center Approval Component', () => {
   });
 
   it('should not display infobox if there are no cost center data', () => {
-    component.requisition.approval.costCenterApproval.costCenter = undefined;
+    component.requisition().approval.costCenterApproval.costCenter = undefined;
     component.ngOnChanges();
     fixture.detectChanges();
     expect(element.querySelector('ish-info-box')).toBeFalsy();
@@ -114,7 +114,7 @@ describe('Requisition Cost Center Approval Component', () => {
   });
 
   it('should display cost center buyer budget information if there are buyer data', () => {
-    component.requisition.approval.costCenterApproval.costCenter.buyers = [
+    component.requisition().approval.costCenterApproval.costCenter.buyers = [
       {
         email: 'pmiller@test.intershop.de',
         budgetPeriod: 'monthly',

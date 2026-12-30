@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 
 import { CostCenter, CostCenterBuyer } from 'ish-core/models/cost-center/cost-center.model';
 import { ModalDialogComponent } from 'ish-shared/components/common/modal-dialog/modal-dialog.component';
@@ -21,8 +21,8 @@ type CostCenterBuyersListColumnsType = 'actions' | 'budget' | 'buyerName' | 'ord
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostCenterUsersListComponent implements OnInit {
-  @Input({ required: true }) costCenter: CostCenter;
-  @Input() isEditable = false;
+  readonly costCenter = input.required<CostCenter>();
+  readonly isEditable = input(false);
 
   columnsToDisplay: CostCenterBuyersListColumnsType[] = ['buyerName', 'pendingOrders', 'orders', 'budget', 'actions'];
 
@@ -31,7 +31,7 @@ export class CostCenterUsersListComponent implements OnInit {
   constructor(private organizationManagementFacade: OrganizationManagementFacade) {}
 
   ngOnInit() {
-    if (!this.isEditable) {
+    if (!this.isEditable()) {
       this.columnsToDisplay = this.columnsToDisplay.filter(col => col !== 'actions');
     }
   }

@@ -2,7 +2,7 @@
   <span
     [ishServerHtml]="
       ('account.organization.budget_price_type.info' | translate: { type: (customer$ | async).budgetPriceType }) +
-      (suffix ?? '' | translate)
+      (suffix() ?? '' | translate)
     "
   >
   </span

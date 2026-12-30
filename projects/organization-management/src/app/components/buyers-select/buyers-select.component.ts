@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -14,8 +14,8 @@ import { OrganizationManagementFacade } from '../../facades/organization-managem
 })
 @GenerateLazyComponent()
 export class BuyersSelectComponent implements OnInit {
-  @Input({ required: true }) control: FormControl;
-  @Input() field: Partial<FormlyFieldConfig>;
+  readonly control = input.required<FormControl>();
+  readonly field = input<Partial<FormlyFieldConfig>>(undefined);
 
   private organizationManagementFacade = inject(OrganizationManagementFacade);
 

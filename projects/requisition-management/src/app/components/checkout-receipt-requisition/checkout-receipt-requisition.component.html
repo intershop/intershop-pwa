@@ -1,4 +1,4 @@
-@if (basket) {
+@if (basket()) {
   <div>
     <h1>
       <span id="page-main-content" tabindex="-1">{{ 'checkout.cart_for_approval.title' | translate }}</span>
@@ -19,7 +19,7 @@
       }
 
       <p>{{ 'approval.cart.order_has_been_submitted' | translate }}</p>
-      @if (basket.customerNo) {
+      @if (basket().customerNo) {
         <div>
           <p
             [ishServerHtml]="
@@ -27,15 +27,17 @@
                 | translate: { '0': 'route://account/requisitions/buyer', '1': 'route://account' }
             "
           ></p>
-          <p [innerHTML]="'approval.cart.notification.mail.text' | translate: { '0': basket.email }"></p>
+          <p [innerHTML]="'approval.cart.notification.mail.text' | translate: { '0': basket().email }"></p>
         </div>
       } @else {
-        <p [innerHTML]="'approval.cart.notification.mail.text' | translate: { '0': basket.invoiceToAddress.email }"></p>
+        <p
+          [innerHTML]="'approval.cart.notification.mail.text' | translate: { '0': basket().invoiceToAddress.email }"
+        ></p>
       }
 
       <div>
-        @if (basket.approval) {
-          <ish-basket-approval-info [approval]="basket.approval" />
+        @if (basket().approval) {
+          <ish-basket-approval-info [approval]="basket().approval" />
         }
       </div>
     </div>

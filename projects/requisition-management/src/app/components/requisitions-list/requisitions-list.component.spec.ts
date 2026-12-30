@@ -166,7 +166,7 @@ describe('Requisitions List Component', () => {
   it('should open the reject dialog for a requisition', () => {
     fixture.componentRef.setInput('requisitions', requisitions);
     fixture.detectChanges();
-    const show = jest.spyOn(component.rejectDialog, 'show');
+    const show = jest.spyOn(component.rejectDialog(), 'show');
     component.openRejectDialog('0001');
 
     expect(show).toHaveBeenCalledTimes(1);

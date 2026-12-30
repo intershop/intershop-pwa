@@ -77,10 +77,10 @@ describe('Cost Center Form Component', () => {
   it('should init the form model with default values if no cost center is given', () => {
     fixture.detectChanges();
 
-    expect(component.form.value.currency).toBe('USD');
-    expect(component.form.value.costCenterManager).toBe('bboldner@test.intershop.de');
-    expect(component.form.value.budgetPeriod).toBe('fixed');
-    expect(component.form.value.active).toBeTrue();
+    expect(component.form().value.currency).toBe('USD');
+    expect(component.form().value.costCenterManager).toBe('bboldner@test.intershop.de');
+    expect(component.form().value.budgetPeriod).toBe('fixed');
+    expect(component.form().value.active).toBeTrue();
   });
 
   it('should init the form model with cost center values if a cost center is given', () => {
@@ -88,9 +88,9 @@ describe('Cost Center Form Component', () => {
 
     fixture.detectChanges();
 
-    expect(component.form.value.currency).toBe(costCenter.budget.currency);
-    expect(component.form.value.costCenterManager).toBe(costCenter.costCenterOwner.login);
-    expect(component.form.value.budgetPeriod).toBe(costCenter.budgetPeriod);
-    expect(component.form.value.active).toBe(costCenter.active);
+    expect(component.form().value.currency).toBe(costCenter.budget.currency);
+    expect(component.form().value.costCenterManager).toBe(costCenter.costCenterOwner.login);
+    expect(component.form().value.budgetPeriod).toBe(costCenter.budgetPeriod);
+    expect(component.form().value.active).toBe(costCenter.active);
   });
 });

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { Basket } from 'ish-core/models/basket/basket.model';
@@ -15,15 +15,16 @@ import { Requisition } from '../../models/requisition/requisition.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutReceiptRequisitionComponent implements OnInit {
-  @Input({ required: true }) basket: Basket;
+  readonly basket = input.required<Basket>();
 
   requisition$: Observable<Requisition>;
 
   constructor(private requisitionManagementFacade: RequisitionManagementFacade) {}
 
   ngOnInit() {
-    if (this.basket) {
-      this.requisition$ = this.requisitionManagementFacade.requisition$(this.basket.id);
+    const basket = this.basket();
+    if (basket) {
+      this.requisition$ = this.requisitionManagementFacade.requisition$(basket.id);
     }
   }
 }

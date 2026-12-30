@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, viewChild } from '@angular/core';
 
 import { RequisitionManagementFacade } from '../../facades/requisition-management.facade';
 import { Requisition, RequisitionStatus } from '../../models/requisition/requisition.model';
@@ -26,11 +26,11 @@ export class RequisitionsListComponent {
   /**
    * The requisitions to be listed
    */
-  @Input() requisitions: Requisition[];
-  @Input() status: RequisitionStatus = 'PENDING';
-  @Input() columnsToDisplay: RequisitionColumnsType[];
+  readonly requisitions = input<Requisition[]>(undefined);
+  readonly status = input<RequisitionStatus>('PENDING');
+  readonly columnsToDisplay = input<RequisitionColumnsType[]>(undefined);
 
-  @ViewChild('rejectDialog') rejectDialog: RequisitionRejectDialogComponent;
+  readonly rejectDialog = viewChild<RequisitionRejectDialogComponent>('rejectDialog');
 
   private selectedRequisitionId: string;
 
@@ -42,7 +42,7 @@ export class RequisitionsListComponent {
 
   openRejectDialog(requisitionId: string) {
     this.selectedRequisitionId = requisitionId;
-    this.rejectDialog.show();
+    this.rejectDialog().show();
   }
 
   rejectRequisition(comment: string) {

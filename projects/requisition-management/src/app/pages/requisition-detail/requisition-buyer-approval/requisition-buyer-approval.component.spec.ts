@@ -86,7 +86,7 @@ describe('Requisition Buyer Approval Component', () => {
   });
 
   it('should display budget including this order information if approval status pending', () => {
-    component.requisition.approval.statusCode = 'PENDING';
+    component.requisition().approval.statusCode = 'PENDING';
     component.ngOnChanges();
     fixture.detectChanges();
     expect(element.textContent.replace(/^\s*[\r\n]*/gm, '')).toMatchInlineSnapshot(

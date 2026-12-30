@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -22,8 +22,8 @@ interface UserBudgetModel {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserBudgetFormComponent implements OnInit {
-  @Input({ required: true }) form: FormGroup;
-  @Input() budget: UserBudget;
+  readonly form = input.required<FormGroup>();
+  readonly budget = input<UserBudget>(undefined);
 
   fields: FormlyFieldConfig[];
   model: UserBudgetModel;
@@ -37,7 +37,7 @@ export class UserBudgetFormComponent implements OnInit {
   constructor(private appFacade: AppFacade) {}
 
   ngOnInit() {
-    if (!this.form) {
+    if (!this.form()) {
       throw new Error('required input parameter <form> is missing for UserBudgetFormComponent');
     }
 
@@ -46,7 +46,7 @@ export class UserBudgetFormComponent implements OnInit {
       this.currentCurrency = currency;
     });
 
-    this.model = this.getModel(this.budget);
+    this.model = this.getModel(this.budget());
     this.fields = this.getFields();
   }
 

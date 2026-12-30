@@ -1,5 +1,10 @@
 @if (buyers$ | async; as buyers) {
-  <select class="form-control" data-testing-id="buyers-select-box" [formControl]="control" [formlyAttributes]="field">
+  <select
+    class="form-control"
+    data-testing-id="buyers-select-box"
+    [formControl]="control()"
+    [formlyAttributes]="field()"
+  >
     <option value="all">
       {{ 'account.order_history.filter.all_buyers' | translate }}
     </option>

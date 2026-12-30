@@ -1,7 +1,7 @@
 <div>
-  <ish-error-message [error]="error" />
+  <ish-error-message [error]="error()" />
   <p aria-hidden="true" class="indicates-required">
     <span class="required">*</span>{{ 'account.required_field.message' | translate }}
   </p>
-  <formly-form [fields]="fields" [form]="form" [model]="model" />
+  <formly-form [fields]="fields" [form]="form()" [model]="model" />
 </div>

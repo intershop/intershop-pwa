@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { Price } from 'ish-core/models/price/price.model';
 
@@ -14,8 +14,8 @@ import { UserBudget } from '../../models/user-budget/user-budget.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserBudgetComponent implements OnChanges {
-  @Input() budget: UserBudget;
-  @Input() progressBarClass: string;
+  readonly budget = input<UserBudget>(undefined);
+  readonly progressBarClass = input<string>(undefined);
 
   usedBudget: Price;
   usedBudgetPercentage: number;
@@ -28,13 +28,16 @@ export class UserBudgetComponent implements OnChanges {
   }
 
   private isBudgetDefined(): boolean {
-    return !!this.budget?.budget && !!this.budget?.remainingBudget;
+    const budget = this.budget();
+    return !!budget?.budget && !!budget?.remainingBudget;
   }
 
   private calculate() {
-    this.usedBudget = this.budget.spentBudget;
-    this.usedBudgetPercentage = this.budget.budget.value === 0 ? 0 : this.usedBudget?.value / this.budget.budget.value;
+    this.usedBudget = this.budget().spentBudget;
+    const budget = this.budget();
+    this.usedBudgetPercentage = budget.budget.value === 0 ? 0 : this.usedBudget?.value / budget.budget.value;
+    const budgetValue = this.budget();
     this.remainingBudgetPercentage =
-      this.budget.budget.value === 0 ? 0 : this.budget.remainingBudget.value / this.budget.budget.value;
+      budgetValue.budget.value === 0 ? 0 : budgetValue.remainingBudget.value / budgetValue.budget.value;
   }
 }
