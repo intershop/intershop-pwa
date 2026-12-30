@@ -138,7 +138,7 @@ export class ModalDialogComponent<T> implements OnDestroy {
    * Hides modal dialog.
    */
   hide() {
-    this.ngbModalRef.close();
+    this.ngbModalRef?.close();
     this.hide$.next();
   }
 
