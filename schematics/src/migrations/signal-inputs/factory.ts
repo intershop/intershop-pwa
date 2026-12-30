@@ -49,11 +49,12 @@ function removeTemporaryAnalysisTarget(originalAngularJson: string): Rule {
 
 /**
  * Migrates `@Input`, `@Output` and view/content queries of components and directives to `input()`, `output()` and
- * signal queries by delegating to Angular's `signals` migration (normal mode, skipped declarations get a TODO).
+ * signal queries by delegating to Angular's `signals` migration (skipped declarations get a TODO).
  * Before, specs set inputs of the tested component via `setInput()` instead of assigning them. Afterwards, theme
  * overrides are adapted to the migrated standard files.
  *
- * Can be limited to a directory with the `path` option; `specsOnly` only rewrites the specs.
+ * Can be limited to a directory with the `path` option; `specsOnly` only rewrites the specs; `bestEffortMode` also
+ * migrates declarations that Angular skips by default, e.g. inputs narrowed in templates.
  */
 export function migrateSignalInputs(options: Options): Rule {
   const collectionPath = join(dirname(require.resolve('@angular/core/package.json')), 'schematics', 'collection.json');
@@ -70,7 +71,7 @@ export function migrateSignalInputs(options: Options): Rule {
               migrations: ['inputs', 'outputs', 'queries'],
               path: options.path ?? './',
               analysisDir: './',
-              bestEffortMode: false,
+              bestEffortMode: options.bestEffortMode ?? false,
               insertTodos: true,
             }),
             removeTemporaryAnalysisTarget(originalAngularJson),

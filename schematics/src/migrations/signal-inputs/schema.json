@@ -15,6 +15,11 @@
       "type": "boolean",
       "description": "Only set inputs via setInput() in specs, without migrating inputs, outputs and queries.",
       "default": false
+    },
+    "bestEffortMode": {
+      "type": "boolean",
+      "description": "Also migrate declarations that Angular's migration skips by default because the result may need manual fixes, e.g. inputs narrowed in templates.",
+      "default": false
     }
   }
 }

@@ -164,4 +164,30 @@ export class BazComponent {
 
     expect(tree.readContent('/src/app/baz/baz.component.ts').match(/TODO: Skipped for migration/g)).toHaveLength(1);
   });
+
+  it('should migrate inputs narrowed in templates only in best effort mode', async () => {
+    appTree.create(
+      '/src/app/qux/qux.component.ts',
+      `import { Component, Input } from '@angular/core';
+
+@Component({ selector: 'ish-qux', template: '@if (name) { {{ name.length }} }', standalone: false })
+export class QuxComponent {
+  @Input() name: string;
+}
+`
+    );
+
+    const bestEffortTree = await migrationRunner.runSchematic(
+      'signal-inputs',
+      { bestEffortMode: true },
+      new UnitTestTree(appTree.branch())
+    );
+    const normalTree = await migrationRunner.runSchematic('signal-inputs', {}, appTree);
+
+    expect(normalTree.readContent('/src/app/qux/qux.component.ts')).toContain('@Input() name: string;');
+    expect(bestEffortTree.readContent('/src/app/qux/qux.component.ts')).toContain('readonly name = input<string>();');
+    expect(bestEffortTree.readContent('/src/app/qux/qux.component.ts')).toContain(
+      `template: '@if (name()) { {{ name().length }} }'`
+    );
+  });
 });
