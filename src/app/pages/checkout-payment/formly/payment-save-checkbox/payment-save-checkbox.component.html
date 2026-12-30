@@ -1,3 +1,3 @@
-@if (paymentMethod.saveAllowed) {
-  <formly-form [fields]="fields" [form]="form" [model]="model" />
+@if (paymentMethod().saveAllowed) {
+  <formly-form [fields]="fields" [form]="form()" [model]="model" />
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Order } from 'ish-core/models/order/order.model';
 import { RecurringOrder } from 'ish-core/models/recurring-order/recurring-order.model';
@@ -10,5 +10,5 @@ import { RecurringOrder } from 'ish-core/models/recurring-order/recurring-order.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutReceiptOrderComponent {
-  @Input({ required: true }) order: Order | RecurringOrder;
+  readonly order = input.required<Order | RecurringOrder>();
 }

@@ -3,8 +3,8 @@
     @for (checkoutStep of checkoutSteps; track $index) {
       <li
         [class]="{
-          'progress-active': checkoutStep.step === step,
-          'progress-complete': checkoutStep.step < step,
+          'progress-active': checkoutStep.step === step(),
+          'progress-complete': checkoutStep.step < step(),
         }"
       >
         @if (checkoutStepLink(checkoutStep.step)) {

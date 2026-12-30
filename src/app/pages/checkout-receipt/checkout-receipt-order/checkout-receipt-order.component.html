@@ -1,10 +1,10 @@
-@if (order) {
+@if (order()) {
   <div>
     <div class="cart-header">
       <h1 class="d-flex flex-wrap align-items-baseline">
         <span class="cart-header-title" id="page-main-content" tabindex="-1">
           {{
-            (order.recurrence ? 'checkout.receipt.recurring.tankyou.message' : 'checkout.receipt.tankyou.message')
+            (order().recurrence ? 'checkout.receipt.recurring.tankyou.message' : 'checkout.receipt.tankyou.message')
               | translate
           }}
         </span>
@@ -20,7 +20,7 @@
         </span>
       </h1>
     </div>
-    @if (order.statusCode === 'PENDING') {
+    @if (order().statusCode === 'PENDING') {
       <p class="alert alert-info">
         {{ 'checkout.receipt.order_pending.message' | translate }}
       </p>
@@ -29,21 +29,22 @@
     <div class="section">
       <p>
         <span>{{
-          (order.recurrence ? 'checkout.order.recurring.number.label' : 'checkout.order.number.label') | translate
+          (order().recurrence ? 'checkout.order.recurring.number.label' : 'checkout.order.number.label') | translate
         }}</span>&nbsp;
         <strong data-testing-id="order-document-number">
-          @if (order.customerNo) {
-            <a [routerLink]="['/account', order.recurrence ? 'recurring-orders' : 'orders', order.id]">{{
-              order.documentNo
+          @if (order().customerNo) {
+            <a [routerLink]="['/account', order().recurrence ? 'recurring-orders' : 'orders', order().id]">{{
+              order().documentNo
             }}</a>
           } @else {
-            {{ order.documentNo }}
+            {{ order().documentNo }}
           }
         </strong>
       </p>
       <p
         [innerHTML]="
-          'checkout.receipt.notification.mail.text' | translate: { '0': order.email || order.invoiceToAddress.email }
+          'checkout.receipt.notification.mail.text'
+            | translate: { '0': order().email || order().invoiceToAddress.email }
         "
       ></p>
     </div>

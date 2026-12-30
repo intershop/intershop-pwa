@@ -3,11 +3,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  Input,
   OnChanges,
   OnInit,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
@@ -36,7 +36,7 @@ interface RecurrenceFormData {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketOrderRecurrenceEditComponent implements OnChanges, OnInit {
-  @Input({ required: true }) recurrence: Recurrence;
+  readonly recurrence = input.required<Recurrence>();
 
   // default order recurrence value: weekly recurrence starting today
   readonly defaultRecurrence: Recurrence = {
@@ -188,7 +188,7 @@ export class BasketOrderRecurrenceEditComponent implements OnChanges, OnInit {
 
   // show the recurrence options if a recurrence is already set at the basket or if the basket can be used for recurring orders
   showRecurrenceOptions$ = this.checkoutFacade.canUseBasketForRecurringOrder$.pipe(
-    map(canUseBasketForRecurringOrder => this.recurrence || canUseBasketForRecurringOrder)
+    map(canUseBasketForRecurringOrder => this.recurrence() || canUseBasketForRecurringOrder)
   );
 
   ngOnInit(): void {
@@ -229,7 +229,7 @@ export class BasketOrderRecurrenceEditComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges<BasketOrderRecurrenceEditComponent>): void {
     if (!isEqual(changes.recurrence?.currentValue, changes.recurrence?.previousValue)) {
-      this.model = this.getModel(this.recurrence);
+      this.model = this.getModel(this.recurrence());
     }
   }
 
@@ -295,12 +295,13 @@ export class BasketOrderRecurrenceEditComponent implements OnChanges, OnInit {
     if (recurrence.interval.endsWith('W')) {
       recurrence.interval = `P${parseInt(recurrence.interval.slice(1, -1), 10) * 7}D`;
     }
+    const recurrenceValue = this.recurrence();
     return (
-      this.recurrence.interval !== recurrence.interval ||
-      this.recurrence.startDate.slice(0, 10) !== recurrence.startDate.slice(0, 10) ||
-      this.recurrence.endDate?.slice(0, 10) !== recurrence.endDate?.slice(0, 10) ||
+      recurrenceValue.interval !== recurrence.interval ||
+      recurrenceValue.startDate.slice(0, 10) !== recurrence.startDate.slice(0, 10) ||
+      recurrenceValue.endDate?.slice(0, 10) !== recurrence.endDate?.slice(0, 10) ||
       // eslint-disable-next-line eqeqeq
-      this.recurrence.repetitions != recurrence.repetitions
+      recurrenceValue.repetitions != recurrence.repetitions
     );
   }
 

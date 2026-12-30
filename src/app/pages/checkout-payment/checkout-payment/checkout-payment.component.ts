@@ -2,13 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnChanges,
   OnInit,
-  Output,
   SimpleChanges,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -39,18 +38,18 @@ import { markAsDirtyRecursive } from 'ish-shared/forms/utils/form-utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutPaymentComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: Basket;
-  @Input({ required: true }) paymentMethods: PaymentMethod[];
-  @Input() priceType: PriceType;
-  @Input() error: HttpError;
+  readonly basket = input.required<Basket>();
+  readonly paymentMethods = input.required<PaymentMethod[]>();
+  readonly priceType = input<PriceType>(undefined);
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly updatePaymentMethod = new EventEmitter<string>();
-  @Output() readonly createPaymentInstrument = new EventEmitter<{
+  readonly updatePaymentMethod = output<string>();
+  readonly createPaymentInstrument = output<{
     paymentInstrument: PaymentInstrument;
     saveForLater: boolean;
   }>();
-  @Output() readonly deletePaymentInstrument = new EventEmitter<PaymentInstrument>();
-  @Output() readonly nextStep = new EventEmitter<void>();
+  readonly deletePaymentInstrument = output<PaymentInstrument>();
+  readonly nextStep = output<void>();
 
   paymentForm: FormGroup;
 
@@ -106,7 +105,7 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
 
     if (c.paymentMethods) {
       // copy objects for runtime checks because formly modifies them, TODO: refactor
-      this.filteredPaymentMethods = this.paymentMethods?.map(x => JSON.parse(JSON.stringify(x)));
+      this.filteredPaymentMethods = this.paymentMethods()?.map(x => JSON.parse(JSON.stringify(x)));
     }
   }
 
@@ -133,12 +132,13 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
    * Returns a payment method if basket payment has paypal capabilities and redirect required, otherwise undefined
    */
   selectedPayPalMethod(): PaymentMethod {
+    const basket = this.basket();
     if (
-      this.basket?.payment?.capabilities?.includes('PaypalCheckout') &&
-      this.basket?.payment?.capabilities?.includes('RedirectBeforeCheckout') &&
-      this.basket?.payment?.redirectRequired
+      basket?.payment?.capabilities?.includes('PaypalCheckout') &&
+      basket?.payment?.capabilities?.includes('RedirectBeforeCheckout') &&
+      basket?.payment?.redirectRequired
     ) {
-      return this.paymentMethods?.find(pm => pm.id.includes(this.basket.payment.paymentInstrument.id));
+      return this.paymentMethods()?.find(pm => pm.id.includes(this.basket().payment.paymentInstrument.id));
     }
     return;
   }
@@ -154,7 +154,8 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
    * Necessary for PayPal Privacy Policy to determine the invoice country code for the buyer, default is 'us' if no invoice address is present
    */
   getCustomerInvoiceCountryCode(): string {
-    return this.basket?.invoiceToAddress ? this.basket.invoiceToAddress.countryCode?.toLowerCase() : 'us';
+    const basket = this.basket();
+    return basket?.invoiceToAddress ? basket.invoiceToAddress.countryCode?.toLowerCase() : 'us';
   }
 
   /**
@@ -262,7 +263,7 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
   }
 
   get nextDisabled() {
-    return !this.basket?.payment && this.nextSubmitted;
+    return !this.basket()?.payment && this.nextSubmitted;
   }
 
   get submitDisabled() {
@@ -270,7 +271,8 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
   }
 
   private getBasketPayment(): string {
-    return this.basket?.payment ? this.basket.payment.paymentInstrument.id : '';
+    const basket = this.basket();
+    return basket?.payment ? basket.payment.paymentInstrument.id : '';
   }
 
   private isParameterFormOpen() {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable, map, shareReplay, withLatestFrom } from 'rxjs';
 
@@ -16,7 +16,7 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingBasketPaymentComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: BasketView;
+  readonly basket = input.required<BasketView>();
 
   paymentMethods$: Observable<PaymentMethod[]>;
   filteredPaymentMethods$: Observable<PaymentMethod[]>;
@@ -46,7 +46,7 @@ export class ShoppingBasketPaymentComponent implements OnInit, OnChanges {
       changes.basket &&
       (changes.basket.previousValue?.recurrence !== changes.basket.currentValue?.recurrence ||
         !changes.basket.currentValue?.recurrence) &&
-      this.basket
+      this.basket()
     ) {
       this.checkoutFacade.loadEligiblePaymentMethods();
     }
@@ -57,7 +57,7 @@ export class ShoppingBasketPaymentComponent implements OnInit, OnChanges {
   }
 
   isApplicable(): boolean {
-    return this.featureToggleService.enabled('guestCheckout') || !!this.basket.user;
+    return this.featureToggleService.enabled('guestCheckout') || !!this.basket().user;
   }
 
   getPayPalPaymentMethod(): Observable<PaymentMethod> {

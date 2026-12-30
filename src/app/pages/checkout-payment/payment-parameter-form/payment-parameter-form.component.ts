@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -11,16 +11,16 @@ import { PaymentMethod } from 'ish-core/models/payment-method/payment-method.mod
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaymentParameterFormComponent implements OnInit, OnChanges {
-  @Input({ required: true }) parentForm: FormGroup;
-  @Input({ required: true }) paymentMethod: PaymentMethod;
-  @Input() submitDisabled: boolean;
+  readonly parentForm = input.required<FormGroup>();
+  readonly paymentMethod = input.required<PaymentMethod>();
+  readonly submitDisabled = input<boolean>(undefined);
   /**
    * should be set to true by the parent, if component is visible
    */
-  @Input() activated = false;
+  readonly activated = input(false);
 
-  @Output() readonly cancelPayment = new EventEmitter();
-  @Output() readonly submitPayment = new EventEmitter();
+  readonly cancelPayment = output();
+  readonly submitPayment = output();
 
   fields: FormlyFieldConfig[];
   model: Record<string, unknown> = {};
@@ -28,7 +28,7 @@ export class PaymentParameterFormComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.fields = [];
-    this.paymentMethod.parameters.forEach(param => this.fields.push({ ...param }));
+    this.paymentMethod().parameters.forEach(param => this.fields.push({ ...param }));
     this.fields.forEach(field => {
       if (field.key === 'IBAN') {
         field.props.mask = 'UU00 AAAA 0000 0009 9999 9999 9999 9999 99';
@@ -46,8 +46,8 @@ export class PaymentParameterFormComponent implements OnInit, OnChanges {
    * load concardis script if component is shown
    */
   ngOnChanges() {
-    if (this.paymentMethod && this.activated) {
-      this.parentForm.setControl('parameters', this.form);
+    if (this.paymentMethod() && this.activated()) {
+      this.parentForm().setControl('parameters', this.form);
     }
   }
 

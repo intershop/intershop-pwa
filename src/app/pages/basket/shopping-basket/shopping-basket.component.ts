@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { BasketView } from 'ish-core/models/basket/basket.model';
 import { HttpError } from 'ish-core/models/http-error/http-error.model';
@@ -27,11 +27,11 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingBasketComponent {
-  @Input({ required: true }) basket: BasketView;
-  @Input() error: HttpError;
-  @Input() loading = false;
+  readonly basket = input.required<BasketView>();
+  readonly error = input<HttpError>(undefined);
+  readonly loading = input(false);
 
-  @Output() readonly nextStep = new EventEmitter<void>();
+  readonly nextStep = output<void>();
 
   /**
    * checkout button leads to checkout address page if basket is valid

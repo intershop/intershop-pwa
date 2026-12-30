@@ -8,7 +8,7 @@
         name="order_recurrence"
         type="radio"
         value="single-order"
-        [checked]="!recurrence"
+        [checked]="!recurrence()"
         (change)="updateOrderRecurrence(null)"
       />
       <label class="form-check-label" for="order_recurrence_single">{{
@@ -22,7 +22,7 @@
           name="order_recurrence"
           type="radio"
           value="recurring-order"
-          [checked]="!!recurrence"
+          [checked]="!!recurrence()"
           (change)="updateOrderRecurrence(defaultRecurrence)"
         />
         <label class="form-check-label" for="order_recurrence_recurring">{{
@@ -33,7 +33,7 @@
     </fieldset>
     <div aria-live="polite" class="visually-hidden" role="text">
       {{
-        (!!recurrence ? 'order.recurrence.form.announcement.open' : 'order.recurrence.form.announcement.close')
+        (!!recurrence() ? 'order.recurrence.form.announcement.open' : 'order.recurrence.form.announcement.close')
           | translate
       }}
     </div>
@@ -41,7 +41,7 @@
       aria-labelledby="order_recurrence_recurring"
       class="mt-3"
       id="order_recurrence_form"
-      [ngbCollapse]="!recurrence"
+      [ngbCollapse]="!recurrence()"
     >
       <form [formGroup]="form">
         <formly-form [fields]="fields" [form]="form" [model]="model" />

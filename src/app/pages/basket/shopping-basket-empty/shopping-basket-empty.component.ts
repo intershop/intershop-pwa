@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { HttpError } from 'ish-core/models/http-error/http-error.model';
 
@@ -9,5 +9,5 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingBasketEmptyComponent {
-  @Input() error: HttpError;
+  readonly error = input<HttpError>(undefined);
 }

@@ -1,13 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input, output } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions } from '@ngx-formly/core';
 import { Observable } from 'rxjs';
@@ -27,11 +18,11 @@ import { PaypalAdapterTypes, PaypalConfigService } from 'ish-core/utils/paypal/p
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutReviewComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: Basket;
-  @Input() error: HttpError;
+  readonly basket = input.required<Basket>();
+  readonly error = input<HttpError>(undefined);
   /** True while the order is being created; blocks further submits and shows a spinner on the submit button. */
-  @Input() submitting: boolean;
-  @Output() readonly createOrder = new EventEmitter<void>();
+  readonly submitting = input<boolean>(undefined);
+  readonly createOrder = output<void>();
 
   form = new FormGroup({});
   options: FormlyFormOptions = {};
@@ -58,7 +49,8 @@ export class CheckoutReviewComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges<CheckoutReviewComponent>) {
     if (changes.basket) {
-      this.multipleBuckets = !this.basket?.commonShippingMethod || !this.basket?.commonShipToAddress;
+      const basket = this.basket();
+      this.multipleBuckets = !basket?.commonShippingMethod || !basket?.commonShipToAddress;
     }
   }
 
@@ -66,7 +58,7 @@ export class CheckoutReviewComponent implements OnInit, OnChanges {
    * sends an event to submit order
    */
   submitOrder() {
-    if (this.form.valid && !this.multipleBuckets && !this.submitting) {
+    if (this.form.valid && !this.multipleBuckets && !this.submitting()) {
       this.createOrder.emit();
     }
   }
@@ -79,7 +71,8 @@ export class CheckoutReviewComponent implements OnInit, OnChanges {
   }
 
   hasCustomFields(): boolean {
-    return this.basket?.customFields && Object.keys(this.basket.customFields).length > 0;
+    const basket = this.basket();
+    return basket?.customFields && Object.keys(basket.customFields).length > 0;
   }
 
   private setFields() {

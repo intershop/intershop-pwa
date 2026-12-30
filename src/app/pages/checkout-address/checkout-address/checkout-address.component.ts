@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -16,10 +16,10 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutAddressComponent implements OnInit {
-  @Input({ required: true }) basket: Basket;
-  @Input() error: HttpError;
+  readonly basket = input.required<Basket>();
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly nextStep = new EventEmitter<void>();
+  readonly nextStep = output<void>();
 
   eligibleAddresses$: Observable<Address[]>;
 
@@ -44,7 +44,8 @@ export class CheckoutAddressComponent implements OnInit {
   }
 
   get nextDisabled() {
-    return this.basket && (!this.basket.invoiceToAddress || !this.basket.commonShipToAddress) && this.submitted;
+    const basket = this.basket();
+    return basket && (!basket.invoiceToAddress || !basket.commonShipToAddress) && this.submitted;
   }
 
   invoiceCollapsed(value: boolean) {

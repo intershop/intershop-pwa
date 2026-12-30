@@ -3,12 +3,11 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnChanges,
   OnInit,
-  Output,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions } from '@ngx-formly/core';
@@ -35,15 +34,18 @@ export class PaymentConcardisComponent implements OnInit, OnChanges {
   /**
    * concardis payment method, needed to get configuration parameters
    */
-  @Input({ required: true }) paymentMethod: PaymentMethod;
+  readonly paymentMethod = input.required<PaymentMethod>();
 
   /**
    * should be set to true by the parent, if component is visible
    */
-  @Input() activated = false;
+  readonly activated = input(false);
 
-  @Output() readonly cancelPayment = new EventEmitter<void>();
-  @Output() readonly submitPayment = new EventEmitter<{ parameters: Attribute<string>[]; saveAllowed: boolean }>();
+  readonly cancelPayment = output<void>();
+  readonly submitPayment = output<{
+    parameters: Attribute<string>[];
+    saveAllowed: boolean;
+  }>();
 
   /**
    * flag to make sure that the init script is executed only once
@@ -100,7 +102,7 @@ export class PaymentConcardisComponent implements OnInit, OnChanges {
    * load concardis script if component is shown
    */
   ngOnChanges() {
-    if (this.paymentMethod) {
+    if (this.paymentMethod()) {
       this.loadScript();
     }
   }
@@ -113,7 +115,7 @@ export class PaymentConcardisComponent implements OnInit, OnChanges {
    * sets the general error message (key) if the parameter is not available
    */
   protected getParamValue(name: string, errorMessage: string): string {
-    const parameter = this.paymentMethod.hostedPaymentPageParameters.find(param => param.name === name);
+    const parameter = this.paymentMethod().hostedPaymentPageParameters.find(param => param.name === name);
     if (!parameter?.value) {
       this.errorMessage.general.message = errorMessage;
       return;

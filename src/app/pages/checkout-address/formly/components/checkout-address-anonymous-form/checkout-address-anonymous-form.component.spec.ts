@@ -58,7 +58,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     fixture.detectChanges();
 
     expect(component.isShippingAddressFormExpanded).toBeTrue();
-    expect(component.parentForm.get('shippingAddress')).toBeTruthy();
+    expect(component.parentForm().get('shippingAddress')).toBeTruthy();
   });
 
   it('should render address forms without email and delegate the single email field to the extension form', () => {

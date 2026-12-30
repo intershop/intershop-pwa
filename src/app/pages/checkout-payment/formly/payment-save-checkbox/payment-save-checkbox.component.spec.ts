@@ -39,14 +39,14 @@ describe('Payment Save Checkbox Component', () => {
   });
 
   it('should not show a saveForLater checkbox if payment method does not allow it', () => {
-    component.paymentMethod.saveAllowed = false;
+    component.paymentMethod().saveAllowed = false;
     fixture.detectChanges();
 
     expect(element.innerHTML).not.toContain('saveForLater');
   });
 
   it('should show a saveForLater checkbox if payment method allows it', () => {
-    component.paymentMethod.saveAllowed = true;
+    component.paymentMethod().saveAllowed = true;
 
     fixture.detectChanges();
 

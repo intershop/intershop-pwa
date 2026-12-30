@@ -1,7 +1,7 @@
 <formly-form [fields]="fieldConfig" [form]="parameterForm" [model]="model" [options]="options" />
 
-@if (paymentMethod) {
-  <ish-payment-save-checkbox [form]="parameterForm" [paymentMethod]="paymentMethod" />
+@if (paymentMethod()) {
+  <ish-payment-save-checkbox [form]="parameterForm" [paymentMethod]="paymentMethod()" />
 }
 
 <div class="row">

@@ -157,7 +157,7 @@ describe('Checkout Review Component', () => {
   });
 
   it('should display an approval required link if necessary', () => {
-    component.basket.approval = {} as BasketApproval;
+    component.basket().approval = {} as BasketApproval;
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-approval-info')).toBeTruthy();
   });

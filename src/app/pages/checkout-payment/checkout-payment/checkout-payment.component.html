@@ -1,10 +1,10 @@
 <!-- eslint-disable @angular-eslint/template/cyclomatic-complexity -->
-@if (basket) {
+@if (basket()) {
   <div class="row">
     <div class="col-md-12">
       <!-- Messages -->
-      @if (error) {
-        <ish-basket-error-message [error]="error" />
+      @if (error()) {
+        <ish-basket-error-message [error]="error()" />
       }
       <ish-basket-validation-results />
       @if (redirectStatus$ | async; as redirectStatus) {
@@ -29,7 +29,7 @@
       <h2 class="h3">{{ 'checkout.payment.method.select.heading' | translate }}</h2>
 
       <!-- display all payment methods -->
-      @if (basket.totals?.total?.net > 0 || !basket.payment) {
+      @if (basket().totals?.total?.net > 0 || !basket().payment) {
         <form class="form-horizontal" [formGroup]="paymentForm" (ngSubmit)="submitParameterForm()">
           @if (hasPaymentMethods) {
             <ul class="payment-methods list-unstyled" id="payment-accordion">
@@ -46,9 +46,9 @@
                       <p>{{ paymentMethod.description }}</p>
                     }
                     <ish-basket-payment-cost-info
-                      [basket]="basket"
+                      [basket]="basket()"
                       [paymentMethod]="paymentMethod"
-                      [priceType]="priceType"
+                      [priceType]="priceType()"
                     />
                     <!-- display radio buttons only for payment methods without parameters -->
                     @if (!paymentMethod.parameters && !paymentMethod.isRestricted) {
@@ -113,12 +113,12 @@
                           <!-- Concardis -->
                           @if (
                             paymentMethod.serviceId === 'Concardis_CreditCard' &&
-                            basket.payment &&
-                            paymentInstrument.id === basket.payment.paymentInstrument.id
+                            basket().payment &&
+                            paymentInstrument.id === basket().payment.paymentInstrument.id
                           ) {
                             <div>
                               <ish-payment-concardis-creditcard-cvc-detail
-                                [paymentInstrument]="basket.payment.paymentInstrument"
+                                [paymentInstrument]="basket().payment.paymentInstrument"
                                 [paymentMethod]="paymentMethod"
                               />
                             </div>
@@ -229,7 +229,7 @@
       } @else {
         <ish-info-message
           [message]="
-            'checkout.payment.no_selection_required.info' | translate: { '0': basket.totals?.total | ishPrice }
+            'checkout.payment.no_selection_required.info' | translate: { '0': basket().totals?.total | ishPrice }
           "
           [toast]="false"
         />
@@ -239,11 +239,11 @@
     <div class="col-md-12 col-lg-4 order-summary">
       <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
       <ish-basket-promotion-code [toast]="false" />
-      <ish-basket-address-summary [basket]="basket" />
-      <ish-basket-recurrence-summary [recurrence]="basket.recurrence" />
-      <ish-basket-items-summary [basket]="basket" />
+      <ish-basket-address-summary [basket]="basket()" />
+      <ish-basket-recurrence-summary [recurrence]="basket().recurrence" />
+      <ish-basket-items-summary [basket]="basket()" />
       <div class="cost-summary">
-        <ish-basket-cost-summary [totals]="basket.totals" />
+        <ish-basket-cost-summary [totals]="basket().totals" />
         <div class="d-grid">
           @if (!selectedPayPalMethod()) {
             @if (nextDisabled) {
