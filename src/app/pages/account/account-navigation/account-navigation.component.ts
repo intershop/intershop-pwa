@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { FeatureToggleType } from 'ish-core/feature-toggle.module';
@@ -29,7 +29,7 @@ export interface NavigationItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountNavigationComponent {
-  @Input() deviceType: DeviceType;
+  readonly deviceType = input<DeviceType>(undefined);
 
   /**
    * Manages the Account Navigation items.

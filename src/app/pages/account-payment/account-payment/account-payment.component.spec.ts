@@ -82,12 +82,12 @@ describe('Account Payment Component', () => {
       component.ngOnChanges();
       fixture.detectChanges();
 
-      expect(component.preferredPaymentInstrument.id).toEqual(component.user.preferredPaymentInstrumentId);
+      expect(component.preferredPaymentInstrument.id).toEqual(component.user().preferredPaymentInstrumentId);
       expect(element.querySelector('[data-testing-id="preferred-payment-instrument"]')).toBeTruthy();
     });
 
     it('should not render a preferred payment instrument if there is no prefered instrument at user', () => {
-      component.user.preferredPaymentInstrumentId = undefined;
+      component.user().preferredPaymentInstrumentId = undefined;
       component.ngOnChanges();
       fixture.detectChanges();
       expect(element.querySelector('[data-testing-id="preferred-payment-instrument"]')).toBeFalsy();

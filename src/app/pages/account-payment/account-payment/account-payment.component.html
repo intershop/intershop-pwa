@@ -1,4 +1,4 @@
-@if (paymentMethods?.length) {
+@if (paymentMethods()?.length) {
   <form class="form-horizontal" [formGroup]="paymentForm">
     <p>{{ 'account.payment.message' | translate }}</p>
     <!-- Preferred Payment Method -->

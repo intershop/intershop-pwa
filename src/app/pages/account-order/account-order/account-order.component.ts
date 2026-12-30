@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Order } from 'ish-core/models/order/order.model';
 
@@ -16,9 +16,10 @@ import { Order } from 'ish-core/models/order/order.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountOrderComponent {
-  @Input({ required: true }) order: Order;
+  readonly order = input.required<Order>();
 
   hasCustomFields(): boolean {
-    return this.order?.customFields && Object.keys(this.order.customFields).length > 0;
+    const order = this.order();
+    return order?.customFields && Object.keys(order.customFields).length > 0;
   }
 }

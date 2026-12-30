@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { User } from 'ish-core/models/user/user.model';
 
@@ -9,7 +9,7 @@ import { User } from 'ish-core/models/user/user.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountProfileComponent {
-  @Input({ required: true }) user: User;
+  readonly user = input.required<User>();
 
-  @Input() subscribedToNewsletter: boolean;
+  readonly subscribedToNewsletter = input<boolean>(undefined);
 }

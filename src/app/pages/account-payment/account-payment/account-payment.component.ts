@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnChanges, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnChanges, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
 import { filter } from 'rxjs';
@@ -21,8 +21,8 @@ import { User } from 'ish-core/models/user/user.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountPaymentComponent implements OnInit, OnChanges {
-  @Input({ required: true }) paymentMethods: PaymentMethod[];
-  @Input({ required: true }) user: User;
+  readonly paymentMethods = input.required<PaymentMethod[]>();
+  readonly user = input.required<User>();
 
   preferredPaymentInstrument: PaymentInstrument;
   savedPaymentMethods: PaymentMethod[];
@@ -36,14 +36,14 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.paymentForm = new FormGroup({
-      id: new FormControl(this.user?.preferredPaymentInstrumentId),
+      id: new FormControl(this.user()?.preferredPaymentInstrumentId),
     });
 
     // trigger update preferred payment method if payment selection changes
     this.paymentForm
       .get('id')
       .valueChanges.pipe(
-        filter(paymentInstrumentId => paymentInstrumentId !== this.user.preferredPaymentInstrumentId),
+        filter(paymentInstrumentId => paymentInstrumentId !== this.user().preferredPaymentInstrumentId),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(id => {
@@ -61,10 +61,11 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
 
   private determinePreferredPaymentInstrument() {
     this.preferredPaymentInstrument = undefined;
-    if (this.paymentMethods && this.user) {
-      this.paymentMethods.forEach(pm => {
+    const paymentMethods = this.paymentMethods();
+    if (paymentMethods && this.user()) {
+      paymentMethods.forEach(pm => {
         this.preferredPaymentInstrument =
-          pm.paymentInstruments?.find(pi => pi.id === this.user.preferredPaymentInstrumentId) ||
+          pm.paymentInstruments?.find(pi => pi.id === this.user().preferredPaymentInstrumentId) ||
           this.preferredPaymentInstrument;
       });
       this.paymentForm?.get('id').setValue(this.preferredPaymentInstrument?.id, { emitEvent: false }); // update form value
@@ -72,9 +73,8 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
   }
 
   private determineFurtherPaymentMethods() {
-    this.savedPaymentMethods = this.paymentMethods?.length
-      ? this.paymentMethods.filter(pm => pm.paymentInstruments?.length)
-      : [];
+    const paymentMethods = this.paymentMethods();
+    this.savedPaymentMethods = paymentMethods?.length ? paymentMethods.filter(pm => pm.paymentInstruments?.length) : [];
     if (this.preferredPaymentInstrument) {
       this.savedPaymentMethods = this.savedPaymentMethods
         .map(pm => ({
@@ -83,8 +83,9 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
         }))
         .filter(pm => pm.paymentInstruments?.length);
     }
-    this.standardPaymentMethods = this.paymentMethods?.length
-      ? this.paymentMethods.filter(pm => !pm.paymentInstruments?.length)
+    const paymentMethodsValue = this.paymentMethods();
+    this.standardPaymentMethods = paymentMethodsValue?.length
+      ? paymentMethodsValue.filter(pm => !pm.paymentInstruments?.length)
       : [];
   }
 
@@ -94,7 +95,7 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
   getPreferredPaymentMethod() {
     return (
       this.preferredPaymentInstrument &&
-      this.paymentMethods.find(pm => pm.id === this.preferredPaymentInstrument.paymentMethod)
+      this.paymentMethods().find(pm => pm.id === this.preferredPaymentInstrument.paymentMethod)
     );
   }
 
@@ -115,9 +116,9 @@ export class AccountPaymentComponent implements OnInit, OnChanges {
   // visible-for-testing
   setAsDefaultPayment(id: string) {
     if (id && this.standardPaymentMethods?.some(pm => pm.id === id)) {
-      this.accountFacade.updateUserPreferredPaymentMethod(this.user, id, this.preferredPaymentInstrument);
+      this.accountFacade.updateUserPreferredPaymentMethod(this.user(), id, this.preferredPaymentInstrument);
     } else {
-      this.accountFacade.updateUserPreferredPaymentInstrument(this.user, id, this.preferredPaymentInstrument);
+      this.accountFacade.updateUserPreferredPaymentInstrument(this.user(), id, this.preferredPaymentInstrument);
     }
   }
 }

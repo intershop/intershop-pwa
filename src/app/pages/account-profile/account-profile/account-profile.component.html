@@ -8,7 +8,7 @@
       <div class="col-md-12">
         <dl class="row dl-horizontal dl-separator">
           <dt class="col-md-4">{{ 'account.profile.email.label' | translate }}</dt>
-          <dd class="col-md-8" data-testing-id="email-field">{{ user.email }}</dd>
+          <dd class="col-md-8" data-testing-id="email-field">{{ user().email }}</dd>
         </dl>
       </div>
     </div>
@@ -67,17 +67,19 @@
           <!-- Name -->
           <dt class="col-md-4">{{ 'account.profile.name.label' | translate }}</dt>
           <dd class="col-md-8" data-testing-id="name-field">
-            {{ user.title ? `${user.title} ` : '' }}{{ user.firstName }} {{ user.lastName }}
+            {{ user().title ? `${user().title} ` : '' }}{{ user().firstName }} {{ user().lastName }}
           </dd>
           <!-- Phone -->
           <dt class="col-md-4">{{ 'account.profile.phone.label' | translate }}</dt>
-          <dd class="col-md-8" data-testing-id="phone-field">{{ user.phoneHome }}</dd>
+          <dd class="col-md-8" data-testing-id="phone-field">{{ user().phoneHome }}</dd>
           <!-- Newsletter -->
           @if ('marketing.newsletterSubscriptionEnabled' | ishServerSetting) {
             <dt class="col-md-4">{{ 'account.profile.newsletter.label' | translate }}</dt>
             <dd class="col-md-8" data-testing-id="newsletter-info">
-              @if (subscribedToNewsletter !== undefined) {
-                {{ (subscribedToNewsletter ? 'subscriptions.subscribed' : 'subscriptions.not_subscribed') | translate }}
+              @if (subscribedToNewsletter() !== undefined) {
+                {{
+                  (subscribedToNewsletter() ? 'subscriptions.subscribed' : 'subscriptions.not_subscribed') | translate
+                }}
               }
             </dd>
           }

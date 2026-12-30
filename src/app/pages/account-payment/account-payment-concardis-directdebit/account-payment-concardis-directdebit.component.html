@@ -1,4 +1,4 @@
-@if (paymentInstrument.paymentMethod === 'Concardis_DirectDebit') {
+@if (paymentInstrument().paymentMethod === 'Concardis_DirectDebit') {
   <ish-modal-dialog-link
     linkText="account.payment.view_sepa_mandate.link"
     [options]="{ titleText: 'account.payment.view_sepa_mandate_text.link' | translate }"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -18,10 +18,13 @@ import { SpecialValidators } from 'ish-shared/forms/validators/special-validator
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountProfileEmailComponent implements OnInit {
-  @Input({ required: true }) currentUser: User;
-  @Input() error: HttpError;
+  readonly currentUser = input.required<User>();
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly updateEmail = new EventEmitter<{ user: User; credentials: Credentials }>();
+  readonly updateEmail = output<{
+    user: User;
+    credentials: Credentials;
+  }>();
 
   form = new FormGroup({});
   fields: FormlyFieldConfig[];
@@ -94,8 +97,8 @@ export class AccountProfileEmailComponent implements OnInit {
       const email = this.form.get('email').value;
 
       this.updateEmail.emit({
-        user: { ...this.currentUser, email, login: undefined },
-        credentials: { login: this.currentUser.email, password: this.form.get('currentPassword').value },
+        user: { ...this.currentUser(), email, login: undefined },
+        credentials: { login: this.currentUser().email, password: this.form.get('currentPassword').value },
       });
     }
   }

@@ -4,12 +4,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
   Injectable,
-  Input,
   OnInit,
-  Output,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormGroup } from '@angular/forms';
@@ -128,7 +127,7 @@ function urlToQuery(params: UrlModel): Partial<OrderListQuery> {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountOrderFiltersComponent implements OnInit, AfterViewInit {
-  @Input() fragmentOnRouting: string;
+  readonly fragmentOnRouting = input<string>(undefined);
 
   form = new UntypedFormGroup({});
 
@@ -136,7 +135,7 @@ export class AccountOrderFiltersComponent implements OnInit, AfterViewInit {
   model$: Observable<FormModel>;
   private isAdmin$: Observable<boolean>;
 
-  @Output() readonly modelChange = new EventEmitter<Partial<OrderListQuery>>();
+  readonly modelChange = output<Partial<OrderListQuery>>();
 
   private destroyRef = inject(DestroyRef);
 
@@ -235,7 +234,7 @@ export class AccountOrderFiltersComponent implements OnInit, AfterViewInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams,
-      fragment: this.fragmentOnRouting,
+      fragment: this.fragmentOnRouting(),
     });
   }
 

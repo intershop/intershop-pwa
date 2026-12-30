@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { PaymentInstrument } from 'ish-core/models/payment-instrument/payment-instrument.model';
 
@@ -9,7 +9,7 @@ import { PaymentInstrument } from 'ish-core/models/payment-instrument/payment-in
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountPaymentConcardisDirectdebitComponent {
-  @Input({ required: true }) paymentInstrument: PaymentInstrument;
+  readonly paymentInstrument = input.required<PaymentInstrument>();
 
   mandateReference: string;
   mandateText: string;
@@ -19,12 +19,14 @@ export class AccountPaymentConcardisDirectdebitComponent {
    * Show SEPA mandate information
    */
   showSepaMandateText() {
-    this.mandateReference = this.paymentInstrument.parameters
-      .find(param => param.name === 'mandateReference')
+    this.mandateReference = this.paymentInstrument()
+      .parameters.find(param => param.name === 'mandateReference')
       .value.toString();
-    this.mandateText = this.paymentInstrument.parameters.find(param => param.name === 'mandateText').value.toString();
-    const mandateCreatedDateTimeStr = this.paymentInstrument.parameters
-      .find(param => param.name === 'mandateCreatedDateTime')
+    this.mandateText = this.paymentInstrument()
+      .parameters.find(param => param.name === 'mandateText')
+      .value.toString();
+    const mandateCreatedDateTimeStr = this.paymentInstrument()
+      .parameters.find(param => param.name === 'mandateCreatedDateTime')
       .value.toString();
     this.mandateCreatedDateTime = Number(mandateCreatedDateTimeStr) || 0;
   }
