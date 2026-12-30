@@ -1,12 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ComponentRef,
-  Input,
-  OnInit,
-  ViewChild,
-  ViewContainerRef,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 
 import { IdentityProviderFactory } from 'ish-core/identity-provider/identity-provider.factory';
 import { Auth0SignInComponent } from 'ish-shared/components/login/auth0-sign-in/auth0-sign-in.component';
@@ -29,24 +21,19 @@ export class IdentityProviderLoginComponent implements OnInit {
   constructor(private identityProviderFactory: IdentityProviderFactory) {}
 
   ngOnInit() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let componentRef: ComponentRef<any>;
-
     switch (this.identityProviderFactory.getType()) {
       case 'auth0':
-        componentRef = this.anchor.createComponent(Auth0SignInComponent);
+        this.anchor.createComponent(Auth0SignInComponent).setInput('signInClass', this.signInClass);
         break;
 
-      default:
-        componentRef = this.anchor.createComponent(LoginFormComponent);
+      default: {
+        const componentRef = this.anchor.createComponent(LoginFormComponent);
+        componentRef.setInput('labelClass', this.labelClass);
+        componentRef.setInput('inputClass', this.inputClass);
+        componentRef.setInput('forgotPasswordClass', this.forgotPasswordClass);
+        componentRef.setInput('signInClass', this.signInClass);
         break;
+      }
     }
-
-    componentRef.instance.labelClass = this.labelClass;
-    componentRef.instance.inputClass = this.inputClass;
-    componentRef.instance.forgotPasswordClass = this.forgotPasswordClass;
-    componentRef.instance.signInClass = this.signInClass;
-
-    componentRef.changeDetectorRef.markForCheck();
   }
 }
