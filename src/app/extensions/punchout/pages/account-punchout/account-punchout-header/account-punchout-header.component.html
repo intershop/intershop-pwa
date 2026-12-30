@@ -21,8 +21,8 @@
     <nav
       class="nav-tabs"
       ngbNav
+      [activeId]="selectedType"
       [attr.aria-label]="'account.punchout.type.tabs.aria_label' | translate"
-      [(activeId)]="selectedType"
     >
       @for (type of punchoutTypes; track type) {
         <ng-container [ngbNavItem]="type">
