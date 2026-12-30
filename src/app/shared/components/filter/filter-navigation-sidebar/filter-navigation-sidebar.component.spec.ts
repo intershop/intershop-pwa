@@ -15,6 +15,7 @@ describe('Filter Navigation Sidebar Component', () => {
     fixture = TestBed.createComponent(FilterNavigationSidebarComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('filterNavigation', undefined);
   });
 
   it('should be created', () => {

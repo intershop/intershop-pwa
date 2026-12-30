@@ -35,6 +35,7 @@ describe('Basket Validation Items Component', () => {
     fixture = TestBed.createComponent(BasketValidationItemsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('lineItems', undefined);
   });
 
   it('should be created', () => {

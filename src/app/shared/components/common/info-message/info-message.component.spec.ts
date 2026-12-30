@@ -25,6 +25,7 @@ describe('Info Message Component', () => {
     fixture = TestBed.createComponent(InfoMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('message', undefined);
   });
 
   it('should be created', () => {

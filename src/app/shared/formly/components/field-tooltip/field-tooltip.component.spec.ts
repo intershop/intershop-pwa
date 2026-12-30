@@ -15,6 +15,7 @@ describe('Field Tooltip Component', () => {
     fixture = TestBed.createComponent(FieldTooltipComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('tooltipInfo', undefined);
   });
 
   it('should be created', () => {

@@ -72,6 +72,7 @@ describe('Recurring Order List Component', () => {
     fixture = TestBed.createComponent(RecurringOrderListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('recurringOrders', undefined);
   });
 
   it('should be created', () => {

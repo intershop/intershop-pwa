@@ -25,6 +25,7 @@ describe('Success Message Component', () => {
     fixture = TestBed.createComponent(SuccessMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('message', undefined);
   });
 
   it('should be created', () => {

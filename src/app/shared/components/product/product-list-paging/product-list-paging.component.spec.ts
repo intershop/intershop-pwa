@@ -25,6 +25,7 @@ describe('Product List Paging Component', () => {
       { value: 2, display: '2' },
       { value: 3, display: '3' },
     ]);
+    fixture.componentRef.setInput('currentPage', 1);
   });
 
   it('should be created', () => {

@@ -30,6 +30,8 @@ describe('Order List Component', () => {
     fixture = TestBed.createComponent(OrderListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('orders', undefined);
+    fixture.componentRef.setInput('columnsToDisplay', undefined);
   });
 
   it('should be created', () => {

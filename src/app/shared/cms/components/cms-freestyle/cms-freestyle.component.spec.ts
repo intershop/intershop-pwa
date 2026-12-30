@@ -27,6 +27,7 @@ describe('Cms Freestyle Component', () => {
     fixture = TestBed.createComponent(CMSFreestyleComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('pagelet', undefined);
   });
 
   it('should be created', () => {

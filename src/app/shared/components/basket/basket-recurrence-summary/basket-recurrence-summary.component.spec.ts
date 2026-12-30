@@ -23,6 +23,7 @@ describe('Basket Recurrence Summary Component', () => {
     fixture = TestBed.createComponent(BasketRecurrenceSummaryComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('recurrence', undefined);
   });
 
   it('should be created', () => {

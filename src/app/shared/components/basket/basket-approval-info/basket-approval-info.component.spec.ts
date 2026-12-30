@@ -28,6 +28,7 @@ describe('Basket Approval Info Component', () => {
     fixture = TestBed.createComponent(BasketApprovalInfoComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('approval', undefined);
   });
 
   it('should be created', () => {

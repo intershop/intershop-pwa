@@ -24,6 +24,7 @@ describe('Order Recurrence Component', () => {
     fixture = TestBed.createComponent(OrderRecurrenceComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('recurrence', undefined);
   });
 
   it('should be created', () => {

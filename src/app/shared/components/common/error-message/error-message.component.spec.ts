@@ -55,6 +55,7 @@ describe('Error Message Component', () => {
     fixture = TestBed.createComponent(ErrorMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('error', undefined);
   });
 
   it('should be created', () => {

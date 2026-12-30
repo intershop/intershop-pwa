@@ -27,6 +27,7 @@ describe('Cms Text Component', () => {
     fixture = TestBed.createComponent(CMSTextComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('pagelet', undefined);
   });
 
   it('should be created', () => {
