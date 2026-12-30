@@ -26,6 +26,7 @@ const registerLintAtEnd = once((root: string) => {
 
           // Prettier runs after ESLint, since ESLint fixes like import sorting can leave unformatted code
           let lintFailed = false;
+          let formatFailed = false;
           for (const batch of batches) {
             try {
               execSync(`npx eslint --fix ${batch.join(' ')}`, { cwd: root });
@@ -34,11 +35,17 @@ const registerLintAtEnd = once((root: string) => {
               lintFailed = true;
               process.stderr.write(`${error}\n`);
             }
-            execSync(`npx prettier --write --log-level warn ${batch.join(' ')}`, { cwd: root });
+            try {
+              execSync(`npx prettier --write --log-level warn ${batch.join(' ')}`, { cwd: root });
+            } catch (error) {
+              // files without syntax errors are still formatted when prettier exits non-zero
+              formatFailed = true;
+              process.stderr.write(`${error}\n`);
+            }
           }
           process.stdout.write(
-            lintFailed
-              ? 'Linting and formatting finished, but linting reported unfixable issues.\n'
+            lintFailed || formatFailed
+              ? 'Linting and formatting finished, but reported issues for some files.\n'
               : 'Linting and formatting finished.\n'
           );
         } catch (error) {
