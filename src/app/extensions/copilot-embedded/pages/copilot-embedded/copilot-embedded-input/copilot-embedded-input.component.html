@@ -54,7 +54,7 @@
     class="btn btn-secondary"
     type="submit"
     [attr.aria-label]="'copilot.embedded.input.send' | translate"
-    [disabled]="loading"
+    [disabled]="loading()"
     [title]="'copilot.embedded.input.send' | translate"
   >
     <i class="bi bi-send-fill"></i>

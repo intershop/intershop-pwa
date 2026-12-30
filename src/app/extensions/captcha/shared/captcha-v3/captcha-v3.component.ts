@@ -4,11 +4,11 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  Input,
   NgModule,
   OnInit,
   afterNextRender,
   inject,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, Validators } from '@angular/forms';
@@ -36,7 +36,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CaptchaV3Component implements OnInit {
-  @Input({ required: true }) parentForm: FormGroup;
+  readonly parentForm = input.required<FormGroup>();
 
   private tokenReady = false;
 
@@ -74,7 +74,7 @@ export class CaptchaV3Component implements OnInit {
   }
 
   ngOnInit() {
-    this.parentForm.get('captchaAction').setValidators([Validators.required]);
+    this.parentForm().get('captchaAction').setValidators([Validators.required]);
   }
 
   private interceptSubmit(_event: SubmitEvent): boolean {
@@ -83,20 +83,20 @@ export class CaptchaV3Component implements OnInit {
       return false;
     }
     // Clear previous captcha errors so they don't block a retry
-    this.parentForm.get('captcha').setErrors(undefined);
-    return this.parentForm.valid;
+    this.parentForm().get('captcha').setErrors(undefined);
+    return this.parentForm().valid;
   }
 
   private requestToken() {
     return race(
-      this.recaptchaV3Service.execute(this.parentForm.get('captchaAction').value),
+      this.recaptchaV3Service.execute(this.parentForm().get('captchaAction').value),
       timer(2000).pipe(map(() => ''))
     );
   }
 
   private applyTokenAndResubmit(token: string, formElement: HTMLFormElement, submitter: HTMLElement) {
-    this.parentForm.get('captcha').setValue(token);
-    this.parentForm.get('captcha').updateValueAndValidity();
+    this.parentForm().get('captcha').setValue(token);
+    this.parentForm().get('captcha').updateValueAndValidity();
     this.tokenReady = true;
     formElement.requestSubmit(submitter);
   }

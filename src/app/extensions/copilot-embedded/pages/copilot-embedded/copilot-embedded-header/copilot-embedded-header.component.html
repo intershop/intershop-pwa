@@ -4,7 +4,7 @@
     <h1 class="h3">{{ 'copilot.embedded.title' | translate }}</h1>
     <p class="copilot-embedded-header-subtitle">{{ 'copilot.embedded.subtitle' | translate }}</p>
   </div>
-  @if (canReset) {
+  @if (canReset()) {
     <button
       class="copilot-embedded-header-reset btn btn-link btn-tool"
       type="button"

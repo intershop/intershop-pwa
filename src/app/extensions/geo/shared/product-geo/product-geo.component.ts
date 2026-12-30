@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { Observable, map, shareReplay } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -22,7 +22,7 @@ type ProductGeoType = 'faq' | 'howto';
 })
 @GenerateLazyComponent()
 export class ProductGeoComponent implements OnInit {
-  @Input({ required: true }) type: ProductGeoType;
+  readonly type = input.required<ProductGeoType>();
 
   faq$: Observable<FaqEntry[]>;
   howTo$: Observable<SchemaHowTo | undefined>;
@@ -30,7 +30,8 @@ export class ProductGeoComponent implements OnInit {
   private context = inject(ProductContextFacade);
 
   ngOnInit() {
-    if (this.type === 'faq') {
+    const type = this.type();
+    if (type === 'faq') {
       this.faq$ = this.context.select('product').pipe(
         map(
           product =>
@@ -40,7 +41,7 @@ export class ProductGeoComponent implements OnInit {
         map(geoFaq => GeoHelper.parseFaq(geoFaq)),
         shareReplay(1)
       );
-    } else if (this.type === 'howto') {
+    } else if (type === 'howto') {
       this.howTo$ = this.context.select('product').pipe(
         map(
           product =>

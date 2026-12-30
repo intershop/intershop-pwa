@@ -5,8 +5,8 @@ import {
   DestroyRef,
   ElementRef,
   OnInit,
-  ViewChild,
   inject,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -30,7 +30,7 @@ export class QuickorderCsvFormComponent implements OnInit {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  @ViewChild('fileInput') fileInput: ElementRef<HTMLInputElement>;
+  readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
 
   constructor(
     private shoppingFacade: ShoppingFacade,
@@ -97,8 +97,9 @@ export class QuickorderCsvFormComponent implements OnInit {
     this.status = 'Default';
     this.csvForm.reset();
 
-    if (this.fileInput) {
-      this.fileInput.nativeElement.value = '';
+    const fileInput = this.fileInput();
+    if (fileInput) {
+      fileInput.nativeElement.value = '';
     }
   }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -17,7 +17,7 @@ import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-laz
 })
 @GenerateLazyComponent()
 export class ProductRatingComponent implements OnInit {
-  @Input() hideNumberOfReviews = false;
+  readonly hideNumberOfReviews = input(false);
 
   rating$: Observable<{ value: number }>;
   numberOfReviews$: Observable<number>;

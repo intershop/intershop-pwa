@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
@@ -18,12 +18,12 @@ import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-laz
 })
 @GenerateLazyComponent()
 export class ProductAddToQuoteComponent implements OnInit {
-  @Input() displayType: 'icon' | 'link' = 'link';
-  @Input() cssClass: string;
+  readonly displayType = input<'icon' | 'link'>('link');
+  readonly cssClass = input<string>(undefined);
   /**
    * hidden for screen readers
    */
-  @Input() ariaHidden = false;
+  readonly ariaHidden = input(false);
 
   disabled$: Observable<boolean>;
   visible$: Observable<boolean>;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { StoreLocation as StoreModel } from '../../models/store-location/store-location.model';
 
@@ -9,5 +9,5 @@ import { StoreLocation as StoreModel } from '../../models/store-location/store-l
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoreAddressComponent {
-  @Input({ required: true }) store: StoreModel;
+  readonly store = input.required<StoreModel>();
 }

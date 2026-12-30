@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { QuotingFacade } from '../../../facades/quoting.facade';
 import { QuotingHelper } from '../../../models/quoting/quoting.helper';
@@ -20,8 +20,8 @@ type QuoteColumnsType =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuoteListComponent {
-  @Input() quotes: (Quote | QuoteRequest | QuoteStubFromAttributes)[] = [];
-  @Input() columnsToDisplay: QuoteColumnsType[] = [
+  readonly quotes = input<(Quote | QuoteRequest | QuoteStubFromAttributes)[]>([]);
+  readonly columnsToDisplay = input<QuoteColumnsType[]>([
     'quoteNo',
     'displayName',
     'lineItems',
@@ -29,7 +29,7 @@ export class QuoteListComponent {
     'expirationDate',
     'status',
     'actions',
-  ];
+  ]);
 
   asQuote = QuotingHelper.asQuote;
   itemCount = QuotingHelper.itemCount;

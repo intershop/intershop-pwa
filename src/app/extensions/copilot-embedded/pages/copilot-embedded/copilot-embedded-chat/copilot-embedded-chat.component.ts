@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
@@ -23,7 +23,7 @@ import { CopilotEmbeddedChatMessage } from '../../../models/copilot-embedded-cha
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedChatComponent implements OnInit {
-  @Input({ required: true }) deviceType: DeviceType;
+  readonly deviceType = input.required<DeviceType>();
 
   context$: Observable<CopilotEmbeddedContext>;
   /** Necessary for a11y: text of the screen reader live region */

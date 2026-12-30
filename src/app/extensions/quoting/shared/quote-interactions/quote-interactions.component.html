@@ -3,7 +3,7 @@
     @if (quote.items?.length) {
       <div class="clearfix">
         @if (state === 'New') {
-          @if (showClose) {
+          @if (showClose()) {
             <button
               class="btn btn-secondary float-end ms-2 input-group-text"
               data-testing-id="close-quote-request"

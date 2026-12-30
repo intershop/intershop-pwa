@@ -1,4 +1,4 @@
-@switch (type) {
+@switch (type()) {
   @case ('faq') {
     @if (faq$ | async; as faqs) {
       @if (faqs.length) {

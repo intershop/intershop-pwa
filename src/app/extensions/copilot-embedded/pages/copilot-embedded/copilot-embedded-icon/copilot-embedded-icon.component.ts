@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Displays the Copilot Embedded app icon, in default size for headers or enlarged for the chat welcome view.
@@ -11,5 +11,5 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedIconComponent {
-  @Input() size: 'default' | 'large' = 'default';
+  readonly size = input<'default' | 'large'>('default');
 }

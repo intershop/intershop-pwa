@@ -85,7 +85,7 @@ describe('Lazy Captcha Component', () => {
     `);
     const v2Cmp: CaptchaV2Component = fixture.debugElement.query(By.css('ish-captcha-v2'))?.componentInstance;
     expect(v2Cmp).toBeTruthy();
-    expect(v2Cmp.cssClass).toEqual('d-none');
+    expect(v2Cmp.cssClass()).toEqual('d-none');
   });
   it('should render v3 component when configured', async () => {
     when(captchaFacade.captchaVersion$).thenReturn(of(3 as const));
@@ -115,14 +115,14 @@ describe('Lazy Captcha Component', () => {
   });
 
   it('should throw an error if there is no control "captcha" in the given form', () => {
-    delete (component.form as FormGroup).controls.captcha;
+    delete (component.form() as FormGroup).controls.captcha;
     expect(() => fixture.detectChanges()).toThrowErrorMatchingInlineSnapshot(
       `"form control 'captcha' does not exist in the given form for LazyCaptchaComponent"`
     );
   });
 
   it('should throw an error if there is no control "captchaAction" in the given form', () => {
-    delete (component.form as FormGroup).controls.captchaAction;
+    delete (component.form() as FormGroup).controls.captchaAction;
     expect(() => fixture.detectChanges()).toThrowErrorMatchingInlineSnapshot(
       `"form control 'captchaAction' does not exist in the given form for LazyCaptchaComponent"`
     );

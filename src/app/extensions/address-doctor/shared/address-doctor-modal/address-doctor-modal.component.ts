@@ -2,12 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
-  Output,
   TemplateRef,
-  ViewChild,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
@@ -25,10 +24,10 @@ import { ModalOptions } from 'ish-shared/components/common/modal-dialog/modal-di
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddressDoctorModalComponent {
-  @Input() options: ModalOptions;
-  @Output() readonly confirmAddress = new EventEmitter<Address>();
-  @Output() readonly hidden = new EventEmitter<boolean>();
-  @ViewChild('template', { static: true }) modalDialogTemplate: TemplateRef<unknown>;
+  readonly options = input<ModalOptions>(undefined);
+  readonly confirmAddress = output<Address>();
+  readonly hidden = output<boolean>();
+  readonly modalDialogTemplate = viewChild<TemplateRef<unknown>>('template');
 
   private ngbModal = inject(NgbModal);
   private translateService = inject(TranslateService);
@@ -55,8 +54,8 @@ export class AddressDoctorModalComponent {
       address,
     };
 
-    const options = this.options || { size: 'lg' };
-    this.ngbModalRef = this.ngbModal.open(this.modalDialogTemplate, {
+    const options = this.options() || { size: 'lg' };
+    this.ngbModalRef = this.ngbModal.open(this.modalDialogTemplate(), {
       ...options,
       ariaLabelledBy: 'address-doctor-modal-title',
     });

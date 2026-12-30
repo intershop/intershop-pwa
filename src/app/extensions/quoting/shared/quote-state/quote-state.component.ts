@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { QuotingFacade } from '../../facades/quoting.facade';
@@ -17,13 +17,13 @@ import { QuoteStatus } from '../../models/quoting/quoting.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuoteStateComponent implements OnChanges {
-  @Input({ required: true }) quoteId: string;
+  readonly quoteId = input.required<string>();
 
   state$: Observable<QuoteStatus>;
 
   constructor(private quotingFacade: QuotingFacade) {}
 
   ngOnChanges() {
-    this.state$ = this.quotingFacade.state$(this.quoteId);
+    this.state$ = this.quotingFacade.state$(this.quoteId());
   }
 }

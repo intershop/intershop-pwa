@@ -103,6 +103,6 @@ describe('Quickorder Csv Form Component', () => {
 
     component.resetInput();
     expect(component.productsFromCsv).toHaveLength(0);
-    expect(component.fileInput.nativeElement.value).toBeEmpty();
+    expect(component.fileInput().nativeElement.value).toBeEmpty();
   });
 });

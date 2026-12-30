@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { QuotingFacade } from '../../facades/quoting.facade';
@@ -11,13 +11,13 @@ import { Quote, QuoteStatus } from '../../models/quoting/quoting.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuoteExpirationDateComponent implements OnChanges {
-  @Input({ required: true }) quote: Partial<Pick<Quote, 'id' | 'validToDate'>>;
+  readonly quote = input.required<Partial<Pick<Quote, 'id' | 'validToDate'>>>();
 
   state$: Observable<QuoteStatus>;
 
   constructor(private quotingFacade: QuotingFacade) {}
 
   ngOnChanges() {
-    this.state$ = this.quotingFacade.state$(this.quote?.id);
+    this.state$ = this.quotingFacade.state$(this.quote()?.id);
   }
 }

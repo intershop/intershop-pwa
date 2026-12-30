@@ -30,7 +30,7 @@
             class="btn-tool btn-link"
             type="button"
             [attr.aria-label]="'shopping_cart.remove.item.button.label' | translate"
-            [attr.data-id]="lineItem.id"
+            [attr.data-id]="lineItem().id"
             [attr.data-testing-id]="'remove-line-item'"
             [title]="'shopping_cart.remove.item.button.label' | translate"
             (click)="onDeleteItem()"
@@ -46,12 +46,12 @@
       <div class="form-group">
         <ish-product-quantity-label
           translationKey="shopping_cart.pli.qty.label"
-          [for]="`quote-quantity_${lineItem.id}`"
+          [for]="`quote-quantity_${lineItem().id}`"
         />
         @if (editable) {
-          <ish-product-quantity [elementId]="`quote-quantity_${lineItem.id}`" />
+          <ish-product-quantity [elementId]="`quote-quantity_${lineItem().id}`" />
         } @else {
-          {{ lineItem.quantity.value | number }}
+          {{ lineItem().quantity.value | number }}
         }
       </div>
     </div>
@@ -63,7 +63,7 @@
       @if (editable) {
         <ish-product-quantity />
       } @else {
-        {{ lineItem.quantity.value | number }}
+        {{ lineItem().quantity.value | number }}
       }
     </div>
   </div>
@@ -71,29 +71,29 @@
   <!-- Prices -->
   <div class="col-md-2 d-none d-md-block list-item column-price single-price">
     <!-- Original Single Base Price  -->
-    @if (lineItem.originSingleBasePrice) {
-      <p>{{ 'quote.items.original_price.label' | translate }} {{ lineItem.originSingleBasePrice | ishPrice }}</p>
+    @if (lineItem().originSingleBasePrice) {
+      <p>{{ 'quote.items.original_price.label' | translate }} {{ lineItem().originSingleBasePrice | ishPrice }}</p>
     }
 
     <!-- (Suggested) Single Base Price  -->
     <p>
-      @if (lineItem.originSingleBasePrice) {
+      @if (lineItem().originSingleBasePrice) {
         {{ 'quote.items.suggested_price.label' | translate }}
       }
-      {{ lineItem.singleBasePrice | ishPrice }}
+      {{ lineItem().singleBasePrice | ishPrice }}
     </p>
   </div>
   <div class="col-3 col-md-2 list-item column-price">
     <div>
-      @if (lineItem.originTotal) {
-        <p>{{ lineItem.originTotal | ishPrice }}</p>
+      @if (lineItem().originTotal) {
+        <p>{{ lineItem().originTotal | ishPrice }}</p>
       }
 
       <!-- (Suggested) Total Price  -->
-      @if (lineItem.originTotal) {
+      @if (lineItem().originTotal) {
         <span class="d-md-none">{{ 'quote.items.suggested_price.label' | translate }}</span>
       }
-      <div data-testing-id="total-price">{{ lineItem.total | ishPrice }}</div>
+      <div data-testing-id="total-price">{{ lineItem().total | ishPrice }}</div>
     </div>
   </div>
 </div>

@@ -1,30 +1,30 @@
 <div class="d-flex align-items-center justify-content-between flex-wrap">
   <h1>{{ 'account.punchout.heading' | translate }}</h1>
 
-  @if (selectedType === 'oci') {
+  @if (selectedType() === 'oci') {
     <a class="btn btn-secondary m-0" routerLink="configuration">{{
       'account.punchout.configuration.button.label' | translate
     }}</a>
   }
 </div>
-<ish-error-message [error]="error" />
+<ish-error-message [error]="error()" />
 
-@if (punchoutTypes?.length > 0) {
+@if (punchoutTypes()?.length > 0) {
   <p>
     {{ 'account.punchout.subtitle' | translate }}
   </p>
 } @else {
   <ish-info-message message="account.punchout.no.protocols.info" [toast]="false" />
 }
-@if (punchoutTypes?.length > 1) {
+@if (punchoutTypes()?.length > 1) {
   <div>
     <nav
       class="nav-tabs"
       ngbNav
-      [activeId]="selectedType"
+      [activeId]="selectedType()"
       [attr.aria-label]="'account.punchout.type.tabs.aria_label' | translate"
     >
-      @for (type of punchoutTypes; track type) {
+      @for (type of punchoutTypes(); track type) {
         <ng-container [ngbNavItem]="type">
           <a
             ngbNavLink
