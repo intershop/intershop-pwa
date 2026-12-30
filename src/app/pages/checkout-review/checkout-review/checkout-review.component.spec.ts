@@ -1,13 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
-import { FormlyModule } from '@ngx-formly/core';
+import { By } from '@angular/platform-browser';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockComponent, MockDirective, MockPipe } from 'ng-mocks';
 import { of } from 'rxjs';
 import { instance, mock, spy, verify, when } from 'ts-mockito';
 
 import { ServerHtmlDirective } from 'ish-core/directives/server-html.directive';
-import { AppFacade } from 'ish-core/facades/app.facade';
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 import { FeatureToggleModule } from 'ish-core/feature-toggle.module';
 import { BasketApproval } from 'ish-core/models/basket-approval/basket-approval.model';
@@ -29,7 +27,7 @@ import { ModalDialogLinkComponent } from 'ish-shared/components/common/modal-dia
 import { SkipContentLinkComponent } from 'ish-shared/components/common/skip-content-link/skip-content-link.component';
 import { LineItemListComponent } from 'ish-shared/components/line-item/line-item-list/line-item-list.component';
 
-import { CheckoutReviewTacFieldComponent } from '../formly/checkout-review-tac-field/checkout-review-tac-field.component';
+import { CheckoutReviewSubmitComponent } from '../checkout-review-submit/checkout-review-submit.component';
 
 import { CheckoutReviewComponent } from './checkout-review.component';
 
@@ -37,11 +35,9 @@ describe('Checkout Review Component', () => {
   let component: CheckoutReviewComponent;
   let fixture: ComponentFixture<CheckoutReviewComponent>;
   let element: HTMLElement;
-  let appFacade: AppFacade;
   let checkoutFacade: CheckoutFacade;
 
   beforeEach(async () => {
-    appFacade = mock(AppFacade);
     checkoutFacade = mock(CheckoutFacade);
 
     when(checkoutFacade.basket$).thenReturn(of(BasketMockData.getBasket()));
@@ -50,7 +46,6 @@ describe('Checkout Review Component', () => {
     await TestBed.configureTestingModule({
       declarations: [
         CheckoutReviewComponent,
-        CheckoutReviewTacFieldComponent,
         MockComponent(AddressComponent),
         MockComponent(BasketApprovalInfoComponent),
         MockComponent(BasketCostCenterViewComponent),
@@ -60,6 +55,7 @@ describe('Checkout Review Component', () => {
         MockComponent(BasketMerchantMessageViewComponent),
         MockComponent(BasketShippingMethodComponent),
         MockComponent(BasketValidationResultsComponent),
+        MockComponent(CheckoutReviewSubmitComponent),
         MockComponent(InfoBoxComponent),
         MockComponent(LineItemListComponent),
         MockComponent(ModalDialogLinkComponent),
@@ -67,19 +63,8 @@ describe('Checkout Review Component', () => {
         MockDirective(ServerHtmlDirective),
         MockPipe(ServerSettingPipe, path => path === 'shipping.messageToMerchant'),
       ],
-      providers: [
-        { provide: AppFacade, useFactory: () => instance(appFacade) },
-        { provide: CheckoutFacade, useFactory: () => instance(checkoutFacade) },
-        provideTranslateService(),
-      ],
-      imports: [
-        FeatureToggleModule.forTesting(),
-        FormlyModule.forRoot({
-          types: [{ name: 'ish-checkout-review-tac-field', component: CheckoutReviewTacFieldComponent }],
-        }),
-        ReactiveFormsModule,
-        TranslatePipe,
-      ],
+      providers: [{ provide: CheckoutFacade, useFactory: () => instance(checkoutFacade) }, provideTranslateService()],
+      imports: [FeatureToggleModule.forTesting(), TranslatePipe],
     }).compileComponents();
   });
 
@@ -88,7 +73,6 @@ describe('Checkout Review Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    when(appFacade.serverSetting$<boolean>('basket.termsAndConditions')).thenReturn(of(true));
     component.basket = { ...BasketMockData.getBasket(), costCenter: 'CC123' };
   });
 
@@ -98,56 +82,21 @@ describe('Checkout Review Component', () => {
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 
-  it('should emit an event if t&c are disabled', () => {
-    when(appFacade.serverSetting$<boolean>('basket.termsAndConditions')).thenReturn(of(false));
+  it('should emit an event if the submit component creates an order', () => {
     const emitter = spy(component.createOrder);
 
     fixture.detectChanges();
-    component.submitOrder();
+    fixture.debugElement.query(By.directive(CheckoutReviewSubmitComponent)).triggerEventHandler('createOrder');
     verify(emitter.emit()).once();
   });
 
-  it('should return empty fields array when t&c are disabled', done => {
-    when(appFacade.serverSetting$<boolean>('basket.termsAndConditions')).thenReturn(of(false));
-
+  it('should block submitting the order if there is no common shipping method', () => {
+    fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), commonShippingMethod: undefined });
     fixture.detectChanges();
 
-    component.fields$.subscribe(fields => {
-      expect(fields).toBeEmpty();
-      done();
-    });
-  });
-
-  it('should emit an event if t&c checkbox is checked and t&c are enabled', () => {
-    const emitter = spy(component.createOrder);
-
-    fixture.detectChanges();
-
-    const form = component.form as UntypedFormGroup;
-
-    form.get('termsAndConditions').setValue('true');
-    component.submitOrder();
-    verify(emitter.emit()).once();
-  });
-
-  it('should not emit an event if t&c checkbox is empty and t&c are enabled', () => {
-    const emitter = spy(component.createOrder);
-
-    fixture.detectChanges();
-    component.submitOrder();
-    verify(emitter.emit()).never();
-  });
-
-  it('should return t&c fields when t&c are enabled', done => {
-    when(appFacade.serverSetting$<boolean>('basket.termsAndConditions')).thenReturn(of(true));
-
-    fixture.detectChanges();
-
-    component.fields$.subscribe(fields => {
-      expect(fields).toHaveLength(1);
-      expect(fields[0].type).toBe('ish-checkout-review-tac-field');
-      done();
-    });
+    expect(
+      fixture.debugElement.query(By.directive(CheckoutReviewSubmitComponent)).componentInstance.blocked
+    ).toBeTrue();
   });
 
   it('should display a message if an error occurs', () => {
@@ -182,11 +131,7 @@ describe('Checkout Review Component', () => {
         "ish-skip-content-link",
         "ish-line-item-list",
         "ish-basket-cost-summary",
-        "formly-form",
-        "formly-field",
-        "formly-group",
-        "formly-field",
-        "ish-checkout-review-tac-field",
+        "ish-checkout-review-submit",
       ]
     `);
   });

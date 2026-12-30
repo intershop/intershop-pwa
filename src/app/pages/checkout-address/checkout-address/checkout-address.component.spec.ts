@@ -8,6 +8,7 @@ import { ServerHtmlDirective } from 'ish-core/directives/server-html.directive';
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 import { makeHttpError } from 'ish-core/utils/dev/api-service-utils';
 import { BasketMockData } from 'ish-core/utils/dev/basket-mock-data';
+import { findAllCustomElements } from 'ish-core/utils/dev/html-query-utils';
 import { BasketCostSummaryComponent } from 'ish-shared/components/basket/basket-cost-summary/basket-cost-summary.component';
 import { BasketErrorMessageComponent } from 'ish-shared/components/basket/basket-error-message/basket-error-message.component';
 import { BasketItemsSummaryComponent } from 'ish-shared/components/basket/basket-items-summary/basket-items-summary.component';
@@ -76,6 +77,17 @@ describe('Checkout Address Component', () => {
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-items-summary')).toBeTruthy();
     expect(element.querySelector('ish-basket-cost-summary')).toBeTruthy();
+  });
+
+  it('should render only the address widgets if embedded', () => {
+    component.embedded = true;
+    fixture.detectChanges();
+    expect(findAllCustomElements(element)).toMatchInlineSnapshot(`
+      [
+        "ish-basket-invoice-address-widget",
+        "ish-basket-shipping-address-widget",
+      ]
+    `);
   });
 
   it('should not render an error if no error occurs', () => {

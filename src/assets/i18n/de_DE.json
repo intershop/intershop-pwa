@@ -929,6 +929,7 @@
   "checkout.orderReferenceId.note": "Sie können eine ID für Ihre eigene Buchhaltung eingeben. Diese wird auf der Rechnung und dem Packzettel erscheinen.",
   "checkout.orderReferenceId.success.message": "Ihre Kundenbestellnummer wurde übernommen.",
   "checkout.orderReferenceId.title": "Kundenbestellnummer eingeben",
+  "checkout.one_page.heading": "Kasse",
   "checkout.order_details.heading": "Bestellübersicht",
   "checkout.order_review.heading.text": "Prüfen Sie die Details Ihrer Bestellung und nehmen Sie, falls notwendig, noch Änderungen vor. Klicken Sie auf „Bestellung absenden“, um den Bestellvorgang abzuschließen.",
   "checkout.order_review.heading.title": "Ihre Bestelldaten prüfen",

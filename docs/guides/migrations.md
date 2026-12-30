@@ -106,6 +106,16 @@ ng g ./schematics/dist/migrations/migrations.json:align-with-project-structure
 Basket, order, and line item surcharges now use the new `BasketSurcharge` model.
 The never mapped property `text` of `LineItem.itemSurcharges` has been removed, use `displayName` instead.
 
+**One page checkout**
+
+The new feature toggle `onePageCheckout` displays all checkout steps on a single page.
+It is disabled by default.
+The URLs of the checkout steps stay valid and all lead to the one page checkout if the feature is enabled.
+In B2B applications (feature toggle `businessCustomerRegistration`) anonymous users are sent to the login page first and return to the checkout after the login.
+
+The terms and conditions checkbox and the submit button of the `CheckoutReviewComponent` have been moved to the new `CheckoutReviewSubmitComponent`.
+Customizations of this part of the review page need to be adapted.
+
 ## From 13.0.0 to 13.1.0
 
 **Node.js 24 update**

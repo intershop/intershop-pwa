@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  Input,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, combineLatest } from 'rxjs';
 import { shareReplay, take } from 'rxjs/operators';
@@ -17,6 +25,9 @@ import { ShippingMethod } from 'ish-core/models/shipping-method/shipping-method.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutShippingPageComponent implements OnInit {
+  /** Renders only the step content without page title, messages and order summary (used by the one page checkout). */
+  @Input() embedded = false;
+
   loading$: Observable<boolean>;
   basketError$: Observable<HttpError>;
   basket$: Observable<BasketView>;

@@ -292,4 +292,33 @@ describe('Checkout Payment Component', () => {
       expect(arg?.id).toMatchInlineSnapshot(`"4321"`);
     });
   });
+
+  describe('embedded', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('embedded', true);
+      fixture.detectChanges();
+    });
+
+    it('should render neither messages nor order summary', () => {
+      expect(element.querySelector('#payment-accordion')).toBeTruthy();
+      expect(element.querySelector('ish-basket-validation-results')).toBeFalsy();
+      expect(element.querySelector('ish-basket-cost-summary')).toBeFalsy();
+    });
+
+    it('should keep the parameter form open if the basket changes but not its payment', () => {
+      component.openPaymentParameterForm(1);
+      fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), messageToMerchant: 'test' });
+      fixture.detectChanges();
+
+      expect(component.formIsOpen(1)).toBeTrue();
+    });
+
+    it('should close the parameter form if the basket payment changes', () => {
+      component.openPaymentParameterForm(1);
+      fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), payment: undefined });
+      fixture.detectChanges();
+
+      expect(component.formIsOpen(1)).toBeFalse();
+    });
+  });
 });

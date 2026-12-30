@@ -1,0 +1,147 @@
+<div data-testing-id="one-page-checkout">
+  @if (basket$ | async; as basket) {
+    <div class="cart-header">
+      <h1 class="d-flex flex-wrap align-items-baseline">
+        <span class="cart-header-title" id="page-main-content" tabindex="-1">{{
+          'checkout.one_page.heading' | translate
+        }}</span>
+        <span class="header-note">
+          <span>{{ 'shopping_cart.transaction.text' | translate }}</span>
+          <ish-modal-dialog-link
+            class="details-link"
+            linkText="shopping_cart.read_more.link"
+            [options]="{ titleText: 'checkout.safeandsecure.details.title' | translate, size: 'lg' }"
+          >
+            <ish-content-include *ishLazyLoadingContent includeId="include.dialog.safeAndSecure.pagelet2-Include" />
+          </ish-modal-dialog-link>
+        </span>
+      </h1>
+    </div>
+
+    <div class="row">
+      <!-- Messages -->
+      <div class="col-md-12">
+        @if ((basketError$ | async) || (basketOrOrdersError$ | async) || (addressesError$ | async); as error) {
+          <ish-basket-error-message [error]="error" />
+        }
+        <ish-basket-validation-results />
+      </div>
+
+      <div class="col-md-12 col-lg-8">
+        <!-- Addresses -->
+        <div class="section">
+          <ish-checkout-address-page [embedded]="true" />
+        </div>
+
+        <!-- Shipping -->
+        @if (hasAddresses(basket)) {
+          <div class="section">
+            <ish-checkout-shipping-page [embedded]="true" />
+          </div>
+        }
+
+        <!-- Payment -->
+        @if (hasShippingMethod(basket)) {
+          <div class="section">
+            <div [ishScroll]="scrollToPayment$ | async" [scrollSpacing]="64"></div>
+            <ish-checkout-payment-page [embedded]="true" />
+          </div>
+        }
+
+        <!-- Review -->
+        <h2>{{ 'checkout.progress.review.label' | translate }}</h2>
+        @if (basket.approval) {
+          <ish-basket-approval-info [approval]="basket.approval" />
+        }
+        <div class="row">
+          <!-- Buyer -->
+          <ng-container *ishFeature="'businessCustomerRegistration'">
+            <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.buyer.heading">
+              <ish-basket-buyer [object]="basket" />
+            </ish-info-box>
+          </ng-container>
+          <!-- Additional Information -->
+          @if (basket.costCenter || hasCustomFields(basket) || basket.recurrence) {
+            <ish-info-box
+              class="infobox-wrapper col-md-6"
+              cssClass="pb-3"
+              editRouterLink="/basket"
+              heading="checkout.widget.additional-information.heading"
+            >
+              <ish-basket-cost-center-view [data]="basket" />
+              <ish-basket-custom-fields-view [data]="basket" />
+              @if (basket.recurrence) {
+                <ish-order-recurrence labelCssClass="col-4" valueCssClass="col-8" [recurrence]="basket.recurrence" />
+              }
+            </ish-info-box>
+          }
+        </div>
+        <p class="text-end">
+          <a routerLink="/basket">{{ 'checkout.widget.return_to_cart.link' | translate }}</a>
+        </p>
+        <!-- Line Items -->
+        @if (basket.lineItems?.length) {
+          <ish-skip-content-link>
+            <ish-line-item-list [editable]="false" [lineItems]="basket.lineItems" />
+          </ish-skip-content-link>
+        }
+      </div>
+
+      <!-- Order summary -->
+      <div class="col-md-12 col-lg-4 order-summary">
+        <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
+        <ish-basket-promotion-code [toast]="false" />
+        <div class="cost-summary">
+          <ish-basket-cost-summary [totals]="basket.totals" />
+          @if (submitted && !hasShippingMethod(basket)) {
+            <div class="alert alert-danger" role="alert">
+              {{
+                (hasAddresses(basket)
+                  ? 'checkout.shipping_method.no_Selection.error'
+                  : 'checkout.addresses.no_Selection.error'
+                ) | translate
+              }}
+            </div>
+          }
+          <!-- anonymous users have to log in or enter their addresses first -->
+          @if ((currentUser$ | async) || hasAddresses(basket)) {
+            @if (paypalRedirectMethod$ | async; as paypalMethod) {
+              <!-- keyed by id because the PayPal component is initialized only once per payment method -->
+              @for (method of [paypalMethod]; track method.id) {
+                <ish-payment-paypal adapterType="Buttons" pageType="checkout" [selectedPaymentMethod]="method" />
+              }
+            } @else if (isPaymentRedirectRequired(basket)) {
+              <div class="d-grid">
+                <button
+                  class="btn btn-lg btn-block btn-primary"
+                  data-testing-id="payment-redirect-button"
+                  type="button"
+                  (click)="startPaymentRedirect(basket)"
+                >
+                  {{ 'checkout.button.label' | translate }}
+                </button>
+              </div>
+            } @else {
+              <ish-checkout-review-submit
+                [basket]="basket"
+                [paypalPaymentMethod]="paypalWalletMethod$ | async"
+                [submitting]="orderLoading$ | async"
+                (createOrder)="createOrder(basket)"
+              />
+            }
+          }
+        </div>
+        <!-- Privacy policy link -->
+        <span
+          [ishServerHtml]="
+            'checkout.widget.security_privacy_policy.link'
+              | translate: { '0': 'page://page.privacyPolicy.pagelet2-Page' }
+          "
+        ></span>
+      </div>
+    </div>
+  }
+  @if ((basketLoading$ | async) || (addressesLoading$ | async)) {
+    <ish-loading />
+  }
+</div>

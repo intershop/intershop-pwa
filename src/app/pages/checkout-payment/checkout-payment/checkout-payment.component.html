@@ -6,7 +6,9 @@
       @if (error) {
         <ish-basket-error-message [error]="error" />
       }
-      <ish-basket-validation-results />
+      @if (!embedded) {
+        <ish-basket-validation-results />
+      }
       @if (redirectStatus$ | async; as redirectStatus) {
         <div class="alert alert-danger" role="alert">
           {{ 'checkout.payment.sorry_message.text' | translate }}
@@ -25,7 +27,7 @@
       }
     </div>
     <!-- Payment method selection -->
-    <div class="col-md-12 col-lg-8">
+    <div class="col-md-12" [class.col-lg-8]="!embedded">
       <h2 class="h3">{{ 'checkout.payment.method.select.heading' | translate }}</h2>
 
       <!-- display all payment methods -->
@@ -235,45 +237,48 @@
         />
       }
     </div>
-    <!-- Basket summary -->
-    <div class="col-md-12 col-lg-4 order-summary">
-      <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
-      <ish-basket-promotion-code [toast]="false" />
-      <ish-basket-address-summary [basket]="basket" />
-      <ish-basket-recurrence-summary [recurrence]="basket.recurrence" />
-      <ish-basket-items-summary [basket]="basket" />
-      <div class="cost-summary">
-        <ish-basket-cost-summary [totals]="basket.totals" />
-        <div class="d-grid">
-          @if (!selectedPayPalMethod()) {
-            @if (nextDisabled) {
-              <div aria-live="polite" class="visually-hidden" id="checkout-button-help">
-                {{ 'checkout.continue.validation.message' | translate }}
-              </div>
+    @if (!embedded) {
+      <!-- Basket summary -->
+      <div class="col-md-12 col-lg-4 order-summary">
+        <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
+        <ish-basket-promotion-code [toast]="false" />
+        <ish-basket-address-summary [basket]="basket" />
+        <ish-basket-recurrence-summary [recurrence]="basket.recurrence" />
+        <ish-basket-items-summary [basket]="basket" />
+        <div class="cost-summary">
+          <ish-basket-cost-summary [totals]="basket.totals" />
+          <div class="d-grid">
+            @if (!selectedPayPalMethod()) {
+              @if (nextDisabled) {
+                <div aria-live="polite" class="visually-hidden" id="checkout-button-help">
+                  {{ 'checkout.continue.validation.message' | translate }}
+                </div>
+              }
+              <button
+                class="btn btn-lg btn-block btn-primary"
+                type="button"
+                [attr.aria-describedby]="nextDisabled ? 'checkout-button-help' : null"
+                (click)="goToNextStep()"
+              >
+                {{ 'checkout.button.label' | translate }}
+              </button>
+            } @else {
+              <ish-payment-paypal
+                pageType="checkout"
+                [adapterType]="getPaypalAdapterType()"
+                [selectedPaymentMethod]="selectedPayPalMethod()"
+              />
             }
-            <button
-              class="btn btn-lg btn-block btn-primary"
-              type="button"
-              [attr.aria-describedby]="nextDisabled ? 'checkout-button-help' : null"
-              (click)="goToNextStep()"
-            >
-              {{ 'checkout.button.label' | translate }}
-            </button>
-          } @else {
-            <ish-payment-paypal
-              pageType="checkout"
-              [adapterType]="getPaypalAdapterType()"
-              [selectedPaymentMethod]="selectedPayPalMethod()"
-            />
-          }
+          </div>
         </div>
+        <!-- Privacy policy link -->
+        <span
+          [ishServerHtml]="
+            'checkout.widget.security_privacy_policy.link'
+              | translate: { '0': 'page://page.privacyPolicy.pagelet2-Page' }
+          "
+        ></span>
       </div>
-      <!-- Privacy policy link -->
-      <span
-        [ishServerHtml]="
-          'checkout.widget.security_privacy_policy.link' | translate: { '0': 'page://page.privacyPolicy.pagelet2-Page' }
-        "
-      ></span>
-    </div>
+    }
   </div>
 }

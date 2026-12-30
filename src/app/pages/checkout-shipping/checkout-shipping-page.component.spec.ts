@@ -132,4 +132,13 @@ describe('Checkout Shipping Page Component', () => {
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-merchant-message')).toBeTruthy();
   });
+
+  it('should render neither page title, messages nor order summary if embedded', () => {
+    component.embedded = true;
+    fixture.detectChanges();
+    expect(element.querySelector('ish-checkout-shipping')).toBeTruthy();
+    expect(element.querySelector('h1')).toBeFalsy();
+    expect(element.querySelector('ish-basket-validation-results')).toBeFalsy();
+    expect(element.querySelector('ish-basket-cost-summary')).toBeFalsy();
+  });
 });

@@ -1,21 +1,27 @@
 <div data-testing-id="checkout-shipping-page">
-  <h1>
-    <span id="page-main-content" tabindex="-1">{{ 'checkout.shipping.pagetitle' | translate }}</span>
-  </h1>
+  @if (embedded) {
+    <h2>{{ 'checkout.shipping.pagetitle' | translate }}</h2>
+  } @else {
+    <h1>
+      <span id="page-main-content" tabindex="-1">{{ 'checkout.shipping.pagetitle' | translate }}</span>
+    </h1>
+  }
 
   <div class="row">
     @let basketError = basketError$ | async;
     @let basket = basket$ | async;
-    <!-- Messages -->
-    <div class="col-md-12">
-      @if (basketError) {
-        <ish-basket-error-message [error]="basketError" />
-      }
-      <ish-basket-validation-results />
-    </div>
+    @if (!embedded) {
+      <!-- Messages -->
+      <div class="col-md-12">
+        @if (basketError) {
+          <ish-basket-error-message [error]="basketError" />
+        }
+        <ish-basket-validation-results />
+      </div>
+    }
     <!-- Shipping method form-->
     @if (shippingMethods$ | async; as shippingMethods) {
-      <div class="col-md-12 col-lg-8">
+      <div class="col-md-12" [class.col-lg-8]="!embedded">
         <div class="section">
           @if (shippingMethods.length) {
             <div class="shipping-methods">
@@ -44,7 +50,7 @@
       </div>
     }
     <!-- basket summary -->
-    @if (basket) {
+    @if (basket && !embedded) {
       <div class="col-md-12 col-lg-4 order-summary">
         <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
         <ish-basket-address-summary [basket]="basket" />
@@ -77,7 +83,7 @@
         ></span>
       </div>
     }
-    @if (loading$ | async) {
+    @if (!embedded && (loading$ | async)) {
       <ish-loading />
     }
   </div>

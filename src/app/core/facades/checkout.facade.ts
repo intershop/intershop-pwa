@@ -257,6 +257,11 @@ export class CheckoutFacade {
       switchMap(() => this.store.pipe(select(getBasketEligibleShippingMethods)))
     );
   }
+
+  loadEligibleShippingMethods() {
+    this.store.dispatch(loadBasketEligibleShippingMethods());
+  }
+
   eligibleShippingMethodsNoFetch$ = this.store.pipe(select(getBasketEligibleShippingMethods));
 
   shippingMethod$(id: string) {
@@ -322,6 +327,8 @@ export class CheckoutFacade {
       switchMap(() => this.store.pipe(select(getBasketEligiblePaymentMethods)))
     );
   }
+
+  eligiblePaymentMethodsNoFetch$ = this.store.pipe(select(getBasketEligiblePaymentMethods));
 
   eligibleFastCheckoutPaymentMethods$ = this.store.pipe(select(getEligibleFastCheckoutPaymentMethods));
   loadEligiblePaymentMethods() {

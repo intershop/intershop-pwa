@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isEqual } from 'lodash-es';
 import { Observable } from 'rxjs';
@@ -21,6 +21,9 @@ import { PaypalConfigService } from 'ish-core/utils/paypal/paypal-config/paypal-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutPaymentPageComponent implements OnInit {
+  /** Renders only the step content without page title, messages and order summary (used by the one page checkout). */
+  @Input() embedded = false;
+
   basket$: Observable<BasketView>;
   basketError$: Observable<HttpError>;
   loading$: Observable<boolean>;
