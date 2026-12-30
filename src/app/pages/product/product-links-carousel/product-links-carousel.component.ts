@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   Inject,
-  Input,
   OnDestroy,
   computed,
   effect,
@@ -48,7 +47,7 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   /**
    * title that should displayed for the specific product link type
    */
-  @Input({ required: true }) productLinkTitle: string;
+  readonly productLinkTitle = input.required<string>();
   /**
    * display only available products if set to 'true'
    */

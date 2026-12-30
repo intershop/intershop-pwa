@@ -5,7 +5,6 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  ViewChild,
   effect,
   viewChild,
 } from '@angular/core';
@@ -41,7 +40,7 @@ export class ProductImagesComponent implements OnInit, OnDestroy {
 
   private readonly swiperRef = viewChild<ElementRef>('swiper');
 
-  @ViewChild('zoomDialog') zoomDialog: ModalDialogComponent<unknown>;
+  readonly zoomDialog = viewChild<ModalDialogComponent<unknown>>('zoomDialog');
 
   product$: Observable<ProductView>;
   zoomImageIds$: Observable<string[]>;
@@ -113,9 +112,10 @@ export class ProductImagesComponent implements OnInit, OnDestroy {
   }
 
   openZoomModal(i: number) {
-    if (this.zoomDialog) {
-      this.zoomDialog.show();
-      this.zoomDialog.scrollToAnchor(this.getZoomImageAnchorId(i));
+    const zoomDialog = this.zoomDialog();
+    if (zoomDialog) {
+      zoomDialog.show();
+      zoomDialog.scrollToAnchor(this.getZoomImageAnchorId(i));
     }
     return false;
   }

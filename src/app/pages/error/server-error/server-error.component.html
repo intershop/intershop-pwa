@@ -12,12 +12,12 @@
         }
         @default {
           Error code {{ httpError.status }}<br />
-          {{ type }}
+          {{ type() }}
         }
       }
     </p>
     @if (expanded) {
-      <pre>{{ error | json }}</pre>
+      <pre>{{ error() | json }}</pre>
     }
   </div>
 </div>

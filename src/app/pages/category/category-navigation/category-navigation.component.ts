@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -12,7 +12,7 @@ import { NavigationCategory } from 'ish-core/models/navigation-category/navigati
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryNavigationComponent implements OnInit, OnChanges {
-  @Input({ required: true }) uniqueId: string;
+  readonly uniqueId = input.required<string>();
 
   navigationCategories$: Observable<NavigationCategory[]>;
   currentCategoryId$: Observable<string>;
@@ -24,6 +24,6 @@ export class CategoryNavigationComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    this.navigationCategories$ = this.shoppingFacade.navigationCategories$(this.uniqueId);
+    this.navigationCategories$ = this.shoppingFacade.navigationCategories$(this.uniqueId());
   }
 }

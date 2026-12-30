@@ -51,6 +51,6 @@ describe('Search No Result Component', () => {
     translate.set('search.noResult.message', '{{0}}');
     fixture.detectChanges();
     expect(element.querySelector('.no-search-result-title')).toBeTruthy();
-    expect(element.querySelector('.no-search-result-title').textContent).toContain(component.searchTerm);
+    expect(element.querySelector('.no-search-result-title').textContent).toContain(component.searchTerm());
   });
 });

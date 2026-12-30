@@ -3,7 +3,7 @@
     <h2 class="h3">{{ 'product.retailSet.products.heading' | translate }}</h2>
     <div class="product-list row">
       @for (part of parts$ | async; track part.sku) {
-        @if (displayType === 'tile') {
+        @if (displayType() === 'tile') {
           <div class="col-6 col-lg-4 product-list-item grid-view">
             <ish-product-item
               displayType="tile"
@@ -19,7 +19,7 @@
             />
           </div>
         }
-        @if (displayType === 'row') {
+        @if (displayType() === 'row') {
           <div class="col-lg-12 product-list-item list-view">
             <ish-product-item
               displayType="row"

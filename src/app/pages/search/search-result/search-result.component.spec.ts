@@ -59,7 +59,7 @@ describe('Search Result Component', () => {
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=search-result-page] h1')).toBeTruthy();
     expect(element.querySelector('[data-testing-id=search-result-page] h1').textContent).toContain(
-      component.searchTerm
+      component.searchTerm()
     );
   });
 });

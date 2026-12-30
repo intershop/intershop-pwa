@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -12,7 +12,7 @@ import { ProductItemDisplayType } from 'ish-shared/components/product/product-it
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RetailSetPartsComponent implements OnInit {
-  @Input() displayType: ProductItemDisplayType = 'row';
+  readonly displayType = input<ProductItemDisplayType>('row');
 
   parts$: Observable<SkuQuantityType[]>;
   visible$: Observable<boolean>;

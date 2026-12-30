@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable, combineLatest, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -25,24 +25,24 @@ export class ProductLinksListComponent implements OnChanges {
   /**
    * list of product SKUs which are assigned to the specific product link type
    */
-  @Input({ required: true }) links: ProductLinks;
+  readonly links = input.required<ProductLinks>();
   /**
    * title that should displayed for the specific product link type
    */
-  @Input({ required: true }) productLinkTitle: string;
+  readonly productLinkTitle = input.required<string>();
   /**
    * display only available products if set to 'true'
    */
-  @Input() displayOnlyAvailableProducts = false;
+  readonly displayOnlyAvailableProducts = input(false);
 
   productSKUs$: Observable<string[]>;
 
   constructor(private shoppingFacade: ShoppingFacade) {}
 
   ngOnChanges() {
-    this.productSKUs$ = this.displayOnlyAvailableProducts
+    this.productSKUs$ = this.displayOnlyAvailableProducts()
       ? combineLatest(
-          this.links.products.map(sku =>
+          this.links().products.map(sku =>
             combineLatest([
               // make sure to load product and inventory data
               this.shoppingFacade.product$(sku, ProductCompletenessLevel.List),
@@ -50,6 +50,6 @@ export class ProductLinksListComponent implements OnChanges {
             ]).pipe(map(([_, inventory]) => ({ sku, available: inventory?.inStock ?? false })))
           )
         ).pipe(map(results => results.filter(r => r.available).map(r => r.sku)))
-      : of(this.links.products);
+      : of(this.links().products);
   }
 }

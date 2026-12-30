@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable, combineLatest, map } from 'rxjs';
@@ -22,7 +22,7 @@ export class RequestReminderFormComponent implements OnInit {
   /**
    * Submit the form data to trigger the request for a password reminder.
    */
-  @Output() readonly submitPasswordReminder = new EventEmitter<PasswordReminder>();
+  readonly submitPasswordReminder = output<PasswordReminder>();
   requestReminderForm = new UntypedFormGroup({});
   fields$: Observable<FormlyFieldConfig[]>;
 

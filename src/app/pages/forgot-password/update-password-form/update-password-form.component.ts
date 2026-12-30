@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -20,7 +20,9 @@ export class UpdatePasswordFormComponent implements OnInit {
   /**
    * Submit the form data to trigger the request for a password change.
    */
-  @Output() readonly submitPassword = new EventEmitter<{ password: string }>();
+  readonly submitPassword = output<{
+    password: string;
+  }>();
 
   updatePasswordForm = new FormGroup({});
   fields: FormlyFieldConfig[];

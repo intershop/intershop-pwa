@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * The Search No Result Component informs the user that no result has been found for his search and provides an input field for a new search.
@@ -17,5 +17,5 @@ export class SearchNoResultComponent {
   /**
    * The search term leading to no result.
    */
-  @Input({ required: true }) searchTerm: string;
+  readonly searchTerm = input.required<string>();
 }

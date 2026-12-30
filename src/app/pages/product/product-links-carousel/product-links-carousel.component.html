@@ -1,7 +1,7 @@
 @let productSKUs = productSKUs$ | async;
 @if (productSKUs?.length) {
   <div class="product-list-container">
-    <h2>{{ productLinkTitle }}</h2>
+    <h2>{{ productLinkTitle() }}</h2>
     <div class="product-list">
       <div #swiper class="swiper">
         <div class="swiper-button-prev"></div>

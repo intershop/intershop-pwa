@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 
 import { DeviceType } from 'ish-core/models/viewtype/viewtype.types';
 
@@ -20,27 +20,27 @@ export class SearchResultComponent implements OnInit, OnChanges {
   /**
    * The the search term leading to the displayed result.
    */
-  @Input({ required: true }) searchTerm: string;
+  readonly searchTerm = input.required<string>();
 
   /**
    * The total number of product search results (optional, might be different from products.length if paging is applied).
    */
-  @Input() totalItems: number;
+  readonly totalItems = input<number>(undefined);
 
-  @Input() deviceType: DeviceType;
+  readonly deviceType = input<DeviceType>(undefined);
 
   isCollapsed = false;
 
   constructor(private scroller: ViewportScroller) {}
 
   ngOnInit() {
-    this.isCollapsed = this.deviceType === 'mobile';
+    this.isCollapsed = this.deviceType() === 'mobile';
   }
 
   ngOnChanges(changes: SimpleChanges<SearchResultComponent>) {
     this.scroller.scrollToPosition([0, 0]);
     if (changes.deviceType) {
-      this.isCollapsed = this.deviceType === 'mobile';
+      this.isCollapsed = this.deviceType() === 'mobile';
     }
   }
 
