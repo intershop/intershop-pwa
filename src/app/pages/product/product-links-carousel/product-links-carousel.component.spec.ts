@@ -47,6 +47,7 @@ describe('Product Links Carousel Component', () => {
 
   it('should render all product slides if stocks filtering is off', done => {
     fixture.componentRef.setInput('displayOnlyAvailableProducts', false);
+    fixture.detectChanges();
 
     component.productSKUs$.pipe(switchMap(products$ => forkJoin(products$))).subscribe(products => {
       expect(products).toHaveLength(3);
@@ -61,6 +62,7 @@ describe('Product Links Carousel Component', () => {
     );
 
     fixture.componentRef.setInput('displayOnlyAvailableProducts', true);
+    fixture.detectChanges();
 
     component.productSKUs$.pipe(switchMap(products$ => forkJoin(products$))).subscribe(products => {
       expect(products).toHaveLength(2);

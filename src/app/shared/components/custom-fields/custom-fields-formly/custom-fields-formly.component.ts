@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { RxState } from '@rx-angular/state';
@@ -25,12 +25,8 @@ interface ComponentState {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomFieldsFormlyComponent extends RxState<ComponentState> implements OnInit, OnChanges {
-  @Input({ required: true }) set form(form: ComponentState['form']) {
-    this.set({ form });
-  }
-  @Input({ required: true }) set fields(customFields: ComponentState['customFields']) {
-    this.set({ customFields });
-  }
+  readonly form = input.required<ComponentState['form']>();
+  readonly fields = input.required<ComponentState['customFields']>();
   @Input() labelClass: string;
   @Input() fieldClass: string;
 
@@ -40,6 +36,8 @@ export class CustomFieldsFormlyComponent extends RxState<ComponentState> impleme
 
   constructor(private checkoutFacade: CheckoutFacade) {
     super();
+    this.connect('form', this.form);
+    this.connect('customFields', this.fields);
   }
 
   ngOnChanges(s: SimpleChanges<CustomFieldsFormlyComponent>): void {

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Inject, Input, OnDestroy, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Inject,
+  Input,
+  OnDestroy,
+  ViewChild,
+  computed,
+  input,
+} from '@angular/core';
 import { RxState } from '@rx-angular/state';
 import { Observable, combineLatest, of } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
@@ -33,9 +43,7 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   /**
    * list of products which are assigned to the specific product link type
    */
-  @Input({ required: true }) set links(links: ProductLinks) {
-    this.state.set('products', () => links.products);
-  }
+  readonly links = input.required<ProductLinks>();
   /**
    * title that should displayed for the specific product link type
    */
@@ -43,9 +51,7 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   /**
    * display only available products if set to 'true'
    */
-  @Input() set displayOnlyAvailableProducts(value: boolean) {
-    this.state.set('displayOnlyAvailableProducts', () => value);
-  }
+  readonly displayOnlyAvailableProducts = input(false);
 
   productSKUs$ = this.state.select('products$');
 
@@ -91,8 +97,12 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   ) {
     this.state.set(() => ({
       hiddenSlides: [],
-      displayOnlyAvailableProducts: false,
     }));
+    this.state.connect(
+      'products',
+      computed(() => this.links().products)
+    );
+    this.state.connect('displayOnlyAvailableProducts', this.displayOnlyAvailableProducts);
 
     this.swiperConfig.breakpoints = {
       0: {

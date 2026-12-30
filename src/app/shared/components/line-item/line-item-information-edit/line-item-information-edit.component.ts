@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, Self } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, Self, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { RxState } from '@rx-angular/state';
 import { combineLatest } from 'rxjs';
@@ -27,10 +27,7 @@ interface ComponentState {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineItemInformationEditComponent extends RxState<ComponentState> implements OnInit {
-  @Input({ required: true }) set lineItem(lineItem: ComponentState['lineItem']) {
-    this.set({ lineItem });
-    this.resetContext();
-  }
+  readonly lineItem = input.required<ComponentState['lineItem']>();
   @Input() editable = false;
 
   @Output() readonly updateItem = new EventEmitter<LineItemUpdate>();
@@ -43,6 +40,8 @@ export class LineItemInformationEditComponent extends RxState<ComponentState> im
     private checkoutFacade: CheckoutFacade
   ) {
     super();
+    this.connect('lineItem', this.lineItem);
+    this.hold(this.select('lineItem'), () => this.resetContext());
   }
 
   ngOnInit() {
