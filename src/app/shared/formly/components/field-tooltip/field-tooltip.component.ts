@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Component that renders a tooltip.
@@ -19,5 +19,10 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FieldTooltipComponent {
-  @Input({ required: true }) tooltipInfo: { text: string; link: string; title?: string; class?: string };
+  readonly tooltipInfo = input.required<{
+    text: string;
+    link: string;
+    title?: string;
+    class?: string;
+  }>();
 }

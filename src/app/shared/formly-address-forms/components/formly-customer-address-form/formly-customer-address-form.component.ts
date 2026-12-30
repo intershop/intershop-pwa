@@ -1,13 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
   OnChanges,
   OnInit,
-  Output,
   SimpleChanges,
-  ViewChild,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -36,14 +35,14 @@ import { Address } from 'ish-core/models/address/address.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormlyCustomerAddressFormComponent implements OnInit, OnChanges {
-  @Input() address: Partial<Address>;
+  readonly address = input<Partial<Address>>(undefined);
   // not-dead-code
-  @Input() resetForm = false;
+  readonly resetForm = input(false);
   // display address extension form fields
-  @Input() extension = false;
+  readonly extension = input(false);
 
-  @Output() readonly save = new EventEmitter<Address>();
-  @Output() readonly cancelForm = new EventEmitter();
+  readonly save = output<Address>();
+  readonly cancelForm = output();
 
   form: FormGroup;
   extensionForm: FormGroup = new FormGroup({});
@@ -52,7 +51,7 @@ export class FormlyCustomerAddressFormComponent implements OnInit, OnChanges {
 
   businessCustomer$: Observable<boolean>;
 
-  @ViewChild('addressForm') addressForm: FormGroupDirective;
+  readonly addressForm = viewChild<FormGroupDirective>('addressForm');
 
   constructor(
     private accountFacade: AccountFacade,
@@ -60,7 +59,7 @@ export class FormlyCustomerAddressFormComponent implements OnInit, OnChanges {
   ) {}
 
   get buttonLabel() {
-    return Object.keys(this.address ?? {}).length > 0
+    return Object.keys(this.address() ?? {}).length > 0
       ? 'account.addresses.update_address.button.label'
       : 'account.addresses.create_address.button.label';
   }
@@ -88,12 +87,13 @@ export class FormlyCustomerAddressFormComponent implements OnInit, OnChanges {
   ngOnChanges(c: SimpleChanges<FormlyCustomerAddressFormComponent>) {
     this.doResetForm(c.resetForm?.currentValue);
 
-    this.extensionModel = this.address ? { email: this.address.email } : undefined;
+    const address = this.address();
+    this.extensionModel = address ? { email: address.email } : undefined;
   }
 
   private doResetForm(resetForm: boolean) {
     if (resetForm && this.form) {
-      this.addressForm.resetForm();
+      this.addressForm().resetForm();
       this.form.reset();
     }
   }
@@ -107,11 +107,12 @@ export class FormlyCustomerAddressFormComponent implements OnInit, OnChanges {
 
     // build address from form data and send it to the parent
     let formAddress: Address = this.form.value.address;
-    if (this.address) {
+    const address = this.address();
+    if (address) {
       // update form values in the original address
-      formAddress = { ...this.address, mainDivisionCode: '', ...formAddress };
+      formAddress = { ...address, mainDivisionCode: '', ...formAddress };
     }
-    if (this.extension) {
+    if (this.extension()) {
       formAddress = { ...formAddress, email: this.extensionForm.get('email')?.value };
     }
     this.save.emit(formAddress);

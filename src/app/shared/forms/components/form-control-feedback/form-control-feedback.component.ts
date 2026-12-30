@@ -2,10 +2,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Input,
   OnChanges,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl } from '@angular/forms';
@@ -23,8 +23,8 @@ type FormErrorMessages = Record<string, string>;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormControlFeedbackComponent implements OnChanges {
-  @Input({ required: true }) control: AbstractControl;
-  @Input() messages: FormErrorMessages = {};
+  readonly control = input.required<AbstractControl>();
+  readonly messages = input<FormErrorMessages>({});
 
   errors: string[];
 
@@ -46,20 +46,21 @@ export class FormControlFeedbackComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges<FormControlFeedbackComponent>) {
     if (changes.control) {
-      this.control$.next(this.control);
+      this.control$.next(this.control());
     }
     this.errors = this.getErrorList();
   }
 
   private getErrorList(): string[] {
-    if (!this.control.errors) {
+    const control = this.control();
+    if (!control.errors) {
       return [];
     }
 
-    return Object.keys(this.control.errors)
+    return Object.keys(control.errors)
       .map(key => {
-        const messages = this.messages;
-        return messages && key in messages && messages[key] ? messages[key] : this.control.errors.customError;
+        const messages = this.messages();
+        return messages && key in messages && messages[key] ? messages[key] : this.control().errors.customError;
       })
       .filter(locString => !!locString);
   }

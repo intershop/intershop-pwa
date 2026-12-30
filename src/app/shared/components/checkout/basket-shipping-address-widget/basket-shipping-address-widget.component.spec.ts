@@ -151,7 +151,7 @@ describe('Basket Shipping Address Widget Component', () => {
 
       const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
         .componentInstance as FormlyCustomerAddressFormComponent;
-      expect(form.address).toBeTruthy();
+      expect(form.address()).toBeTruthy();
     });
 
     describe('with same invoice address', () => {
@@ -206,7 +206,7 @@ describe('Basket Shipping Address Widget Component', () => {
 
         const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
           .componentInstance as FormlyCustomerAddressFormComponent;
-        expect(form.address).toBeEmpty();
+        expect(form.address()).toBeEmpty();
       });
     });
   });

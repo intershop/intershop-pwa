@@ -36,18 +36,18 @@ describe('Formly Address Extension Form Component', () => {
 
   it('should always set input field for email', () => {
     fixture.detectChanges();
-    expect(component.form.value).toContainKey('email');
+    expect(component.form().value).toContainKey('email');
   });
 
   it('should set input field for taxation-id, when businessCustomerRegistration feature is enabled', () => {
     fixture.componentRef.setInput('businessCustomer', true);
     fixture.detectChanges();
-    expect(component.form.value).toContainKey('taxationID');
+    expect(component.form().value).toContainKey('taxationID');
   });
 
   it('should not set input field for taxation-id, when businessCustomerRegistration feature is disabled', () => {
     fixture.componentRef.setInput('businessCustomer', false);
     fixture.detectChanges();
-    expect(component.form.value).not.toContainKey('taxationID');
+    expect(component.form().value).not.toContainKey('taxationID');
   });
 });

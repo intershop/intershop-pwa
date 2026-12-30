@@ -67,7 +67,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     const addressForms = fixture.debugElement.queryAll(By.directive(FormlyAddressFormComponent));
     expect(addressForms).not.toBeEmpty();
     addressForms.forEach(addressForm => {
-      expect((addressForm.componentInstance as FormlyAddressFormComponent).email).toBeFalse();
+      expect((addressForm.componentInstance as FormlyAddressFormComponent).email()).toBeFalse();
     });
 
     expect(fixture.debugElement.query(By.directive(FormlyAddressExtensionFormComponent))).toBeTruthy();

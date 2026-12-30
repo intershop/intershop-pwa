@@ -41,42 +41,42 @@ describe('Form Control Feedback Component', () => {
   });
 
   it('should have errors, but should not show them when control is pristine', () => {
-    component.control.setValue('');
+    component.control().setValue('');
     fixture.detectChanges();
 
-    expect(component.control.errors.required).toBeTruthy();
+    expect(component.control().errors.required).toBeTruthy();
     expect(getErrorDisplay()).toBeEmpty();
   });
 
   it('should display errors when control is dirty', () => {
-    component.control.setValue('a');
-    component.control.markAsDirty();
+    component.control().setValue('a');
+    component.control().markAsDirty();
     fixture.detectChanges();
     const elements = getErrorDisplay();
 
-    expect(component.control.errors.minlength).toBeTruthy();
+    expect(component.control().errors.minlength).toBeTruthy();
     expect(elements).toHaveLength(1);
     expect(elements[0].nativeElement.textContent).toContain('lengthkey');
   });
 
   it('should show hidden existing error when marked as dirty', () => {
-    component.control.setValue('');
-    expect(component.control.errors.required).toBeTruthy();
+    component.control().setValue('');
+    expect(component.control().errors.required).toBeTruthy();
     fixture.detectChanges();
     expect(getErrorDisplay()).toBeEmpty();
 
-    component.control.markAsDirty();
+    component.control().markAsDirty();
     fixture.detectChanges();
     expect(getErrorDisplay()).toHaveLength(1);
   });
 
   it('should display an error set on a dirty control without any other change', () => {
-    component.control.setValue('abcd');
-    component.control.markAsDirty();
+    component.control().setValue('abcd');
+    component.control().markAsDirty();
     fixture.detectChanges();
     expect(getErrorDisplay()).toBeEmpty();
 
-    component.control.setErrors({ customError: 'customkey' });
+    component.control().setErrors({ customError: 'customkey' });
     fixture.detectChanges();
     const elements = getErrorDisplay();
 
@@ -92,12 +92,12 @@ describe('Form Control Feedback Component', () => {
     let icon;
 
     // form invalid and pristine
-    component.control.setValue('');
+    component.control().setValue('');
     fixture.detectChanges();
     expect(getIcon()).toBeFalsy();
 
     // form invalid and dirty
-    component.control.markAsDirty();
+    component.control().markAsDirty();
     fixture.detectChanges();
     icon = getIcon();
     expect(icon).toBeTruthy();
@@ -105,7 +105,7 @@ describe('Form Control Feedback Component', () => {
     expect(icon.nativeElement.getAttributeNode('class').value).not.toContain('bi-check-lg');
 
     // form valid and dirty
-    component.control.setValue('abcd');
+    component.control().setValue('abcd');
     fixture.detectChanges();
     icon = getIcon();
     expect(icon).toBeTruthy();

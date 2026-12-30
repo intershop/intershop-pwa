@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormlyFieldConfig, FormlyFormOptions } from '@ngx-formly/core';
 import { Observable } from 'rxjs';
@@ -33,11 +33,11 @@ import { AddressFormConfigurationProvider } from 'ish-shared/formly-address-form
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormlyAddressFormComponent implements OnInit, OnChanges {
-  @Input({ required: true }) parentForm: FormGroup;
-  @Input() businessCustomer: boolean;
-  @Input() shortForm: boolean;
-  @Input() email = true;
-  @Input() prefilledAddress: Partial<Address>;
+  readonly parentForm = input.required<FormGroup>();
+  readonly businessCustomer = input<boolean>(undefined);
+  readonly shortForm = input<boolean>(undefined);
+  readonly email = input(true);
+  readonly prefilledAddress = input<Partial<Address>>(undefined);
 
   private countryCode = '';
 
@@ -59,11 +59,11 @@ export class FormlyAddressFormComponent implements OnInit, OnChanges {
     this.countries$ = this.appFacade.countries$()?.pipe(
       filter(countries => !!countries?.length),
       map(countries => countries?.map(country => ({ value: country.countryCode, label: country.name }))),
-      tap(() => this.fillForm(this.prefilledAddress)),
+      tap(() => this.fillForm(this.prefilledAddress())),
       shareReplay(1)
     );
     this.initForm();
-    this.parentForm?.setControl('address', this.addressForm);
+    this.parentForm()?.setControl('address', this.addressForm);
   }
 
   ngOnChanges(c: SimpleChanges<FormlyAddressFormComponent>) {
@@ -80,9 +80,9 @@ export class FormlyAddressFormComponent implements OnInit, OnChanges {
     if (model.countryCode !== prevCountryCode) {
       const configuration = this.afcProvider.getConfiguration(
         model.countryCode,
-        this.businessCustomer,
-        this.shortForm,
-        this.email
+        this.businessCustomer(),
+        this.shortForm(),
+        this.email()
       );
 
       // assign new form, model and fields
@@ -104,7 +104,7 @@ export class FormlyAddressFormComponent implements OnInit, OnChanges {
         this.addressForm.get('countryCode').markAsDirty();
       }
 
-      this.parentForm?.setControl('address', this.addressForm);
+      this.parentForm()?.setControl('address', this.addressForm);
     }
   }
 
@@ -140,9 +140,9 @@ export class FormlyAddressFormComponent implements OnInit, OnChanges {
   private initForm() {
     const configuration = this.afcProvider.getConfiguration(
       'default',
-      this.businessCustomer,
-      this.shortForm,
-      this.email
+      this.businessCustomer(),
+      this.shortForm(),
+      this.email()
     );
     this.addressForm = new FormGroup({});
     this.addressModel = {

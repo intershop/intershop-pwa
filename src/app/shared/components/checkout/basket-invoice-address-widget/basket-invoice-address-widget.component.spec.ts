@@ -122,7 +122,7 @@ describe('Basket Invoice Address Widget Component', () => {
 
       const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
         .componentInstance as FormlyCustomerAddressFormComponent;
-      expect(form.address).toBeTruthy();
+      expect(form.address()).toBeTruthy();
     });
 
     it('should expand form if invoice is created', () => {
@@ -145,7 +145,7 @@ describe('Basket Invoice Address Widget Component', () => {
 
       const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
         .componentInstance as FormlyCustomerAddressFormComponent;
-      expect(form.address).toBeEmpty();
+      expect(form.address()).toBeEmpty();
     });
   });
 

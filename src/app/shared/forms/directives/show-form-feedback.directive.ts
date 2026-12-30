@@ -1,4 +1,4 @@
-import { Directive, Input } from '@angular/core';
+import { Directive, input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 
 /**
@@ -33,7 +33,7 @@ export class ShowFormFeedbackDirective {
   /**
    * FormControl which validation status is considered
    */
-  @Input('ishShowFormFeedback') control: AbstractControl | AbstractControl[];
+  readonly control = input<AbstractControl | AbstractControl[]>(undefined, { alias: 'ishShowFormFeedback' });
 
   /**
    *  If form control is invalid and dirty 'has-error' class is added
@@ -46,21 +46,23 @@ export class ShowFormFeedbackDirective {
    *  If form control is valid and dirty 'has-success' class is added
    */
   get hasSuccess() {
-    if (this.control instanceof AbstractControl) {
-      return this.control.validator && this.control.valid && this.control.dirty;
-    } else if (Array.isArray(this.control)) {
+    const controlValue = this.control();
+    if (controlValue instanceof AbstractControl) {
+      return controlValue.validator && controlValue.valid && controlValue.dirty;
+    } else if (Array.isArray(controlValue)) {
       if (this.determineErrors()) {
         return false;
       }
-      return this.control.every(control => control.validator && control.valid && control.dirty);
+      return controlValue.every(control => control.validator && control.valid && control.dirty);
     }
   }
 
   private determineErrors(): boolean {
-    if (this.control instanceof AbstractControl) {
-      return this.control.validator && this.control.invalid && this.control.dirty;
-    } else if (Array.isArray(this.control)) {
-      return this.control.some(control => control.validator && control.invalid && control.dirty);
+    const controlValue = this.control();
+    if (controlValue instanceof AbstractControl) {
+      return controlValue.validator && controlValue.invalid && controlValue.dirty;
+    } else if (Array.isArray(controlValue)) {
+      return controlValue.some(control => control.validator && control.invalid && control.dirty);
     }
   }
 }
