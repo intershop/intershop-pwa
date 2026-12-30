@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
 
@@ -9,7 +9,7 @@ import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClearBasketComponent {
-  @Input() cssClass: string;
+  readonly cssClass = input<string>(undefined);
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 

@@ -1,12 +1,12 @@
-@if (totals) {
+@if (totals()) {
   <div class="clearfix">
     <dl class="row dl-horizontal">
       <!-- SubTotal -->
       <dt class="col-6">{{ 'checkout.cart.subtotal.heading' | translate }}</dt>
-      <dd class="col-6" data-testing-id="basket-subtotal">{{ totals.itemTotal | ishPrice }}</dd>
+      <dd class="col-6" data-testing-id="basket-subtotal">{{ totals().itemTotal | ishPrice }}</dd>
       <!-- list all applied order level promotions -->
-      @if (totals.valueRebates?.length > 0) {
-        @for (rebate of totals.valueRebates; track rebate.id) {
+      @if (totals().valueRebates?.length > 0) {
+        @for (rebate of totals().valueRebates; track rebate.id) {
           @if (rebate?.promotionId) {
             <dt class="col-6">
               <ish-basket-promotion [rebate]="rebate" />
@@ -17,16 +17,16 @@
       }
       <!-- Shipping -->
       <dt class="col-6">
-        @if (totals.isEstimated) {
+        @if (totals().isEstimated) {
           <span>{{ 'checkout.cart.estimated_shipping_handling.label' | translate }}</span>
         } @else {
           <span>{{ 'checkout.order.shipping.label' | translate }}</span>
         }
       </dt>
-      <dd class="col-6">{{ totals.undiscountedShippingTotal | ishPrice }}</dd>
+      <dd class="col-6">{{ totals().undiscountedShippingTotal | ishPrice }}</dd>
       <!-- Shipping promotions -->
-      @if (totals.shippingRebates?.length > 0) {
-        @for (rebate of totals.shippingRebates; track rebate.id) {
+      @if (totals().shippingRebates?.length > 0) {
+        @for (rebate of totals().shippingRebates; track rebate.id) {
           <dt class="col-6">
             <ish-basket-promotion [rebate]="rebate" />
           </dt>
@@ -34,32 +34,32 @@
         }
       }
       <!-- Item Surcharges -->
-      @for (surcharge of totals.itemSurchargeTotalsByType; track surcharge.displayName) {
+      @for (surcharge of totals().itemSurchargeTotalsByType; track surcharge.displayName) {
         <ng-container *ngTemplateOutlet="surchargeItemTemplate; context: { surcharge: surcharge }" />
       }
       <!-- Bucket Surcharges -->
-      @for (surcharge of totals.bucketSurchargeTotalsByType; track surcharge.displayName) {
+      @for (surcharge of totals().bucketSurchargeTotalsByType; track surcharge.displayName) {
         <ng-container *ngTemplateOutlet="surchargeItemTemplate; context: { surcharge: surcharge }" />
       }
       <!-- Payment costs -->
       @if (hasPaymentCostsTotal) {
         <dt class="col-6">{{ 'checkout.cart.payment_cost.label' | translate }}</dt>
-        <dd class="col-6">{{ totals.paymentCostsTotal | ishPrice }}</dd>
+        <dd class="col-6">{{ totals().paymentCostsTotal | ishPrice }}</dd>
       }
       <!-- Tax -->
-      @if (totals.taxTotal?.value) {
+      @if (totals().taxTotal?.value) {
         <dt class="col-6">{{ taxTranslation$ | async | translate }}</dt>
-        <dd class="col-6" data-testing-id="basket-tax">{{ totals.taxTotal | ishPrice }}</dd>
+        <dd class="col-6" data-testing-id="basket-tax">{{ totals().taxTotal | ishPrice }}</dd>
       }
       <!-- Cart total -->
       <dt class="col-6 total-price">
-        @if (totals.isEstimated) {
+        @if (totals().isEstimated) {
           <span>{{ 'checkout.cart.estimated_total.label' | translate }}</span>
         } @else {
           <span>{{ 'checkout.order.total_cost.label' | translate }}</span>
         }
       </dt>
-      <dd class="col-6 total-price">{{ totals.total | ishPrice: 'gross' }}</dd>
+      <dd class="col-6 total-price">{{ totals().total | ishPrice: 'gross' }}</dd>
 
       @if (
         (getPaypalPageType() === 'cart'

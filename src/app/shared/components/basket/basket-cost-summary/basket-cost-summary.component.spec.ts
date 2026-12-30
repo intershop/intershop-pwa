@@ -67,7 +67,7 @@ describe('Basket Cost Summary Component', () => {
     expect(element.querySelector('.total-price').textContent.trim()).toEqual('checkout.order.total_cost.label');
   }));
   it('should display estimated prices if estimated flag is set', fakeAsync(() => {
-    component.totals.isEstimated = true;
+    component.totals().isEstimated = true;
     fixture.detectChanges();
     tick(500);
 

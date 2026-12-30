@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnChanges,
   OnInit,
   SimpleChange,
   SimpleChanges,
+  input,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -26,7 +26,7 @@ import { Basket } from 'ish-core/models/basket/basket.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketMerchantMessageComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: Basket;
+  readonly basket = input.required<Basket>();
 
   form = new FormGroup({});
   model: { messageToMerchant: string } = { messageToMerchant: '' };
@@ -59,11 +59,12 @@ export class BasketMerchantMessageComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges<BasketMerchantMessageComponent>) {
-    if (this.basket) {
+    const basket = this.basket();
+    if (basket) {
       this.successMessage(changes.basket);
       this.model = {
         ...this.model,
-        messageToMerchant: this.basket?.messageToMerchant ? this.basket?.messageToMerchant : '',
+        messageToMerchant: basket?.messageToMerchant ? basket?.messageToMerchant : '',
       };
     }
   }
@@ -78,7 +79,7 @@ export class BasketMerchantMessageComponent implements OnInit, OnChanges {
   }
 
   get disabled() {
-    return !this.basket?.messageToMerchant && !this.form.get('messageToMerchant')?.value;
+    return !this.basket()?.messageToMerchant && !this.form.get('messageToMerchant')?.value;
   }
 
   submitForm(): void {

@@ -3,9 +3,9 @@
     <div class="row">
       <div class="offset-2 col-10 list-item-actions pt-0">
         @if (collapsed) {
-          <ish-line-item-custom-fields [editable]="editable" [lineItem]="select('lineItem') | async" />
+          <ish-line-item-custom-fields [editable]="editable()" [lineItem]="select('lineItem') | async" />
         }
-        @if (editable) {
+        @if (editable()) {
           <button
             class="btn btn-link btn-link-with-icon"
             data-testing-id="line-item-custom-fields-toggle-link"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
@@ -16,11 +16,11 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketBuyerComponent implements OnInit {
-  @Input({ required: true }) object: Basket | Order;
+  readonly object = input.required<Basket | Order>();
   /**
    * Router link for editing the order reference id. If a routerLink is given a link is displayed to route to an edit page.
    */
-  @Input() editRouterLink: string;
+  readonly editRouterLink = input<string>(undefined);
 
   private customer$: Observable<Customer>;
 
@@ -33,11 +33,13 @@ export class BasketBuyerComponent implements OnInit {
   constructor(private accountFacade: AccountFacade) {}
 
   ngOnInit() {
-    this.taxationID = this.object.taxationId;
+    this.taxationID = this.object().taxationId;
 
-    this.companyName1 = this.object.user?.companyName || this.object.invoiceToAddress?.companyName1 || '';
+    const object = this.object();
+    this.companyName1 = object.user?.companyName || object.invoiceToAddress?.companyName1 || '';
+    const objectValue = this.object();
     this.companyName2 =
-      (this.object.user?.companyName ? this.object.user?.companyName2 : this.object.invoiceToAddress?.companyName2) ||
+      (objectValue.user?.companyName ? objectValue.user?.companyName2 : objectValue.invoiceToAddress?.companyName2) ||
       '';
 
     this.customer$ = this.accountFacade.customer$;
@@ -49,8 +51,9 @@ export class BasketBuyerComponent implements OnInit {
   }
 
   get userName(): string {
-    return this.object.user
-      ? `${this.object.user?.firstName} ${this.object.user?.lastName}`
-      : `${this.object.invoiceToAddress?.firstName} ${this.object.invoiceToAddress?.lastName}`;
+    const object = this.object();
+    return object.user
+      ? `${object.user?.firstName} ${object.user?.lastName}`
+      : `${object.invoiceToAddress?.firstName} ${object.invoiceToAddress?.lastName}`;
   }
 }

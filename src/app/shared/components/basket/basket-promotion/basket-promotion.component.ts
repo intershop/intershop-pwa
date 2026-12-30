@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -12,15 +12,16 @@ import { Promotion } from 'ish-core/models/promotion/promotion.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketPromotionComponent implements OnChanges {
-  @Input({ required: true }) rebate: BasketRebate;
+  readonly rebate = input.required<BasketRebate>();
 
   promotion$: Observable<Promotion>;
 
   constructor(private shoppingFacade: ShoppingFacade) {}
 
   ngOnChanges() {
-    if (this.rebate?.promotionId) {
-      this.promotion$ = this.shoppingFacade.promotion$(this.rebate.promotionId);
+    const rebate = this.rebate();
+    if (rebate?.promotionId) {
+      this.promotion$ = this.shoppingFacade.promotion$(rebate.promotionId);
     }
   }
 }

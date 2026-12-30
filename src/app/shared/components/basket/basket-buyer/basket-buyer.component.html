@@ -1,4 +1,4 @@
-@if (object) {
+@if (object()) {
   <div>
     {{ companyName1 }} {{ companyName2 }}
     @if (taxationID) {
@@ -8,24 +8,24 @@
     }
     <p>
       {{ userName }}<br />
-      {{ object.email || object.invoiceToAddress?.email }}
+      {{ object().email || object().invoiceToAddress?.email }}
     </p>
-    @if (object.customerOrderID) {
+    @if (object().customerOrderID) {
       <div data-testing-id="orderReferenceID">
-        @if (editRouterLink) {
+        @if (editRouterLink()) {
           <a
             class="float-end btn-tool"
             [attr.aria-label]="
               'checkout.update.buyer.title' | translate: { '0': 'checkout.widget.buyer.heading' | translate }
             "
-            [routerLink]="editRouterLink"
+            [routerLink]="editRouterLink()"
             [title]="'checkout.update.buyer.title' | translate: { '0': 'checkout.widget.buyer.heading' | translate }"
           >
             <i aria-hidden="true" class="bi bi-pencil-fill"></i>
           </a>
         }
         <strong>{{ 'checkout.widget.buyer.orderReferenceId' | translate }}</strong>
-        <p>{{ object.customerOrderID }}</p>
+        <p>{{ object().customerOrderID }}</p>
       </div>
     }
   </div>

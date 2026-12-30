@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { isEqual, parseISO } from 'date-fns';
@@ -16,7 +16,7 @@ import { SpecialValidators } from 'ish-shared/forms/validators/special-validator
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketDesiredDeliveryDateComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: Basket;
+  readonly basket = input.required<Basket>();
 
   form = new FormGroup({});
   fields: FormlyFieldConfig[];
@@ -96,7 +96,7 @@ export class BasketDesiredDeliveryDateComponent implements OnInit, OnChanges {
       }
       this.model = {
         ...this.model,
-        desiredDeliveryDate: this.getDesiredDeliveryDate(this.basket),
+        desiredDeliveryDate: this.getDesiredDeliveryDate(this.basket()),
       };
     }
   }
@@ -115,7 +115,7 @@ export class BasketDesiredDeliveryDateComponent implements OnInit, OnChanges {
 
   get disabled() {
     return (
-      this.form.invalid || (!this.getDesiredDeliveryDate(this.basket) && !this.form.get('desiredDeliveryDate').value)
+      this.form.invalid || (!this.getDesiredDeliveryDate(this.basket()) && !this.form.get('desiredDeliveryDate').value)
     );
   }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Basket } from 'ish-core/models/basket/basket.model';
 
@@ -9,5 +9,5 @@ import { Basket } from 'ish-core/models/basket/basket.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketAddressSummaryComponent {
-  @Input({ required: true }) basket: Basket;
+  readonly basket = input.required<Basket>();
 }

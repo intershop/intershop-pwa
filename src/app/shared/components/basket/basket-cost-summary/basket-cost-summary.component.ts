@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -22,7 +22,7 @@ import { PaypalPageType } from 'ish-core/utils/paypal/paypal-config/paypal-confi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketCostSummaryComponent implements OnInit {
-  @Input({ required: true }) totals: BasketTotal;
+  readonly totals = input.required<BasketTotal>();
 
   taxTranslation$: Observable<string>;
   invert = PriceHelper.invert;
@@ -39,7 +39,7 @@ export class BasketCostSummaryComponent implements OnInit {
   }
 
   get hasPaymentCostsTotal(): boolean {
-    const paymentCosts = PriceItemHelper.selectType(this.totals?.paymentCostsTotal, 'gross');
+    const paymentCosts = PriceItemHelper.selectType(this.totals()?.paymentCostsTotal, 'gross');
     return !!paymentCosts && !!paymentCosts.value;
   }
 

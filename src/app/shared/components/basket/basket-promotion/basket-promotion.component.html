@@ -5,7 +5,7 @@
     }
     <div class="promotion-details-and-remove-links">
       <ish-promotion-details [promotion]="promotion" />
-      <ish-promotion-remove [code]="rebate.code" />
+      <ish-promotion-remove [code]="rebate().code" />
     </div>
   } @else {
     {{ 'checkout.widget.promotion.discount' | translate }}

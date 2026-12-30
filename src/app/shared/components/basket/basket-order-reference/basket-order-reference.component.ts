@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnChanges,
   OnInit,
   SimpleChange,
   SimpleChanges,
+  input,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -22,7 +22,7 @@ import { SpecialValidators } from 'ish-shared/forms/validators/special-validator
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketOrderReferenceComponent implements OnInit, OnChanges {
-  @Input({ required: true }) basket: Basket;
+  readonly basket = input.required<Basket>();
 
   form = new FormGroup({});
   model: { orderReferenceId: string } = { orderReferenceId: '' };
@@ -68,9 +68,10 @@ export class BasketOrderReferenceComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges<BasketOrderReferenceComponent>) {
-    if (this.basket) {
+    const basket = this.basket();
+    if (basket) {
       this.successMessage(changes.basket);
-      this.model = { ...this.model, orderReferenceId: this.basket.customerOrderID };
+      this.model = { ...this.model, orderReferenceId: basket.customerOrderID };
     }
   }
 
@@ -84,7 +85,7 @@ export class BasketOrderReferenceComponent implements OnInit, OnChanges {
   }
 
   get disabled() {
-    return this.form.invalid || (!this.basket?.customerOrderID && !this.form.get('orderReferenceId').value);
+    return this.form.invalid || (!this.basket()?.customerOrderID && !this.form.get('orderReferenceId').value);
   }
 
   submitForm() {

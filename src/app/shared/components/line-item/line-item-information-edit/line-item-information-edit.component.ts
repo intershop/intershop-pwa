@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, Self, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Self, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { RxState } from '@rx-angular/state';
 import { combineLatest } from 'rxjs';
@@ -28,9 +28,9 @@ interface ComponentState {
 })
 export class LineItemInformationEditComponent extends RxState<ComponentState> implements OnInit {
   readonly lineItem = input.required<ComponentState['lineItem']>();
-  @Input() editable = false;
+  readonly editable = input(false);
 
-  @Output() readonly updateItem = new EventEmitter<LineItemUpdate>();
+  readonly updateItem = output<LineItemUpdate>();
 
   customFieldsForm = new FormGroup({});
   collapsed = true;

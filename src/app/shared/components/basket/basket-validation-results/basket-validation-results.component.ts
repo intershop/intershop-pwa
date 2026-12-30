@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, EventEmitter, OnInit, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { uniq } from 'lodash-es';
 import { Observable, asyncScheduler, scheduled } from 'rxjs';
@@ -41,7 +41,7 @@ export class BasketValidationResultsComponent implements OnInit {
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 
-  @Output() readonly continueCheckout = new EventEmitter<void>();
+  readonly continueCheckout = output<void>();
 
   ngOnInit() {
     // update emitted to display spinning animation

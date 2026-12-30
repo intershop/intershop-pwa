@@ -1,4 +1,4 @@
-@if (approval?.approvalRequired) {
+@if (approval()?.approvalRequired) {
   <div class="text-end pb-2">
     <i class="bi bi-person-check-fill fs-3"></i>
     <span class="ps-2" data-testing-id="approval-required">{{ 'approval.cart.approval_required' | translate }}</span>
@@ -14,7 +14,7 @@
       <ul>
         <li>{{ 'approval.details.conditions.order_spend_limit' | translate }}</li>
         <li>{{ 'approval.details.conditions.budget_limit' | translate }}</li>
-        @if (approval.costCenterApproval) {
+        @if (approval().costCenterApproval) {
           <li>{{ 'approval.details.conditions.cost_center' | translate }}</li>
         }
         <li>{{ 'approval.details.conditions.recurring_order' | translate }}</li>
@@ -29,15 +29,15 @@
         "
       ></p>
       <!-- display approvers -->
-      @if (approval.customerApproval?.approvers?.length || approval.costCenterApproval?.approvers?.length) {
+      @if (approval().customerApproval?.approvers?.length || approval().costCenterApproval?.approvers?.length) {
         <h3>
           {{ 'approval.details.contacts.heading' | translate }}
         </h3>
       }
-      @if (approval.customerApproval?.approvers?.length) {
+      @if (approval().customerApproval?.approvers?.length) {
         <p>{{ 'approval.details.customer_approvers.people_allowed' | translate }}</p>
         <table class="table table-sm">
-          @for (approver of approval.customerApproval.approvers; track approver.email) {
+          @for (approver of approval().customerApproval.approvers; track approver.email) {
             <tr>
               <td class="w-50">{{ approver.firstName }} {{ approver.lastName }}</td>
               <td>
@@ -47,16 +47,16 @@
           }
         </table>
       }
-      @if (approval.costCenterApproval?.approvers?.length) {
+      @if (approval().costCenterApproval?.approvers?.length) {
         <p>
           {{
             'approval.details.cost_center_approvers.people_allowed'
               | translate
-                : { '0': approval.costCenterApproval.costCenterName || approval.costCenterApproval.costCenterID }
+                : { '0': approval().costCenterApproval.costCenterName || approval().costCenterApproval.costCenterID }
           }}
         </p>
         <table class="table table-sm">
-          @for (approver of approval.costCenterApproval.approvers; track approver.email) {
+          @for (approver of approval().costCenterApproval.approvers; track approver.email) {
             <tr>
               <td class="w-50">{{ approver.firstName }} {{ approver.lastName }}</td>
               <td>

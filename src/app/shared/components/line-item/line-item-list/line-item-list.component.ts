@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, SimpleChanges, input } from '@angular/core';
 
 import { LineItemView } from 'ish-core/models/line-item/line-item.model';
 import { OrderLineItem } from 'ish-core/models/order/order.model';
@@ -25,14 +25,14 @@ import { Price } from 'ish-core/models/price/price.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineItemListComponent implements OnChanges {
-  @Input({ required: true }) lineItems: Partial<LineItemView & OrderLineItem>[];
-  @Input() editable = true;
-  @Input() total: Price;
-  @Input() lineItemViewType: 'availability' | 'simple';
+  readonly lineItems = input.required<Partial<LineItemView & OrderLineItem>[]>();
+  readonly editable = input(true);
+  readonly total = input<Price>(undefined);
+  readonly lineItemViewType = input<'availability' | 'simple'>(undefined);
   /**
    * If pageSize > 0 only <pageSize> items are shown at once and a paging bar is shown below the line item list.
    */
-  @Input() pageSize = 25;
+  readonly pageSize = input(25);
 
   currentPage = 1;
   displayItems: Partial<LineItemView & OrderLineItem>[] = [];
@@ -44,7 +44,8 @@ export class LineItemListComponent implements OnChanges {
   }
 
   get showPagingBar() {
-    return this.pageSize && this.lineItems?.length > this.pageSize;
+    const pageSize = this.pageSize();
+    return pageSize && this.lineItems()?.length > pageSize;
   }
 
   /**
@@ -55,8 +56,7 @@ export class LineItemListComponent implements OnChanges {
   goToPage(page: number) {
     this.currentPage = page;
 
-    this.displayItems = this.pageSize
-      ? this.lineItems.slice((page - 1) * this.pageSize, page * this.pageSize)
-      : this.lineItems;
+    const pageSize = this.pageSize();
+    this.displayItems = pageSize ? this.lineItems().slice((page - 1) * pageSize, page * pageSize) : this.lineItems();
   }
 }

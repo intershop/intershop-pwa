@@ -42,7 +42,7 @@ describe('Basket Surcharge Details Component', () => {
   });
 
   it('should display nothing if the surcharge has no description', () => {
-    fixture.componentRef.setInput('surcharge', { ...component.surcharge, description: undefined });
+    fixture.componentRef.setInput('surcharge', { ...component.surcharge(), description: undefined });
     fixture.detectChanges();
 
     expect(element.innerHTML).not.toContain('button');

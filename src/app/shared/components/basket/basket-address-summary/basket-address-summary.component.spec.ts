@@ -46,7 +46,7 @@ describe('Basket Address Summary Component', () => {
 
   it('should render commonShipToAddress if invoiceTo address does not equal commonShipTo address', () => {
     const address = { firstName: 'John' } as Address;
-    component.basket.commonShipToAddress = address;
+    component.basket().commonShipToAddress = address;
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=address-summary-ship-to-address] ish-address')).toBeTruthy();
   });
