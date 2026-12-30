@@ -108,8 +108,8 @@ export class BasketDesiredDeliveryDateComponent implements OnInit, OnChanges {
     );
     if (valueInBasket) {
       // "Z" is added to set the timezone as constant UTC: https://en.wikipedia.org/wiki/ISO_8601#Time_zone_designators
-      const input = `${valueInBasket}Z`;
-      return parseISO(input);
+      const utcValue = `${valueInBasket}Z`;
+      return parseISO(utcValue);
     }
   }
 

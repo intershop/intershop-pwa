@@ -68,12 +68,12 @@ export class CopilotEmbeddedInputComponent {
 
   /** Keeps the focused mobile input visible after the keyboard animation settles. */
   private keepFocusedInputVisible() {
-    const input = this.questionInput.nativeElement;
-    merge(fromEvent(input, 'focus'), fromEvent(window.visualViewport ?? window, 'resize'))
+    const questionElement = this.questionInput.nativeElement;
+    merge(fromEvent(questionElement, 'focus'), fromEvent(window.visualViewport ?? window, 'resize'))
       .pipe(debounceTime(300), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        if (this.deviceType === 'mobile' && input.ownerDocument.activeElement === input) {
-          input.scrollIntoView({ block: 'end', behavior: 'instant' });
+        if (this.deviceType === 'mobile' && questionElement.ownerDocument.activeElement === questionElement) {
+          questionElement.scrollIntoView({ block: 'end', behavior: 'instant' });
         }
       });
   }
@@ -93,9 +93,9 @@ export class CopilotEmbeddedInputComponent {
   }
 
   onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
+    const fileInput = event.target as HTMLInputElement;
+    const file = fileInput.files?.[0];
+    fileInput.value = '';
     if (!file) {
       return;
     }
