@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { outputToObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterStateSnapshot } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Store, select } from '@ngrx/store';
@@ -47,9 +48,11 @@ export async function loginGuard(route: ActivatedRouteSnapshot, _: RouterStateSn
   loginModalComponent.detectChanges();
 
   // dialog closed
-  loginModalComponent.closeModal.pipe(first()).subscribe(() => {
-    currentDialog.dismiss();
-  });
+  outputToObservable(loginModalComponent.closeModal)
+    .pipe(first())
+    .subscribe(() => {
+      currentDialog.dismiss();
+    });
 
   // navigated away with link on dialog
   router.events

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { outputToObservable } from '@angular/core/rxjs-interop';
 import { Observable, takeUntil } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -33,9 +34,12 @@ export class LineItemEditComponent implements OnInit {
     this.modalDialogRef.show();
 
     // the line item component outlives the dialog, so the subscription ends when the dialog is closed
-    this.context.hold(this.context.select('inventory').pipe(takeUntil(this.modalDialogRef.closed)), inventory => {
-      this.modalDialogRef.options.confirmDisabled = !inventory?.inStock;
-    });
+    this.context.hold(
+      this.context.select('inventory').pipe(takeUntil(outputToObservable(this.modalDialogRef.closed))),
+      inventory => {
+        this.modalDialogRef.options.confirmDisabled = !inventory?.inStock;
+      }
+    );
   }
 
   confirm() {
