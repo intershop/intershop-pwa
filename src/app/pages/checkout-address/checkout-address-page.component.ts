@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -23,6 +23,9 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutAddressPageComponent implements OnInit {
+  /** Renders only the step content without page title, messages and order summary (used by the one page checkout). */
+  @Input() embedded = false;
+
   basket$: Observable<BasketView>;
   basketError$: Observable<HttpError>;
   basketLoading$: Observable<boolean>;

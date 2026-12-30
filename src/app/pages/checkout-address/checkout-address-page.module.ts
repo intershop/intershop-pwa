@@ -15,6 +15,7 @@ import { CheckoutAddressAnonymousFormComponent } from './formly/components/check
     CheckoutAddressComponent,
     CheckoutAddressPageComponent,
   ],
+  exports: [CheckoutAddressPageComponent],
 })
 export class CheckoutAddressPageModule {
   static component = CheckoutAddressPageComponent;

@@ -13,6 +13,8 @@ import { CheckoutShippingPageModule } from '../checkout-shipping/checkout-shippi
 import { CheckoutPageComponent } from './checkout-page.component';
 import { checkoutPageGuard } from './checkout-page.guard';
 import { CheckoutProgressBarComponent } from './checkout-progress-bar/checkout-progress-bar.component';
+import { matchOnePageCheckoutRoute, onePageCheckoutGuard } from './one-page-checkout.guard';
+import { OnePageCheckoutComponent } from './one-page-checkout/one-page-checkout.component';
 
 const checkoutPageRoutes: Routes = [
   {
@@ -20,6 +22,20 @@ const checkoutPageRoutes: Routes = [
     canActivate: [noServerSideRenderingGuard],
     component: CheckoutPageComponent,
     children: [
+      {
+        // a single route for all steps, so that navigating between their URLs does not recreate the page
+        matcher: matchOnePageCheckoutRoute,
+        canMatch: [onePageCheckoutGuard],
+        canActivate: [checkoutPageGuard],
+        data: {
+          checkoutStep: 1,
+          meta: {
+            title: 'checkout.one_page.heading',
+            robots: 'noindex, nofollow',
+          },
+        },
+        component: OnePageCheckoutComponent,
+      },
       {
         path: 'address',
         canActivate: [checkoutPageGuard],
@@ -98,6 +114,6 @@ const checkoutPageRoutes: Routes = [
     RouterModule.forChild(checkoutPageRoutes),
     SharedModule,
   ],
-  declarations: [CheckoutPageComponent, CheckoutProgressBarComponent],
+  declarations: [CheckoutPageComponent, CheckoutProgressBarComponent, OnePageCheckoutComponent],
 })
 export class CheckoutPageModule {}

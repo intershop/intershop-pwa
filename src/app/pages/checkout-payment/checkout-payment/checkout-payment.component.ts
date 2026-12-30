@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { isEqual } from 'lodash-es';
 import { Observable, Subject, merge } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
@@ -43,6 +44,8 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
   @Input({ required: true }) paymentMethods: PaymentMethod[];
   @Input() priceType: PriceType;
   @Input() error: HttpError;
+  /** Renders only the step content without page title, messages and order summary (used by the one page checkout). */
+  @Input() embedded = false;
 
   @Output() readonly updatePaymentMethod = new EventEmitter<string>();
   @Output() readonly createPaymentInstrument = new EventEmitter<{
@@ -125,6 +128,16 @@ export class CheckoutPaymentComponent implements OnInit, OnChanges {
     }
 
     this.paymentForm.get('name').setValue(this.getBasketPayment(), { emitEvent: false });
+
+    // keep entered payment data if other sections of the one page checkout have changed the basket
+    if (
+      this.embedded &&
+      !c.paymentMethods &&
+      isEqual(c.basket?.previousValue?.payment, c.basket?.currentValue?.payment)
+    ) {
+      return;
+    }
+
     this.closePaymentInstrumentForm(); // close parameter form after successfully basket changed
     this.parameterForm.reset();
   }

@@ -18,6 +18,8 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
 export class CheckoutAddressComponent implements OnInit {
   @Input({ required: true }) basket: Basket;
   @Input() error: HttpError;
+  /** Renders only the step content without page title, messages and order summary (used by the one page checkout). */
+  @Input() embedded = false;
 
   @Output() readonly nextStep = new EventEmitter<void>();
 

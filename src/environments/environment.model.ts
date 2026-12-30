@@ -33,6 +33,7 @@ export interface Environment {
     | 'contactUs'
     | 'extraConfiguration'
     | 'geo'
+    | 'onePageCheckout'
     | 'productNotifications'
     | 'rating'
     | 'recently'

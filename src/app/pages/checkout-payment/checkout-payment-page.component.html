@@ -1,11 +1,16 @@
 <div data-testing-id="checkout-payment-page">
-  <h1>
-    <span id="page-main-content" tabindex="-1">{{ 'checkout.payment.pagetitle' | translate }}</span>
-  </h1>
+  @if (embedded) {
+    <h2>{{ 'checkout.payment.pagetitle' | translate }}</h2>
+  } @else {
+    <h1>
+      <span id="page-main-content" tabindex="-1">{{ 'checkout.payment.pagetitle' | translate }}</span>
+    </h1>
+  }
 
   <ish-checkout-payment
     [basket]="basket$ | async"
-    [error]="basketError$ | async"
+    [embedded]="embedded"
+    [error]="embedded ? undefined : (basketError$ | async)"
     [paymentMethods]="paymentMethods$ | async"
     [priceType]="priceType$ | async"
     (createPaymentInstrument)="createPaymentInstrument($event)"
@@ -14,7 +19,7 @@
     (updatePaymentMethod)="updateBasketPaymentMethod($event)"
   />
 
-  @if (loading$ | async) {
+  @if (!embedded && (loading$ | async)) {
     <ish-loading />
   }
 </div>
