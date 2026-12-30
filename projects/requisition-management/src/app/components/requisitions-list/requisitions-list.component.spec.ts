@@ -155,9 +155,7 @@ describe('Requisitions List Component', () => {
   });
 
   it('should reject a requisition using the facade with comment', () => {
-    const rejectDialogMock = mock(RequisitionRejectDialogComponent);
     fixture.componentRef.setInput('requisitions', requisitions);
-    component.rejectDialog = instance(rejectDialogMock);
     fixture.detectChanges();
     component.openRejectDialog('0001');
     component.rejectRequisition('Not needed');
@@ -166,11 +164,11 @@ describe('Requisitions List Component', () => {
   });
 
   it('should open the reject dialog for a requisition', () => {
-    const dialogMock = mock(RequisitionRejectDialogComponent);
-    component.rejectDialog = instance(dialogMock);
     fixture.componentRef.setInput('requisitions', requisitions);
+    fixture.detectChanges();
+    const show = jest.spyOn(component.rejectDialog, 'show');
     component.openRejectDialog('0001');
 
-    verify(dialogMock.show()).once();
+    expect(show).toHaveBeenCalledTimes(1);
   });
 });

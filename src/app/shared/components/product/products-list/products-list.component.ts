@@ -6,7 +6,8 @@ import {
   Input,
   OnChanges,
   OnDestroy,
-  ViewChild,
+  effect,
+  viewChild,
 } from '@angular/core';
 import { isEqual } from 'lodash-es';
 import { Observable, combineLatest, of } from 'rxjs';
@@ -45,24 +46,7 @@ export class ProductsListComponent implements OnChanges, OnDestroy {
   private swiper: Swiper;
   private swiperInitialized = false;
 
-  @ViewChild('swiper') set swiperRef(ref: ElementRef) {
-    if (ref && !this.swiperInitialized && !SSR) {
-      this.swiperInitialized = true;
-      const swiperEl = ref.nativeElement;
-      this.swiper = new Swiper(swiperEl, {
-        modules: [A11y, Navigation, Pagination],
-        ...this.swiperConfig,
-        navigation: {
-          nextEl: swiperEl.querySelector('.swiper-button-next'),
-          prevEl: swiperEl.querySelector('.swiper-button-prev'),
-        },
-        pagination: {
-          el: swiperEl.querySelector('.swiper-pagination'),
-          clickable: true,
-        },
-      });
-    }
-  }
+  private readonly swiperRef = viewChild<ElementRef>('swiper');
 
   // configuration of swiper carousel: https://swiperjs.com/swiper-api
   private swiperConfig: SwiperOptions = {
@@ -76,7 +60,27 @@ export class ProductsListComponent implements OnChanges, OnDestroy {
     @Inject(MEDIUM_BREAKPOINT_WIDTH) private mediumBreakpointWidth: InjectSingle<typeof MEDIUM_BREAKPOINT_WIDTH>,
     @Inject(LARGE_BREAKPOINT_WIDTH) private largeBreakpointWidth: InjectSingle<typeof LARGE_BREAKPOINT_WIDTH>,
     private shoppingFacade: ShoppingFacade
-  ) {}
+  ) {
+    effect(() => {
+      const ref = this.swiperRef();
+      if (ref && !this.swiperInitialized && !SSR) {
+        this.swiperInitialized = true;
+        const swiperEl = ref.nativeElement;
+        this.swiper = new Swiper(swiperEl, {
+          modules: [A11y, Navigation, Pagination],
+          ...this.swiperConfig,
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          pagination: {
+            el: swiperEl.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+        });
+      }
+    });
+  }
 
   ngOnChanges(): void {
     this.configureSlides(this.slideItems);

@@ -5,9 +5,10 @@ import {
   Inject,
   Input,
   OnDestroy,
-  ViewChild,
   computed,
+  effect,
   input,
+  viewChild,
 } from '@angular/core';
 import { RxState } from '@rx-angular/state';
 import { Observable, combineLatest, of } from 'rxjs';
@@ -58,24 +59,7 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   private swiper: Swiper;
   private swiperInitialized = false;
 
-  @ViewChild('swiper') set swiperRef(ref: ElementRef) {
-    if (ref && !this.swiperInitialized && !SSR) {
-      this.swiperInitialized = true;
-      const swiperEl = ref.nativeElement;
-      this.swiper = new Swiper(swiperEl, {
-        modules: [A11y, Navigation, Pagination],
-        ...this.swiperConfig,
-        navigation: {
-          nextEl: swiperEl.querySelector('.swiper-button-next'),
-          prevEl: swiperEl.querySelector('.swiper-button-prev'),
-        },
-        pagination: {
-          el: swiperEl.querySelector('.swiper-pagination'),
-          clickable: true,
-        },
-      });
-    }
-  }
+  private readonly swiperRef = viewChild<ElementRef>('swiper');
 
   // configuration of swiper carousel: https://swiperjs.com/swiper-api
   private swiperConfig: SwiperOptions = {
@@ -151,6 +135,26 @@ export class ProductLinksCarouselComponent implements OnDestroy {
     ]).pipe(map(([products, hiddenSlides]) => products.filter((_, index) => !hiddenSlides.includes(index))));
 
     this.state.connect('products$', filteredProducts$);
+
+    effect(() => {
+      const ref = this.swiperRef();
+      if (ref && !this.swiperInitialized && !SSR) {
+        this.swiperInitialized = true;
+        const swiperEl = ref.nativeElement;
+        this.swiper = new Swiper(swiperEl, {
+          modules: [A11y, Navigation, Pagination],
+          ...this.swiperConfig,
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          pagination: {
+            el: swiperEl.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+        });
+      }
+    });
   }
 
   ngOnDestroy(): void {

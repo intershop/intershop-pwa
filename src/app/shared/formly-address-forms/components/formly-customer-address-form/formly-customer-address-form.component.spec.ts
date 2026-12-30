@@ -1,6 +1,6 @@
 import { SimpleChange, SimpleChanges } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockComponent } from 'ng-mocks';
 import { of } from 'rxjs';
@@ -18,7 +18,6 @@ describe('Formly Customer Address Form Component', () => {
   let fixture: ComponentFixture<FormlyCustomerAddressFormComponent>;
   let element: HTMLElement;
   const accountFacade = mock(AccountFacade);
-  const formGroupDirective = mock(FormGroupDirective);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -37,10 +36,8 @@ describe('Formly Customer Address Form Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.addressForm = formGroupDirective;
     when(accountFacade.isBusinessCustomer$).thenReturn(of(false));
     when(accountFacade.isLoggedIn$).thenReturn(of(false));
-    when(formGroupDirective.resetForm()).thenReturn();
   });
 
   it('should be created', () => {
@@ -94,6 +91,7 @@ describe('Formly Customer Address Form Component', () => {
   });
 
   it('should reset the form if resetForm changes and is true', () => {
+    fixture.detectChanges();
     component.form = new FormGroup({
       address: new FormGroup({
         countryCode: new FormControl('foo', Validators.required),
