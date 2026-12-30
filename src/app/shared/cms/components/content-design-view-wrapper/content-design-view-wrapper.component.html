@@ -43,26 +43,26 @@
         }
         <!-- slot -->
         @case ('slot') {
-          <div class="name">{{ pagelet.slot(slotId).displayName }}</div>
+          <div class="name">{{ pagelet().slot(slotId()).displayName }}</div>
           <button
             class="btn"
             type="button"
             [attr.aria-label]="'designview.add.link.title' | translate"
             [title]="'designview.add.link.title' | translate"
-            (click)="triggerAction(slotId, 'slotAdd')"
+            (click)="triggerAction(slotId(), 'slotAdd')"
           >
             <i aria-hidden="true" class="bi bi-plus"></i>
           </button>
         }
         <!-- include -->
         @case ('include') {
-          <div class="name">{{ include.displayName }}</div>
+          <div class="name">{{ include().displayName }}</div>
           <button
             class="btn"
             type="button"
             [attr.aria-label]="'designview.add.link.title' | translate"
             [title]="'designview.add.link.title' | translate"
-            (click)="triggerAction(include.id, 'includeAdd')"
+            (click)="triggerAction(include().id, 'includeAdd')"
           >
             <i aria-hidden="true" class="bi bi-plus"></i>
           </button>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -18,11 +18,11 @@ export class ContentNavigationComponent implements OnInit {
   /**
    * Content Page Tree to be rendered
    */
-  @Input({ required: true }) contentPageTree: ContentPageTreeView;
+  readonly contentPageTree = input.required<ContentPageTreeView>();
   /**
    * Max Depth of page tree
    */
-  @Input({ required: true }) depth: number;
+  readonly depth = input.required<number>();
 
   currentContentPage$: Observable<ContentPageletEntryPointView>;
 

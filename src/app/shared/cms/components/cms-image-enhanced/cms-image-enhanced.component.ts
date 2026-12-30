@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { ContentViewHelper } from 'ish-core/models/content-view/content-view.helper';
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
@@ -12,7 +12,7 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSImageEnhancedComponent implements CMSComponent {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   isRouterLink = ContentViewHelper.isRouterLink;
   routerLink = ContentViewHelper.getRouterLink;
@@ -22,6 +22,6 @@ export class CMSImageEnhancedComponent implements CMSComponent {
    * based on the presence of the CSS class 'loading-lazy' in the pagelet configuration.
    */
   get loading(): ImageLoading {
-    return this.pagelet.stringParam('CSSClass')?.includes('loading-lazy') ? 'lazy' : 'eager';
+    return this.pagelet().stringParam('CSSClass')?.includes('loading-lazy') ? 'lazy' : 'eager';
   }
 }

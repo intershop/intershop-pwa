@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
 import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.model';
@@ -10,13 +10,14 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSProductListManualComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   productSKUs: string[] = [];
 
   ngOnChanges() {
-    this.productSKUs = this.pagelet.hasParam('Products')
-      ? this.pagelet.configParam<string[]>('Products').map(product => product.split('@')[0])
+    const pagelet = this.pagelet();
+    this.productSKUs = pagelet.hasParam('Products')
+      ? pagelet.configParam<string[]>('Products').map(product => product.split('@')[0])
       : [];
   }
 }

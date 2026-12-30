@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -24,13 +24,13 @@ import { ContentPageletEntryPointView } from 'ish-core/models/content-view/conte
 })
 export class ContentViewcontextComponent implements OnChanges {
   /** The ID of the View Context whose content is to be rendered. */
-  @Input({ required: true }) viewContextId: string;
+  readonly viewContextId = input.required<string>();
 
   /** The call parameter object to provide the context, e.g. { Product: product.sku, Category: category.categoryRef }. */
-  @Input({ required: true }) callParameters: CallParameters;
+  readonly callParameters = input.required<CallParameters>();
 
   /** Optionally provide the resource set ID (cartridge) of the view context model. If not given, the `defaultResourceSetId` is used. */
-  @Input() resourceSetId: string;
+  readonly resourceSetId = input<string>(undefined);
 
   viewContextEntrypoint$: Observable<ContentPageletEntryPointView>;
 
@@ -41,16 +41,16 @@ export class ContentViewcontextComponent implements OnChanges {
 
   ngOnChanges() {
     this.viewContextEntrypoint$ = this.cmsFacade.viewContext$(
-      this.viewContextId,
-      this.callParameters,
-      this.resourceSetId
+      this.viewContextId(),
+      this.callParameters(),
+      this.resourceSetId()
     );
 
     // the 'callparametersstring' attribute is needed for the Design View - do not remove this code
     this.hostElement.nativeElement.setAttribute(
       'callparametersstring',
-      Object.keys(this.callParameters)
-        .map(key => `${key}=${this.callParameters[key]}`)
+      Object.keys(this.callParameters())
+        .map(key => `${key}=${this.callParameters()[key]}`)
         .join('&')
     );
   }

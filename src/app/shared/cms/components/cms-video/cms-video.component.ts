@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, input, viewChild } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
@@ -16,9 +16,9 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSVideoComponent implements CMSComponent, OnInit {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
-  @ViewChild('videoPlayer') videoPlayer: ElementRef;
+  readonly videoPlayer = viewChild<ElementRef>('videoPlayer');
 
   video: string;
   nativeVideoUrl: SafeUrl;
@@ -32,19 +32,19 @@ export class CMSVideoComponent implements CMSComponent, OnInit {
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
-    this.video = this.pagelet.stringParam('Video');
-    this.autoplay = this.pagelet.booleanParam('Autoplay');
-    this.mute = this.pagelet.booleanParam('Mute');
+    this.video = this.pagelet().stringParam('Video');
+    this.autoplay = this.pagelet().booleanParam('Autoplay');
+    this.mute = this.pagelet().booleanParam('Mute');
     this.processVideoSize();
     this.processVideoUrl();
   }
 
   private processVideoSize() {
-    const videoSize = this.pagelet.stringParam('VideoSizePreset');
+    const videoSize = this.pagelet().stringParam('VideoSizePreset');
     if (videoSize) {
       if (videoSize === 'custom') {
-        this.videoWidth = this.pagelet.stringParam('VideoWidth');
-        this.videoHeight = this.pagelet.stringParam('VideoHeight');
+        this.videoWidth = this.pagelet().stringParam('VideoWidth');
+        this.videoHeight = this.pagelet().stringParam('VideoHeight');
       } else {
         const split = videoSize.split('x');
         this.videoWidth = split[0];
@@ -114,7 +114,7 @@ export class CMSVideoComponent implements CMSComponent, OnInit {
   }
 
   playVideo() {
-    const videoElement = this.videoPlayer.nativeElement;
+    const videoElement = this.videoPlayer().nativeElement;
     videoElement.controls = 'controls';
     videoElement.play();
   }

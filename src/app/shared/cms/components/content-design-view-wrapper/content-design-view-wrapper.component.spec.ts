@@ -90,7 +90,7 @@ describe('Content Design View Wrapper Component', () => {
         displayName: 'Pagelet Name xyz_slot',
         slots: [
           {
-            definitionQualifiedName: component.slotId,
+            definitionQualifiedName: component.slotId(),
             displayName: 'Slot Name xyz',
           },
         ],

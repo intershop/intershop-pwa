@@ -88,7 +88,7 @@ describe('Cms Static Page Component', () => {
       const navigation = fixture.debugElement.query(By.css('ish-content-navigation'))
         .componentInstance as ContentNavigationComponent;
 
-      expect(navigation.depth).toEqual(2);
+      expect(navigation.depth()).toEqual(2);
     });
 
     afterEach(() => {

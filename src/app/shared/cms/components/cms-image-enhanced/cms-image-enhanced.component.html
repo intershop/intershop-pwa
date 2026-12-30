@@ -1,10 +1,14 @@
-@if (pagelet?.hasParam('Link') && !pagelet.hasParam('LinkText')) {
-  @if (isRouterLink(pagelet, 'Link')) {
-    <a class="teaser-link" [attr.title]="pagelet.stringParam('LinkTitle')" [routerLink]="routerLink(pagelet, 'Link')">
+@if (pagelet()?.hasParam('Link') && !pagelet().hasParam('LinkText')) {
+  @if (isRouterLink(pagelet(), 'Link')) {
+    <a
+      class="teaser-link"
+      [attr.title]="pagelet().stringParam('LinkTitle')"
+      [routerLink]="routerLink(pagelet(), 'Link')"
+    >
       <ng-container *ngTemplateOutlet="imageEnhanced" />
     </a>
   } @else {
-    <a class="teaser-link" [attr.title]="pagelet.stringParam('LinkTitle')" [href]="pagelet.stringParam('Link')">
+    <a class="teaser-link" [attr.title]="pagelet().stringParam('LinkTitle')" [href]="pagelet().stringParam('Link')">
       <ng-container *ngTemplateOutlet="imageEnhanced" />
     </a>
   }
@@ -13,42 +17,42 @@
 }
 
 <ng-template #imageEnhanced>
-  <div class="enhanced-image-container" [class]="pagelet.stringParam('CSSClass')">
+  <div class="enhanced-image-container" [class]="pagelet().stringParam('CSSClass')">
     <picture class="enhanced-image">
-      @if (pagelet.hasParam('ImageXS')) {
-        <source media="(max-width: 767px)" [srcset]="pagelet.stringParam('ImageXS')" />
+      @if (pagelet().hasParam('ImageXS')) {
+        <source media="(max-width: 767px)" [srcset]="pagelet().stringParam('ImageXS')" />
       }
-      @if (pagelet.hasParam('ImageSM')) {
-        <source media="(max-width: 991px)" [srcset]="pagelet.stringParam('ImageSM')" />
+      @if (pagelet().hasParam('ImageSM')) {
+        <source media="(max-width: 991px)" [srcset]="pagelet().stringParam('ImageSM')" />
       }
-      @if (pagelet.hasParam('ImageMD')) {
-        <source media="(max-width: 1199px)" [srcset]="pagelet.stringParam('ImageMD')" />
+      @if (pagelet().hasParam('ImageMD')) {
+        <source media="(max-width: 1199px)" [srcset]="pagelet().stringParam('ImageMD')" />
       }
       <img
         class="enhanced-image"
-        [alt]="pagelet.stringParam('AlternateText') || ('image.alt_text.default' | translate)"
+        [alt]="pagelet().stringParam('AlternateText') || ('image.alt_text.default' | translate)"
         [attr.fetchpriority]="loading === 'eager' ? 'high' : null"
         [attr.loading]="loading"
-        [src]="pagelet.stringParam('Image')"
+        [src]="pagelet().stringParam('Image')"
       />
     </picture>
     <div class="enhanced-image-text">
-      @if (pagelet.hasParam('Heading1')) {
-        <h1>{{ pagelet.stringParam('Heading1') }}</h1>
+      @if (pagelet().hasParam('Heading1')) {
+        <h1>{{ pagelet().stringParam('Heading1') }}</h1>
       }
-      @if (pagelet.hasParam('Heading2')) {
-        <h2>{{ pagelet.stringParam('Heading2') }}</h2>
+      @if (pagelet().hasParam('Heading2')) {
+        <h2>{{ pagelet().stringParam('Heading2') }}</h2>
       }
-      @if (pagelet.hasParam('Description')) {
-        <div class="d-none d-sm-inline" [ishServerHtml]="pagelet.stringParam('Description')"></div>
+      @if (pagelet().hasParam('Description')) {
+        <div class="d-none d-sm-inline" [ishServerHtml]="pagelet().stringParam('Description')"></div>
       }
-      @if (pagelet.hasParam('Link') && pagelet.hasParam('LinkText')) {
+      @if (pagelet().hasParam('Link') && pagelet().hasParam('LinkText')) {
         <a
           class="btn btn-lg btn-primary"
-          [attr.title]="pagelet.stringParam('LinkTitle')"
-          [routerLink]="routerLink(pagelet, 'Link')"
+          [attr.title]="pagelet().stringParam('LinkTitle')"
+          [routerLink]="routerLink(pagelet(), 'Link')"
         >
-          {{ pagelet.stringParam('LinkText') }}
+          {{ pagelet().stringParam('LinkText') }}
         </a>
       }
     </div>

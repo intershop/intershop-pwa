@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
 import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.model';
@@ -10,20 +10,21 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSContainerComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   contentSlotPagelets: string[] = [];
   containerClasses = '';
 
   ngOnChanges() {
-    let contentSlotPagelets = this.pagelet.slot('app_sf_base_cm:slot.container.content.pagelet2-Slot').pageletIDs;
-    if (this.pagelet.hasParam('UpperBound')) {
-      contentSlotPagelets = contentSlotPagelets.slice(0, this.pagelet.numberParam('UpperBound'));
+    let contentSlotPagelets = this.pagelet().slot('app_sf_base_cm:slot.container.content.pagelet2-Slot').pageletIDs;
+    const pagelet = this.pagelet();
+    if (pagelet.hasParam('UpperBound')) {
+      contentSlotPagelets = contentSlotPagelets.slice(0, pagelet.numberParam('UpperBound'));
     }
     this.contentSlotPagelets = contentSlotPagelets;
 
-    this.containerClasses = this.getGridCSS(this.pagelet.stringParam('Grid'));
-    this.containerClasses += this.pagelet.stringParam('CSSClass', '');
+    this.containerClasses = this.getGridCSS(pagelet.stringParam('Grid'));
+    this.containerClasses += pagelet.stringParam('CSSClass', '');
   }
 
   private getGridCSS(grid: string): string {
