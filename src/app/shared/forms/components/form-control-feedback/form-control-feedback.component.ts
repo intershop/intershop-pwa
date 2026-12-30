@@ -57,11 +57,10 @@ export class FormControlFeedbackComponent implements OnChanges {
     }
 
     return Object.keys(this.control.errors)
-      .map(key =>
-        this.messages && key in this.messages && this.messages[key]
-          ? this.messages[key]
-          : this.control.errors.customError
-      )
+      .map(key => {
+        const messages = this.messages;
+        return messages && key in messages && messages[key] ? messages[key] : this.control.errors.customError;
+      })
       .filter(locString => !!locString);
   }
 }

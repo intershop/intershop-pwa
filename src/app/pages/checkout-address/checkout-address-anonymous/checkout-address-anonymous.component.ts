@@ -65,11 +65,10 @@ export class CheckoutAddressAnonymousComponent implements OnChanges {
   cancelAddressForm() {
     this.isAddressFormCollapsed = true;
 
-    this.addressForm.resetForm();
-
-    this.addressForm.control.get('additionalAddressAttributes')?.reset();
-
-    this.addressForm.control.get('shipOptions').setValue({
+    const addressForm = this.addressForm;
+    addressForm.resetForm();
+    addressForm.control.get('additionalAddressAttributes')?.reset();
+    addressForm.control.get('shipOptions').setValue({
       shipOption: 'shipToInvoiceAddress',
     });
   }

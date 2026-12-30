@@ -59,6 +59,6 @@ describe('Order Template Preferences Dialog Component', () => {
     const emitter = spy(component.submitOrderTemplate);
     component.submitOrderTemplateForm();
 
-    verify(emitter.emit()).never();
+    verify(emitter.emit(anything())).never();
   });
 });
