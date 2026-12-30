@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Input, OnChanges, Renderer2, SimpleChanges } from '@angular/core';
+import { Directive, ElementRef, OnChanges, Renderer2, SimpleChanges, input } from '@angular/core';
 
 /**
  * Directive to handle PayPal card field error display.
@@ -14,10 +14,10 @@ import { Directive, ElementRef, Input, OnChanges, Renderer2, SimpleChanges } fro
 })
 export class PaypalErrorDirective implements OnChanges {
   /** When true, shows the error message and marks the label as invalid */
-  @Input('ishPaypalError') hasError = false;
+  readonly hasError = input(false, { alias: 'ishPaypalError' });
 
   /** ID of the associated label element to toggle validation-error class */
-  @Input({ required: true }) labelId: string;
+  readonly labelId = input.required<string>();
 
   constructor(
     private elementRef: ElementRef<HTMLElement>,
@@ -26,7 +26,7 @@ export class PaypalErrorDirective implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges<PaypalErrorDirective>): void {
     if (changes.hasError) {
-      this.updateErrorState(this.hasError);
+      this.updateErrorState(this.hasError());
     }
   }
 
@@ -35,7 +35,8 @@ export class PaypalErrorDirective implements OnChanges {
    */
   private updateErrorState(showError: boolean): void {
     const errorElement = this.elementRef.nativeElement;
-    const labelElement = this.labelId ? document.getElementById(this.labelId) : undefined;
+    const labelId = this.labelId();
+    const labelElement = labelId ? document.getElementById(labelId) : undefined;
 
     if (showError) {
       this.renderer.removeClass(errorElement, 'hide-validation-error');

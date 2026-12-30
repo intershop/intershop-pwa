@@ -1,4 +1,4 @@
-import { Directive, ElementRef, EventEmitter, Output } from '@angular/core';
+import { Directive, ElementRef, output } from '@angular/core';
 
 /**
  * This directive can be set on a html tag to check click outside of the tag.
@@ -14,7 +14,7 @@ export class ClickOutsideDirective {
   /**
    * Event to tell the listener, when there was an outside click
    */
-  @Output() readonly isClickedOutside = new EventEmitter<boolean>();
+  readonly isClickedOutside = output<boolean>();
 
   /**
    * Method to check click outside of the targetElement. Emits true, when a click outside was checked.

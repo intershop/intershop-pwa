@@ -1,4 +1,4 @@
-@if (logoutOnly) {
+@if (logoutOnly()) {
   @if (user$ | async; as user) {
     <a
       class="sticky-header-icon"
@@ -7,7 +7,7 @@
       [attr.aria-label]="'account.logout.link' | translate"
     >
       <i class="bi bi-person-fill header-icon"></i>
-      @if (view !== 'small') {
+      @if (view() !== 'small') {
         <span>{{ 'account.logout.link' | translate }}</span>
       }
     </a>

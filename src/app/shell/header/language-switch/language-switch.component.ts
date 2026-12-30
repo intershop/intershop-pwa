@@ -1,5 +1,5 @@
 import { LocationStrategy } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
@@ -18,11 +18,11 @@ import { CookiesService } from 'ish-core/utils/cookies/cookies.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitchComponent implements OnInit {
-  @Input() deviceType: DeviceType = 'desktop';
+  readonly deviceType = input<DeviceType>('desktop');
   /**
    * determines position of dropbox
    */
-  @Input() placement: '' | 'up' = '';
+  readonly placement = input<'' | 'up'>('');
 
   languageSwitchData$: Observable<{ locale: string; availableLocales: string[] }>;
 

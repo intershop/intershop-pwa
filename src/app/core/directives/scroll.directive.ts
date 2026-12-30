@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Directive, ElementRef, Inject, Input, OnChanges } from '@angular/core';
+import { Directive, ElementRef, Inject, OnChanges, input } from '@angular/core';
 
 /**
  * Structural directive.
@@ -31,13 +31,13 @@ export class ScrollDirective implements OnChanges {
   /**
    * Wether or not scrolling should happen
    */
-  @Input() ishScroll: boolean;
+  readonly ishScroll = input<boolean>(undefined);
 
   /**
    * Sets the duration for the scrolling in milliseconds.
    * If set to 0 scrolling happens instantly.
    */
-  @Input() scrollDuration = 0;
+  readonly scrollDuration = input(0);
 
   /**
    * Sets the scroll container
@@ -47,29 +47,30 @@ export class ScrollDirective implements OnChanges {
    * Set it to "root" to use the window documentElement (default), "parent" to use the element's parent,
    * or pass in any HTMLElement that is a parent to the element.
    */
-  @Input() scrollContainer: 'parent' | 'root' | HTMLElement = 'root';
+  readonly scrollContainer = input<'parent' | 'root' | HTMLElement>('root');
 
   /**
    * Sets spacing above the element in pixel.
    * If set, scrolling will target given amount of pixel above the element.
    * Set to 0 by default
    */
-  @Input() scrollSpacing = 0;
+  readonly scrollSpacing = input(0);
 
   ngOnChanges() {
-    if (this.ishScroll) {
+    if (this.ishScroll()) {
       this.scroll();
     }
   }
 
   private scroll() {
     const target: HTMLElement = this.el.nativeElement;
+    const scrollContainer = this.scrollContainer();
     const container =
-      this.scrollContainer === 'parent'
+      scrollContainer === 'parent'
         ? target.parentElement
-        : this.scrollContainer === 'root'
+        : scrollContainer === 'root'
           ? this.document.documentElement
-          : this.scrollContainer;
+          : scrollContainer;
 
     // return if there is nothing to scroll
     if (!target.offsetParent) {
@@ -79,7 +80,7 @@ export class ScrollDirective implements OnChanges {
     let offset: number;
 
     // for parent container, use simple offsetTop
-    if (this.scrollContainer === 'parent') {
+    if (this.scrollContainer() === 'parent') {
       // calculate the offset from target to scrollContainer
       const targetRect = target.getBoundingClientRect();
       const containerRect = container.getBoundingClientRect();
@@ -97,13 +98,13 @@ export class ScrollDirective implements OnChanges {
     }
 
     // apply spacing
-    offset -= this.scrollSpacing;
+    offset -= this.scrollSpacing();
     if (offset < 0) {
       offset = 0;
     }
 
     // scroll instantly if no duration is set
-    if (!this.scrollDuration) {
+    if (!this.scrollDuration()) {
       container.scrollTop = offset;
       return;
     }
@@ -123,13 +124,13 @@ export class ScrollDirective implements OnChanges {
       const passed = timestamp - startTime;
 
       // exit animation when duration is reached or calculated difference is smaller than 0.5 pixel
-      if (passed >= this.scrollDuration || Math.abs(container.scrollTop - offset) <= 0.5) {
+      if (passed >= this.scrollDuration() || Math.abs(container.scrollTop - offset) <= 0.5) {
         container.scrollTop = offset;
         return;
       }
 
       // current progress of the animation based on timing
-      const progress = passed / this.scrollDuration;
+      const progress = passed / this.scrollDuration();
 
       // cubic ease-in-out function
       const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);

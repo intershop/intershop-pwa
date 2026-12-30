@@ -10,6 +10,7 @@ import {
   Renderer2,
   SimpleChanges,
   inject,
+  input,
 } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -26,7 +27,7 @@ import { LinkParser } from 'ish-core/utils/link-parser';
   },
 })
 export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnChanges {
-  @Input() callbacks: Record<string, (event?: MouseEvent) => void>;
+  readonly callbacks = input<Record<string, (event?: MouseEvent) => void>>(undefined);
 
   private initialized = false;
   private renderer = inject(Renderer2);
@@ -48,6 +49,8 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
     @Inject(APP_BASE_HREF) private baseHref: string
   ) {}
 
+  // TODO: Skipped for migration because:
+  //  Accessor inputs cannot be migrated as they are too complex.
   @Input() set ishServerHtml(val: string) {
     const element = this.elementRef.nativeElement as HTMLElement;
     const reuseServerContent = !SSR && !this.initialized && element.hasChildNodes();
@@ -135,7 +138,7 @@ export class ServerHtmlDirective implements AfterContentInit, AfterViewInit, OnC
       if (el.tagName === 'A') {
         const href = el.getAttribute('href');
         const cb = el.getAttribute('callback');
-        const callback = cb && (this.callbacks?.[cb] ?? this.defaultCallbacks[cb]);
+        const callback = cb && (this.callbacks()?.[cb] ?? this.defaultCallbacks[cb]);
 
         // handle links with callback functions, e.g. <a callback="availableCallbackFunction">
         if (typeof callback === 'function') {
