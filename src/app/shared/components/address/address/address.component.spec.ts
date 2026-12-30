@@ -47,13 +47,13 @@ describe('Address Component', () => {
   });
 
   it('should display postalCode before city if the country is Germany', () => {
-    component.address.countryCode = 'DE';
+    component.address().countryCode = 'DE';
     fixture.detectChanges();
     expect(element.querySelector('address').innerHTML).toContain('14483&nbsp;');
   });
 
   it('should display postalCode after city if the country is US', () => {
-    component.address.countryCode = 'US';
+    component.address().countryCode = 'US';
     fixture.detectChanges();
     expect(element.querySelector('address').innerHTML).toContain('Berlin&nbsp;');
   });

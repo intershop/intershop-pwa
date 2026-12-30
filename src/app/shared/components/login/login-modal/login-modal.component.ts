@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, output } from '@angular/core';
 
 @Component({
   selector: 'ish-login-modal',
@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Ou
 export class LoginModalComponent {
   // set by the login guard that opens the modal
   loginMessageKey: string;
-  @Output() readonly closeModal = new EventEmitter<void>();
+  readonly closeModal = output<void>();
 
   constructor(private cdRef: ChangeDetectorRef) {}
 

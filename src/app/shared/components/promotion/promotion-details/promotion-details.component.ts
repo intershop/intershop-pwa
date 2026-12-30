@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Promotion } from 'ish-core/models/promotion/promotion.model';
 
@@ -16,5 +16,5 @@ import { Promotion } from 'ish-core/models/promotion/promotion.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PromotionDetailsComponent {
-  @Input({ required: true }) promotion: Promotion;
+  readonly promotion = input.required<Promotion>();
 }

@@ -1,13 +1,4 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, OnInit, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, Observable, shareReplay, switchMap, take, tap } from 'rxjs';
 import { v4 as uuid } from 'uuid';
@@ -52,16 +43,16 @@ import { ScriptType } from 'ish-core/utils/script-loader/script-loader.service';
 })
 export class PaymentPaypalComponent implements OnInit, AfterViewInit {
   /** Type of PayPal adapter to render. Defaults to Messages. */
-  @Input() adapterType: PaypalAdapterTypes = 'Messages';
+  readonly adapterType = input<PaypalAdapterTypes>('Messages');
 
   /** Type of page to render. */
-  @Input({ required: true }) pageType: PaypalPageType;
+  readonly pageType = input.required<PaypalPageType>();
 
   /** The selected PayPal payment method configuration. Required for Buttons and CardFields. */
-  @Input() selectedPaymentMethod: PaymentMethod;
+  readonly selectedPaymentMethod = input<PaymentMethod>(undefined);
 
   /** Emits when the card fields form should be closed. */
-  @Output() readonly closeForm = new EventEmitter<void>();
+  readonly closeForm = output<void>();
 
   /** Unique container ID for the PayPal component DOM element. */
   paypalComponentContainerId = 'paypal-container-'.concat(uuid());
@@ -93,11 +84,9 @@ export class PaymentPaypalComponent implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit(): void {
-    if (this.selectedPaymentMethod?.id) {
-      this.paypalComponentContainerId = `paypal-component-container-${this.selectedPaymentMethod.id.replace(
-        /\s/g,
-        ''
-      )}`; // Generate unique container ID for each component instance
+    const selectedPaymentMethod = this.selectedPaymentMethod();
+    if (selectedPaymentMethod?.id) {
+      this.paypalComponentContainerId = `paypal-component-container-${selectedPaymentMethod.id.replace(/\s/g, '')}`; // Generate unique container ID for each component instance
     }
     this.loadingScript$ = this.appFacade.serverSetting$<PaypalConfig>('payment.paypal').pipe(
       whenTruthy(),
@@ -132,13 +121,14 @@ export class PaymentPaypalComponent implements OnInit, AfterViewInit {
    */
   private loadPaypalScript(paypalConfig: PaypalConfig): Observable<ScriptType> {
     // Do not load PayPal Messages component if Pay Later information is not to be shown
-    if (this.adapterType === 'Messages' && !this.showPaypalPayLaterInformation(paypalConfig)) {
+    const adapterType = this.adapterType();
+    if (adapterType === 'Messages' && !this.showPaypalPayLaterInformation(paypalConfig)) {
       return EMPTY;
     }
 
-    return this.adapterType === 'Messages'
-      ? this.paypalConfigService.loadPaypalScript(this.pageType)
-      : this.paypalConfigService.loadPaypalScript(this.pageType, this.selectedPaymentMethod);
+    return adapterType === 'Messages'
+      ? this.paypalConfigService.loadPaypalScript(this.pageType())
+      : this.paypalConfigService.loadPaypalScript(this.pageType(), this.selectedPaymentMethod());
   }
 
   /**
@@ -150,17 +140,17 @@ export class PaymentPaypalComponent implements OnInit, AfterViewInit {
       if (loadingResult.loaded) {
         const config: PaypalComponentsConfig = {
           scriptNamespace:
-            this.adapterType === 'Messages'
+            this.adapterType() === 'Messages'
               ? this.paypalConfigService.getPaypalScriptNameSpace()
-              : this.paypalConfigService.getPaypalScriptNameSpace(this.selectedPaymentMethod),
-          adapterType: this.adapterType,
-          pageType: this.pageType,
-          paypalPaymentMethod: this.selectedPaymentMethod,
+              : this.paypalConfigService.getPaypalScriptNameSpace(this.selectedPaymentMethod()),
+          adapterType: this.adapterType(),
+          pageType: this.pageType(),
+          paypalPaymentMethod: this.selectedPaymentMethod(),
           merchantId: this.merchantId,
         };
 
         this.paypalAdaptersBuilder.build(
-          this.adapterType === 'CardFields' ? config : { ...config, containerId: this.paypalComponentContainerId }
+          this.adapterType() === 'CardFields' ? config : { ...config, containerId: this.paypalComponentContainerId }
         );
       }
     });
@@ -170,7 +160,7 @@ export class PaymentPaypalComponent implements OnInit, AfterViewInit {
    * Determines whether Pay Later messaging should be displayed based on the PayPal configuration and the current page type.
    */
   private showPaypalPayLaterInformation(paypalConfig: PaypalConfig): boolean {
-    switch (this.pageType) {
+    switch (this.pageType()) {
       case 'cart':
         return paypalConfig.payLaterPreferences.PayLaterMessagingCartEnabled;
       case 'checkout':

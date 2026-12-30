@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Observable, combineLatest, filter, map, of, switchMap } from 'rxjs';
 
@@ -18,7 +18,7 @@ import { CustomFieldsComponentInput } from 'ish-core/models/custom-field/custom-
 })
 export class CustomFieldsViewComponent implements OnInit {
   readonly fields = input.required<CustomFieldsComponentInput[]>();
-  @Input() showEmpty = false;
+  readonly showEmpty = input(false);
 
   data$: Observable<(CustomFieldsComponentInput & Pick<CustomFieldDefinition, 'displayName'>)[]>;
 
@@ -29,7 +29,7 @@ export class CustomFieldsViewComponent implements OnInit {
   ngOnInit(): void {
     this.data$ = this.fields$.pipe(
       filter(fields => fields?.length > 0),
-      map(fields => fields.filter(field => this.showEmpty || field.value !== undefined)),
+      map(fields => fields.filter(field => this.showEmpty() || field.value !== undefined)),
       // combineLatest of an empty array completes without emitting, which would keep outdated values displayed
       switchMap(fields =>
         fields.length

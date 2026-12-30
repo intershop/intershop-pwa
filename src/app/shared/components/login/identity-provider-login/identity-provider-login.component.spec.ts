@@ -49,12 +49,12 @@ describe('Identity Provider Login Component', () => {
     const loginForm: LoginFormComponent = fixture.debugElement.query(
       By.directive(LoginFormComponent)
     ).componentInstance;
-    expect([loginForm.labelClass, loginForm.inputClass, loginForm.forgotPasswordClass, loginForm.signInClass]).toEqual([
-      'label-class',
-      'input-class',
-      'forgot-password-class',
-      'sign-in-class',
-    ]);
+    expect([
+      loginForm.labelClass(),
+      loginForm.inputClass(),
+      loginForm.forgotPasswordClass(),
+      loginForm.signInClass(),
+    ]).toEqual(['label-class', 'input-class', 'forgot-password-class', 'sign-in-class']);
   });
 
   it('should pass the sign in class to the Auth0 sign in', () => {
@@ -64,6 +64,6 @@ describe('Identity Provider Login Component', () => {
     const auth0SignIn: Auth0SignInComponent = fixture.debugElement.query(
       By.directive(Auth0SignInComponent)
     ).componentInstance;
-    expect(auth0SignIn.signInClass).toEqual('sign-in-class');
+    expect(auth0SignIn.signInClass()).toEqual('sign-in-class');
   });
 });

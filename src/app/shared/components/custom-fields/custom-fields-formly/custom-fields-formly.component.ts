@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, SimpleChanges, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { RxState } from '@rx-angular/state';
@@ -27,8 +27,8 @@ interface ComponentState {
 export class CustomFieldsFormlyComponent extends RxState<ComponentState> implements OnInit, OnChanges {
   readonly form = input.required<ComponentState['form']>();
   readonly fields = input.required<ComponentState['customFields']>();
-  @Input() labelClass: string;
-  @Input() fieldClass: string;
+  readonly labelClass = input<string>(undefined);
+  readonly fieldClass = input<string>(undefined);
 
   fields$: Observable<ComponentState['fields']>;
   model$: Observable<ComponentState['model']>;
@@ -63,8 +63,8 @@ export class CustomFieldsFormlyComponent extends RxState<ComponentState> impleme
                   type: 'ish-text-input-field',
                   props: {
                     label: definition.displayName,
-                    labelClass: this.labelClass,
-                    fieldClass: this.fieldClass,
+                    labelClass: this.labelClass(),
+                    fieldClass: this.fieldClass(),
                   },
                 }))
               )

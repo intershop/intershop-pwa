@@ -21,7 +21,7 @@
     <!-- display invoice address -->
     <ish-address [address]="address" />
   </div>
-  @if (!address && showErrors) {
+  @if (!address && showErrors()) {
     <p class="text-danger">
       {{ 'checkout.addresses.no_Selection.invoice.error' | translate }}
     </p>

@@ -206,7 +206,7 @@ describe('Payment Paypal Component', () => {
 
   describe('component configuration', () => {
     it('should have Messages as default component type', () => {
-      expect(component.adapterType).toBe('Messages');
+      expect(component.adapterType()).toBe('Messages');
     });
 
     it('should generate unique paypalComponentContainerId', () => {

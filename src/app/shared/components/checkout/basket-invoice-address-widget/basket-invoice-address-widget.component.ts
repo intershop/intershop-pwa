@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, effect, inject, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, effect, inject, input, model } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -23,8 +23,8 @@ import { FormsService } from 'ish-shared/forms/utils/forms.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketInvoiceAddressWidgetComponent implements OnInit {
-  @Input({ required: true }) eligibleAddresses$: Observable<Address[]>;
-  @Input() showErrors = true;
+  readonly eligibleAddresses$ = input.required<Observable<Address[]>>();
+  readonly showErrors = input(true);
 
   readonly collapse = model(true);
   invoiceAddress$: Observable<Address>;
@@ -67,7 +67,7 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
       .subscribe(label => (this.emptyOptionLabel = label));
 
     // prepare data for invoice select drop down
-    this.addresses$ = combineLatest([this.eligibleAddresses$, this.invoiceAddress$]).pipe(
+    this.addresses$ = combineLatest([this.eligibleAddresses$(), this.invoiceAddress$]).pipe(
       map(([addresses, invoiceAddress]) =>
         addresses?.filter(address => address.invoiceToAddress).filter(address => address.id !== invoiceAddress?.id)
       )

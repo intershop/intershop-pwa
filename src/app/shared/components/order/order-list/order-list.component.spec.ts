@@ -44,7 +44,7 @@ describe('Order List Component', () => {
     fixture.componentRef.setInput('orders', []);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=emptyList]')).toBeTruthy();
-    expect(component.noOrdersMessageKey).toBe('account.orderlist.no_orders_message');
+    expect(component.noOrdersMessageKey()).toBe('account.orderlist.no_orders_message');
   });
 
   it('should display loading overlay if orders are loading', () => {

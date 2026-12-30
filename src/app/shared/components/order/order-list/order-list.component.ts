@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Order } from 'ish-core/models/order/order.model';
 
@@ -25,14 +25,14 @@ export class OrderListComponent {
   /**
    * The columns to be displayed.
    */
-  @Input({ required: true }) columnsToDisplay: OrderColumnsType[];
+  readonly columnsToDisplay = input.required<OrderColumnsType[]>();
 
   /**
    * The orders to be displayed.
    */
-  @Input({ required: true }) orders: Partial<Order>[];
+  readonly orders = input.required<Partial<Order>[]>();
 
-  @Input() noOrdersMessageKey = 'account.orderlist.no_orders_message';
+  readonly noOrdersMessageKey = input('account.orderlist.no_orders_message');
 
-  @Input() loading: boolean;
+  readonly loading = input<boolean>(undefined);
 }

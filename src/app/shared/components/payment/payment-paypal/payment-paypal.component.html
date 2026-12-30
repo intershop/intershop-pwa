@@ -1,7 +1,7 @@
 <div class="row">
-  <div [class.pt-2]="adapterType === 'Messages' || pageType === 'cart'">
+  <div [class.pt-2]="adapterType() === 'Messages' || pageType() === 'cart'">
     <!-- PayPal Button, Messages, Google Pay and Apple Pay container -->
-    @if (adapterType !== 'CardFields') {
+    @if (adapterType() !== 'CardFields') {
       <div [id]="paypalComponentContainerId"></div>
     } @else {
       <!-- PayPal Card Fields containers -->

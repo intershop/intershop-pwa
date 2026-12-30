@@ -1,6 +1,6 @@
 <div class="loading-container">
-  @if (orders?.length > 0) {
-    <table cdk-table class="table table-lg mobile-optimized mb-1 mb-sm-4" [dataSource]="orders">
+  @if (orders()?.length > 0) {
+    <table cdk-table class="table table-lg mobile-optimized mb-1 mb-sm-4" [dataSource]="orders()">
       <!-- Order creation date -->
       <ng-container cdkColumnDef="creationDate">
         <th *cdkHeaderCellDef cdk-header-cell data-testing-id="th-order-creation-date" scope="col">
@@ -91,13 +91,13 @@
         </td>
       </ng-container>
       <!-- Header and Row Declarations -->
-      <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-      <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row></tr>
+      <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+      <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row></tr>
     </table>
   } @else {
-    <p data-testing-id="emptyList">{{ noOrdersMessageKey | translate }}</p>
+    <p data-testing-id="emptyList">{{ noOrdersMessageKey() | translate }}</p>
   }
-  @if (loading) {
+  @if (loading()) {
     <ish-loading />
   }
 </div>

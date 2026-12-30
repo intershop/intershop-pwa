@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -13,7 +13,7 @@ import { BasketView } from 'ish-core/models/basket/basket.model';
 export class PromotionRemoveComponent implements OnInit {
   basket$: Observable<BasketView>;
 
-  @Input({ required: true }) code: string;
+  readonly code = input.required<string>();
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 
@@ -22,6 +22,6 @@ export class PromotionRemoveComponent implements OnInit {
   }
 
   removePromotion() {
-    this.checkoutFacade.removePromotionCodeFromBasket(this.code);
+    this.checkoutFacade.removePromotionCodeFromBasket(this.code());
   }
 }
