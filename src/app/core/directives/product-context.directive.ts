@@ -1,4 +1,5 @@
-import { Directive, Input, OnInit, Optional, Output, SkipSelf } from '@angular/core';
+import { Directive, Input, OnInit, Optional, SkipSelf } from '@angular/core';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
 import { ReplaySubject, combineLatest, debounceTime, distinctUntilChanged, pairwise, startWith } from 'rxjs';
 
 import {
@@ -18,8 +19,8 @@ declare type IdType = number | string;
 })
 export class ProductContextDirective implements OnInit {
   @Input() completeness: ProductCompletenessLevel = ProductCompletenessLevel.List;
-  @Output() readonly skuChange = this.context.select('sku');
-  @Output() readonly quantityChange = this.context.select('quantity');
+  readonly skuChange = outputFromObservable(this.context.select('sku'));
+  readonly quantityChange = outputFromObservable(this.context.select('quantity'));
 
   private propIndex$ = new ReplaySubject<IdType>(1);
 

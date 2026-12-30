@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, Output, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { outputFromObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { BehaviorSubject, Observable, combineLatest } from 'rxjs';
@@ -26,11 +26,12 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
   @Input({ required: true }) eligibleAddresses$: Observable<Address[]>;
   @Input() showErrors = true;
 
-  @Output() readonly collapseChange = new BehaviorSubject(true);
+  readonly collapsed$ = new BehaviorSubject(true);
+  readonly collapseChange = outputFromObservable(this.collapsed$);
 
   @Input()
   set collapse(value: boolean) {
-    this.collapseChange.next(value);
+    this.collapsed$.next(value);
     if (value) {
       this.editAddress = {};
     }
