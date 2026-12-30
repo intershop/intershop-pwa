@@ -1,5 +1,5 @@
 <h2>{{ 'checkout.address.shipping.label' | translate }}</h2>
-@let collapsed = collapsed$ | async;
+@let collapsed = collapse();
 @if (shippingAddress$ | async; as address) {
   <div class="address-box">
     @let invoiceAndShippingEqual = basketInvoiceAndShippingAddressEqual$ | async;

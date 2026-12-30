@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, model } from '@angular/core';
 
 import { Facet } from 'ish-core/models/facet/facet.model';
 import { Filter } from 'ish-core/models/filter/filter.model';
@@ -25,16 +25,7 @@ export class FilterCheckboxComponent {
   /**
    * two-way-binding (banana in a box) [(showAll)]="showAllElements[element.name]"
    */
-  @Output() readonly showAllChange = new EventEmitter<boolean>();
-  private showAllValue = false;
-  @Input()
-  get showAll() {
-    return this.showAllValue;
-  }
-  set showAll(val) {
-    this.showAllValue = val;
-    this.showAllChange.emit(this.showAllValue);
-  }
+  readonly showAll = model(false);
 
   filter(facet: Facet) {
     this.applyFilter.emit({ searchParameter: facet.searchParameter });
@@ -48,7 +39,7 @@ export class FilterCheckboxComponent {
 
     const selectedFacetsCount = facets.filter(x => x.selected).length;
 
-    return this.showAll || this.filterElement.limitCount === -1
+    return this.showAll() || this.filterElement.limitCount === -1
       ? facets
       : facets
           .sort((a, b) => (a.selected > b.selected ? -1 : a.selected < b.selected ? 1 : 0))

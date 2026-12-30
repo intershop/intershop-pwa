@@ -1,5 +1,5 @@
 <h2>{{ 'checkout.address.billing.label' | translate }}</h2>
-@let collapsed = collapsed$ | async;
+@let collapsed = collapse();
 @let isLoggedIn = isLoggedIn$ | async;
 @if (invoiceAddress$ | async; as address) {
   <div class="address-box">

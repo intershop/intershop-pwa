@@ -36,13 +36,13 @@
         class="btn btn-link btn-link-action"
         type="button"
         [attr.aria-label]="
-          showAll
+          showAll()
             ? ('search.filter.show_less.link.aria_label' | translate: { filterGroupName: filterElement.name })
             : ('search.filter.show_all.link.aria_label' | translate: { filterGroupName: filterElement.name })
         "
-        (click)="showAll = !showAll"
+        (click)="showAll.set(!showAll())"
       >
-        {{ (showAll ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
+        {{ (showAll() ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
       </button>
     </li>
   }

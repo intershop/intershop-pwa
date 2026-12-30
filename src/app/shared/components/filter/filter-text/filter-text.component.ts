@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, model } from '@angular/core';
 
 import { Facet } from 'ish-core/models/facet/facet.model';
 import { Filter } from 'ish-core/models/filter/filter.model';
@@ -25,16 +25,7 @@ export class FilterTextComponent implements OnInit {
   /**
    * two-way-binding (banana in a box) [(showAll)]="showAllElements[element.name]"
    */
-  @Output() readonly showAllChange = new EventEmitter<boolean>();
-  private showAllValue = false;
-  @Input()
-  get showAll() {
-    return this.showAllValue;
-  }
-  set showAll(val) {
-    this.showAllValue = val;
-    this.showAllChange.emit(this.showAllValue);
-  }
+  readonly showAll = model(false);
 
   maxLevel = 0;
   facets: Facet[] = [];
@@ -55,7 +46,7 @@ export class FilterTextComponent implements OnInit {
   getFacets() {
     const facets = [...this.facets];
 
-    if (this.showAll || this.filterElement.limitCount === -1) {
+    if (this.showAll() || this.filterElement.limitCount === -1) {
       return facets;
     }
 

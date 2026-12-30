@@ -12,8 +12,8 @@
   }
   @if (filterElement.limitCount !== -1 && filterElement.facets.length > filterElement.limitCount) {
     <li class="filter-item">
-      <button class="btn btn-link btn-link-action" type="button" (click)="showAll = !showAll">
-        {{ (showAll ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
+      <button class="btn btn-link btn-link-action" type="button" (click)="showAll.set(!showAll())">
+        {{ (showAll() ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
       </button>
     </li>
   }
