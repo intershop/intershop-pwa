@@ -40,7 +40,7 @@ describe('Search Box Component', () => {
 
     // activate
     component.searchBoxFocus = true;
-    component.configuration = { maxAutoSuggests: 4, autoSuggest: true };
+    fixture.componentRef.setInput('configuration', { maxAutoSuggests: 4, autoSuggest: true });
   });
 
   it('should be created', () => {
@@ -109,7 +109,7 @@ describe('Search Box Component', () => {
     });
 
     it('should show button text when buttonText is set', () => {
-      component.configuration = { buttonText: 'buttonTextInput' };
+      fixture.componentRef.setInput('configuration', { buttonText: 'buttonTextInput' });
 
       fixture.detectChanges();
       const button = element.querySelector('.btn-search');
@@ -117,7 +117,7 @@ describe('Search Box Component', () => {
     });
 
     it('should not override the visible button text with an aria-label when buttonText is set', () => {
-      component.configuration = { buttonText: 'buttonTextInput' };
+      fixture.componentRef.setInput('configuration', { buttonText: 'buttonTextInput' });
 
       fixture.detectChanges();
       const button = element.querySelector('.btn-search');
@@ -126,7 +126,7 @@ describe('Search Box Component', () => {
     });
 
     it('should label the icon-only search button with an aria-label when no buttonText is set', () => {
-      component.configuration = { autoSuggest: true };
+      fixture.componentRef.setInput('configuration', { autoSuggest: true });
 
       fixture.detectChanges();
       const button = element.querySelector('.btn-search');
@@ -136,7 +136,7 @@ describe('Search Box Component', () => {
     });
 
     it('should show placeholder text when placeholder is set', () => {
-      component.configuration = { placeholder: 'placeholderInput' };
+      fixture.componentRef.setInput('configuration', { placeholder: 'placeholderInput' });
 
       fixture.detectChanges();
       const inputElement = element.querySelector('.searchTerm');

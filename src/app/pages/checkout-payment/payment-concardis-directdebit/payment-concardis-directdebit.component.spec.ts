@@ -28,7 +28,7 @@ describe('Payment Concardis Directdebit Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'Concardis_DirectDebit',
       saveAllowed: false,
       parameters: [
@@ -39,7 +39,7 @@ describe('Payment Concardis Directdebit Component', () => {
           props: { label: 'input', type: 'text', disabled: false },
         },
       ],
-    } as PaymentMethod;
+    } as PaymentMethod);
   });
 
   it('should be created', () => {

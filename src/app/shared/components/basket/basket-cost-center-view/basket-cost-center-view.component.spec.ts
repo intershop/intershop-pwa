@@ -31,9 +31,9 @@ describe('Basket Cost Center View Component', () => {
   });
 
   it('should display costCenterId', () => {
-    component.data = {
+    fixture.componentRef.setInput('data', {
       costCenter: 'CC123',
-    } as Basket;
+    } as Basket);
 
     fixture.detectChanges();
 

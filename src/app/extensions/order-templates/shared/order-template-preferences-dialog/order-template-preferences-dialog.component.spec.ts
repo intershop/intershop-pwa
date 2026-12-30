@@ -34,10 +34,10 @@ describe('Order Template Preferences Dialog Component', () => {
   });
 
   it('should emit new order template data when submit form was called and the form was valid', () => {
-    component.orderTemplate = {
+    fixture.componentRef.setInput('orderTemplate', {
       id: '123456789',
       title: 'test order template',
-    };
+    });
     fixture.detectChanges();
 
     const emitter = spy(component.submitOrderTemplate);

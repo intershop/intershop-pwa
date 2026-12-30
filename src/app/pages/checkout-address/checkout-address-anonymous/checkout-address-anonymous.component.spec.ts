@@ -53,6 +53,7 @@ describe('Checkout Address Anonymous Component', () => {
     fixture = TestBed.createComponent(CheckoutAddressAnonymousComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('basket', {} as Basket);
     fb = TestBed.inject(FormBuilder);
 
     component.form = fb.group({
@@ -86,14 +87,14 @@ describe('Checkout Address Anonymous Component', () => {
   });
 
   it('should render guest checkout section when basket is not a recurring order', () => {
-    component.basket = { recurrence: undefined } as Basket;
+    fixture.componentRef.setInput('basket', { recurrence: undefined } as Basket);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=guest-checkout]')).toBeTruthy();
     expect(element.querySelector('[data-testing-id=guest-checkout-button]')).toBeTruthy();
   });
 
   it('should NOT render guest checkout section when basket is a recurring order', () => {
-    component.basket = { recurrence: { interval: 'P4D', startDate: '08.02.2025' } } as Basket;
+    fixture.componentRef.setInput('basket', { recurrence: { interval: 'P4D', startDate: '08.02.2025' } } as Basket);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=guest-checkout]')).toBeFalsy();
     expect(element.querySelector('[data-testing-id=guest-checkout-button]')).toBeFalsy();
@@ -121,8 +122,7 @@ describe('Checkout Address Anonymous Component', () => {
 
   it('should render an error when supplied', () => {
     const error = makeHttpError({ status: 404 });
-    component.error = error;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('error', error);
     fixture.detectChanges();
 
     expect(element.querySelector('ish-error-message')).toBeTruthy();

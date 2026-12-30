@@ -29,7 +29,7 @@ describe('Promotion Remove Component', () => {
     fixture = TestBed.createComponent(PromotionRemoveComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.code = 'test';
+    fixture.componentRef.setInput('code', 'test');
   });
 
   it('should be created', () => {

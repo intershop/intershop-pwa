@@ -33,7 +33,7 @@ describe('Copilot Embedded Input Component', () => {
     fixture = TestBed.createComponent(CopilotEmbeddedInputComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
     fixture.detectChanges();
     input = element.querySelector<HTMLInputElement>('#copilot-embedded-question');
   });

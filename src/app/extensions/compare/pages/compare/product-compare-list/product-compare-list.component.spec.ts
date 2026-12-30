@@ -98,7 +98,7 @@ describe('Product Compare List Component', () => {
     translate.setFallbackLang('en');
     translate.use('en');
     element = fixture.nativeElement;
-    component.compareProducts = [compareProduct1.sku, compareProduct2.sku];
+    fixture.componentRef.setInput('compareProducts', [compareProduct1.sku, compareProduct2.sku]);
   });
 
   it('should be created', () => {
@@ -114,13 +114,18 @@ describe('Product Compare List Component', () => {
   });
 
   it('should switch to lower page when number of products is reduced', () => {
-    component.compareProducts = [compareProduct1.sku, compareProduct1.sku, compareProduct1.sku, compareProduct1.sku];
+    fixture.componentRef.setInput('compareProducts', [
+      compareProduct1.sku,
+      compareProduct1.sku,
+      compareProduct1.sku,
+      compareProduct1.sku,
+    ]);
     component.changeCurrentPage(2);
     fixture.detectChanges();
 
     expect(component.currentPage).toEqual(2);
 
-    component.compareProducts = [compareProduct1.sku];
+    fixture.componentRef.setInput('compareProducts', [compareProduct1.sku]);
     fixture.detectChanges();
 
     expect(component.currentPage).toEqual(1);

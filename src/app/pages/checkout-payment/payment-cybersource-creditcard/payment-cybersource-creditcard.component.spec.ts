@@ -36,10 +36,10 @@ describe('Payment Cybersource Creditcard Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'CyberSource_CreditCard',
       saveAllowed: false,
-    } as PaymentMethod;
+    } as PaymentMethod);
   });
 
   it('should be created', () => {

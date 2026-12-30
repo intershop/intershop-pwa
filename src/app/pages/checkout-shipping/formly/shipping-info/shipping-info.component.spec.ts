@@ -23,6 +23,7 @@ describe('Shipping Info Component', () => {
     fixture = TestBed.createComponent(ShippingInfoComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('shippingMethodId', undefined);
   });
 
   it('should be created', () => {

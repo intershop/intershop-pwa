@@ -25,7 +25,7 @@ describe('Basket Items Summary Component', () => {
     fixture = TestBed.createComponent(BasketItemsSummaryComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
   });
 
   it('should be created', () => {

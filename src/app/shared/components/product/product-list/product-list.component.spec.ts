@@ -35,7 +35,7 @@ describe('Product List Component', () => {
     fixture = TestBed.createComponent(ProductListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.products = ['sku'];
+    fixture.componentRef.setInput('products', ['sku']);
   });
 
   it('should be created', () => {
@@ -45,7 +45,7 @@ describe('Product List Component', () => {
   });
 
   it('should render a product tile when viewType is grid', () => {
-    component.viewType = 'grid';
+    fixture.componentRef.setInput('viewType', 'grid');
     fixture.detectChanges();
     const productItemContainer = fixture.debugElement.query(By.css('ish-product-item'))
       .componentInstance as ProductItemComponent;
@@ -53,7 +53,7 @@ describe('Product List Component', () => {
   });
 
   it('should render a product row when viewType is list', () => {
-    component.viewType = 'list';
+    fixture.componentRef.setInput('viewType', 'list');
     fixture.detectChanges();
     const productItemContainer = fixture.debugElement.query(By.css('ish-product-item'))
       .componentInstance as ProductItemComponent;
@@ -61,7 +61,7 @@ describe('Product List Component', () => {
   });
 
   it('should display loading when product list is loading', fakeAsync(() => {
-    component.products = [];
+    fixture.componentRef.setInput('products', []);
     when(shoppingFacade.productListingLoading$).thenReturn(of(true));
 
     fixture.detectChanges();

@@ -69,7 +69,7 @@ describe('Filter Navigation Component', () => {
   });
 
   it('should display horizontal components if set', () => {
-    component.orientation = 'horizontal';
+    fixture.componentRef.setInput('orientation', 'horizontal');
     fixture.detectChanges();
 
     expect(findAllCustomElements(element)).toMatchInlineSnapshot(`

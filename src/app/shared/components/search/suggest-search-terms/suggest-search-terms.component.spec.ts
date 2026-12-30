@@ -27,7 +27,7 @@ describe('Suggest Search Terms Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.maxRecentlySearchedWords = 2;
+    fixture.componentRef.setInput('maxRecentlySearchedWords', 2);
     recentSearchTerms$.next(['Term1', 'Term2', 'Term3']);
   });
 

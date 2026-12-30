@@ -44,7 +44,7 @@ describe('Cms Freestyle Component', () => {
       domain: 'domain',
       configurationParameters: { HTML: '<h3>foo</h3>bar' },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element).toMatchInlineSnapshot(`
       <div>

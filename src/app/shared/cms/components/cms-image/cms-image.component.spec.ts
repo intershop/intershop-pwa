@@ -35,7 +35,7 @@ describe('Cms Image Component', () => {
         LinkTitle: 'bar',
       },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
   });
 
   it('should be created', () => {

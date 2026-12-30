@@ -37,7 +37,7 @@ describe('Login Modal Component', () => {
   });
 
   it('should display message if message key was supplied', () => {
-    component.loginMessageKey = 'dummy';
+    fixture.componentRef.setInput('loginMessageKey', 'dummy');
     fixture.detectChanges();
 
     expect(element.querySelector('.alert')).toBeTruthy();

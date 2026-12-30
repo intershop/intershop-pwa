@@ -15,7 +15,7 @@ describe('Validation Icons Component', () => {
     fixture = TestBed.createComponent(ValidationIconsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.field = {};
+    fixture.componentRef.setInput('field', {});
   });
 
   it('should be created', () => {

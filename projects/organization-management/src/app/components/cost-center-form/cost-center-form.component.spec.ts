@@ -54,7 +54,7 @@ describe('Cost Center Form Component', () => {
       of([{ value: 'bboldner@test.intershop.de', label: 'Bernhard Boldner' }])
     );
 
-    component.form = new UntypedFormGroup({});
+    fixture.componentRef.setInput('form', new UntypedFormGroup({}));
   });
 
   it('should be created', () => {
@@ -84,7 +84,7 @@ describe('Cost Center Form Component', () => {
   });
 
   it('should init the form model with cost center values if a cost center is given', () => {
-    component.costCenter = costCenter;
+    fixture.componentRef.setInput('costCenter', costCenter);
 
     fixture.detectChanges();
 

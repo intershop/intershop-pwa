@@ -36,7 +36,7 @@ describe('Product Quantity Component', () => {
     fixture = TestBed.createComponent(ProductQuantityComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.elementId = 'ASDF';
+    fixture.componentRef.setInput('elementId', 'ASDF');
   });
 
   it('should be created', () => {
@@ -77,7 +77,7 @@ describe('Product Quantity Component', () => {
   });
 
   it('should display number input when type is input', () => {
-    component.type = 'input';
+    fixture.componentRef.setInput('type', 'input');
 
     fixture.detectChanges();
     expect(findAllDataTestingIDs(fixture)).toMatchInlineSnapshot(`
@@ -89,7 +89,7 @@ describe('Product Quantity Component', () => {
   });
 
   it('should display select when type is select', () => {
-    component.type = 'select';
+    fixture.componentRef.setInput('type', 'select');
 
     fixture.detectChanges();
     expect(findAllDataTestingIDs(fixture)).toMatchInlineSnapshot(`
@@ -133,7 +133,7 @@ describe('Product Quantity Component', () => {
     });
 
     it('should offer 0 as additional select option', () => {
-      component.type = 'select';
+      fixture.componentRef.setInput('type', 'select');
       fixture.detectChanges();
       expect(Array.from(element.querySelectorAll('option')).map(option => option.value)).toEqual([
         '0',

@@ -28,6 +28,7 @@ describe('Basket Merchant Message Component', () => {
     fixture = TestBed.createComponent(BasketMerchantMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('basket', {} as Basket);
 
     when(checkoutFacade.setBasketCustomAttribute(anything())).thenReturn();
   });

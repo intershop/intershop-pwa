@@ -33,8 +33,8 @@ describe('Content Slot Component', () => {
         },
       ],
     } as ContentPagelet;
-    component.pagelet = createContentPageletView(pagelet);
-    component.slot = 'slot123';
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
+    fixture.componentRef.setInput('slot', 'slot123');
     element = fixture.nativeElement;
   });
 

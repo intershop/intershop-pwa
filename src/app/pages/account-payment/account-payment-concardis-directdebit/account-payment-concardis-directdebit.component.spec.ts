@@ -32,7 +32,7 @@ describe('Account Payment Concardis Directdebit Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentInstrument = {
+    fixture.componentRef.setInput('paymentInstrument', {
       id: '4321',
       paymentMethod: 'Concardis_DirectDebit',
       parameters: [
@@ -49,7 +49,7 @@ describe('Account Payment Concardis Directdebit Component', () => {
           value: mandateCreatedDateTimeValue,
         },
       ],
-    };
+    });
   });
 
   it('should be created', () => {

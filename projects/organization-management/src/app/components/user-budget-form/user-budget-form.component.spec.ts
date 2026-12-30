@@ -30,7 +30,7 @@ describe('User Budget Form Component', () => {
     element = fixture.nativeElement;
     when(appFacade.currentCurrency$).thenReturn(of('USD'));
 
-    component.form = new FormGroup({});
+    fixture.componentRef.setInput('form', new FormGroup({}));
   });
 
   it('should be created', () => {

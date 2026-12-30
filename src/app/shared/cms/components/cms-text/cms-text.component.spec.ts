@@ -44,7 +44,7 @@ describe('Cms Text Component', () => {
       domain: 'domain',
       configurationParameters: { HTMLText: 'foo' },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element).toMatchInlineSnapshot(`<span>foo</span>`);

@@ -29,7 +29,7 @@ describe('Product Geo Component', () => {
     beforeEach(() => {
       fixture = TestBed.createComponent(ProductGeoComponent);
       component = fixture.componentInstance;
-      component.type = 'faq';
+      fixture.componentRef.setInput('type', 'faq');
       element = fixture.nativeElement;
     });
 
@@ -79,7 +79,7 @@ describe('Product Geo Component', () => {
     beforeEach(() => {
       fixture = TestBed.createComponent(ProductGeoComponent);
       component = fixture.componentInstance;
-      component.type = 'howto';
+      fixture.componentRef.setInput('type', 'howto');
       element = fixture.nativeElement;
     });
 

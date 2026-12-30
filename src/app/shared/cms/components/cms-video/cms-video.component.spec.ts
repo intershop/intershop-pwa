@@ -32,7 +32,7 @@ describe('Cms Video Component', () => {
       },
     };
     pageletView = createContentPageletView(pagelet);
-    component.pagelet = pageletView;
+    fixture.componentRef.setInput('pagelet', pageletView);
     componentSpy = spy(component);
   });
 
@@ -51,7 +51,7 @@ describe('Cms Video Component', () => {
 
   it('should only call Vimeo processor for Vimeo URL', () => {
     pagelet.configurationParameters.Video = 'https://vimeo.com/8531948';
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
     fixture.detectChanges();
     verify(componentSpy.tryProcessYouTubeVideo()).once();
@@ -61,7 +61,7 @@ describe('Cms Video Component', () => {
 
   it('should only call default processor for misc video URL', () => {
     pagelet.configurationParameters.Video = 'https://example.com/myvideo.mp4';
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
     fixture.detectChanges();
     verify(componentSpy.tryProcessYouTubeVideo()).once();

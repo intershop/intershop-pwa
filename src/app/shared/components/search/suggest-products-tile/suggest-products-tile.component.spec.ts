@@ -44,7 +44,7 @@ describe('Suggest Products Tile Component', () => {
   });
 
   it('should display relevent product tile elements', () => {
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
     fixture.detectChanges();
 
     const keywordElements = element.querySelectorAll('a');
@@ -60,7 +60,7 @@ describe('Suggest Products Tile Component', () => {
   });
 
   it('should display product name for desktop truncated', () => {
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
     fixture.detectChanges();
 
     const keywordElements = element.querySelectorAll('a');
@@ -69,7 +69,7 @@ describe('Suggest Products Tile Component', () => {
 
   it('should display product name for desktop not truncated when it has exactly 41 characters', () => {
     when(context.select('product', 'name')).thenReturn(of(productName41));
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
     fixture.detectChanges();
 
     const keywordElements = element.querySelectorAll('a');

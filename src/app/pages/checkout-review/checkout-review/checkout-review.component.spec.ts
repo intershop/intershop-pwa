@@ -89,7 +89,7 @@ describe('Checkout Review Component', () => {
     element = fixture.nativeElement;
 
     when(appFacade.serverSetting$<boolean>('basket.termsAndConditions')).thenReturn(of(true));
-    component.basket = { ...BasketMockData.getBasket(), costCenter: 'CC123' };
+    fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), costCenter: 'CC123' });
   });
 
   it('should be created', () => {
@@ -151,7 +151,7 @@ describe('Checkout Review Component', () => {
   });
 
   it('should display a message if an error occurs', () => {
-    component.error = makeHttpError({ status: 400, message: 'Bad request' });
+    fixture.componentRef.setInput('error', makeHttpError({ status: 400, message: 'Bad request' }));
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-error-message')).toBeTruthy();
   });

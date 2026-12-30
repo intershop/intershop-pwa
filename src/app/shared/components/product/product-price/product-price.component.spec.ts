@@ -103,7 +103,7 @@ describe('Product Price Component', () => {
     it('should show list price as old price when showInformationalPrice = true and sale price < list price', () => {
       translate.set('product.price.listPriceFallback.text', '{{0}}');
       when(context.select('prices')).thenReturn(of(dummyPricing(11, 10)));
-      component.showInformationalPrice = true;
+      fixture.componentRef.setInput('showInformationalPrice', true);
       fixture.detectChanges();
 
       expect(element.querySelector('.old-price').textContent.trim()).toEqual('$11.00');
@@ -112,8 +112,8 @@ describe('Product Price Component', () => {
     it('should show price saving when showInformationalPrice and showPriceSavings = true and sale price < list price', () => {
       translate.set('product.price.savingsFallback.text', 'you saved {{0}}');
       when(context.select('prices')).thenReturn(of(dummyPricing(11, 10)));
-      component.showInformationalPrice = true;
-      component.showPriceSavings = true;
+      fixture.componentRef.setInput('showInformationalPrice', true);
+      fixture.componentRef.setInput('showPriceSavings', true);
       fixture.detectChanges();
 
       expect(element.querySelector('.price-savings').textContent.trim()).toEqual('you saved $1.00');
@@ -122,7 +122,7 @@ describe('Product Price Component', () => {
     describe('sale price css', () => {
       beforeEach(() => {
         translate.set('product.price.savingsFallback.text', 'you saved {{0}}');
-        component.showInformationalPrice = true;
+        fixture.componentRef.setInput('showInformationalPrice', true);
       });
 
       it.each([
@@ -146,7 +146,7 @@ describe('Product Price Component', () => {
     });
 
     it('should show scaled prices when configured and scaled prices are available', () => {
-      component.showScaledPrices = true;
+      fixture.componentRef.setInput('showScaledPrices', true);
 
       translate.set('product.price.scaledPrice.range.text', 'Buy {{0}}-{{1}} for {{2}} each');
       translate.set('product.price.scaledPrice.unlimited.text', 'Buy {{0}}+ for {{1}} each');

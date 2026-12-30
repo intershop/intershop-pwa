@@ -50,8 +50,8 @@ describe('Sub Category Navigation Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.categoryUniqueId = 'A';
-    component.subCategoriesDepth = 1;
+    fixture.componentRef.setInput('categoryUniqueId', 'A');
+    fixture.componentRef.setInput('subCategoriesDepth', 1);
   });
 
   it('should be created', () => {

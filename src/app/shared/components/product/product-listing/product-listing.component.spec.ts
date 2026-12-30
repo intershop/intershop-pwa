@@ -49,7 +49,7 @@ describe('Product Listing Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ProductListingComponent);
     component = fixture.componentInstance;
-    component.productListingId = TEST_ID;
+    fixture.componentRef.setInput('productListingId', TEST_ID);
     element = fixture.nativeElement;
   });
 
@@ -60,7 +60,7 @@ describe('Product Listing Component', () => {
   });
 
   it('should display components without paging on the page', () => {
-    component.productListingId = TEST_ID;
+    fixture.componentRef.setInput('productListingId', TEST_ID);
 
     fixture.detectChanges();
 
@@ -69,11 +69,11 @@ describe('Product Listing Component', () => {
 
   describe('display modes', () => {
     beforeEach(() => {
-      component.productListingId = TEST_ID;
+      fixture.componentRef.setInput('productListingId', TEST_ID);
     });
 
     it('should display components with paging on the page if available and mode is endless-scrolling', () => {
-      component.mode = 'endless-scrolling';
+      fixture.componentRef.setInput('mode', 'endless-scrolling');
       fixture.detectChanges();
 
       expect(findAllCustomElements(element)).toMatchInlineSnapshot(`
@@ -86,7 +86,7 @@ describe('Product Listing Component', () => {
     });
 
     it('should display components with paging on the page if available and mode is paging', () => {
-      component.mode = 'paging';
+      fixture.componentRef.setInput('mode', 'paging');
       fixture.detectChanges();
 
       expect(findAllCustomElements(element)).toMatchInlineSnapshot(`

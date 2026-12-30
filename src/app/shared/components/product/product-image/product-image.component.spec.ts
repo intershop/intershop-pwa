@@ -45,7 +45,7 @@ describe('Product Image Component', () => {
     translate.set('product.image.text.alttext', 'product photo');
     translate.set('product.image.not_available.alttext', 'no product image available');
 
-    component.imageType = 'S';
+    fixture.componentRef.setInput('imageType', 'S');
   });
 
   it('should be created', () => {
@@ -116,7 +116,7 @@ describe('Product Image Component', () => {
 
   describe('image alt attribute', () => {
     it('should render if altText set as input parameter', () => {
-      component.altText = 'test';
+      fixture.componentRef.setInput('altText', 'test');
       fixture.detectChanges();
       expect(element.querySelector('img').getAttribute('alt')).toMatchInlineSnapshot(`"test"`);
     });
@@ -142,7 +142,7 @@ describe('Product Image Component', () => {
     });
 
     it('should append imageView when image view is available and altText parameter not set', () => {
-      component.imageView = 'front';
+      fixture.componentRef.setInput('imageView', 'front');
 
       fixture.detectChanges();
       expect(element.querySelector('img').getAttribute('alt')).toMatchInlineSnapshot(`"product photo front S"`);
@@ -151,7 +151,7 @@ describe('Product Image Component', () => {
 
   describe('link creation', () => {
     it('should generate a link around the component if requested', () => {
-      component.link = true;
+      fixture.componentRef.setInput('link', true);
       fixture.detectChanges();
 
       expect(element.querySelector('a').href).toMatchInlineSnapshot(`"http://localhost/product/TEST"`);

@@ -43,8 +43,8 @@ describe('Select Quote Request Modal Component', () => {
     fixture = TestBed.createComponent(SelectQuoteRequestModalComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.sku = 'SKU';
-    component.quantity = 2;
+    fixture.componentRef.setInput('sku', 'SKU');
+    fixture.componentRef.setInput('quantity', 2);
     component.modalRef = instance(modalRef);
   });
 

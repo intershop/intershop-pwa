@@ -39,7 +39,7 @@ describe('Basket Cost Summary Component', () => {
     fixture = TestBed.createComponent(BasketCostSummaryComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.totals = BasketMockData.getTotals();
+    fixture.componentRef.setInput('totals', BasketMockData.getTotals());
 
     const translate = TestBed.inject(TranslateService);
     translate.use('en');
@@ -75,10 +75,10 @@ describe('Basket Cost Summary Component', () => {
   }));
 
   it('should not display paymentCostsTotal when value is zero', fakeAsync(() => {
-    component.totals = {
+    fixture.componentRef.setInput('totals', {
       ...BasketMockData.getTotals(),
       paymentCostsTotal: { type: 'PriceItem', currency: 'USD', gross: 0.0, net: 0.0 },
-    };
+    });
     fixture.detectChanges();
     tick(500);
 

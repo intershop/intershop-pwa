@@ -56,12 +56,12 @@ describe('Account Order Template Detail Line Item Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.orderTemplateItemData = {
+    fixture.componentRef.setInput('orderTemplateItemData', {
       id: '1234',
       sku: 'abdc',
       creationDate: 123124124,
       desiredQuantity: { value: 1 },
-    };
+    });
   });
 
   it('should be created', () => {

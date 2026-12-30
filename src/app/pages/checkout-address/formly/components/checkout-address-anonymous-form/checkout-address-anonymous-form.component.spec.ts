@@ -41,7 +41,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     element = fixture.nativeElement;
     fb = TestBed.inject(FormBuilder);
 
-    component.parentForm = fb.group({});
+    fixture.componentRef.setInput('parentForm', fb.group({}));
   });
 
   it('should be created', () => {

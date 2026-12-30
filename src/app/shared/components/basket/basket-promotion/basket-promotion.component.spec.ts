@@ -42,6 +42,7 @@ describe('Basket Promotion Component', () => {
     fixture = TestBed.createComponent(BasketPromotionComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('rebate', {} as BasketRebate);
   });
 
   it('should be created', () => {
@@ -60,10 +61,9 @@ describe('Basket Promotion Component', () => {
       } as Promotion)
     );
 
-    component.rebate = {
+    fixture.componentRef.setInput('rebate', {
       promotionId: 'PROMO_UUID',
-    } as BasketRebate;
-    component.ngOnChanges();
+    } as BasketRebate);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`
@@ -83,10 +83,9 @@ describe('Basket Promotion Component', () => {
       } as Promotion)
     );
 
-    component.rebate = {
+    fixture.componentRef.setInput('rebate', {
       promotionId: 'PROMO_UUID',
-    } as BasketRebate;
-    component.ngOnChanges();
+    } as BasketRebate);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`checkout.widget.promotion.discount`);

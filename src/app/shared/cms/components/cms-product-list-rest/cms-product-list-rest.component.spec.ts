@@ -2,8 +2,8 @@
 // eslint-disable-next-line ish-custom-rules/ban-imports-file-pattern
 import { HttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
-import { instance, mock, when } from 'ts-mockito';
+import { EMPTY, of } from 'rxjs';
+import { anything, instance, mock, when } from 'ts-mockito';
 
 import { createContentPageletView } from 'ish-core/models/content-view/content-view.model';
 import { ApiService } from 'ish-core/services/api/api.service';
@@ -49,6 +49,7 @@ describe('Cms Product List Rest Component', () => {
 
   beforeEach(async () => {
     httpClient = mock(HttpClient);
+    when(httpClient.get(anything())).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
       declarations: [CMSProductListRestComponent],
@@ -64,7 +65,7 @@ describe('Cms Product List Rest Component', () => {
     fixture = TestBed.createComponent(CMSProductListRestComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.pagelet = createContentPageletView(pageletData);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pageletData));
   });
 
   it('should be created', () => {
@@ -95,13 +96,16 @@ describe('Cms Product List Rest Component', () => {
     });
 
     it('should map REST JSON data to a product SKUs array and limit it to only 2 elements', done => {
-      component.pagelet = createContentPageletView({
-        ...pageletData,
-        configurationParameters: {
-          ...pageletData.configurationParameters,
-          MaxNumberOfProducts: 2,
-        },
-      });
+      fixture.componentRef.setInput(
+        'pagelet',
+        createContentPageletView({
+          ...pageletData,
+          configurationParameters: {
+            ...pageletData.configurationParameters,
+            MaxNumberOfProducts: 2,
+          },
+        })
+      );
       component.ngOnChanges();
       component.productSKUs$.subscribe(productSKUs => {
         expect(productSKUs).toMatchInlineSnapshot(`
@@ -115,12 +119,15 @@ describe('Cms Product List Rest Component', () => {
     });
 
     it('should just return simple SKUs array', done => {
-      component.pagelet = createContentPageletView({
-        ...pageletData,
-        configurationParameters: {
-          ProductsRestEndpoint: 'https://icm/simpleProductSkuArray',
-        },
-      });
+      fixture.componentRef.setInput(
+        'pagelet',
+        createContentPageletView({
+          ...pageletData,
+          configurationParameters: {
+            ProductsRestEndpoint: 'https://icm/simpleProductSkuArray',
+          },
+        })
+      );
       component.ngOnChanges();
       component.productSKUs$.subscribe(productSKUs => {
         expect(productSKUs).toMatchInlineSnapshot(`

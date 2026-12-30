@@ -28,7 +28,7 @@ describe('Promotion Details Component', () => {
     fixture = TestBed.createComponent(PromotionDetailsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.promotion = {
+    fixture.componentRef.setInput('promotion', {
       id: 'PROMO_UUID',
       name: 'MyPromotion',
       couponCodeRequired: false,
@@ -41,7 +41,7 @@ describe('Promotion Details Component', () => {
       title: 'MyPromotionTitle',
       useExternalUrl: false,
       disableMessages: false,
-    };
+    });
     fixture.detectChanges();
   });
 

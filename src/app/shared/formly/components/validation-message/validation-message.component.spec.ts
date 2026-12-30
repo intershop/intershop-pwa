@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MockPipe } from 'ng-mocks';
 
@@ -20,7 +21,7 @@ describe('Validation Message Component', () => {
     fixture = TestBed.createComponent(ValidationMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.field = { id: 'test' };
+    fixture.componentRef.setInput('field', { id: 'test', formControl: new FormControl() });
   });
 
   it('should be created', () => {

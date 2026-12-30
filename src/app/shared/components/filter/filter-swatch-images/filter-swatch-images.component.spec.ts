@@ -29,7 +29,7 @@ describe('Filter Swatch Images Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.filterElement = filterElement;
+    fixture.componentRef.setInput('filterElement', filterElement);
     component.filterElement.id = 'ColorFilters';
 
     fixture.detectChanges();

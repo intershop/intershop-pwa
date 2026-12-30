@@ -64,7 +64,7 @@ describe('Cost Center Users List Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.costCenter = costCenter;
+    fixture.componentRef.setInput('costCenter', costCenter);
   });
 
   it('should be created', () => {

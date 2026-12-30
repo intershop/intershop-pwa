@@ -41,8 +41,8 @@ describe('Content Viewcontext Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ContentViewcontextComponent);
     component = fixture.componentInstance;
-    component.viewContextId = 'vc_foo_bar';
-    component.callParameters = { Product: 'product_sku' };
+    fixture.componentRef.setInput('viewContextId', 'vc_foo_bar');
+    fixture.componentRef.setInput('callParameters', { Product: 'product_sku' });
     element = fixture.nativeElement;
   });
 
@@ -55,7 +55,7 @@ describe('Content Viewcontext Component', () => {
 
   it('should pass resourceSetId to cmsFacade when provided', () => {
     when(cmsFacade.viewContext$(anything(), anything(), anything())).thenReturn(of(entrypoint));
-    component.resourceSetId = 'custom_cartridge';
+    fixture.componentRef.setInput('resourceSetId', 'custom_cartridge');
     component.ngOnChanges();
 
     verify(cmsFacade.viewContext$(anything(), anything(), anything())).once();

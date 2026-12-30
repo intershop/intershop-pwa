@@ -70,7 +70,7 @@ describe('Account Profile User Component', () => {
     element = fixture.nativeElement;
 
     currentUser = { firstName: 'Patricia', lastName: 'Miller' } as User;
-    component.currentUser = currentUser;
+    fixture.componentRef.setInput('currentUser', currentUser);
 
     invalidUser = { firstName: '', lastName: '' } as User;
 
@@ -122,7 +122,7 @@ describe('Account Profile User Component', () => {
   it('should not emit updateUserProfile event if form is invalid', () => {
     const eventEmitter$ = spy(component.updateUserProfile);
 
-    component.currentUser = invalidUser;
+    fixture.componentRef.setInput('currentUser', invalidUser);
 
     fixture.detectChanges();
 

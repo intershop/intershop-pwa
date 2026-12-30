@@ -24,7 +24,7 @@ describe('Basket Surcharge Details Component', () => {
     fixture = TestBed.createComponent(BasketSurchargeDetailsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.surcharge = BasketMockData.getTotals().itemSurchargeTotalsByType[0];
+    fixture.componentRef.setInput('surcharge', BasketMockData.getTotals().itemSurchargeTotalsByType[0]);
   });
 
   it('should be created', () => {
@@ -42,7 +42,7 @@ describe('Basket Surcharge Details Component', () => {
   });
 
   it('should display nothing if the surcharge has no description', () => {
-    component.surcharge = { ...component.surcharge, description: undefined };
+    fixture.componentRef.setInput('surcharge', { ...component.surcharge, description: undefined });
     fixture.detectChanges();
 
     expect(element.innerHTML).not.toContain('button');

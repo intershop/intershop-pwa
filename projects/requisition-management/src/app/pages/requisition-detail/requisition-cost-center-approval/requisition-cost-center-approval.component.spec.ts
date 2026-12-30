@@ -49,7 +49,7 @@ describe('Requisition Cost Center Approval Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.requisition = {
+    fixture.componentRef.setInput('requisition', {
       id: 'testUUDI',
       requisitionNo: '0001',
       orderNo: '10001',
@@ -74,7 +74,7 @@ describe('Requisition Cost Center Approval Component', () => {
       totals: {
         total: { gross: 2000, net: 1800, currency: 'USD' },
       } as BasketTotal,
-    } as Requisition;
+    } as Requisition);
   });
 
   it('should be created', () => {

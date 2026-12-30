@@ -21,13 +21,13 @@ describe('Suggest Brands Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.brands = [
+    fixture.componentRef.setInput('brands', [
       { brandName: 'Branda', totalCount: 10 },
       { brandName: 'Brandb', totalCount: 20 },
       { brandName: 'Brandc', totalCount: 30 },
-    ];
-    component.maxAutoSuggests = 2;
-    component.inputTerms$ = new ReplaySubject<string>(1);
+    ]);
+    fixture.componentRef.setInput('maxAutoSuggests', 2);
+    fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
     component.inputTerms$.next('brand');
   });
 

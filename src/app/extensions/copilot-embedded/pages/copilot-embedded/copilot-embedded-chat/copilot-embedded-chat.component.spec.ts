@@ -71,7 +71,7 @@ describe('Copilot Embedded Chat Component', () => {
     fixture = TestBed.createComponent(CopilotEmbeddedChatComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
   });
 
   it('should be created', () => {

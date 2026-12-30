@@ -45,10 +45,13 @@ describe('Captcha V3 Component', () => {
       fixture = TestBed.createComponent(CaptchaV3Component);
       component = fixture.componentInstance;
       element = fixture.nativeElement;
-      component.parentForm = new FormGroup({
-        captcha: new FormControl(''),
-        captchaAction: new FormControl(''),
-      });
+      fixture.componentRef.setInput(
+        'parentForm',
+        new FormGroup({
+          captcha: new FormControl(''),
+          captchaAction: new FormControl(''),
+        })
+      );
     });
 
     it('should be created', () => {

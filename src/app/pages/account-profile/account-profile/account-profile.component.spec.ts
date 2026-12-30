@@ -34,7 +34,7 @@ describe('Account Profile Component', () => {
     fixture = TestBed.createComponent(AccountProfileComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.user = user;
+    fixture.componentRef.setInput('user', user);
   });
 
   it('should be created', () => {

@@ -77,7 +77,7 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should be created', () => {
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     component.ngOnChanges();
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
@@ -86,15 +86,17 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should render an Alternative Display Name and a CSS Class if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        DisplayName: 'Navigation Category',
-        CSSClass: 'nav-cat',
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          DisplayName: 'Navigation Category',
+          CSSClass: 'nav-cat',
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(
       `<li class="dropdown nav-cat"><a style="width: 100%" href="/cat/A"> Navigation Category </a></li>`
@@ -102,11 +104,16 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should render Subnavigation HTML if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: { ...pagelet.configurationParameters, SubNavigationHTML: '<span>Hello Category</span>' },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationHTML: '<span>Hello Category</span>',
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -119,15 +126,17 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should render category tree and Subnavigation HTML if both are set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 2,
-        SubNavigationHTML: '<span>Hello Category</span>',
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 2,
+          SubNavigationHTML: '<span>Hello Category</span>',
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -148,14 +157,16 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should render a category tree with Subnavigation Depth of 1 if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 1,
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 1,
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -176,14 +187,16 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should render a category tree with Subnavigation Depth of 2 if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 2,
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 2,
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -203,14 +216,16 @@ describe('Cms Navigation Category Component', () => {
   });
 
   it('should not render a sub naviagtion if category has no children even if Subnavigation Depth is set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 3,
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 3,
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`<li class="dropdown"><a style="width: 100%" href="/cat/A"> Cat A </a></li>`);
   });

@@ -80,14 +80,14 @@ describe('Requisitions List Component', () => {
   });
 
   it('should display empty list text if there are no requisitions', () => {
-    component.requisitions = [];
+    fixture.componentRef.setInput('requisitions', []);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=emptyList]')).toBeTruthy();
   });
 
   it('should display a list of requisitions if there are requisitions', () => {
-    component.requisitions = requisitions;
-    component.columnsToDisplay = ['requisitionNo', 'orderTotal'];
+    fixture.componentRef.setInput('requisitions', requisitions);
+    fixture.componentRef.setInput('columnsToDisplay', ['requisitionNo', 'orderTotal']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=requisition-list]')).toBeTruthy();
@@ -95,16 +95,16 @@ describe('Requisitions List Component', () => {
   });
 
   it('should display list counter if there are requisitions', () => {
-    component.requisitions = requisitions;
-    component.columnsToDisplay = ['requisitionNo', 'orderTotal'];
+    fixture.componentRef.setInput('requisitions', requisitions);
+    fixture.componentRef.setInput('columnsToDisplay', ['requisitionNo', 'orderTotal']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=list-counter]')).toBeTruthy();
   });
 
   it('should display no table columns if nothing is configured', () => {
-    component.requisitions = requisitions;
-    component.columnsToDisplay = [];
+    fixture.componentRef.setInput('requisitions', requisitions);
+    fixture.componentRef.setInput('columnsToDisplay', []);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-requisition-no]')).toBeFalsy();
@@ -119,8 +119,8 @@ describe('Requisitions List Component', () => {
   });
 
   it('should display table columns if they are configured', () => {
-    component.requisitions = requisitions;
-    component.columnsToDisplay = [
+    fixture.componentRef.setInput('requisitions', requisitions);
+    fixture.componentRef.setInput('columnsToDisplay', [
       'requisitionNo',
       'orderNo',
       'creationDate',
@@ -131,7 +131,7 @@ describe('Requisitions List Component', () => {
       'lineItems',
       'orderTotal',
       'actions',
-    ];
+    ]);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-requisition-no]')).toBeTruthy();
@@ -147,7 +147,7 @@ describe('Requisitions List Component', () => {
   });
 
   it('should approve a requisition using the facade', () => {
-    component.requisitions = requisitions;
+    fixture.componentRef.setInput('requisitions', requisitions);
     fixture.detectChanges();
     component.approveRequisition('0001');
 
@@ -156,7 +156,7 @@ describe('Requisitions List Component', () => {
 
   it('should reject a requisition using the facade with comment', () => {
     const rejectDialogMock = mock(RequisitionRejectDialogComponent);
-    component.requisitions = requisitions;
+    fixture.componentRef.setInput('requisitions', requisitions);
     component.rejectDialog = instance(rejectDialogMock);
     fixture.detectChanges();
     component.openRejectDialog('0001');
@@ -168,7 +168,7 @@ describe('Requisitions List Component', () => {
   it('should open the reject dialog for a requisition', () => {
     const dialogMock = mock(RequisitionRejectDialogComponent);
     component.rejectDialog = instance(dialogMock);
-    component.requisitions = requisitions;
+    fixture.componentRef.setInput('requisitions', requisitions);
     component.openRejectDialog('0001');
 
     verify(dialogMock.show()).once();

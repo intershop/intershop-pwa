@@ -42,6 +42,7 @@ describe('Category Navigation Component', () => {
     fixture = TestBed.createComponent(CategoryNavigationComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('uniqueId', undefined);
   });
 
   it('should be created', () => {
@@ -72,8 +73,7 @@ describe('Category Navigation Component', () => {
   });
 
   it('should create all links for top level category', () => {
-    component.uniqueId = 'A';
-    component.ngOnChanges();
+    fixture.componentRef.setInput('uniqueId', 'A');
     fixture.detectChanges();
 
     expect(element.querySelectorAll('a')).toMatchInlineSnapshot(`

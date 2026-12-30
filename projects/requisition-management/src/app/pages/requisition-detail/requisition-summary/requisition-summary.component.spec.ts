@@ -33,7 +33,7 @@ describe('Requisition Summary Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.requisition = {
+    fixture.componentRef.setInput('requisition', {
       id: '4711',
       requisitionNo: '4712',
       approval: {
@@ -51,7 +51,7 @@ describe('Requisition Summary Component', () => {
       creationDate: 24324321,
       lineItemCount: 2,
       lineItems: undefined,
-    } as Requisition;
+    } as Requisition);
   });
 
   it('should be created', () => {
@@ -61,7 +61,7 @@ describe('Requisition Summary Component', () => {
   });
 
   it('should not display anything if there is no requisition given', () => {
-    component.requisition = undefined;
+    fixture.componentRef.setInput('requisition', undefined);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`N/A`);
   });
@@ -86,7 +86,7 @@ describe('Requisition Summary Component', () => {
   });
 
   it('should display buyer view with a given rejected requisition', () => {
-    component.requisition = {
+    fixture.componentRef.setInput('requisition', {
       id: '4711_R',
       requisitionNo: '4712_R',
       approval: {
@@ -97,7 +97,7 @@ describe('Requisition Summary Component', () => {
           { firstName: 'Bernhhard', lastName: 'Boldner', email: 'bboldner@test.intershop.de' },
         ],
       },
-    } as Requisition;
+    } as Requisition);
 
     fixture.detectChanges();
     expect(element.querySelectorAll('dd')).toMatchInlineSnapshot(`
@@ -117,7 +117,7 @@ describe('Requisition Summary Component', () => {
   });
 
   it('should display approver view if there is a requisition given', () => {
-    component.view = 'approver';
+    fixture.componentRef.setInput('view', 'approver');
 
     fixture.detectChanges();
     expect(element.querySelectorAll('dd')).toMatchInlineSnapshot(`

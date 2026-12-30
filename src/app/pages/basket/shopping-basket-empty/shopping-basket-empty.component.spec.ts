@@ -45,7 +45,7 @@ describe('Shopping Basket Empty Component', () => {
   });
 
   it('should render an error if an error occurs', () => {
-    component.error = makeHttpError({ status: 404 });
+    fixture.componentRef.setInput('error', makeHttpError({ status: 404 }));
 
     fixture.detectChanges();
     expect(element.querySelector('ish-error-message')).toBeTruthy();

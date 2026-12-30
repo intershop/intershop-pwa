@@ -27,14 +27,14 @@ describe('Basket Payment Cost Info Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(BasketPaymentCostInfoComponent);
     component = fixture.componentInstance;
-    component.basket = BasketMockData.getBasket();
-    component.paymentMethod = {
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
+    fixture.componentRef.setInput('paymentMethod', {
       ...BasketMockData.getPaymentMethod(),
       paymentCosts: { type: 'PriceItem', net: 8.0, gross: 10.0, currency: 'USD' },
       paymentCostsThreshold: { type: 'PriceItem', net: 8000000.0, gross: 100000000.0, currency: 'USD' },
       isRestricted: false,
-    };
-    component.priceType = 'gross';
+    });
+    fixture.componentRef.setInput('priceType', 'gross');
     element = fixture.nativeElement;
   });
 
@@ -50,24 +50,24 @@ describe('Basket Payment Cost Info Component', () => {
   });
 
   it('should not display payment cost', () => {
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       ...BasketMockData.getPaymentMethod(),
       paymentCosts: { type: 'PriceItem', net: 8.0, gross: 10.0, currency: 'USD' },
       paymentCostsThreshold: { type: 'PriceItem', net: 0.0, gross: 0.0, currency: 'USD' },
       isRestricted: false,
-    };
+    });
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=basket-payment-cost]')).toBeFalsy();
   });
 
   it('should display payment restriction information', () => {
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       ...BasketMockData.getPaymentMethod(),
       paymentCosts: { type: 'PriceItem', net: 8.0, gross: 10.0, currency: 'USD' },
       paymentCostsThreshold: { type: 'PriceItem', net: 8000000.0, gross: 100000000.0, currency: 'USD' },
       isRestricted: true,
       restrictionCauses: [{ code: 'payment.restriction.code', message: 'payment.restriction.code' }],
-    };
+    });
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=basket-payment-restriction-information]')).toBeTruthy();
   });

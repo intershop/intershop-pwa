@@ -39,6 +39,7 @@ describe('Line Item List Element Component', () => {
     context = mock(ProductContextFacade);
     when(context.select('product')).thenReturn(of({} as ProductView));
     when(context.select('quantity')).thenReturn(EMPTY);
+    when(context.validDebouncedQuantityUpdate$()).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
       imports: [MockComponent(ProductImageComponent), TranslatePipe],
@@ -72,7 +73,7 @@ describe('Line Item List Element Component', () => {
     fixture = TestBed.createComponent(LineItemListElementComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.pli = BasketMockData.getBasketItem();
+    fixture.componentRef.setInput('pli', BasketMockData.getBasketItem());
   });
 
   it('should be created', () => {
@@ -83,7 +84,7 @@ describe('Line Item List Element Component', () => {
 
   describe('editable', () => {
     beforeEach(() => {
-      component.editable = true;
+      fixture.componentRef.setInput('editable', true);
     });
 
     it('should render item quantity change input field if editable === true', () => {
@@ -92,7 +93,7 @@ describe('Line Item List Element Component', () => {
     });
 
     it('should not render item quantity change input field if editable === false', () => {
-      component.editable = false;
+      fixture.componentRef.setInput('editable', false);
       fixture.detectChanges();
       expect(element.querySelector('ish-product-quantity')).not.toBeTruthy();
     });
@@ -103,7 +104,7 @@ describe('Line Item List Element Component', () => {
     });
 
     it('should not render item delete button if editable === false', () => {
-      component.editable = false;
+      fixture.componentRef.setInput('editable', false);
       fixture.detectChanges();
       expect(element.querySelector('i.bi-trash-fill')).toBeFalsy();
     });
@@ -120,7 +121,7 @@ describe('Line Item List Element Component', () => {
   });
 
   it('should not display itemSurcharges for the line item if not available', () => {
-    component.pli = { ...BasketMockData.getBasketItem(), itemSurcharges: undefined };
+    fixture.componentRef.setInput('pli', { ...BasketMockData.getBasketItem(), itemSurcharges: undefined });
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element.querySelectorAll('ish-basket-surcharge-details')).toHaveLength(0);
   });

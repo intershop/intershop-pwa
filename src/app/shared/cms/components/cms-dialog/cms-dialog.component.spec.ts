@@ -50,7 +50,7 @@ describe('Cms Dialog Component', () => {
       configurationParameters: { Content: 'testContent' },
     } as ContentPagelet;
     const pageletView = createContentPageletView(pagelet);
-    component.pagelet = pageletView;
+    fixture.componentRef.setInput('pagelet', pageletView);
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element.querySelector('[data-testing-id="dialog-content"]').innerHTML).toBe('testContent');
   });
@@ -71,7 +71,7 @@ describe('Cms Dialog Component', () => {
       ],
     };
 
-    component.pagelet = createContentPageletView(pagelet2);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet2));
 
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element).toMatchInlineSnapshot(`<ish-content-slot></ish-content-slot>`);

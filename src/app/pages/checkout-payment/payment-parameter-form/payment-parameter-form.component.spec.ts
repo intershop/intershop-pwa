@@ -30,7 +30,7 @@ describe('Payment Parameter Form Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'ISH_INVOICE',
       serviceId: 'ISH_INVOICE',
       displayName: 'Invoice',
@@ -41,9 +41,9 @@ describe('Payment Parameter Form Component', () => {
           type: 'example',
         },
       ],
-    };
+    });
 
-    component.parentForm = new FormGroup({});
+    fixture.componentRef.setInput('parentForm', new FormGroup({}));
   });
 
   it('should be created', () => {

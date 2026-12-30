@@ -36,10 +36,10 @@ describe('Payment Concardis Creditcard Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'Concardis_CreditCard',
       saveAllowed: false,
-    } as PaymentMethod;
+    } as PaymentMethod);
   });
 
   it('should be created', () => {

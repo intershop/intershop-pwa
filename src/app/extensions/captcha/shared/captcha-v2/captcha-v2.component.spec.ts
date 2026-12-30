@@ -29,10 +29,13 @@ describe('Captcha V2 Component', () => {
     element = fixture.nativeElement;
 
     const fb = TestBed.inject(FormBuilder);
-    component.parentForm = fb.group({
-      captcha: fb.control(''),
-      captchaAction: fb.control(''),
-    });
+    fixture.componentRef.setInput(
+      'parentForm',
+      fb.group({
+        captcha: fb.control(''),
+        captchaAction: fb.control(''),
+      })
+    );
   });
 
   it('should be created', () => {

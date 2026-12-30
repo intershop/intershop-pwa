@@ -81,14 +81,14 @@ describe('Recurring Order List Component', () => {
   });
 
   it('should display empty list text if there are no requisitions', () => {
-    component.recurringOrders = [];
+    fixture.componentRef.setInput('recurringOrders', []);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=emptyList]')).toBeTruthy();
   });
 
   it('should display a list of recurring orders if there are recurring orders', () => {
-    component.recurringOrders = recurringOrders;
-    component.columnsToDisplay = ['recurringOrderNo', 'creationDate'];
+    fixture.componentRef.setInput('recurringOrders', recurringOrders);
+    fixture.componentRef.setInput('columnsToDisplay', ['recurringOrderNo', 'creationDate']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=recurringOrder-list]')).toBeTruthy();
@@ -96,8 +96,8 @@ describe('Recurring Order List Component', () => {
   });
 
   it('should display no table columns if nothing is configured', () => {
-    component.recurringOrders = recurringOrders;
-    component.columnsToDisplay = [];
+    fixture.componentRef.setInput('recurringOrders', recurringOrders);
+    fixture.componentRef.setInput('columnsToDisplay', []);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-recurringOrder-no]')).toBeFalsy();
@@ -111,8 +111,8 @@ describe('Recurring Order List Component', () => {
   });
 
   it('should display table columns if they are configured', () => {
-    component.recurringOrders = recurringOrders;
-    component.columnsToDisplay = [
+    fixture.componentRef.setInput('recurringOrders', recurringOrders);
+    fixture.componentRef.setInput('columnsToDisplay', [
       'recurringOrderNo',
       'creationDate',
       'frequency',
@@ -121,7 +121,7 @@ describe('Recurring Order List Component', () => {
       'buyer',
       'orderTotal',
       'actions',
-    ];
+    ]);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-recurringOrder-no]')).toBeTruthy();

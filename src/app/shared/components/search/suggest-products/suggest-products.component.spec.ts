@@ -42,11 +42,11 @@ describe('Suggest Products Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.products = ['12345', '67890'];
-    component.maxAutoSuggests = 2;
-    component.inputTerms$ = new ReplaySubject<string>(1);
+    fixture.componentRef.setInput('products', ['12345', '67890']);
+    fixture.componentRef.setInput('maxAutoSuggests', 2);
+    fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
     component.inputTerms$.next('cat');
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
   });
 
   it('should be created', () => {
@@ -71,8 +71,8 @@ describe('Suggest Products Component', () => {
 
   it('should limit displayed products to maxAutoSuggests', () => {
     // set more products than maxAutoSuggests
-    component.products = ['12345', '67890', '98765', '43210'];
-    component.maxAutoSuggests = 3;
+    fixture.componentRef.setInput('products', ['12345', '67890', '98765', '43210']);
+    fixture.componentRef.setInput('maxAutoSuggests', 3);
     fixture.detectChanges();
 
     // should only show the first 3 despite having 4 products
@@ -80,16 +80,16 @@ describe('Suggest Products Component', () => {
   });
 
   it('should show fewer products when products array is smaller than maxAutoSuggests', () => {
-    component.products = ['12345'];
-    component.maxAutoSuggests = 5;
+    fixture.componentRef.setInput('products', ['12345']);
+    fixture.componentRef.setInput('maxAutoSuggests', 5);
     fixture.detectChanges();
 
     expect(element.querySelectorAll('ish-suggest-products-tile')).toHaveLength(1);
   });
 
   it('should handle undefined maxAutoSuggests by showing all products', () => {
-    component.products = ['12345', '67890', '98765'];
-    component.maxAutoSuggests = undefined;
+    fixture.componentRef.setInput('products', ['12345', '67890', '98765']);
+    fixture.componentRef.setInput('maxAutoSuggests', undefined);
     fixture.detectChanges();
 
     // without maxAutoSuggests limit, all products should be displayed

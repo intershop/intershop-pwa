@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { EMPTY, of } from 'rxjs';
 import { anyNumber, anyString, instance, mock, when } from 'ts-mockito';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -20,6 +20,7 @@ describe('Cms Product List Category Component', () => {
   beforeEach(async () => {
     shoppingFacade = mock(ShoppingFacade);
     cmsFacade = mock(CMSFacade);
+    when(shoppingFacade.categoryIdByRefId$(anyString())).thenReturn(EMPTY);
     await TestBed.configureTestingModule({
       declarations: [CMSProductListCategoryComponent],
       providers: [
@@ -53,7 +54,7 @@ describe('Cms Product List Category Component', () => {
         ListItemCSSClass: 'col-12 col-sm-6 col-lg-3',
       },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
   });
   it('should be created', () => {
     expect(component).toBeTruthy();
@@ -70,13 +71,16 @@ describe('Cms Product List Category Component', () => {
     });
 
     it('should get all available products, when MaxNumberOfProducts is set', done => {
-      component.pagelet = createContentPageletView({
-        ...pagelet,
-        configurationParameters: {
-          ...pagelet.configurationParameters,
-          MaxNumberOfProducts: 6,
-        },
-      });
+      fixture.componentRef.setInput(
+        'pagelet',
+        createContentPageletView({
+          ...pagelet,
+          configurationParameters: {
+            ...pagelet.configurationParameters,
+            MaxNumberOfProducts: 6,
+          },
+        })
+      );
 
       component.ngOnChanges();
 

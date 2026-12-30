@@ -56,14 +56,14 @@ describe('Product Name Component', () => {
     });
 
     it('should render just name when link is false', () => {
-      component.link = false;
+      fixture.componentRef.setInput('link', false);
       fixture.detectChanges();
 
       expect(element).toMatchInlineSnapshot(`TEST`);
     });
 
     it('should render alternate when supplied', () => {
-      component.alternate = 'ALT';
+      fixture.componentRef.setInput('alternate', 'ALT');
       fixture.detectChanges();
 
       expect(element.textContent).toMatchInlineSnapshot(`"ALT"`);

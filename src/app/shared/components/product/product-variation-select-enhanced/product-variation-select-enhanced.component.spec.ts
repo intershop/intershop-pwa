@@ -44,8 +44,8 @@ describe('Product Variation Select Enhanced Component', () => {
     fixture = TestBed.createComponent(ProductVariationSelectEnhancedComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.group = groupColorCode;
-    component.uuid = 'uuid';
+    fixture.componentRef.setInput('group', groupColorCode);
+    fixture.componentRef.setInput('uuid', 'uuid');
   });
 
   it('should be created', () => {
@@ -55,7 +55,7 @@ describe('Product Variation Select Enhanced Component', () => {
   });
 
   it('should render a color code select when the attribute type is "defaultAndColorCode" for mobile', () => {
-    component.group = groupColorCode;
+    fixture.componentRef.setInput('group', groupColorCode);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <div class="mobile-variation-select">
@@ -77,7 +77,7 @@ describe('Product Variation Select Enhanced Component', () => {
 
   it('should render a swatch image select when the attribute type is "defaultAndColorCode" for desktop', () => {
     when(appFacade.deviceType$).thenReturn(of('desktop'));
-    component.group = groupSwatchImage;
+    fixture.componentRef.setInput('group', groupSwatchImage);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <div ngbdropdown="">
@@ -98,7 +98,7 @@ describe('Product Variation Select Enhanced Component', () => {
   });
 
   it('should trigger changeOption output handler if color code element is clicked (mobile)', () => {
-    component.group = groupColorCode;
+    fixture.componentRef.setInput('group', groupColorCode);
     fixture.detectChanges();
     const emitter = spy(component.changeOption);
     const link = fixture.debugElement.query(By.css('.label.selected')).parent.nativeElement;
@@ -116,7 +116,7 @@ describe('Product Variation Select Enhanced Component', () => {
 
   it('should trigger changeOption output handler if swatch image element is clicked (desktop)', () => {
     when(appFacade.deviceType$).thenReturn(of('desktop'));
-    component.group = groupSwatchImage;
+    fixture.componentRef.setInput('group', groupSwatchImage);
     fixture.detectChanges();
     const emitter = spy(component.changeOption);
     const link = fixture.debugElement.queryAll(By.css('.label.selected')).pop().parent.nativeElement;

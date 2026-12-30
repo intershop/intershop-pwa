@@ -73,7 +73,7 @@ describe('Product Inventory Component', () => {
 
     beforeEach(() => {
       when(context.select('inventory', 'supplierStock')).thenReturn(of(supplierStocks));
-      component.displayType = 'extended';
+      fixture.componentRef.setInput('displayType', 'extended');
     });
 
     it('should render supplier stock rows', () => {

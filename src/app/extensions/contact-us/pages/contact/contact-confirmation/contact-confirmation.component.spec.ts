@@ -29,7 +29,7 @@ describe('Contact Confirmation Component', () => {
   });
 
   it("should show confirmation success, when 'success' is true", () => {
-    component.success = true;
+    fixture.componentRef.setInput('success', true);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <p data-testing-id="successText">
@@ -41,7 +41,7 @@ describe('Contact Confirmation Component', () => {
   });
 
   it("should show confirmation failed, when 'success' is false", () => {
-    component.success = false;
+    fixture.componentRef.setInput('success', false);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <div role="alert" class="alert alert-danger">

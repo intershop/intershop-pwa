@@ -33,14 +33,14 @@ describe('Order Recurrence Component', () => {
   });
 
   it('should display order recurrence details when recurrence is provided', () => {
-    component.recurrence = {
+    fixture.componentRef.setInput('recurrence', {
       interval: 'P1W',
       startDate: '2023-01-01',
       endDate: '2023-12-31',
       repetitions: 5,
-    };
-    component.labelCssClass = 'col-6';
-    component.valueCssClass = 'col-6 text-end';
+    });
+    fixture.componentRef.setInput('labelCssClass', 'col-6');
+    fixture.componentRef.setInput('valueCssClass', 'col-6 text-end');
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`
@@ -60,14 +60,14 @@ describe('Order Recurrence Component', () => {
   });
 
   it('should display order recurrence details without end date when recurrence with repetitions is provided', () => {
-    component.recurrence = {
+    fixture.componentRef.setInput('recurrence', {
       interval: 'P1W',
       startDate: '2023-01-01',
       endDate: undefined,
       repetitions: 5,
-    };
-    component.labelCssClass = 'col-6';
-    component.valueCssClass = 'col-6 text-end';
+    });
+    fixture.componentRef.setInput('labelCssClass', 'col-6');
+    fixture.componentRef.setInput('valueCssClass', 'col-6 text-end');
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id="end-date-label"]')).toBeFalsy();
@@ -75,14 +75,14 @@ describe('Order Recurrence Component', () => {
   });
 
   it('should display order recurrence details without repetitions when recurrence with end date is provided', () => {
-    component.recurrence = {
+    fixture.componentRef.setInput('recurrence', {
       interval: 'P1W',
       startDate: '2023-01-01',
       endDate: '2023-12-31',
       repetitions: undefined,
-    };
-    component.labelCssClass = 'col-6';
-    component.valueCssClass = 'col-6 text-end';
+    });
+    fixture.componentRef.setInput('labelCssClass', 'col-6');
+    fixture.componentRef.setInput('valueCssClass', 'col-6 text-end');
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id="end-date-label"]')).toBeTruthy();
@@ -90,7 +90,7 @@ describe('Order Recurrence Component', () => {
   });
 
   it('should not display recurrence details when recurrence is not provided', () => {
-    component.recurrence = undefined;
+    fixture.componentRef.setInput('recurrence', undefined);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`N/A`);

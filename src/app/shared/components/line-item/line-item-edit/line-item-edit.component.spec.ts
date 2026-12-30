@@ -1,4 +1,4 @@
-﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MockComponent, MockPipe } from 'ng-mocks';
@@ -40,7 +40,7 @@ describe('Line Item Edit Component', () => {
     fixture = TestBed.createComponent(LineItemEditComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.itemId = 'ID';
+    fixture.componentRef.setInput('itemId', 'ID');
   });
 
   it('should be created', () => {

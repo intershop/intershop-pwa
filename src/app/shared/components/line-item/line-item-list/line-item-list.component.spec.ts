@@ -63,13 +63,13 @@ describe('Line Item List Component', () => {
 
   describe('totals', () => {
     it('should render totals if set', () => {
-      component.total = { value: 1 } as Price;
+      fixture.componentRef.setInput('total', { value: 1 } as Price);
       fixture.detectChanges();
       expect(element.textContent).toContain('quote.items.total.label');
     });
 
     it('should not render totals if no line items present', () => {
-      component.total = { value: 1 } as Price;
+      fixture.componentRef.setInput('total', { value: 1 } as Price);
       fixture.componentRef.setInput('lineItems', []);
       fixture.detectChanges();
       expect(element.textContent).not.toContain('quote.items.total.label');

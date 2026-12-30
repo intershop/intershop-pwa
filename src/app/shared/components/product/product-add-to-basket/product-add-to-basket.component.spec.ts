@@ -67,7 +67,7 @@ describe('Product Add To Basket Component', () => {
   });
 
   it('should show icon button when display type is icon', () => {
-    component.displayType = 'icon';
+    fixture.componentRef.setInput('displayType', 'icon');
     fixture.detectChanges();
     expect(element.querySelector('i.bi')).toBeTruthy();
   });

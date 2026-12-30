@@ -36,7 +36,7 @@ describe('Copilot Embedded Link Component', () => {
   });
 
   it('should render only the icon for the small view', () => {
-    component.view = 'small';
+    fixture.componentRef.setInput('view', 'small');
     fixture.detectChanges();
 
     expect(element.querySelector('.copilot-embedded-mobile .bi-stars')).toBeTruthy();

@@ -32,7 +32,7 @@ describe('Store Address Component', () => {
       latitude: 0,
       longitude: 0,
     };
-    component.store = store;
+    fixture.componentRef.setInput('store', store);
   });
 
   it('should be created', () => {

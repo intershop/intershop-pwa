@@ -27,7 +27,7 @@ describe('Product Attributes Component', () => {
     fixture = TestBed.createComponent(ProductAttributesComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.product = product;
+    fixture.componentRef.setInput('product', product);
 
     const translate = TestBed.inject(TranslateService);
     translate.setFallbackLang('en');
@@ -56,7 +56,7 @@ describe('Product Attributes Component', () => {
 
   it('should render product attributes name and multiple value when available', () => {
     product.attributes = [{ name: 'A', type: 'MultipleString', value: ['hallo', 'welt'] }];
-    component.multipleValuesSeparator = ':::';
+    fixture.componentRef.setInput('multipleValuesSeparator', ':::');
     fixture.detectChanges();
     expect(element.querySelector('.attribute-type').textContent).toEqual('A:');
     expect(element.querySelector('.attribute-value').textContent).toEqual('hallo:::welt');

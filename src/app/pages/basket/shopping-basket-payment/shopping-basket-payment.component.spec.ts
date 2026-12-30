@@ -44,7 +44,7 @@ describe('Shopping Basket Payment Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ShoppingBasketPaymentComponent);
     component = fixture.componentInstance;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
     component.priceType$ = of('gross');
     element = fixture.nativeElement;
   });

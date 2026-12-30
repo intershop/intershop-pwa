@@ -41,7 +41,7 @@ describe('Cms Carousel Component', () => {
         },
       ],
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
   });
 
   it('should be created', () => {

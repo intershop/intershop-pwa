@@ -47,7 +47,7 @@ describe('Checkout Address Component', () => {
     fixture = TestBed.createComponent(CheckoutAddressComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
   });
 
   it('should be created', () => {
@@ -79,13 +79,13 @@ describe('Checkout Address Component', () => {
   });
 
   it('should not render an error if no error occurs', () => {
-    component.error = undefined;
+    fixture.componentRef.setInput('error', undefined);
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-error-message')).toBeFalsy();
   });
 
   it('should render an error if an error occurs', () => {
-    component.error = makeHttpError({ status: 404 });
+    fixture.componentRef.setInput('error', makeHttpError({ status: 404 }));
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-error-message')).toBeTruthy();
   });

@@ -34,45 +34,43 @@ describe('Switch Component', () => {
   });
 
   it('should set aria-label attribute when ariaLabel is set', () => {
-    component.active = false;
-    component.ariaLabel = 'test aria label';
+    fixture.componentRef.setInput('active', false);
+    fixture.componentRef.setInput('ariaLabel', 'test aria label');
     fixture.detectChanges();
 
     expect(element.getElementsByClassName('form-check-input')[0].getAttribute('aria-label')).toBe('test aria label');
   });
 
   it('should display correct label when active', () => {
-    component.labelInactive = 'test label inactive';
-    component.labelActive = 'test label active';
-    component.active = true;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('labelInactive', 'test label inactive');
+    fixture.componentRef.setInput('labelActive', 'test label active');
+    fixture.componentRef.setInput('active', true);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id="formCheckLabel"]').innerHTML).toContain('test label active');
   });
 
   it('should display correct label when set to inactive', () => {
-    component.labelInactive = 'test label inactive';
-    component.labelActive = 'test label active';
-    component.active = false;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('labelInactive', 'test label inactive');
+    fixture.componentRef.setInput('labelActive', 'test label active');
+    fixture.componentRef.setInput('active', false);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id="formCheckLabel"]').innerHTML).toContain('test label inactive');
   });
 
   it('should update activeState when active input changes', () => {
-    component.active = false;
+    fixture.componentRef.setInput('active', false);
     component.ngOnChanges();
     expect(component.activeState).toBeFalse();
 
-    component.active = true;
+    fixture.componentRef.setInput('active', true);
     component.ngOnChanges();
     expect(component.activeState).toBeTrue();
   });
 
   it('should toggle state when toggleState is called', () => {
-    component.active = false;
+    fixture.componentRef.setInput('active', false);
     fixture.detectChanges();
     component.toggleState();
     expect(component.activeState).toBeTrue();
@@ -83,7 +81,7 @@ describe('Switch Component', () => {
   it('should emit toggleSwitch event with correct values', () => {
     const emitter = spy(component.toggleSwitch);
     fixture.detectChanges();
-    component.active = false;
+    fixture.componentRef.setInput('active', false);
 
     component.toggleState();
 

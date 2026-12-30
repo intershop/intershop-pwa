@@ -34,6 +34,7 @@ describe('Search No Result Component', () => {
     fixture = TestBed.createComponent(SearchNoResultComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('searchTerm', 'search term');
     translate = TestBed.inject(TranslateService);
     translate.setFallbackLang('en');
     translate.use('en');
@@ -46,7 +47,7 @@ describe('Search No Result Component', () => {
   });
 
   it('should render no result message with search term on template', () => {
-    component.searchTerm = 'Test Search Term';
+    fixture.componentRef.setInput('searchTerm', 'Test Search Term');
     translate.set('search.noResult.message', '{{0}}');
     fixture.detectChanges();
     expect(element.querySelector('.no-search-result-title')).toBeTruthy();

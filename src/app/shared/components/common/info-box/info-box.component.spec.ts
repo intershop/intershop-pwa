@@ -30,19 +30,19 @@ describe('Info Box Component', () => {
   });
 
   it('should not display an edit link if no editRouterLink is given', () => {
-    component.editRouterLink = undefined;
+    fixture.componentRef.setInput('editRouterLink', undefined);
     fixture.detectChanges();
     expect(element.querySelector('[title]')).toBeFalsy();
   });
 
   it('should display an edit link if editRouterLink is given', () => {
-    component.editRouterLink = '/checkout/address';
+    fixture.componentRef.setInput('editRouterLink', '/checkout/address');
     fixture.detectChanges();
     expect(element.querySelector('[title]')).toBeTruthy();
   });
 
   it('should display a title for the given heading', () => {
-    component.heading = 'Title';
+    fixture.componentRef.setInput('heading', 'Title');
     fixture.detectChanges();
     expect(element.textContent).toEqual('Title');
   });

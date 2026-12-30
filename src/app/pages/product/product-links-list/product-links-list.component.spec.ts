@@ -32,7 +32,8 @@ describe('Product Links List Component', () => {
     fixture = TestBed.createComponent(ProductLinksListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.links = productLink;
+    fixture.componentRef.setInput('productLinkTitle', 'title');
+    fixture.componentRef.setInput('links', productLink);
   });
 
   it('should be created', () => {
@@ -44,8 +45,7 @@ describe('Product Links List Component', () => {
   });
 
   it('should render all product slides if stocks filtering is off', () => {
-    component.displayOnlyAvailableProducts = false;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('displayOnlyAvailableProducts', false);
     fixture.detectChanges();
 
     expect(element.querySelectorAll('ish-product-item')).toHaveLength(3);
@@ -57,8 +57,7 @@ describe('Product Links List Component', () => {
       of({ sku, inStock: sku !== 'sku2' } as ProductInventory)
     );
 
-    component.displayOnlyAvailableProducts = true;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('displayOnlyAvailableProducts', true);
     fixture.detectChanges();
 
     expect(element.querySelectorAll('ish-product-item')).toHaveLength(2);

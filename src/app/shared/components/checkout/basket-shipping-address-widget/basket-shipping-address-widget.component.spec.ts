@@ -62,7 +62,7 @@ describe('Basket Shipping Address Widget Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(BasketShippingAddressWidgetComponent);
     component = fixture.componentInstance;
-    component.eligibleAddresses$ = of([]);
+    fixture.componentRef.setInput('eligibleAddresses$', of([]));
     element = fixture.nativeElement;
   });
 
@@ -99,7 +99,7 @@ describe('Basket Shipping Address Widget Component', () => {
     beforeEach(() => {
       const address = BasketMockData.getAddress();
       when(checkoutFacade.basketShippingAddress$).thenReturn(of(address));
-      component.eligibleAddresses$ = of([address, { ...address, id: 'test' }]);
+      fixture.componentRef.setInput('eligibleAddresses$', of([address, { ...address, id: 'test' }]));
     });
 
     it('should render if shipping is set', () => {
@@ -222,7 +222,7 @@ describe('Basket Shipping Address Widget Component', () => {
 
     beforeEach(() => {
       when(checkoutFacade.basketShippingAddress$).thenReturn(of(addresses[1]));
-      component.eligibleAddresses$ = of(addresses);
+      fixture.componentRef.setInput('eligibleAddresses$', of(addresses));
     });
 
     it('should only use valid addresses for selection display', done => {

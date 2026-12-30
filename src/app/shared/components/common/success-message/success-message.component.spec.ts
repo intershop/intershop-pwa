@@ -39,19 +39,15 @@ describe('Success Message Component', () => {
   });
 
   it('should render a message if a message occurs and toast is false', () => {
-    component.message = 'Test Message';
-    component.toast = false;
-
-    component.ngOnChanges();
+    fixture.componentRef.setInput('message', 'Test Message');
+    fixture.componentRef.setInput('toast', false);
     fixture.detectChanges();
     expect(element.querySelector('[role="alert"]')).toBeTruthy();
   });
 
   it('should trigger success toast if a message occurs and toast is true', () => {
-    component.message = 'Test Message';
-    component.toast = true;
-
-    component.ngOnChanges();
+    fixture.componentRef.setInput('message', 'Test Message');
+    fixture.componentRef.setInput('toast', true);
     fixture.detectChanges();
     verify(messageFacade.success(anything())).once();
   });

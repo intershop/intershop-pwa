@@ -122,7 +122,7 @@ describe('Formly Customer Address Form Component', () => {
   });
 
   it('should render the extension form if extension is true', () => {
-    component.extension = true;
+    fixture.componentRef.setInput('extension', true);
     fixture.detectChanges();
     expect(element.querySelector('ish-formly-address-extension-form')).toBeTruthy();
   });

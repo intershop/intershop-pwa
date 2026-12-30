@@ -55,8 +55,8 @@ describe('Account Overview Component', () => {
     translate.setFallbackLang('en');
     translate.use('en');
     translate.set('account.overview.personal_message.text', 'Hi, {{0}}.');
-    component.user = user;
-    component.customer = customer;
+    fixture.componentRef.setInput('user', user);
+    fixture.componentRef.setInput('customer', customer);
   });
 
   it('should be created', () => {
@@ -73,7 +73,7 @@ describe('Account Overview Component', () => {
 
   it('should display special personal text for b2b customer', () => {
     const customerB2B = { isBusinessCustomer: true } as Customer;
-    component.customer = customerB2B;
+    fixture.componentRef.setInput('customer', customerB2B);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=personal-message-b2b]')).toBeTruthy();
   });

@@ -67,8 +67,8 @@ describe('Account Product Notifications List Component', () => {
   });
 
   it('should render table when provided with data', () => {
-    component.productNotifications = productNotifications;
-    component.columnsToDisplay = ['productImage', 'product', 'notification'];
+    fixture.componentRef.setInput('productNotifications', productNotifications);
+    fixture.componentRef.setInput('columnsToDisplay', ['productImage', 'product', 'notification']);
     fixture.detectChanges();
 
     expect(element.querySelector('table.cdk-table')).toBeTruthy();
@@ -76,24 +76,24 @@ describe('Account Product Notifications List Component', () => {
   });
 
   it('should display table columns productImage if it is configured', () => {
-    component.productNotifications = productNotifications;
-    component.columnsToDisplay = ['productImage', 'product', 'notification'];
+    fixture.componentRef.setInput('productNotifications', productNotifications);
+    fixture.componentRef.setInput('columnsToDisplay', ['productImage', 'product', 'notification']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-product-image]')).toBeTruthy();
   });
 
   it('should display table column product if it is configured', () => {
-    component.productNotifications = productNotifications;
-    component.columnsToDisplay = ['product'];
+    fixture.componentRef.setInput('productNotifications', productNotifications);
+    fixture.componentRef.setInput('columnsToDisplay', ['product']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-product]')).toBeTruthy();
   });
 
   it('should display table column notification if it is configured', () => {
-    component.productNotifications = productNotifications;
-    component.columnsToDisplay = ['notification'];
+    fixture.componentRef.setInput('productNotifications', productNotifications);
+    fixture.componentRef.setInput('columnsToDisplay', ['notification']);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=th-notification]')).toBeTruthy();
