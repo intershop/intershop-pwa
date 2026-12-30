@@ -334,10 +334,13 @@ function checkComponent(componentClass: ClassDeclaration, template: string) {
         member.getDecorators().some(d => d.getName() === decorator)
       );
       const initializer = member.getInitializer();
-      const isSignalBased =
-        Node.isCallExpression(initializer) &&
-        Node.isIdentifier(initializer.getExpression()) &&
-        signalBasedFunctions.has(initializer.getExpression().getText());
+      // e.g. input(), input.required(), viewChild.required()
+      const signalFunction = Node.isCallExpression(initializer)
+        ? initializer.getExpression().asKind(SyntaxKind.PropertyAccessExpression)?.getName() === 'required'
+          ? initializer.getExpression().asKind(SyntaxKind.PropertyAccessExpression).getExpression()
+          : initializer.getExpression()
+        : undefined;
+      const isSignalBased = Node.isIdentifier(signalFunction) && signalBasedFunctions.has(signalFunction.getText());
 
       if (isDecoratorBased || isSignalBased) {
         if (!usedOnComponentTemplate(template, name) && member.findReferencesAsNodes()?.length === 0) {
