@@ -1,41 +1,14 @@
-import { Rule, Tree, chain, externalSchematic, noop } from '@angular-devkit/schematics';
-import { getWorkspace } from '@schematics/angular/utility/workspace';
+import { Rule, chain, externalSchematic, noop } from '@angular-devkit/schematics';
 import { dirname, join } from 'path';
 import { SignalInputsMigration as Options } from 'schemas/migrations/signal-inputs/schema';
 
 import { applyLintFix } from '../../utils/lint-fix';
 import { logMigrationStart } from '../../utils/log-migration';
 
+import { findOverrides, migrateOverrides } from './overrides';
 import { migrateSpecInputWrites } from './spec-inputs';
 
 const TEMPORARY_TSCONFIG = 'tsconfig.signal-inputs-migration.json';
-
-// theme overrides like `foo.component.b2c.ts`, the theme segment must not contain a dot
-const OVERRIDE_FILE_REGEX = /\.(component|directive|pipe)\.[^.]+\.ts$/;
-
-/**
- * Finds TypeScript theme overrides, i.e. files next to an existing standard file named `<name>.<theme>.ts`.
- */
-async function findTsOverrides(host: Tree): Promise<string[]> {
-  const workspace = await getWorkspace(host);
-  const sourceRoots = new Set(
-    [...workspace.projects.values()].map(project => project.sourceRoot ?? project.root).filter(Boolean)
-  );
-  const overrides: string[] = [];
-  for (const sourceRoot of sourceRoots) {
-    host.getDir(`/${sourceRoot}`).visit(filePath => {
-      if (
-        !filePath.includes('/node_modules/') &&
-        !filePath.endsWith('.spec.ts') &&
-        OVERRIDE_FILE_REGEX.test(filePath) &&
-        host.exists(filePath.replace(/\.[^.]+\.ts$/, '.ts'))
-      ) {
-        overrides.push(filePath.substring(1));
-      }
-    });
-  }
-  return overrides;
-}
 
 /**
  * Angular's migrations analyze the `tsConfig`s of all `build` and `test` targets. During the migration, the workspace
@@ -47,7 +20,7 @@ async function findTsOverrides(host: Tree): Promise<string[]> {
  */
 function addTemporaryAnalysisTarget(originalAngularJson: string): Rule {
   return async host => {
-    const overrides = await findTsOverrides(host);
+    const overrides = (await findOverrides(host, 'ts')).map(override => override.substring(1));
     const base = host.exists('/tsconfig.all.json')
       ? { extends: './tsconfig.all.json' }
       : { extends: './tsconfig.json', include: ['src/**/*.ts', 'projects/**/*.ts'] };
@@ -77,7 +50,8 @@ function removeTemporaryAnalysisTarget(originalAngularJson: string): Rule {
 /**
  * Migrates `@Input`, `@Output` and view/content queries of components and directives to `input()`, `output()` and
  * signal queries by delegating to Angular's `signals` migration (normal mode, skipped declarations get a TODO).
- * Before, specs set inputs of the tested component via `setInput()` instead of assigning them.
+ * Before, specs set inputs of the tested component via `setInput()` instead of assigning them. Afterwards, theme
+ * overrides are adapted to the migrated standard files.
  *
  * Can be limited to a directory with the `path` option; `specsOnly` only rewrites the specs.
  */
@@ -100,6 +74,7 @@ export function migrateSignalInputs(options: Options): Rule {
               insertTodos: true,
             }),
             removeTemporaryAnalysisTarget(originalAngularJson),
+            migrateOverrides(options.path),
           ]);
         },
     applyLintFix(),

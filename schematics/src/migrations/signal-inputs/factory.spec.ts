@@ -141,7 +141,8 @@ describe('BarComponent', () => {
         "<h1>{{ title() }}</h1><h2>{{ subtitle }}</h2>
         "
       `);
-      expect(tree.readContent('/src/app/bar/bar.component.b2c.ts')).toContain('@Input() title: string;');
+      expect(tree.readContent('/src/app/bar/bar.component.b2c.ts')).toContain('readonly title = input<string>();');
+      expect(tree.readContent('/src/app/bar/bar.component.b2c.ts')).toContain('@Input() subtitle: string;');
     });
   });
 
