@@ -37,7 +37,7 @@ export class LineItemEditComponent implements OnInit {
     this.context.hold(
       this.context.select('inventory').pipe(takeUntil(outputToObservable(this.modalDialogRef.closed))),
       inventory => {
-        this.modalDialogRef.options.confirmDisabled = !inventory?.inStock;
+        this.modalDialogRef.options().confirmDisabled = !inventory?.inStock;
       }
     );
   }

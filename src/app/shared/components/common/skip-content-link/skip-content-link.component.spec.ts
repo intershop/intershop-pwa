@@ -72,7 +72,7 @@ describe('Skip Content Link Component', () => {
 
     fixture.detectChanges();
 
-    expect(skipContentLinkComponent.skipToElementId).toBeTruthy();
+    expect(skipContentLinkComponent.skipToElementId()).toBeTruthy();
     expect(skipContentLinkComponent.generatedElementAfterListingId).toBeFalsy();
     expect(element.querySelector('[id^="element-after-listing-"]')).toBeNull();
   });

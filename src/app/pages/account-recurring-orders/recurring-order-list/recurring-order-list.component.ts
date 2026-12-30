@@ -54,7 +54,7 @@ export class RecurringOrderListComponent {
 
   /** Determine the heading of the delete modal and opens the modal. */
   openDeleteConfirmationDialog(recurringOrder: RecurringOrder, modal: ModalDialogComponent<string>) {
-    modal.options.titleText = this.translate.instant('account.recurring_order.delete_dialog.header', {
+    modal.options().titleText = this.translate.instant('account.recurring_order.delete_dialog.header', {
       0: recurringOrder.documentNo,
     });
     modal.show(recurringOrder.id);

@@ -1,12 +1,12 @@
 <ng-template #template>
   <ng-content select="[header]">
     <div class="modal-header">
-      @if (options.titleText) {
+      @if (options().titleText) {
         <h2 class="modal-title" [id]="`modal-title-${uuid}`">
-          @if (options.icon) {
-            <i class="bi bi-{{ options.icon }} {{ options.iconClass }} "></i>
+          @if (options().icon) {
+            <i class="bi bi-{{ options().icon }} {{ options().iconClass }} "></i>
           }
-          {{ options.titleText }}
+          {{ options().titleText }}
         </h2>
       }
       <button
@@ -22,22 +22,22 @@
   <ng-content select="[body]">
     <div class="modal-body"><ng-content /></div>
 
-    @if (options.confirmText || options.rejectText) {
+    @if (options().confirmText || options().rejectText) {
       <div class="modal-footer">
-        @if (options.confirmText) {
+        @if (options().confirmText) {
           <button
             class="btn btn-primary"
             data-testing-id="confirm"
             type="button"
-            [disabled]="options.confirmDisabled"
+            [disabled]="options().confirmDisabled"
             (click)="confirm()"
           >
-            {{ options.confirmText }}
+            {{ options().confirmText }}
           </button>
         }
-        @if (options.rejectText) {
+        @if (options().rejectText) {
           <button class="btn btn-secondary" data-testing-id="reject" type="button" (click)="hide()">
-            {{ options.rejectText }}
+            {{ options().rejectText }}
           </button>
         }
       </div>

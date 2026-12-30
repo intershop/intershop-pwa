@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * The Info Box Component renders the parent's outlet html in a box.
@@ -19,15 +19,15 @@ export class InfoBoxComponent {
   /**
    * Translation key of the box title (or a title text).
    */
-  @Input() heading: string;
+  readonly heading = input<string>(undefined);
 
   /**
    * Router link for Editing the displayed data. If a routerLink is given a link is displayed to route to an edit page
    */
-  @Input() editRouterLink: string;
+  readonly editRouterLink = input<string>(undefined);
 
   /**
    * Additional css classes to be passed to the infobox div
    */
-  @Input() cssClass: string;
+  readonly cssClass = input<string>(undefined);
 }

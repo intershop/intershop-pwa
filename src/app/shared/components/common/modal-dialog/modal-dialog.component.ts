@@ -3,16 +3,15 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  ContentChild,
   DestroyRef,
-  EventEmitter,
   Inject,
-  Input,
   OnDestroy,
-  Output,
   TemplateRef,
-  ViewChild,
+  contentChild,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroupDirective } from '@angular/forms';
@@ -82,16 +81,16 @@ export interface ModalOptions extends NgbModalOptions {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalDialogComponent<T> implements OnDestroy {
-  @Input({ required: true }) options: ModalOptions;
+  readonly options = input.required<ModalOptions>();
 
-  @Output() readonly confirmed = new EventEmitter<T>();
+  readonly confirmed = output<T>();
 
-  @Output() readonly closed = new EventEmitter<T>();
+  readonly closed = output<T>();
 
-  @Output() readonly shown = new EventEmitter<T>();
+  readonly shown = output<T>();
 
-  @ViewChild('template') modalDialogTemplate: TemplateRef<unknown>;
-  @ContentChild(FormGroupDirective) private formDirective: FormGroupDirective;
+  readonly modalDialogTemplate = viewChild<TemplateRef<unknown>>('template');
+  private readonly formDirective = contentChild(FormGroupDirective);
 
   // visible-for-testing
   ngbModalRef: NgbModalRef;
@@ -116,13 +115,14 @@ export class ModalDialogComponent<T> implements OnDestroy {
   show(data?: T) {
     this.data = data ? data : undefined;
     // Reset the form's submitted state so validation errors don't persist across modal open/close cycles.
-    this.formDirective?.resetForm();
+    this.formDirective()?.resetForm();
     // Mark for check to ensure that the modal is rendered with the latest data (this became necessary with ngx-translate v18 with its pipe now being pure).
     this.cdRef.markForCheck();
 
-    this.ngbModalRef = this.ngbModal.open(this.modalDialogTemplate, {
-      ...this.options,
-      ariaLabelledBy: this.options.titleText ? `modal-title-${this.uuid}` : this.options.ariaLabelledBy,
+    const options = this.options();
+    this.ngbModalRef = this.ngbModal.open(this.modalDialogTemplate(), {
+      ...this.options(),
+      ariaLabelledBy: options.titleText ? `modal-title-${this.uuid}` : options.ariaLabelledBy,
     });
 
     race(this.ngbModalRef.dismissed, this.hide$)
@@ -157,7 +157,7 @@ export class ModalDialogComponent<T> implements OnDestroy {
    */
   // not-dead-code
   scrollToAnchor(anchor: string) {
-    if (this.options.scrollable) {
+    if (this.options().scrollable) {
       const element = this.document.getElementById(anchor);
       if (element) {
         setTimeout(() => {

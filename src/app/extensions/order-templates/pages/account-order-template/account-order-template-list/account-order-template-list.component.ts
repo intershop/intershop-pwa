@@ -32,7 +32,7 @@ export class AccountOrderTemplateListComponent {
 
   /** Determine the heading of the delete modal and opens the modal. */
   openDeleteConfirmationDialog(orderTemplate: OrderTemplate, modal: ModalDialogComponent<string>) {
-    modal.options.titleText = this.translate.instant('account.order_templates.delete_dialog.header', {
+    modal.options().titleText = this.translate.instant('account.order_templates.delete_dialog.header', {
       0: orderTemplate.title,
     });
     modal.show(orderTemplate.id);

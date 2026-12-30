@@ -4,13 +4,13 @@
     class="form-check-input"
     role="switch"
     type="checkbox"
-    [attr.aria-label]="ariaLabel"
-    [checked]="active"
-    [disabled]="disabled"
-    [id]="id"
+    [attr.aria-label]="ariaLabel()"
+    [checked]="active()"
+    [disabled]="disabled()"
+    [id]="id()"
     (click)="toggleState()"
   />
-  <label class="form-check-label" data-testing-id="formCheckLabel" [for]="id">{{
-    activeState ? labelActive : labelInactive
+  <label class="form-check-label" data-testing-id="formCheckLabel" [for]="id()">{{
+    activeState ? labelActive() : labelInactive()
   }}</label>
 </div>

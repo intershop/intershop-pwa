@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
@@ -21,11 +21,11 @@ const MAX_SIZE: Readonly<Record<'desktop' | 'mobile', number>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PagingComponent {
-  @Input({ required: true }) currentPage: number;
-  @Input({ required: true }) itemCount: number;
-  @Input({ required: true }) pageSize: number;
+  readonly currentPage = input.required<number>();
+  readonly itemCount = input.required<number>();
+  readonly pageSize = input.required<number>();
 
-  @Output() readonly goToPage: EventEmitter<number> = new EventEmitter<number>();
+  readonly goToPage = output<number>();
 
   maxSize$: Observable<number> = this.appFacade.deviceType$.pipe(
     map(deviceType => (deviceType === 'mobile' ? MAX_SIZE.mobile : MAX_SIZE.desktop))

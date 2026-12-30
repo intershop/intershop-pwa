@@ -4,8 +4,8 @@
   #skipContentLink
   class="d-none d-lg-block skip-content-link"
   data-nosnippet
-  [href]="`#${skipToElementId || generatedElementAfterListingId}`"
-  >{{ linkText | translate }}</a
+  [href]="`#${skipToElementId() || generatedElementAfterListingId}`"
+  >{{ linkText() | translate }}</a
 >
 
 <ng-content />

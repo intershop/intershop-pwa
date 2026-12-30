@@ -1,11 +1,11 @@
-@if (itemCount && itemCount > pageSize && currentPage) {
+@if (itemCount() && itemCount() > pageSize() && currentPage()) {
   <nav [attr.aria-label]="'navigation.paging.aria_label' | translate">
     <ngb-pagination
-      [collectionSize]="itemCount"
+      [collectionSize]="itemCount()"
       [ellipses]="true"
       [maxSize]="maxSize$ | async"
-      [page]="currentPage"
-      [pageSize]="pageSize"
+      [page]="currentPage()"
+      [pageSize]="pageSize()"
       [rotate]="true"
       (pageChange)="setPage($event)"
     />

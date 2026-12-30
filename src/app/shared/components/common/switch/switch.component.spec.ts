@@ -26,11 +26,11 @@ describe('Switch Component', () => {
 
   it('should initialize with default values', () => {
     fixture.detectChanges();
-    expect(component.active).toBeFalse();
-    expect(component.labelActive).toBeEmpty();
-    expect(component.labelInactive).toBeEmpty();
-    expect(component.disabled).toBeFalse();
-    expect(component.ariaLabel).toBeEmpty();
+    expect(component.active()).toBeFalse();
+    expect(component.labelActive()).toBeEmpty();
+    expect(component.labelInactive()).toBeEmpty();
+    expect(component.disabled()).toBeFalse();
+    expect(component.ariaLabel()).toBeEmpty();
   });
 
   it('should set aria-label attribute when ariaLabel is set', () => {
@@ -87,9 +87,9 @@ describe('Switch Component', () => {
 
     verify(emitter.emit(anything())).once();
     const [arg] = capture(emitter.emit).last();
-    expect(arg).toEqual({ active: true, id: component.id });
+    expect(arg).toEqual({ active: true, id: component.id() });
 
     component.toggleState();
-    expect(arg).toEqual({ active: true, id: component.id });
+    expect(arg).toEqual({ active: true, id: component.id() });
   });
 });

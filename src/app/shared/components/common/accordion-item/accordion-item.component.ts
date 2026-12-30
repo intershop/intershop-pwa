@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { v4 as uuid } from 'uuid';
 
 @Component({
@@ -8,8 +8,8 @@ import { v4 as uuid } from 'uuid';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccordionItemComponent {
-  @Input() heading: string;
-  @Input() dataTestingId: string;
+  readonly heading = input<string>(undefined);
+  readonly dataTestingId = input<string>(undefined);
 
   isCollapsed = true;
 

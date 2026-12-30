@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { MessageFacade } from 'ish-core/facades/message.facade';
 
@@ -10,21 +10,22 @@ import { MessageFacade } from 'ish-core/facades/message.facade';
 })
 export class SuccessMessageComponent implements OnChanges {
   /**  key or message is accepted */
-  @Input({ required: true }) message: string;
-  @Input() toast = true;
+  readonly message = input.required<string>();
+  readonly toast = input(true);
 
   constructor(private messageFacade: MessageFacade) {}
 
   ngOnChanges() {
-    if (this.toast) {
+    if (this.toast()) {
       this.displayToast();
     }
   }
 
   private displayToast() {
-    if (this.message) {
+    const message = this.message();
+    if (message) {
       this.messageFacade.success({
-        message: this.message,
+        message,
       });
     }
   }

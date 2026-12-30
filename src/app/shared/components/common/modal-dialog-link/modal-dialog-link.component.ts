@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ContentChild, Input, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, input, viewChild } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { LazyLoadingContentDirective } from 'ish-core/directives/lazy-loading-content.directive';
@@ -32,23 +32,23 @@ export class ModalDialogLinkComponent {
   /**
    * Link Text (translation key).
    */
-  @Input({ required: true }) linkText: string;
+  readonly linkText = input.required<string>();
 
   /**
    * Modal dialog options (see also {@link ModalDialogComponent}).
    */
-  @Input() options: ModalOptions;
+  readonly options = input<ModalOptions>(undefined);
 
-  @ViewChild('modalDialog') modal: ModalDialogComponent<unknown>;
+  readonly modal = viewChild<ModalDialogComponent<unknown>>('modalDialog');
 
-  @ContentChild(LazyLoadingContentDirective) lazyContent: LazyLoadingContentDirective;
+  readonly lazyContent = contentChild(LazyLoadingContentDirective);
 
   shown$ = new BehaviorSubject(false);
 
   /** enable parent components to close the modal */
   // not-dead-code
   hide() {
-    this.modal.hide();
+    this.modal().hide();
   }
 
   shown(): void {

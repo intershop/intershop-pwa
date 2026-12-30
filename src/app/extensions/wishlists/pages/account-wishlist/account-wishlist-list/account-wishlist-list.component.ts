@@ -59,7 +59,7 @@ export class AccountWishlistListComponent implements OnChanges {
     this.translate
       .get('account.wishlists.delete_wishlist_dialog.header', { 0: wishlist.title })
       .pipe(take(1), takeUntilDestroyed(this.destroyRef))
-      .subscribe(res => (modal.options.titleText = res));
+      .subscribe(res => (modal.options().titleText = res));
 
     modal.show(wishlist.id);
   }

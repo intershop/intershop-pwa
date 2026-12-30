@@ -6,11 +6,10 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
   Inject,
-  Input,
-  Output,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
@@ -25,11 +24,11 @@ import { filter, map } from 'rxjs/operators';
 })
 export class InPlaceEditComponent implements AfterViewInit {
   // localization key, can be used to give the edit-pen icon a more descriptive aria label that describes what will be edited when clicking it
-  @Input() ariaLabelName = '';
-  @Input() buttonClass: string;
-  @Input() confirmDisabled = false;
-  @Output() readonly edited = new EventEmitter<void>();
-  @Output() readonly aborted = new EventEmitter<void>();
+  readonly ariaLabelName = input('');
+  readonly buttonClass = input<string>(undefined);
+  readonly confirmDisabled = input(false);
+  readonly edited = output<void>();
+  readonly aborted = output<void>();
 
   private mode: 'edit' | 'view' = 'view';
   private destroyRef = inject(DestroyRef);
@@ -67,7 +66,7 @@ export class InPlaceEditComponent implements AfterViewInit {
   }
 
   confirm() {
-    if (this.confirmDisabled) {
+    if (this.confirmDisabled()) {
       return;
     }
     this.mode = 'view';
