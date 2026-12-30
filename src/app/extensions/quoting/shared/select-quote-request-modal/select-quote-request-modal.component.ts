@@ -27,7 +27,9 @@ import { ProductAddToQuoteDialogComponent } from '../product-add-to-quote-dialog
 })
 export class SelectQuoteRequestModalComponent implements OnInit {
   // set by the guard that opens the modal
+  // not-dead-code
   sku: string;
+  // not-dead-code
   quantity = 1;
   // not-dead-code
   modalRef: NgbModalRef;
