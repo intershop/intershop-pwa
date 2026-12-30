@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, ReplaySubject, map } from 'rxjs';
 
@@ -13,9 +13,9 @@ import { HighlightPipe } from 'ish-core/pipes/highlight.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuggestSearchTermsComponent implements OnInit {
-  @Input() maxRecentlySearchedWords: number;
-  @Input() inputTerms$ = new ReplaySubject<string>(1);
-  @Output() readonly submitSearch = new EventEmitter<string>();
+  readonly maxRecentlySearchedWords = input<number>(undefined);
+  readonly inputTerms$ = input(new ReplaySubject<string>(1));
+  readonly submitSearch = output<string>();
 
   searchTerms$: Observable<string[]>;
 
@@ -23,7 +23,7 @@ export class SuggestSearchTermsComponent implements OnInit {
 
   ngOnInit() {
     this.searchTerms$ = this.shoppingFacade.recentSearchTerms$.pipe(
-      map(terms => terms.slice(0, this.maxRecentlySearchedWords))
+      map(terms => terms.slice(0, this.maxRecentlySearchedWords()))
     );
   }
 

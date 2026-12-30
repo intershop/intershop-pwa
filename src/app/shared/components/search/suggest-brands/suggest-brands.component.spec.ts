@@ -28,7 +28,7 @@ describe('Suggest Brands Component', () => {
     ]);
     fixture.componentRef.setInput('maxAutoSuggests', 2);
     fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
-    component.inputTerms$.next('brand');
+    component.inputTerms$().next('brand');
   });
 
   it('should be created', () => {

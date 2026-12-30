@@ -1,5 +1,5 @@
 import { SlicePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ReplaySubject } from 'rxjs';
 
@@ -14,11 +14,11 @@ import { SuggestProductsTileComponent } from 'ish-shared/components/search/sugge
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuggestProductsComponent {
-  @Input({ required: true }) products: string[];
-  @Input() maxAutoSuggests: number;
-  @Input() inputTerms$ = new ReplaySubject<string>(1);
-  @Input() deviceType: DeviceType;
-  @Output() readonly routeChange = new EventEmitter<void>();
+  readonly products = input.required<string[]>();
+  readonly maxAutoSuggests = input<number>(undefined);
+  readonly inputTerms$ = input(new ReplaySubject<string>(1));
+  readonly deviceType = input<DeviceType>(undefined);
+  readonly routeChange = output<void>();
 
   handleInputFocus(): void {
     this.routeChange.emit();

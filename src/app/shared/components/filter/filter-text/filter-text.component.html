@@ -1,4 +1,4 @@
-<ul class="filter-list" [id]="filterElement.id">
+<ul class="filter-list" [id]="filterElement().id">
   @for (facet of getFacets(); track facet.name) {
     <li class="filter-item filter-layer{{ facet.level }}" [class.filter-selected]="facet.selected">
       <!-- selected -->
@@ -12,7 +12,7 @@
         >
           <span class="filter-item-name"> {{ facet.displayName }} </span>
           <span class="count"> ({{ facet.count }}) </span>
-          @if (filterElement.displayType === 'text_clear') {
+          @if (filterElement().displayType === 'text_clear') {
             <i class="bi bi-x-lg float-end filter-clear"></i>
           }
         </button>
@@ -30,15 +30,15 @@
     </li>
   }
   <!-- show all/less -->
-  @if (filterElement.limitCount !== -1 && facets.length > filterElement.limitCount) {
+  @if (filterElement().limitCount !== -1 && facets.length > filterElement().limitCount) {
     <li class="filter-item">
       <button
         class="btn btn-link btn-link-action"
         type="button"
         [attr.aria-label]="
           showAll()
-            ? ('search.filter.show_less.link.aria_label' | translate: { filterGroupName: filterElement.name })
-            : ('search.filter.show_all.link.aria_label' | translate: { filterGroupName: filterElement.name })
+            ? ('search.filter.show_less.link.aria_label' | translate: { filterGroupName: filterElement().name })
+            : ('search.filter.show_all.link.aria_label' | translate: { filterGroupName: filterElement().name })
         "
         (click)="showAll.set(!showAll())"
       >

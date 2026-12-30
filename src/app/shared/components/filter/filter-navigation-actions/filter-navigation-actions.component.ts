@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input, output } from '@angular/core';
 
 import { FilterNavigation } from 'ish-core/models/filter-navigation/filter-navigation.model';
 import { URLFormParams } from 'ish-core/utils/url-form-params';
@@ -10,12 +10,12 @@ import { URLFormParams } from 'ish-core/utils/url-form-params';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterNavigationActionsComponent implements OnChanges {
-  @Input({ required: true }) filterNavigation: FilterNavigation;
-  @Output() readonly clearFilters = new EventEmitter<void>();
+  readonly filterNavigation = input.required<FilterNavigation>();
+  readonly clearFilters = output<void>();
   selected: { searchParameter: URLFormParams; displayName: string; filterName: string }[];
 
   ngOnChanges() {
-    this.selected = this.filterNavigation?.filter?.reduce(
+    this.selected = this.filterNavigation()?.filter?.reduce(
       (acc, filterElement) => [
         ...acc,
         ...filterElement.facets

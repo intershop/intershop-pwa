@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Observable, ReplaySubject, map } from 'rxjs';
 
@@ -15,9 +15,9 @@ import { ProductImageComponent } from 'ish-shared/components/product/product-ima
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuggestProductsTileComponent implements OnInit {
-  @Input() inputTerms$ = new ReplaySubject<string>(1);
-  @Input() deviceType: DeviceType;
-  @Output() readonly routeChange = new EventEmitter<void>();
+  readonly inputTerms$ = input(new ReplaySubject<string>(1));
+  readonly deviceType = input<DeviceType>(undefined);
+  readonly routeChange = output<void>();
 
   productURL$: Observable<string>;
   productName$: Observable<string>;
@@ -29,7 +29,7 @@ export class SuggestProductsTileComponent implements OnInit {
     this.productName$ = this.context
       .select('product', 'name')
       // truncate product name on desktop only
-      .pipe(map(name => (this.deviceType === 'desktop' ? this.truncate(name, 38) : name)));
+      .pipe(map(name => (this.deviceType() === 'desktop' ? this.truncate(name, 38) : name)));
   }
 
   private truncate(text: string, limit: number): string {

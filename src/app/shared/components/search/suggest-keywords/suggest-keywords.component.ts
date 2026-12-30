@@ -1,5 +1,5 @@
 import { AsyncPipe, SlicePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ReplaySubject } from 'rxjs';
 
@@ -13,10 +13,10 @@ import { HighlightPipe } from 'ish-core/pipes/highlight.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuggestKeywordsComponent {
-  @Input() keywords: Keyword[];
-  @Input() maxAutoSuggests: number;
-  @Input() inputTerms$ = new ReplaySubject<string>(1);
-  @Output() readonly submitSearch = new EventEmitter<string>();
+  readonly keywords = input<Keyword[]>(undefined);
+  readonly maxAutoSuggests = input<number>(undefined);
+  readonly inputTerms$ = input(new ReplaySubject<string>(1));
+  readonly submitSearch = output<string>();
 
   submit(term: string) {
     this.submitSearch.emit(term);

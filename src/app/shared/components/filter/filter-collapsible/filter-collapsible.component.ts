@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 
 import { Filter } from 'ish-core/models/filter/filter.model';
 
@@ -9,7 +9,7 @@ import { Filter } from 'ish-core/models/filter/filter.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterCollapsibleComponent {
-  @Input({ required: true }) filterElement: Filter;
+  readonly filterElement = input.required<Filter>();
   readonly collapsed = model<boolean>();
 
   toggle() {

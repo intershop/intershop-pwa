@@ -31,7 +31,7 @@ describe('Filter Text Component', () => {
     element = fixture.nativeElement;
 
     fixture.componentRef.setInput('filterElement', filterElement);
-    component.filterElement.id = 'TextboxFilter';
+    component.filterElement().id = 'TextboxFilter';
   });
 
   it('should be created', () => {

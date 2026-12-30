@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, model, output } from '@angular/core';
 
 import { Facet } from 'ish-core/models/facet/facet.model';
 import { Filter } from 'ish-core/models/filter/filter.model';
@@ -19,8 +19,10 @@ import { URLFormParams } from 'ish-core/utils/url-form-params';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterTextComponent implements OnInit {
-  @Input({ required: true }) filterElement: Filter;
-  @Output() readonly applyFilter = new EventEmitter<{ searchParameter: URLFormParams }>();
+  readonly filterElement = input.required<Filter>();
+  readonly applyFilter = output<{
+    searchParameter: URLFormParams;
+  }>();
 
   /**
    * two-way-binding (banana in a box) [(showAll)]="showAllElements[element.name]"
@@ -31,9 +33,9 @@ export class FilterTextComponent implements OnInit {
   facets: Facet[] = [];
 
   ngOnInit() {
-    this.maxLevel = Math.max(...this.filterElement.facets.map(o => o.level)) || 0;
+    this.maxLevel = Math.max(...this.filterElement().facets.map(o => o.level)) || 0;
 
-    this.facets = this.filterElement.facets.filter(x => x.selected || !this.maxLevel || x.level >= this.maxLevel);
+    this.facets = this.filterElement().facets.filter(x => x.selected || !this.maxLevel || x.level >= this.maxLevel);
   }
 
   filter(facet: Facet) {
@@ -46,7 +48,8 @@ export class FilterTextComponent implements OnInit {
   getFacets() {
     const facets = [...this.facets];
 
-    if (this.showAll() || this.filterElement.limitCount === -1) {
+    const filterElement = this.filterElement();
+    if (this.showAll() || filterElement.limitCount === -1) {
       return facets;
     }
 
@@ -54,6 +57,6 @@ export class FilterTextComponent implements OnInit {
 
     return facets
       .sort((a, b) => (a.selected > b.selected ? -1 : a.selected < b.selected ? 1 : 0))
-      .slice(0, Math.max(this.filterElement.limitCount || 0, selectedFacetsCount));
+      .slice(0, Math.max(filterElement.limitCount || 0, selectedFacetsCount));
   }
 }

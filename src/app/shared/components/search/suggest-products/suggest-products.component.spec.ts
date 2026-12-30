@@ -45,7 +45,7 @@ describe('Suggest Products Component', () => {
     fixture.componentRef.setInput('products', ['12345', '67890']);
     fixture.componentRef.setInput('maxAutoSuggests', 2);
     fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
-    component.inputTerms$.next('cat');
+    component.inputTerms$().next('cat');
     fixture.componentRef.setInput('deviceType', 'desktop');
   });
 

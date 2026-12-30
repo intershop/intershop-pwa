@@ -55,7 +55,7 @@ describe('Filter Dropdown Component', () => {
 
   it('should set isMultiSelect to false for single selection type', () => {
     fixture.componentRef.setInput('filterElement', {
-      ...component.filterElement,
+      ...component.filterElement(),
       selectionType: 'single',
       facets: [facet('Color_of_Product', 'red')],
     } as Filter);
@@ -79,8 +79,9 @@ describe('Filter Dropdown Component', () => {
   });
 
   it('should emit applyFilter when single select facet changes', () => {
+    const filterElement = component.filterElement();
     fixture.componentRef.setInput('filterElement', {
-      ...component.filterElement,
+      ...filterElement,
       selectionType: 'single',
       facets: [facet('Color_of_Product', 'red'), facet('Color_of_Product', 'blue')],
     } as Filter);
@@ -89,7 +90,7 @@ describe('Filter Dropdown Component', () => {
 
     const eventEmitter$ = spy(component.applyFilter);
 
-    component.onSingleChange(component.filterElement.facets[0]);
+    component.onSingleChange(filterElement.facets[0]);
 
     verify(eventEmitter$.emit(deepEqual({ searchParameter: { Color_of_Product: ['red'] } }))).once();
   });

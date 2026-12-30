@@ -4,7 +4,7 @@
       <ish-product-image imageType="S" />
     </a>
     <a
-      [innerHTML]="productName$ | async | ishHighlight: (inputTerms$ | async)"
+      [innerHTML]="productName$ | async | ishHighlight: (inputTerms$() | async)"
       [routerLink]="productURL"
       (click)="handleInputFocus()"
     ></a>

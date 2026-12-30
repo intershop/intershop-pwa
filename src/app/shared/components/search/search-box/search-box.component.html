@@ -7,14 +7,14 @@
     id="header-search-input"
     type="search"
     [attr.aria-label]="'search.searchbox.label' | translate"
-    [placeholder]="configuration?.placeholder || ''"
+    [placeholder]="configuration()?.placeholder || ''"
     [value]="inputSearchTerm ?? ''"
     (focus)="handleFocus(true)"
     (input)="handleInput($event.target)"
     (keydown.enter)="submitSearch(searchInput.value)"
   />
 
-  @if (configuration?.autoSuggest && suggestions$ | async; as results) {
+  @if (configuration()?.autoSuggest && suggestions$ | async; as results) {
     @if ((searchBoxResults$ | async) && (hasMinimumCharCount$ | async)) {
       <div aria-labelledby="header-search-input" class="search-suggest-container" id="search-suggest-layer">
         <div class="col-12 d-flex flex-column" [class.col-md-5]="results.products?.length">
@@ -22,7 +22,7 @@
             <ish-suggest-keywords
               [inputTerms$]="inputSearchTerms$"
               [keywords]="results.keywords"
-              [maxAutoSuggests]="configuration?.maxAutoSuggests"
+              [maxAutoSuggests]="configuration()?.maxAutoSuggests"
               (submitSearch)="submitSearch($event)"
             />
           }
@@ -52,7 +52,7 @@
             }"
           >
             <ish-suggest-products
-              [deviceType]="deviceType"
+              [deviceType]="deviceType()"
               [inputTerms$]="inputSearchTerms$"
               [maxAutoSuggests]="8"
               [products]="results.products"
@@ -97,7 +97,7 @@
       }
     }
   } @else {
-    @if ((searchedTerms$ | async) && configuration?.autoSuggest) {
+    @if ((searchedTerms$ | async) && configuration()?.autoSuggest) {
       <div class="search-suggest-container">
         <div class="col-12">
           <ish-suggest-search-terms
@@ -131,7 +131,7 @@
 
     <!-- Search button -->
     <!-- omit the fixed label when custom button text is visible to satisfy label-in-name -->
-    @let searchButtonLabel = configuration?.buttonText ? null : ('search.searchbox.button.title' | translate);
+    @let searchButtonLabel = configuration()?.buttonText ? null : ('search.searchbox.button.title' | translate);
     <button
       class="btn btn-secondary btn-search"
       name="search"
@@ -142,10 +142,10 @@
       (focus)="handleFocus(true)"
     >
       <!-- search button with icon -->
-      @if (!configuration?.buttonText) {
+      @if (!configuration()?.buttonText) {
         <i aria-hidden="true" class="searchbox-icon" [class]="`bi bi-${usedIcon}`"></i>
       } @else {
-        {{ configuration?.buttonText }}
+        {{ configuration()?.buttonText }}
       }
 
       <!-- search button with text -->

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input, output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 
 import { Facet } from 'ish-core/models/facet/facet.model';
@@ -20,16 +20,18 @@ import { URLFormParams } from 'ish-core/utils/url-form-params';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterDropdownComponent implements OnChanges {
-  @Input({ required: true }) filterElement: Filter;
-  @Output() readonly applyFilter = new EventEmitter<{ searchParameter: URLFormParams }>();
+  readonly filterElement = input.required<Filter>();
+  readonly applyFilter = output<{
+    searchParameter: URLFormParams;
+  }>();
 
   selectedFacetsControl = new FormControl<Facet | Facet[]>([], { nonNullable: true });
   isMultiSelect = true;
 
   ngOnChanges() {
-    this.isMultiSelect = this.filterElement.selectionType !== 'single';
+    this.isMultiSelect = this.filterElement().selectionType !== 'single';
 
-    const selectedFacets = this.filterElement.facets.filter(x => x.selected);
+    const selectedFacets = this.filterElement().facets.filter(x => x.selected);
     this.selectedFacetsControl.setValue(this.isMultiSelect ? selectedFacets : (selectedFacets[0] ?? undefined), {
       emitEvent: false,
     });
@@ -41,7 +43,7 @@ export class FilterDropdownComponent implements OnChanges {
 
   onSingleChange(facet: Facet) {
     if (!this.isMultiSelect) {
-      const facetToApply = facet ?? this.filterElement.facets.find(f => f.selected);
+      const facetToApply = facet ?? this.filterElement().facets.find(f => f.selected);
       if (facetToApply) {
         this.apply(facetToApply);
       }
