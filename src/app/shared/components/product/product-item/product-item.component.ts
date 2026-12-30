@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -18,8 +18,8 @@ export type ProductItemDisplayType = 'row' | 'tile';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductItemComponent implements OnInit {
-  @Input() displayType: ProductItemDisplayType = 'tile';
-  @Input() loading: ImageLoading;
+  readonly displayType = input<ProductItemDisplayType>('tile');
+  readonly loading = input<ImageLoading>(undefined);
 
   product$: Observable<ProductView>;
   loading$: Observable<boolean>;
@@ -32,7 +32,7 @@ export class ProductItemComponent implements OnInit {
   }
 
   get isTile() {
-    return this.displayType === 'tile';
+    return this.displayType() === 'tile';
   }
 
   get isRow() {

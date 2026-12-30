@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -10,8 +10,8 @@ import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductQuantityLabelComponent implements OnInit {
-  @Input() for = '';
-  @Input() translationKey = 'product.quantity.label';
+  readonly for = input('');
+  readonly translationKey = input('product.quantity.label');
 
   visible$: Observable<boolean>;
 

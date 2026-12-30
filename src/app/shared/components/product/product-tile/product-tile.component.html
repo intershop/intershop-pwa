@@ -2,7 +2,7 @@
 @if (product && !product.failed) {
   <div class="product-tile" [attr.data-testing-sku]="product.sku">
     <div class="product-image-container">
-      <ish-product-image imageType="M" [link]="true" [loading]="loading" />
+      <ish-product-image imageType="M" [link]="true" [loading]="loading()" />
       <ish-product-label />
     </div>
     <ish-product-name />

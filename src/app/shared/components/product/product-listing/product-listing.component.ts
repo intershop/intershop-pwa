@@ -1,13 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  Input,
-  OnInit,
-  inject,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -27,11 +18,11 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListingComponent implements OnInit {
-  @Input() categoryId: string;
+  readonly categoryId = input<string>(undefined);
   // TODO: make this a proper signal with the next Angular version
   readonly productListingId = input<ProductListingID>();
-  @Input() mode: 'endless-scrolling' | 'paging' = 'endless-scrolling';
-  @Input() fragmentOnRouting = 'product-list-top';
+  readonly mode = input<'endless-scrolling' | 'paging'>('endless-scrolling');
+  readonly fragmentOnRouting = input('product-list-top');
 
   productListingView$: Observable<ProductListingView>;
   viewType$: Observable<ViewType>;
@@ -86,7 +77,7 @@ export class ProductListingComponent implements OnInit {
   }
 
   get isEndlessScrolling() {
-    return this.mode === 'endless-scrolling';
+    return this.mode() === 'endless-scrolling';
   }
 
   get isPaging() {

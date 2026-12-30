@@ -3,10 +3,10 @@ import {
   Component,
   ElementRef,
   Inject,
-  Input,
   OnChanges,
   OnDestroy,
   effect,
+  input,
   viewChild,
 } from '@angular/core';
 import { isEqual } from 'lodash-es';
@@ -33,13 +33,15 @@ import { ProductItemDisplayType } from 'ish-shared/components/product/product-it
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsListComponent implements OnChanges, OnDestroy {
-  @Input({ required: true }) productSKUs: string[];
-  @Input() listStyle: string;
-  @Input() slideItems: number;
+  readonly productSKUs = input.required<string[]>();
+  readonly listStyle = input<string>(undefined);
+  readonly slideItems = input<number>(undefined);
   // accepts the unchecked string parameter of CMS components
-  @Input({ transform: (value: string) => value as ProductItemDisplayType }) listItemStyle: ProductItemDisplayType;
-  @Input() listItemCSSClass: string;
-  @Input() listItemConfiguration: Partial<ProductContextDisplayProperties>;
+  readonly listItemStyle = input<ProductItemDisplayType, string>(undefined, {
+    transform: (value: string) => value as ProductItemDisplayType,
+  });
+  readonly listItemCSSClass = input<string>(undefined);
+  readonly listItemConfiguration = input<Partial<ProductContextDisplayProperties>>(undefined);
 
   productSKUs$: Observable<string[]>;
 
@@ -83,10 +85,10 @@ export class ProductsListComponent implements OnChanges, OnDestroy {
   }
 
   ngOnChanges(): void {
-    this.configureSlides(this.slideItems);
+    this.configureSlides(this.slideItems());
 
     // remove all SKUs from the productSKUs Array that are also contained in the failed products Array
-    this.productSKUs$ = combineLatest([of(this.productSKUs), this.shoppingFacade.failedProducts$]).pipe(
+    this.productSKUs$ = combineLatest([of(this.productSKUs()), this.shoppingFacade.failedProducts$]).pipe(
       distinctUntilChanged<[string[], string[]]>(isEqual),
       map(([skus, failed]) => skus.filter(x => !failed.includes(x)))
     );

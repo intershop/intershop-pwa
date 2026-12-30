@@ -1,24 +1,24 @@
 <!-- desktop: display enhanced select boxes with color codes or swatch images with labels -->
 @if ((deviceType$ | async) === 'desktop') {
   <div ngbDropdown>
-    <button class="btn variation-select" ngbDropdownToggle type="button" [id]="uuid + group.id">
-      @for (option of group.options; track option.value) {
+    <button class="btn variation-select" ngbDropdownToggle type="button" [id]="uuid() + group().id">
+      @for (option of group().options; track option.value) {
         @if (option.active) {
-          <ng-container *ngTemplateOutlet="optionTemplate; context: { group, option }" />
+          <ng-container *ngTemplateOutlet="optionTemplate; context: { group: group(), option }" />
         }
       }
     </button>
-    <div class="variation-options" ngbDropdownMenu [attr.aria-labelledby]="`${uuid + group.id}label`">
-      @for (option of group.options; track option.value) {
-        @if (!option.alternativeCombination || multipleOptions) {
+    <div class="variation-options" ngbDropdownMenu [attr.aria-labelledby]="`${uuid() + group().id}label`">
+      @for (option of group().options; track option.value) {
+        @if (!option.alternativeCombination || multipleOptions()) {
           <button
             ngbDropdownItem
             type="button"
-            [attr.data-testing-id]="`${group.id}-${option.value}`"
+            [attr.data-testing-id]="`${group().id}-${option.value}`"
             [value]="option.value"
-            (click)="optionChange(group.id, option.value)"
+            (click)="optionChange(group().id, option.value)"
           >
-            <ng-container *ngTemplateOutlet="optionTemplate; context: { group, option }" />
+            <ng-container *ngTemplateOutlet="optionTemplate; context: { group: group(), option }" />
           </button>
         }
       }
@@ -27,10 +27,10 @@
 } @else {
   <!-- mobile/tablet: display a list of color codes or swatch images with labels -->
   <div class="mobile-variation-select">
-    @for (option of group.options; track option.value) {
+    @for (option of group().options; track option.value) {
       <div class="mobile-variation-option">
-        <button class="btn btn-link btn-link-action" type="button" (click)="optionChange(group.id, option.value)">
-          <ng-container *ngTemplateOutlet="optionTemplate; context: { group, option }" />
+        <button class="btn btn-link btn-link-action" type="button" (click)="optionChange(group().id, option.value)">
+          <ng-container *ngTemplateOutlet="optionTemplate; context: { group: group(), option }" />
         </button>
       </div>
     }

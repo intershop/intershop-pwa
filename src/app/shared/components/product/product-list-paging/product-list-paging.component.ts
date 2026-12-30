@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Displays paging information for robots.
@@ -20,7 +20,12 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListPagingComponent {
-  @Input({ required: true }) currentPage: number;
-  @Input({ required: true }) pageIndices: { value: number; display: string }[];
-  @Input() fragmentOnRouting: string;
+  readonly currentPage = input.required<number>();
+  readonly pageIndices = input.required<
+    {
+      value: number;
+      display: string;
+    }[]
+  >();
+  readonly fragmentOnRouting = input<string>(undefined);
 }

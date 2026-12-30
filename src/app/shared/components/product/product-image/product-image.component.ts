@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Inject, Input, OnInit, Optional } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, Optional, input } from '@angular/core';
 import { QueryParamsHandling, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, combineLatest, of } from 'rxjs';
@@ -25,26 +25,26 @@ export class ProductImageComponent implements OnInit {
   /**
    * The image type (size), i.e. 'S' for the small image.
    */
-  @Input({ required: true }) imageType: string;
+  readonly imageType = input.required<string>();
   /**
    * The image view, e.g. 'front', 'back'.
    */
-  @Input() imageView: string;
+  readonly imageView = input<string>(undefined);
   /**
    * If true, a product link is generated around the component or the given link target is taken
    */
-  @Input() link = false;
-  @Input() linkTarget: string;
+  readonly link = input(false);
+  readonly linkTarget = input<string>(undefined);
 
-  @Input() queryParamsHandling: QueryParamsHandling = '';
+  readonly queryParamsHandling = input<QueryParamsHandling>('');
   /**
    * A custom alt text for the img tag.
    */
-  @Input() altText: string;
+  readonly altText = input<string>(undefined);
   /**
    * The image loading strategy.
    */
-  @Input() loading: ImageLoading = 'lazy';
+  readonly loading = input<ImageLoading>('lazy');
 
   productURL$: Observable<string>;
   productImage$: Observable<Image>;
@@ -60,14 +60,15 @@ export class ProductImageComponent implements OnInit {
 
   ngOnInit() {
     this.productURL$ = this.context.select('productURL');
-    this.productImage$ = this.context.getProductImage$(this.imageType, this.imageView);
+    this.productImage$ = this.context.getProductImage$(this.imageType(), this.imageView());
 
+    const imageView = this.imageView();
     this.defaultAltText$ = combineLatest([
       this.context.select('product').pipe(map(product => product?.name || product?.sku || '')),
       this.translateService.get('product.image.text.alttext'),
-      of(this.imageView && `${this.imageView} ${this.imageType}`),
+      of(imageView && `${imageView} ${this.imageType()}`),
     ]).pipe(map(parts => parts.filter(x => !!x).join(' ')));
 
-    this.computedQueryParamsHandling = this.queryParamsHandlingInjector ?? this.queryParamsHandling;
+    this.computedQueryParamsHandling = this.queryParamsHandlingInjector ?? this.queryParamsHandling();
   }
 }

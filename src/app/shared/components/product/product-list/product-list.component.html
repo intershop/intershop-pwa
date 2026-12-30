@@ -1,6 +1,6 @@
 <div class="product-list row">
   @let listingLoading = listingLoading$ | async;
-  @if (!products.length) {
+  @if (!products().length) {
     <div class="gx-0">
       @if (listingLoading !== true) {
         {{ 'search.noresult.filtered_products.message' | translate }}
@@ -12,8 +12,8 @@
       <ish-loading [standalone]="true" />
     </div>
   }
-  @for (sku of products; track sku) {
-    <ng-container ishProductContext [categoryId]="categoryId" [configuration]="{ shipment: false }" [sku]="sku">
+  @for (sku of products(); track sku) {
+    <ng-container ishProductContext [categoryId]="categoryId()" [configuration]="{ shipment: false }" [sku]="sku">
       @if (isGrid) {
         <div class="col-6 col-lg-4 product-list-item grid-view">
           <ish-product-item displayType="tile" [loading]="$index < 4 ? 'eager' : 'lazy'" />

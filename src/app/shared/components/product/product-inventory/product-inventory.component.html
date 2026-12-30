@@ -8,7 +8,7 @@
         }
         <link href="http://schema.org/InStock" itemprop="availability" />
       </span>
-      @if (displayType === 'extended') {
+      @if (displayType() === 'extended') {
         @let supplierStock = supplierStock$ | async;
         @if (supplierStock?.length) {
           <div class="pt-2 pb-3">

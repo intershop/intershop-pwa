@@ -97,7 +97,7 @@ describe('Product Images Component', () => {
     expect(thumbNailsSetElement).toHaveLength(2);
     const productImageElem = thumbNailsSetElement[0].query(By.css('ish-product-image'))
       ?.componentInstance as ProductImageComponent;
-    expect(productImageElem.imageType).toMatchInlineSnapshot(`"S"`);
+    expect(productImageElem.imageType()).toMatchInlineSnapshot(`"S"`);
   });
 
   it('should render product image component on component', () => {

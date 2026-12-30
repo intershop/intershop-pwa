@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable, combineLatest } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -13,9 +13,9 @@ import { ProductHelper } from 'ish-core/models/product/product.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductPriceComponent implements OnInit {
-  @Input() showInformationalPrice: boolean;
-  @Input() showPriceSavings: boolean;
-  @Input() showScaledPrices = true;
+  readonly showInformationalPrice = input<boolean>(undefined);
+  readonly showPriceSavings = input<boolean>(undefined);
+  readonly showScaledPrices = input(true);
 
   visible$: Observable<boolean>;
   isPriceRange$: Observable<boolean>;

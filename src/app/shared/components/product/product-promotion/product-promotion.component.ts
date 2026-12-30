@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -11,7 +11,7 @@ import { Promotion } from 'ish-core/models/promotion/promotion.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductPromotionComponent implements OnInit {
-  @Input() displayType: 'default' | 'simple' | 'simpleWithDetail' = 'default';
+  readonly displayType = input<'default' | 'simple' | 'simpleWithDetail'>('default');
 
   visible$: Observable<boolean>;
   promotions$: Observable<Promotion[]>;

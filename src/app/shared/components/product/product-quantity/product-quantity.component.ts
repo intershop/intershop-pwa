@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { range } from 'lodash-es';
 import { Observable, combineLatest } from 'rxjs';
 import { filter, map, shareReplay } from 'rxjs/operators';
@@ -15,8 +15,8 @@ import { FormsService } from 'ish-shared/forms/utils/forms.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductQuantityComponent implements OnInit {
-  @Input() type: 'counter' | 'input' | 'select' = 'counter';
-  @Input() elementId: string = uuid();
+  readonly type = input<'counter' | 'input' | 'select'>('counter');
+  readonly elementId = input<string>(uuid());
 
   visible$: Observable<boolean>;
   quantity$: Observable<number>;
@@ -48,7 +48,7 @@ export class ProductQuantityComponent implements OnInit {
     this.quantityError$ = this.context.select('quantityError');
     this.ariaDescribedByIds$ = this.hasQuantityError$.pipe(
       map(hasQuantityError =>
-        hasQuantityError ? FormsService.addAriaDescribedById('', `${this.elementId}-validation-error`) : undefined
+        hasQuantityError ? FormsService.addAriaDescribedById('', `${this.elementId()}-validation-error`) : undefined
       )
     );
 

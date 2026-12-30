@@ -66,7 +66,7 @@ describe('Products List Component', () => {
     const productItem = fixture.debugElement.query(By.css('ish-product-item'))
       .componentInstance as ProductItemComponent;
 
-    expect(productItem.displayType).toEqual('tile');
+    expect(productItem.displayType()).toEqual('tile');
   });
 
   it('should display product items for all product skus', () => {

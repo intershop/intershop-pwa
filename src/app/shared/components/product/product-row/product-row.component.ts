@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextDisplayProperties, ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -12,7 +12,7 @@ import { ProductView } from 'ish-core/models/product-view/product-view.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductRowComponent implements OnInit {
-  @Input() loading: ImageLoading;
+  readonly loading = input<ImageLoading>(undefined);
   product$: Observable<ProductView>;
   quantity$: Observable<number>;
 

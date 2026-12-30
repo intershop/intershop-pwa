@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, map, shareReplay, take } from 'rxjs';
 import { v4 as uuid } from 'uuid';
@@ -23,10 +23,10 @@ import { Warranty } from 'ish-core/models/warranty/warranty.model';
 })
 export class ProductWarrantyComponent implements OnInit {
   // preselect a warranty
-  @Input() selectedWarrantySku: string;
-  @Input() viewType: 'display' | 'radio' | 'select' = 'radio';
+  readonly selectedWarrantySku = input<string>(undefined);
+  readonly viewType = input<'display' | 'radio' | 'select'>('radio');
 
-  @Output() readonly submitWarranty = new EventEmitter<string>();
+  readonly submitWarranty = output<string>();
 
   uuid: string = uuid();
 
