@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, viewChild } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable, map, tap } from 'rxjs';
@@ -17,7 +17,7 @@ import { ProductReview } from '../../models/product-review/product-review.model'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductReviewCreateDialogComponent implements OnInit {
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   form = new UntypedFormGroup({});
   fields: FormlyFieldConfig[];
@@ -31,8 +31,9 @@ export class ProductReviewCreateDialogComponent implements OnInit {
   ngOnInit() {
     this.model$ = this.accountFacade.user$.pipe(
       tap(user => {
-        if (!user && this.modalDialog) {
-          this.modalDialog.hide();
+        const modalDialog = this.modalDialog();
+        if (!user && modalDialog) {
+          modalDialog.hide();
         }
       }),
       whenTruthy(),
@@ -104,14 +105,14 @@ export class ProductReviewCreateDialogComponent implements OnInit {
   /** Opens the modal. */
   show() {
     this.form.reset();
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 
   /** Send the review to the server */
   submitForm(sku: string) {
     if (this.form.valid) {
       this.reviewFacade.createProductReview(sku, this.form.value);
-      this.modalDialog.hide();
+      this.modalDialog().hide();
     }
   }
 }

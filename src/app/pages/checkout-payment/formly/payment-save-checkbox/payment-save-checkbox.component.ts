@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -15,14 +15,14 @@ import { PaymentMethod } from 'ish-core/models/payment-method/payment-method.mod
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaymentSaveCheckboxComponent implements OnInit {
-  @Input({ required: true }) paymentMethod: PaymentMethod;
-  @Input({ required: true }) form: FormGroup;
+  readonly paymentMethod = input.required<PaymentMethod>();
+  readonly form = input.required<FormGroup>();
 
   fields: FormlyFieldConfig[];
   model = { saveForLater: true };
 
   ngOnInit() {
-    if (!this.form) {
+    if (!this.form()) {
       throw new Error('required input parameter <form> is missing for PaymentSaveCheckboxComponent');
     }
 

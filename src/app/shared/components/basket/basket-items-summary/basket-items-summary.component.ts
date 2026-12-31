@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { BasketView } from 'ish-core/models/basket/basket.model';
 
@@ -9,7 +9,7 @@ import { BasketView } from 'ish-core/models/basket/basket.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketItemsSummaryComponent {
-  @Input({ required: true }) basket: BasketView;
+  readonly basket = input.required<BasketView>();
 
   // visible-for-testing
   isCollapsed = true;
@@ -30,13 +30,13 @@ export class BasketItemsSummaryComponent {
    * the show all link is visible if the list is collapsed and there are more items to show
    */
   isShowAllLinkVisible(): boolean {
-    return this.basket.lineItems.length > this.collapsedItemsCount && this.isCollapsed;
+    return this.basket().lineItems.length > this.collapsedItemsCount && this.isCollapsed;
   }
 
   /**
    * the hide link is visible if the list is expanded and there are more items than collapsedItemsCount
    */
   isHideLinkVisible(): boolean {
-    return this.basket.lineItems.length > this.collapsedItemsCount && !this.isCollapsed;
+    return this.basket().lineItems.length > this.collapsedItemsCount && !this.isCollapsed;
   }
 }

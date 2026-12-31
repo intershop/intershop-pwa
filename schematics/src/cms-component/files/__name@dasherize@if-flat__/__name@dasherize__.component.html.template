@@ -1,1 +1,1 @@
-<pre>{{ pagelet | json }}</pre>
+<pre>{{ pagelet() | json }}</pre>

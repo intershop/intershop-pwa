@@ -1,7 +1,7 @@
 /* eslint-disable ish-custom-rules/no-intelligence-in-artifacts */
 // eslint-disable-next-line ish-custom-rules/ban-imports-file-pattern
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -28,7 +28,7 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSProductListRestComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   productSKUs$: Observable<string[]>;
 
@@ -39,27 +39,27 @@ export class CMSProductListRestComponent implements CMSComponent, OnChanges {
   ) {}
 
   ngOnChanges() {
-    if (this.pagelet.hasParam('ProductsRestEndpoint')) {
+    if (this.pagelet().hasParam('ProductsRestEndpoint')) {
       this.productSKUs$ = this.getProductSKUs$();
     }
   }
 
   private getProductSKUs$(): Observable<string[]> {
     // determine which service to use based on the protocol prefix of the endpoint URL
-    if (this.pagelet.stringParam('ProductsRestEndpoint').startsWith('icm://')) {
+    if (this.pagelet().stringParam('ProductsRestEndpoint').startsWith('icm://')) {
       // use standard ICM API service for 'icm' protocol
       return this.apiService
-        .get(this.pagelet.stringParam('ProductsRestEndpoint').replace('icm://', ''))
+        .get(this.pagelet().stringParam('ProductsRestEndpoint').replace('icm://', ''))
         .pipe(map(data => this.mapProductData(data)));
-    } else if (this.pagelet.stringParam('ProductsRestEndpoint').startsWith('sparque://')) {
+    } else if (this.pagelet().stringParam('ProductsRestEndpoint').startsWith('sparque://')) {
       // use Sparque API service for 'sparque' protocol (use hardcoded apiVersion 'v2')
       return this.sparqueApiService
-        .get(this.pagelet.stringParam('ProductsRestEndpoint').replace('sparque://', ''), 'v2')
+        .get(this.pagelet().stringParam('ProductsRestEndpoint').replace('sparque://', ''), 'v2')
         .pipe(map(data => this.mapProductData(data)));
     } else {
       // default to standard HTTP client for other URLs
       return this.httpClient
-        .get<unknown>(this.pagelet.stringParam('ProductsRestEndpoint'))
+        .get<unknown>(this.pagelet().stringParam('ProductsRestEndpoint'))
         .pipe(map(data => this.mapProductData(data)));
     }
   }
@@ -69,14 +69,16 @@ export class CMSProductListRestComponent implements CMSComponent, OnChanges {
       // if the REST response is not already an Array of SKUs
       // a given mapper function can be applied to the REST 'data' to map the data to an Array of SKUs
       // using a mapper function requires the CSP header for 'script-src' to allow 'unsafe-eval'
-      let skus: string[] = this.pagelet.hasParam('ProductsRestResponseMapper')
+      const pagelet = this.pagelet();
+      let skus: string[] = pagelet.hasParam('ProductsRestResponseMapper')
         ? // eslint-disable-next-line @typescript-eslint/no-implied-eval
-          Function('data', `"use strict"; return ${this.pagelet.stringParam('ProductsRestResponseMapper')}`)(data)
+          Function('data', `"use strict"; return ${pagelet.stringParam('ProductsRestResponseMapper')}`)(data)
         : data;
 
       // limit the number of rendered products
-      if (this.pagelet.hasParam('MaxNumberOfProducts')) {
-        skus = skus.splice(0, this.pagelet.numberParam('MaxNumberOfProducts'));
+      const pageletValue = this.pagelet();
+      if (pageletValue.hasParam('MaxNumberOfProducts')) {
+        skus = skus.splice(0, pageletValue.numberParam('MaxNumberOfProducts'));
       }
 
       return skus;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -16,9 +16,12 @@ import { SpecialValidators } from 'ish-shared/forms/validators/special-validator
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountProfilePasswordComponent implements OnInit {
-  @Input() error: HttpError;
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly updatePassword = new EventEmitter<{ password: string; currentPassword: string }>();
+  readonly updatePassword = output<{
+    password: string;
+    currentPassword: string;
+  }>();
 
   accountProfilePasswordForm = new FormGroup({});
   fields: FormlyFieldConfig[];

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Signal, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 
@@ -19,9 +19,9 @@ import { Order } from 'ish-core/models/order/order.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountOrderToBasketComponent {
-  @Input({ required: true }) order: Order;
+  readonly order = input.required<Order>();
 
-  @Input() cssClass: string;
+  readonly cssClass = input<string>(undefined);
 
   displaySpinner: Signal<boolean>;
   private initialLoading = true;
@@ -38,7 +38,7 @@ export class AccountOrderToBasketComponent {
 
   addOrderToBasket() {
     this.initialLoading = false;
-    this.order.lineItems.forEach(lineItem => {
+    this.order().lineItems.forEach(lineItem => {
       if (!lineItem.isFreeGift) {
         this.shoppingFacade.addProductToBasket(lineItem.productSKU, lineItem.quantity.value);
       }

@@ -1,7 +1,7 @@
 <div
   class="family-page product-search-result"
   id="family-page-top"
-  [attr.data-testing-id]="`family-page-${category.uniqueId}`"
+  [attr.data-testing-id]="`family-page-${category().uniqueId}`"
 >
   <!-- DISABLED VIEW CONTEXT --
   <div class="marketing-area">
@@ -19,7 +19,7 @@
       <ish-skip-content-link linkText="common.skip_content.link.text.filter" skipToElementId="nav-breadcrumbs" />
       <div class="navigation-panel" [ngbCollapse]="isCollapsed">
         <nav [attr.aria-label]="'category.navigation.aria_label' | translate">
-          <ish-category-navigation [uniqueId]="category.categoryPath[0]" />
+          <ish-category-navigation [uniqueId]="category().categoryPath[0]" />
         </nav>
         <br />
         <ish-filter-navigation [showCategoryFilter]="false" />
@@ -47,7 +47,7 @@
     </div>
     <div class="col-md-9">
       <ish-breadcrumb />
-      <h1>{{ category.name }}</h1>
+      <h1>{{ category().name }}</h1>
 
       <!-- DISABLED VIEW CONTEXT --
       <div class="marketing-area">
@@ -62,8 +62,8 @@
 
       <ish-product-listing
         fragmentOnRouting="family-page-top"
-        [categoryId]="category.uniqueId"
-        [productListingId]="{ type: 'category', value: category.uniqueId }"
+        [categoryId]="category().uniqueId"
+        [productListingId]="{ type: 'category', value: category().uniqueId }"
       />
 
       <!-- DISABLED VIEW CONTEXT --

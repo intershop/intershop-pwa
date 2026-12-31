@@ -27,7 +27,7 @@ describe('Suggest Search Terms Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.maxRecentlySearchedWords = 2;
+    fixture.componentRef.setInput('maxRecentlySearchedWords', 2);
     recentSearchTerms$.next(['Term1', 'Term2', 'Term3']);
   });
 
@@ -51,7 +51,7 @@ describe('Suggest Search Terms Component', () => {
 
   it('should display saved terms with markup as plain text', () => {
     recentSearchTerms$.next(['<img src=x onerror=alert(1)>']);
-    component.inputTerms$.next('img');
+    component.inputTerms$().next('img');
     fixture.detectChanges();
     const button = element.querySelector('ul li button');
     expect(button.querySelector('img')).toBeNull();

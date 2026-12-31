@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { WishlistsFacade } from '../../facades/wishlists.facade';
 import { Wishlist, WishlistItem } from '../../models/wishlist/wishlist.model';
@@ -15,17 +15,17 @@ import { Wishlist, WishlistItem } from '../../models/wishlist/wishlist.model';
 export class WishlistLineItemComponent {
   constructor(private wishlistsFacade: WishlistsFacade) {}
 
-  @Input({ required: true }) wishlistItemData: WishlistItem;
-  @Input({ required: true }) currentWishlist: Wishlist;
-  @Input() readOnly = false;
+  readonly wishlistItemData = input.required<WishlistItem>();
+  readonly currentWishlist = input.required<Wishlist>();
+  readonly readOnly = input(false);
 
-  @Output() readonly moveClicked = new EventEmitter<string>();
+  readonly moveClicked = output<string>();
 
   emitMoveClicked() {
-    this.moveClicked.emit(this.wishlistItemData.id);
+    this.moveClicked.emit(this.wishlistItemData().id);
   }
 
   removeProductFromWishlist(sku: string) {
-    this.wishlistsFacade.removeProductFromWishlist(this.currentWishlist.id, sku);
+    this.wishlistsFacade.removeProductFromWishlist(this.currentWishlist().id, sku);
   }
 }

@@ -1,4 +1,4 @@
-<ul class="filter-list" [id]="filterElement.id">
+<ul class="filter-list" [id]="filterElement().id">
   @for (facet of getFacets(); track facet.name) {
     <li class="filter-item filter-layer{{ facet.level }}" [class.filter-selected]="facet.selected">
       <div>
@@ -10,10 +10,10 @@
       </div>
     </li>
   }
-  @if (filterElement.limitCount !== -1 && filterElement.facets.length > filterElement.limitCount) {
+  @if (filterElement().limitCount !== -1 && filterElement().facets.length > filterElement().limitCount) {
     <li class="filter-item">
-      <button class="btn btn-link btn-link-action" type="button" (click)="showAll = !showAll">
-        {{ (showAll ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
+      <button class="btn btn-link btn-link-action" type="button" (click)="showAll.set(!showAll())">
+        {{ (showAll() ? 'search.filter.show_less.link' : 'search.filter.show_all.link') | translate }}
       </button>
     </li>
   }

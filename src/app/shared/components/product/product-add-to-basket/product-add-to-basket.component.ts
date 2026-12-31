@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, Observable, combineLatest } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
@@ -25,15 +25,15 @@ export class ProductAddToBasketComponent implements OnInit {
   /**
    * when 'icon', the button label is an icon, otherwise it is text
    */
-  @Input() displayType: 'icon' | 'link' = 'link';
+  readonly displayType = input<'icon' | 'link'>('link');
   /**
    * additional css styling
    */
-  @Input() cssClass: string;
+  readonly cssClass = input<string>(undefined);
   /**
    * hidden for screen readers
    */
-  @Input() ariaHidden = false;
+  readonly ariaHidden = input(false);
 
   private basketLoading$: Observable<boolean>;
   visible$: Observable<boolean>;
@@ -98,6 +98,6 @@ export class ProductAddToBasketComponent implements OnInit {
   }
 
   get displayIcon(): boolean {
-    return this.displayType === 'icon';
+    return this.displayType() === 'icon';
   }
 }

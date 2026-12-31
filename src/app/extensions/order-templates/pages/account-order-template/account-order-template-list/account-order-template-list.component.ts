@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 import { SkuQuantityType } from 'ish-core/models/product/product.model';
@@ -17,8 +17,8 @@ type OrderTemplateColumnsType = 'actions' | 'creationDate' | 'lineItems' | 'titl
 })
 export class AccountOrderTemplateListComponent {
   /** The list of order templates of the customer. */
-  @Input() orderTemplates: OrderTemplate[];
-  @Input() columnsToDisplay: OrderTemplateColumnsType[] = ['title', 'creationDate', 'lineItems', 'actions'];
+  readonly orderTemplates = input<OrderTemplate[]>(undefined);
+  readonly columnsToDisplay = input<OrderTemplateColumnsType[]>(['title', 'creationDate', 'lineItems', 'actions']);
 
   constructor(
     private orderTemplatesFacade: OrderTemplatesFacade,
@@ -32,7 +32,7 @@ export class AccountOrderTemplateListComponent {
 
   /** Determine the heading of the delete modal and opens the modal. */
   openDeleteConfirmationDialog(orderTemplate: OrderTemplate, modal: ModalDialogComponent<string>) {
-    modal.options.titleText = this.translate.instant('account.order_templates.delete_dialog.header', {
+    modal.options().titleText = this.translate.instant('account.order_templates.delete_dialog.header', {
       0: orderTemplate.title,
     });
     modal.show(orderTemplate.id);

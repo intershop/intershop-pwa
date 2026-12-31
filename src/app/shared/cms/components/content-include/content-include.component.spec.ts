@@ -43,7 +43,7 @@ describe('Content Include Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ContentIncludeComponent);
     component = fixture.componentInstance;
-    component.includeId = include.id;
+    fixture.componentRef.setInput('includeId', include.id);
     element = fixture.nativeElement;
   });
 

@@ -1,7 +1,7 @@
 <ish-modal-dialog
   #modal
   [options]="{
-    titleText: modalTitle || modalHeader | translate,
+    titleText: modalTitle() || modalHeader | translate,
     ariaLabelledBy: 'order-template-preferences-title',
   }"
 >

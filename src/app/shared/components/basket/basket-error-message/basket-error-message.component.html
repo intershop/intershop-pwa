@@ -1,9 +1,9 @@
 <!-- target element to scroll to the messages -->
-@if (error; as basketError) {
+@if (error(); as basketError) {
   <div [ishScroll]="scrollToMessage$ | async" [scrollSpacing]="scrollSpacing">
     @if (basketError.errors?.length) {
       @for (error of basketError.errors; track $index) {
-        <div data-testing-id="basket-errors" [class]="cssClass">
+        <div data-testing-id="basket-errors" [class]="cssClass()">
           <strong>{{ error.message }}</strong>
           @if (error.causes; as causes) {
             @for (cause of causes; track $index) {
@@ -22,7 +22,7 @@
         </div>
       }
     } @else {
-      <ish-error-message [error]="error" [toast]="false" />
+      <ish-error-message [error]="error()" [toast]="false" />
     }
   </div>
 }

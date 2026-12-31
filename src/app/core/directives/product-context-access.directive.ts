@@ -1,4 +1,4 @@
-import { Directive, EmbeddedViewRef, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+import { Directive, EmbeddedViewRef, TemplateRef, ViewContainerRef, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ProductContext, ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -10,7 +10,7 @@ type ProductContextAccessContext = { context: ProductContextFacade } & ProductCo
   standalone: false,
 })
 export class ProductContextAccessDirective {
-  @Input() ishProductContextAccessAlways = false;
+  readonly ishProductContextAccessAlways = input(false);
 
   private view: EmbeddedViewRef<ProductContextAccessContext>;
 
@@ -40,6 +40,6 @@ export class ProductContextAccessDirective {
   }
 
   private check(ctx: ProductContext): boolean {
-    return this.ishProductContextAccessAlways || !!ctx?.product;
+    return this.ishProductContextAccessAlways() || !!ctx?.product;
   }
 }

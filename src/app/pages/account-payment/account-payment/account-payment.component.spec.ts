@@ -31,7 +31,7 @@ describe('Account Payment Component', () => {
     fixture = TestBed.createComponent(AccountPaymentComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.paymentMethods = [
+    fixture.componentRef.setInput('paymentMethods', [
       {
         id: 'ISH_INVOICE',
         serviceId: 'ISH_INVOICE',
@@ -47,12 +47,12 @@ describe('Account Payment Component', () => {
         ],
       },
       BasketMockData.getPaymentMethod(),
-    ];
-    component.user = {
+    ]);
+    fixture.componentRef.setInput('user', {
       firstName: 'Paticia',
       lastName: 'Miller',
       preferredPaymentInstrumentId: '456',
-    } as User;
+    } as User);
   });
 
   it('should be created', () => {
@@ -70,7 +70,7 @@ describe('Account Payment Component', () => {
     });
 
     it('should render empty message if no payment methods are available', () => {
-      component.paymentMethods = undefined;
+      fixture.componentRef.setInput('paymentMethods', undefined);
       fixture.detectChanges();
       expect(element.querySelector('[data-testing-id="paymentMethodList"]')).toBeFalsy();
       expect(element.querySelector('[data-testing-id="emptyMessage"]')).toBeTruthy();
@@ -82,12 +82,12 @@ describe('Account Payment Component', () => {
       component.ngOnChanges();
       fixture.detectChanges();
 
-      expect(component.preferredPaymentInstrument.id).toEqual(component.user.preferredPaymentInstrumentId);
+      expect(component.preferredPaymentInstrument.id).toEqual(component.user().preferredPaymentInstrumentId);
       expect(element.querySelector('[data-testing-id="preferred-payment-instrument"]')).toBeTruthy();
     });
 
     it('should not render a preferred payment instrument if there is no prefered instrument at user', () => {
-      component.user.preferredPaymentInstrumentId = undefined;
+      component.user().preferredPaymentInstrumentId = undefined;
       component.ngOnChanges();
       fixture.detectChanges();
       expect(element.querySelector('[data-testing-id="preferred-payment-instrument"]')).toBeFalsy();
@@ -106,7 +106,7 @@ describe('Account Payment Component', () => {
 
   describe('update default payment instrument', () => {
     it('should call updateDefaultPaymentInstrument when the user changes his preferred payment instrument', () => {
-      component.user = { firstName: 'Patricia', lastName: 'Miller' } as User;
+      fixture.componentRef.setInput('user', { firstName: 'Patricia', lastName: 'Miller' } as User);
 
       fixture.detectChanges();
 

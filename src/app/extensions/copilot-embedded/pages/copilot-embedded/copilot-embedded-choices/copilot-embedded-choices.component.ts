@@ -2,11 +2,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
   afterNextRender,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 
 import { CopilotEmbeddedChoice } from '../../../models/copilot-embedded-choice/copilot-embedded-choice.model';
@@ -22,18 +21,18 @@ import { CopilotEmbeddedChoice } from '../../../models/copilot-embedded-choice/c
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedChoicesComponent {
-  @Input({ required: true }) choices: CopilotEmbeddedChoice;
+  readonly choices = input.required<CopilotEmbeddedChoice>();
 
-  @Output() readonly answer = new EventEmitter<string>();
+  readonly answer = output<string>();
 
-  @ViewChild('choicesGroup') private choicesGroup: ElementRef<HTMLElement>;
+  private readonly choicesGroup = viewChild<ElementRef<HTMLElement>>('choicesGroup');
 
   /** Currently ticked options of a multi-select choice prompt. */
   readonly selectedOptions = new Set<string>();
 
   constructor() {
     // Necessary for a11y: focus ahead of the chips so the next Tab enters them.
-    afterNextRender(() => this.choicesGroup.nativeElement.focus({ preventScroll: true }));
+    afterNextRender(() => this.choicesGroup().nativeElement.focus({ preventScroll: true }));
   }
 
   toggleOption(option: string) {

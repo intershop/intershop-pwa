@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { HttpError } from 'ish-core/models/http-error/http-error.model';
 
@@ -18,17 +18,17 @@ export class ServerErrorComponent {
   /**
    * The occurred error.
    */
-  @Input({ required: true }) error: HttpError | string;
-  @Input() type: string;
+  readonly error = input.required<HttpError | string>();
+  readonly type = input<string>(undefined);
 
   expanded = false;
 
   get httpError() {
-    return this.error as HttpError;
+    return this.error() as HttpError;
   }
 
   get stringError() {
-    return this.error as string;
+    return this.error() as string;
   }
 
   expand() {

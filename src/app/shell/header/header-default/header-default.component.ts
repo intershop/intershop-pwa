@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Inject, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnChanges, SimpleChanges, input } from '@angular/core';
 
 import { DeviceType } from 'ish-core/models/viewtype/viewtype.types';
 
@@ -26,10 +26,10 @@ type CollapsibleComponent = 'minibasket' | 'navbar' | 'search';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderDefaultComponent implements OnChanges {
-  @Input() isSticky = false;
-  @Input() deviceType: DeviceType;
+  readonly isSticky = input(false);
+  readonly deviceType = input<DeviceType>(undefined);
   // not-dead-code
-  @Input() reset: unknown;
+  readonly reset = input<unknown>(undefined);
 
   private activeComponent: CollapsibleComponent = 'search';
 
@@ -46,35 +46,39 @@ export class HeaderDefaultComponent implements OnChanges {
     return (
       this.activeComponent === 'search' &&
       // always show for sticky header
-      (this.deviceType === 'mobile' || this.isSticky)
+      (this.deviceType() === 'mobile' || this.isSticky())
     );
   }
 
   get showNavBar() {
+    const deviceType = this.deviceType();
     return (
       this.activeComponent === 'navbar' ||
       // always show for desktop
-      this.deviceType === 'desktop' ||
+      deviceType === 'desktop' ||
       // always show for tablet on top
-      (this.deviceType === 'tablet' && !this.isSticky)
+      (deviceType === 'tablet' && !this.isSticky())
     );
   }
 
   get showDesktopLogoLink() {
-    return (!this.isSticky && this.deviceType === 'tablet') || this.deviceType === 'desktop';
+    const deviceType = this.deviceType();
+    return (!this.isSticky() && deviceType === 'tablet') || deviceType === 'desktop';
   }
 
   get showMobileLogoLink() {
-    return (this.isSticky && this.deviceType !== 'desktop') || this.deviceType === 'mobile';
+    const deviceType = this.deviceType();
+    return (this.isSticky() && deviceType !== 'desktop') || deviceType === 'mobile';
   }
 
   private toggleSpecialStatusOfSearch() {
     // deactivate search when switching to sticky header
-    if (this.isSticky && this.activeComponent === 'search') {
+    const isSticky = this.isSticky();
+    if (isSticky && this.activeComponent === 'search') {
       this.activeComponent = undefined;
     }
     // activate search when scrolling to top and no other is active
-    if (!this.isSticky && !this.activeComponent) {
+    if (!isSticky && !this.activeComponent) {
       this.activeComponent = 'search';
     }
   }
@@ -82,7 +86,7 @@ export class HeaderDefaultComponent implements OnChanges {
   toggle(component: CollapsibleComponent) {
     if (this.activeComponent === component) {
       // activate search bar when on top and no other is active
-      this.activeComponent = !this.isSticky ? 'search' : undefined;
+      this.activeComponent = !this.isSticky() ? 'search' : undefined;
     } else {
       this.activeComponent = component;
 

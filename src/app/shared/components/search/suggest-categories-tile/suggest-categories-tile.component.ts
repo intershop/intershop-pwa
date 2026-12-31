@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Observable, ReplaySubject } from 'rxjs';
 
@@ -16,16 +16,16 @@ import { CategoryImageComponent } from 'ish-shared/components/category/category-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuggestCategoriesTileComponent implements OnInit {
-  @Input({ required: true }) categoryUniqueId: string;
-  @Input() inputTerms$ = new ReplaySubject<string>(1);
-  @Output() readonly routeChange = new EventEmitter<void>();
+  readonly categoryUniqueId = input.required<string>();
+  readonly inputTerms$ = input(new ReplaySubject<string>(1));
+  readonly routeChange = output<void>();
 
   category$: Observable<CategoryView>;
 
   constructor(private shoppingFacade: ShoppingFacade) {}
 
   ngOnInit() {
-    this.category$ = this.shoppingFacade.category$(this.categoryUniqueId);
+    this.category$ = this.shoppingFacade.category$(this.categoryUniqueId());
   }
 
   handleInputFocus(): void {

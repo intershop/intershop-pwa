@@ -32,7 +32,7 @@ describe('Basket Buyer Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.object = BasketMockData.getBasket();
+    fixture.componentRef.setInput('object', BasketMockData.getBasket());
 
     when(accountFacade.customer$).thenReturn(of({ companyName: 'OilCorp', taxationID: '1234' } as Customer));
   });
@@ -44,7 +44,7 @@ describe('Basket Buyer Component', () => {
   });
 
   it('should display the taxation id of the object', () => {
-    component.object.taxationId = '5678';
+    component.object().taxationId = '5678';
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="taxationID"]')).toBeTruthy();
     expect(element.querySelector('[data-testing-id="taxationID"]').innerHTML).toContain('5678');

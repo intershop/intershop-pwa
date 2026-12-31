@@ -1,30 +1,30 @@
-@if (order) {
+@if (order()) {
   <div class="row">
     <div class="col-md-12 col-lg-8">
       <!-- header as content -->
       <ng-content />
       @if ('shipping.messageToMerchant' | ishServerSetting) {
         <!-- MessageToMerchant-->
-        <ish-basket-merchant-message-view [data]="order" />
+        <ish-basket-merchant-message-view [data]="order()" />
       }
       <div class="row">
         <!-- Buyer-->
         <ng-container *ishFeature="'businessCustomerRegistration'">
           <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.buyer.heading">
-            <ish-basket-buyer [object]="order" />
+            <ish-basket-buyer [object]="order()" />
           </ish-info-box>
         </ng-container>
         <!-- Additional Information -->
-        @if (order.costCenter || hasCustomFields() || order.recurrence) {
+        @if (order().costCenter || hasCustomFields() || order().recurrence) {
           <ish-info-box
             class="infobox-wrapper col-md-6"
             cssClass="pb-3"
             heading="checkout.widget.additional-information.heading"
           >
-            <ish-basket-cost-center-view [data]="order" />
-            <ish-basket-custom-fields-view [data]="order" />
-            @if (order.recurrence) {
-              <ish-order-recurrence labelCssClass="col-4" valueCssClass="col-8" [recurrence]="order.recurrence" />
+            <ish-basket-cost-center-view [data]="order()" />
+            <ish-basket-custom-fields-view [data]="order()" />
+            @if (order().recurrence) {
+              <ish-order-recurrence labelCssClass="col-4" valueCssClass="col-8" [recurrence]="order().recurrence" />
             }
           </ish-info-box>
         }
@@ -32,32 +32,32 @@
       <div class="row d-flex">
         <!-- Invoice Address -->
         <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.billing-address.heading">
-          <ish-address [address]="order.invoiceToAddress" />
+          <ish-address [address]="order().invoiceToAddress" />
         </ish-info-box>
         <!-- Shipping Address -->
         <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.shipping-address.heading">
-          <ish-address [address]="order.commonShipToAddress" [displayEmail]="false" />
+          <ish-address [address]="order().commonShipToAddress" [displayEmail]="false" />
         </ish-info-box>
       </div>
       <div class="row d-flex">
         <!-- Shipping Method -->
         <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.shipping_method.heading">
-          <ish-basket-shipping-method [data]="order" />
+          <ish-basket-shipping-method [data]="order()" />
         </ish-info-box>
         <!-- Payment Method -->
         <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.payment_method.heading">
           <p>
-            {{ order.payment.displayName }}<br />{{ order.payment.paymentInstrument.accountIdentifier }}
-            @if (!order.payment.displayName && !order.payment.paymentInstrument.accountIdentifier) {
-              {{ order.payment.paymentInstrument }}
+            {{ order().payment.displayName }}<br />{{ order().payment.paymentInstrument.accountIdentifier }}
+            @if (!order().payment.displayName && !order().payment.paymentInstrument.accountIdentifier) {
+              {{ order().payment.paymentInstrument }}
             }
           </p>
         </ish-info-box>
       </div>
       <!-- Line Items -->
-      @if (order.lineItems?.length > 0) {
+      @if (order().lineItems?.length > 0) {
         <ish-skip-content-link>
-          <ish-line-item-list lineItemViewType="simple" [editable]="false" [lineItems]="order.lineItems" />
+          <ish-line-item-list lineItemViewType="simple" [editable]="false" [lineItems]="order().lineItems" />
         </ish-skip-content-link>
       }
     </div>
@@ -81,8 +81,8 @@
       </div>
       <div class="order-summary">
         <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
-        <div class="cost-summary"><ish-basket-cost-summary [totals]="order.totals" /></div>
-        @if (order.customerNo) {
+        <div class="cost-summary"><ish-basket-cost-summary [totals]="order().totals" /></div>
+        @if (order().customerNo) {
           <div class="cart-summary">
             <h2 class="h3">{{ 'checkout.account.email.registered.heading' | translate }}</h2>
             {{ 'checkout.account.email.registered.text' | translate }}&nbsp;

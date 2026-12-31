@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
 
 import { StoreLocatorFacade } from '../../facades/store-locator.facade';
 
@@ -9,11 +9,11 @@ import { StoreLocatorFacade } from '../../facades/store-locator.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoresMapComponent implements AfterViewInit {
-  @ViewChild('mapContainer') mapContainer: ElementRef;
+  readonly mapContainer = viewChild<ElementRef>('mapContainer');
 
   constructor(private storeLocatorFacade: StoreLocatorFacade) {}
 
   ngAfterViewInit() {
-    this.storeLocatorFacade.loadMap(this.mapContainer.nativeElement);
+    this.storeLocatorFacade.loadMap(this.mapContainer().nativeElement);
   }
 }

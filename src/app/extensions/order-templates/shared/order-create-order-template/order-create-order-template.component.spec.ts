@@ -36,6 +36,7 @@ describe('Order Create Order Template Component', () => {
     fixture = TestBed.createComponent(OrderCreateOrderTemplateComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('lineItems', []);
   });
 
   it('should be created', () => {

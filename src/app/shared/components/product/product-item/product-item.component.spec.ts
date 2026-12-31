@@ -51,7 +51,7 @@ describe('Product Item Component', () => {
   });
 
   it('should display row when selected', () => {
-    component.displayType = 'row';
+    fixture.componentRef.setInput('displayType', 'row');
     fixture.detectChanges();
 
     expect(findAllCustomElements(element)).toEqual(['ish-product-row']);

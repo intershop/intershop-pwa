@@ -11,8 +11,8 @@
         class="current-price"
         data-testing-id="current-price"
         [class]="{
-          'sale-price': showInformationalPrice && d.isListPriceGreaterThanSalePrice,
-          'sale-price-higher': showInformationalPrice && d.isListPriceLessThanSalePrice,
+          'sale-price': showInformationalPrice() && d.isListPriceGreaterThanSalePrice,
+          'sale-price-higher': showInformationalPrice() && d.isListPriceLessThanSalePrice,
         }"
       >
         @if (d.salePrice) {
@@ -28,19 +28,19 @@
           {{ 'product.price.na.text' | translate }}
         }
       </div>
-      @if (showInformationalPrice && d.isListPriceGreaterThanSalePrice) {
+      @if (showInformationalPrice() && d.isListPriceGreaterThanSalePrice) {
         <div class="old-price" data-testing-id="old-price">
           <span class="price-value">
             {{ 'product.price.listPriceFallback.text' | translate: { '0': d.listPrice | ishPrice } }}
           </span>
-          @if (showPriceSavings) {
+          @if (showPriceSavings()) {
             <span class="price-savings">
               {{ 'product.price.savingsFallback.text' | translate: { '0': d.priceSavings | ishPrice } }}
             </span>
           }
         </div>
       }
-      @if (showScaledPrices && d.scaledPrices?.length) {
+      @if (showScaledPrices() && d.scaledPrices?.length) {
         <div class="scaled-prices" data-testing-id="scaled-prices">
           @for (scaledPrice of d.scaledPrices; track scaledPrice.minQuantity) {
             @if ($last) {

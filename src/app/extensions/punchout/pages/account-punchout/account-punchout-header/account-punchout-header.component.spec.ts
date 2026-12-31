@@ -31,8 +31,8 @@ describe('Account Punchout Header Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.punchoutTypes = ['oci', 'cxml'];
-    component.selectedType = 'cxml';
+    fixture.componentRef.setInput('punchoutTypes', ['oci', 'cxml']);
+    fixture.componentRef.setInput('selectedType', 'cxml');
     const translate = TestBed.inject(TranslateService);
     translate.setFallbackLang('en');
     translate.use('en');
@@ -58,14 +58,14 @@ describe('Account Punchout Header Component', () => {
   });
 
   it('should not display tabs if there are less than 2 types', () => {
-    component.punchoutTypes = ['cxml'];
+    fixture.componentRef.setInput('punchoutTypes', ['cxml']);
     fixture.detectChanges();
 
     expect(element.querySelector('.nav-tabs')).toBeFalsy();
   });
 
   it('should display an info message if there are no types-header', () => {
-    component.punchoutTypes = [];
+    fixture.componentRef.setInput('punchoutTypes', []);
     fixture.detectChanges();
 
     expect(element.querySelector('ish-info-message')).toBeTruthy();

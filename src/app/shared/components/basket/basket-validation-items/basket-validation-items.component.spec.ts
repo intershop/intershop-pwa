@@ -35,6 +35,7 @@ describe('Basket Validation Items Component', () => {
     fixture = TestBed.createComponent(BasketValidationItemsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('lineItems', undefined);
   });
 
   it('should be created', () => {
@@ -49,7 +50,7 @@ describe('Basket Validation Items Component', () => {
   });
 
   it('should display an validation line item if there is a validation item', () => {
-    component.lineItems = [BasketMockData.getBasketItem()];
+    fixture.componentRef.setInput('lineItems', [BasketMockData.getBasketItem()]);
 
     fixture.detectChanges();
 
@@ -62,7 +63,7 @@ describe('Basket Validation Items Component', () => {
   it('should emit deleteItem event if called', () => {
     const eventEmitter$ = spy(component.deleteItem);
 
-    component.lineItems = [BasketMockData.getBasketItem()];
+    fixture.componentRef.setInput('lineItems', [BasketMockData.getBasketItem()]);
     fixture.detectChanges();
 
     component.onDeleteItem('4713');

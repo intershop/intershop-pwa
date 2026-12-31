@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * The Loading Component
@@ -19,5 +19,5 @@ export class LoadingComponent {
   /**
    * If standalone is set to true the loading animation will not be displayed as overlay.
    */
-  @Input() standalone = false;
+  readonly standalone = input(false);
 }

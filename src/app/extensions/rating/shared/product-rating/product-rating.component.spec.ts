@@ -56,7 +56,7 @@ describe('Product Rating Component', () => {
   });
 
   it('should hide review count when hideNumberOfReviews is true', () => {
-    component.hideNumberOfReviews = true;
+    fixture.componentRef.setInput('hideNumberOfReviews', true);
     fixture.detectChanges();
 
     expect(element.querySelector('.product-info')).toBeFalsy();

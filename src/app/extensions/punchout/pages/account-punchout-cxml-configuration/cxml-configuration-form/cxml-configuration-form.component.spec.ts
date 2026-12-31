@@ -35,7 +35,7 @@ describe('Cxml Configuration Form Component', () => {
     fixture = TestBed.createComponent(CxmlConfigurationFormComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.cxmlConfiguration = [{ name: 'test', value: 'test value' }] as CxmlConfiguration[];
+    fixture.componentRef.setInput('cxmlConfiguration', [{ name: 'test', value: 'test value' }] as CxmlConfiguration[]);
   });
 
   it('should be created', () => {

@@ -45,7 +45,7 @@ describe('Requisition Buyer Approval Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.requisition = {
+    fixture.componentRef.setInput('requisition', {
       id: 'testUUDI',
       requisitionNo: '0001',
       orderNo: '10001',
@@ -68,7 +68,7 @@ describe('Requisition Buyer Approval Component', () => {
       totals: {
         total: { gross: 2000, net: 1800, currency: 'USD' },
       } as BasketTotal,
-    } as Requisition;
+    } as Requisition);
   });
 
   it('should be created', () => {
@@ -86,7 +86,7 @@ describe('Requisition Buyer Approval Component', () => {
   });
 
   it('should display budget including this order information if approval status pending', () => {
-    component.requisition.approval.statusCode = 'PENDING';
+    component.requisition().approval.statusCode = 'PENDING';
     component.ngOnChanges();
     fixture.detectChanges();
     expect(element.textContent.replace(/^\s*[\r\n]*/gm, '')).toMatchInlineSnapshot(

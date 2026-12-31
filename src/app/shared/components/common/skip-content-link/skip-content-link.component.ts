@@ -6,9 +6,9 @@ import {
   Component,
   ElementRef,
   Inject,
-  Input,
   Renderer2,
-  ViewChild,
+  input,
+  viewChild,
 } from '@angular/core';
 import { v4 as uuid } from 'uuid';
 
@@ -50,14 +50,14 @@ export class SkipContentLinkComponent implements AfterContentInit, AfterViewInit
   /**
    * Translation key for the skip link text.
    */
-  @Input() linkText = 'common.skip_content.link.text.default';
+  readonly linkText = input('common.skip_content.link.text.default');
   /**
    * A valid element-ID to skip to when the link is clicked.
    * If not natively focusable (like a button or link), add `tabindex="-1"` to the target element.
    */
-  @Input() skipToElementId: string;
+  readonly skipToElementId = input<string>(undefined);
 
-  @ViewChild('skipContentLink') skipContentLinkElementRef: ElementRef;
+  readonly skipContentLinkElementRef = viewChild<ElementRef>('skipContentLink');
 
   generatedElementAfterListingId: string;
 
@@ -83,10 +83,10 @@ export class SkipContentLinkComponent implements AfterContentInit, AfterViewInit
    * Sets up a custom click listener for the skip link to handle focus and scrolling.
    */
   private setCustomClickListenerForSkipLink() {
-    this.renderer.listen(this.skipContentLinkElementRef.nativeElement, 'click', (event: Event) => {
+    this.renderer.listen(this.skipContentLinkElementRef().nativeElement, 'click', (event: Event) => {
       event.preventDefault();
 
-      const targetElement = this.document.getElementById(this.skipToElementId || this.generatedElementAfterListingId);
+      const targetElement = this.document.getElementById(this.skipToElementId() || this.generatedElementAfterListingId);
 
       if (targetElement) {
         targetElement.focus({ preventScroll: true });
@@ -96,6 +96,7 @@ export class SkipContentLinkComponent implements AfterContentInit, AfterViewInit
   }
 
   private isTargetElementIdMissingOrInvalid(): boolean {
-    return !this.skipToElementId || !this.document.getElementById(this.skipToElementId);
+    const skipToElementId = this.skipToElementId();
+    return !skipToElementId || !this.document.getElementById(skipToElementId);
   }
 }

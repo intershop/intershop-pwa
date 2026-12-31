@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
@@ -13,9 +13,9 @@ import { URLFormParams, formParamsToString } from 'ish-core/utils/url-form-param
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterNavigationComponent implements OnInit {
-  @Input() fragmentOnRouting: string;
-  @Input() orientation: 'horizontal' | 'sidebar' = 'sidebar';
-  @Input() showCategoryFilter = true;
+  readonly fragmentOnRouting = input<string>(undefined);
+  readonly orientation = input<'horizontal' | 'sidebar'>('sidebar');
+  readonly showCategoryFilter = input(true);
 
   filter$: Observable<FilterNavigation>;
 
@@ -26,7 +26,7 @@ export class FilterNavigationComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.filter$ = this.shoppingFacade.currentFilter$(this.showCategoryFilter);
+    this.filter$ = this.shoppingFacade.currentFilter$(this.showCategoryFilter());
   }
 
   applyFilter(event: { searchParameter: URLFormParams }) {
@@ -35,12 +35,12 @@ export class FilterNavigationComponent implements OnInit {
       queryParamsHandling: 'merge',
       relativeTo: this.activatedRoute,
       queryParams: { filters: params, page: 1 },
-      fragment: this.fragmentOnRouting,
+      fragment: this.fragmentOnRouting(),
     });
   }
 
   get isSideBar() {
-    return this.orientation === 'sidebar';
+    return this.orientation() === 'sidebar';
   }
 
   clearFilters() {
@@ -48,7 +48,7 @@ export class FilterNavigationComponent implements OnInit {
       queryParamsHandling: 'merge',
       relativeTo: this.activatedRoute,
       queryParams: { filters: undefined, page: 1 },
-      fragment: this.fragmentOnRouting,
+      fragment: this.fragmentOnRouting(),
     });
   }
 }

@@ -23,6 +23,7 @@ describe('Modal Dialog Link Component', () => {
     fixture = TestBed.createComponent(ModalDialogLinkComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('linkText', 'link');
   });
 
   it('should be created', () => {
@@ -32,8 +33,8 @@ describe('Modal Dialog Link Component', () => {
   });
 
   it('should render a link and a dialog after creation', () => {
-    component.linkText = 'testLink';
-    component.options = { titleText: 'Dialog Title' };
+    fixture.componentRef.setInput('linkText', 'testLink');
+    fixture.componentRef.setInput('options', { titleText: 'Dialog Title' });
 
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element.textContent).toContain('testLink');

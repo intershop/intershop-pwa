@@ -74,15 +74,15 @@ describe('Breadcrumb Component', () => {
 
   describe('breadcrumbtrail from account', () => {
     it('should render breadcrumbtrail from account and trail when account is active', () => {
-      component.showHome = false;
-      component.account = true;
+      fixture.componentRef.setInput('showHome', false);
+      fixture.componentRef.setInput('account', true);
       when(appFacade.breadcrumbData$).thenReturn(of([{ key: 'account.order_history.link' }]));
       fixture.detectChanges();
       expect(breadcrumbItemTexts()).toEqual(['My Account', 'Orders']);
     });
 
     it('should render breadcrumbtrail from home and account and trail when account is active', () => {
-      component.account = true;
+      fixture.componentRef.setInput('account', true);
       when(appFacade.breadcrumbData$).thenReturn(of([{ key: 'account.order_history.link' }]));
       fixture.detectChanges();
       expect(breadcrumbItemTexts()).toEqual(['Home', 'My Account', 'Orders']);

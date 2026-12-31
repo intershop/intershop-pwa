@@ -52,6 +52,7 @@ describe('Category Tile Component', () => {
     fixture = TestBed.createComponent(CategoryTileComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('categoryUniqueId', 'A');
   });
 
   it('should be created', () => {

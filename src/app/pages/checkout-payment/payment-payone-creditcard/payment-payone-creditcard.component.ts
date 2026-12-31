@@ -4,15 +4,14 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
   Inject,
-  Input,
   OnChanges,
   OnDestroy,
   OnInit,
-  Output,
   Renderer2,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
@@ -47,15 +46,18 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
   /**
    * payone payment method, needed to get configuration parameters
    */
-  @Input({ required: true }) paymentMethod: PaymentMethod;
+  readonly paymentMethod = input.required<PaymentMethod>();
 
   /**
    * should be set to true by the parent, if component is visible
    */
-  @Input() activated = false;
+  readonly activated = input(false);
 
-  @Output() readonly cancelPayment = new EventEmitter<void>();
-  @Output() readonly submitPayment = new EventEmitter<{ parameters: Attribute<string>[]; saveAllowed: boolean }>();
+  readonly cancelPayment = output<void>();
+  readonly submitPayment = output<{
+    parameters: Attribute<string>[];
+    saveAllowed: boolean;
+  }>();
 
   private destroyRef = inject(DestroyRef);
 
@@ -93,7 +95,7 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
    * load payone script if component is shown
    */
   ngOnChanges() {
-    if (this.paymentMethod) {
+    if (this.paymentMethod()) {
       this.loadScript();
     }
   }
@@ -105,7 +107,7 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
   }
 
   private getParamValue(name: string, errorMessage: string): string {
-    const parameter = this.paymentMethod.hostedPaymentPageParameters.find(param => param.name === name);
+    const parameter = this.paymentMethod().hostedPaymentPageParameters.find(param => param.name === name);
     if (!parameter?.value) {
       this.generalErrorMessage = errorMessage;
       return;
@@ -115,7 +117,7 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
 
   private loadScript() {
     // load script only once if component becomes visible
-    if (this.activated && !this.scriptLoaded) {
+    if (this.activated() && !this.scriptLoaded) {
       const request = JSON.parse(this.getParamValue('request', 'checkout.credit_card.config.error.notFound'));
       const config = JSON.parse(this.getParamValue('config', 'checkout.credit_card.config.error.notFound'));
 
@@ -176,7 +178,7 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
           { name: 'truncatedcardpan', value: response.truncatedcardpan },
           { name: 'cardtype', value: response.cardtype },
         ],
-        saveAllowed: this.paymentMethod.saveAllowed && this.payoneCreditCardForm.get('saveForLater').value,
+        saveAllowed: this.paymentMethod().saveAllowed && this.payoneCreditCardForm.get('saveForLater').value,
       });
     }
     // else: error message is shown in the error div
@@ -184,8 +186,9 @@ export class PaymentPayoneCreditcardComponent implements OnChanges, OnDestroy, O
   }
 
   isSecurityCodeCheckRequired() {
-    if (this.paymentMethod.hostedPaymentPageParameters) {
-      const isSecurityCodeCheckRequired = this.paymentMethod.hostedPaymentPageParameters.find(
+    const paymentMethod = this.paymentMethod();
+    if (paymentMethod.hostedPaymentPageParameters) {
+      const isSecurityCodeCheckRequired = paymentMethod.hostedPaymentPageParameters.find(
         param => param.name === 'isSecurityCheckCodeRequired'
       );
       if (isSecurityCodeCheckRequired && String(isSecurityCodeCheckRequired.value).toLowerCase() === 'true') {

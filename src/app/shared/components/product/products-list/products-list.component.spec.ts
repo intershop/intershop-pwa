@@ -44,15 +44,14 @@ describe('Products List Component', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
-    component.productSKUs = [];
+    fixture.componentRef.setInput('productSKUs', []);
     expect(() => component.ngOnChanges()).not.toThrow();
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 
   it('should display a carousel when listStyle is set to carousel', () => {
-    component.productSKUs = ['1', '2'];
-    component.listStyle = 'carousel';
-    component.ngOnChanges();
+    fixture.componentRef.setInput('productSKUs', ['1', '2']);
+    fixture.componentRef.setInput('listStyle', 'carousel');
     fixture.detectChanges();
 
     expect(element.querySelector('.swiper')).toBeTruthy();
@@ -60,21 +59,19 @@ describe('Products List Component', () => {
   });
 
   it('should set displayType of product item to listItemStyle value', () => {
-    component.productSKUs = ['1', '2'];
-    component.listItemStyle = 'tile';
-    component.ngOnChanges();
+    fixture.componentRef.setInput('productSKUs', ['1', '2']);
+    fixture.componentRef.setInput('listItemStyle', 'tile');
     fixture.detectChanges();
 
     const productItem = fixture.debugElement.query(By.css('ish-product-item'))
       .componentInstance as ProductItemComponent;
 
-    expect(productItem.displayType).toEqual('tile');
+    expect(productItem.displayType()).toEqual('tile');
   });
 
   it('should display product items for all product skus', () => {
-    component.productSKUs = ['1', '2', '3'];
-    component.listItemStyle = 'row';
-    component.ngOnChanges();
+    fixture.componentRef.setInput('productSKUs', ['1', '2', '3']);
+    fixture.componentRef.setInput('listItemStyle', 'row');
     fixture.detectChanges();
 
     expect(element.querySelectorAll('ish-product-item')).toHaveLength(3);
@@ -89,8 +86,7 @@ describe('Products List Component', () => {
 
   it('should display product items only for not failed product skus', () => {
     when(shoppingFacade.failedProducts$).thenReturn(of(['1']));
-    component.productSKUs = ['1', '2', '3'];
-    component.ngOnChanges();
+    fixture.componentRef.setInput('productSKUs', ['1', '2', '3']);
     fixture.detectChanges();
 
     expect(element.querySelectorAll('ish-product-item')).toHaveLength(2);

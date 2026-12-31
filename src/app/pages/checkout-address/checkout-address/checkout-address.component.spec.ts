@@ -47,7 +47,7 @@ describe('Checkout Address Component', () => {
     fixture = TestBed.createComponent(CheckoutAddressComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
   });
 
   it('should be created', () => {
@@ -79,27 +79,33 @@ describe('Checkout Address Component', () => {
   });
 
   it('should not render an error if no error occurs', () => {
-    component.error = undefined;
+    fixture.componentRef.setInput('error', undefined);
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-error-message')).toBeFalsy();
   });
 
   it('should render an error if an error occurs', () => {
-    component.error = makeHttpError({ status: 404 });
+    fixture.componentRef.setInput('error', makeHttpError({ status: 404 }));
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-error-message')).toBeTruthy();
   });
 
   it('should not render an error if the user has currently no addresses selected', () => {
-    component.basket.invoiceToAddress = undefined;
-    component.basket.commonShipToAddress = undefined;
+    fixture.componentRef.setInput('basket', {
+      ...BasketMockData.getBasket(),
+      invoiceToAddress: undefined,
+      commonShipToAddress: undefined,
+    });
     fixture.detectChanges();
     expect(element.querySelector('div.alert-danger')).toBeFalsy();
   });
 
   it('should render an error if the user clicks next and has currently no addresses selected', () => {
-    component.basket.invoiceToAddress = undefined;
-    component.basket.commonShipToAddress = undefined;
+    fixture.componentRef.setInput('basket', {
+      ...BasketMockData.getBasket(),
+      invoiceToAddress: undefined,
+      commonShipToAddress: undefined,
+    });
     component.goToNextStep();
     fixture.detectChanges();
     expect(element.querySelector('div.alert-danger')).toBeTruthy();
@@ -118,14 +124,14 @@ describe('Checkout Address Component', () => {
   });
 
   it('should disable next button if basket invoice is missing and next button is clicked', () => {
-    component.basket.invoiceToAddress = undefined;
+    fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), invoiceToAddress: undefined });
 
     component.goToNextStep();
     expect(component.nextDisabled).toBeTrue();
   });
 
   it('should disable next button if basket shipping is missing and next button is clicked', () => {
-    component.basket.commonShipToAddress = undefined;
+    fixture.componentRef.setInput('basket', { ...BasketMockData.getBasket(), commonShipToAddress: undefined });
 
     component.goToNextStep();
     expect(component.nextDisabled).toBeTrue();

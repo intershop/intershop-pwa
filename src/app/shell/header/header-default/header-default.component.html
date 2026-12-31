@@ -7,14 +7,14 @@
       maxAutoSuggests: 5,
       icon: icon,
     }"
-    [deviceType]="deviceType"
+    [deviceType]="deviceType()"
   />
 </ng-template>
 
-<div class="header container" [class]="deviceType">
-  @if (!isSticky) {
+<div class="header container" [class]="deviceType()">
+  @if (!isSticky()) {
     <ul class="user-links">
-      @if (deviceType !== 'mobile') {
+      @if (deviceType() !== 'mobile') {
         <li>
           <ish-login-status data-testing-id="user-status-desktop" />
         </li>
@@ -33,7 +33,7 @@
 
   <div class="header-utility">
     <!-- Sticky Header Search Button -->
-    @if (isSticky && deviceType !== 'mobile') {
+    @if (isSticky() && deviceType() !== 'mobile') {
       <a
         class="btn btn-link search-toggler sticky-header-icon"
         role="button"
@@ -50,31 +50,31 @@
         role="button"
         [attr.aria-label]="'search.searchbox.button.sticky_header.aria_label' | translate"
         [class.active-search]="showSearch"
-        [tabindex]="isSticky ? 0 : -1"
+        [tabindex]="isSticky() ? 0 : -1"
         (click)="scrollTopAndFocusSearch()"
         (keydown.enter)="scrollTopAndFocusSearch()"
       >
-        @if (isSticky) {
+        @if (isSticky()) {
           <i class="bi bi-search header-icon"></i>
         }
       </a>
-      @if (isSticky || showSearch) {
-        <div class="search-container header-search-container" [class.show]="!isSticky" [ngbCollapse]="!showSearch">
+      @if (isSticky() || showSearch) {
+        <div class="search-container header-search-container" [class.show]="!isSticky()" [ngbCollapse]="!showSearch">
           <ng-container *ngTemplateOutlet="searchBoxTemplate" />
         </div>
       }
     }
 
-    @if (deviceType === 'mobile') {
+    @if (deviceType() === 'mobile') {
       <ish-lazy-copilot-embedded-link data-testing-id="copilot-embedded-link-mobile" view="small" />
     }
 
     <div class="language-switch-container">
-      @if (!isSticky) {
-        <ish-language-switch data-testing-id="language-switch-desktop" [deviceType]="deviceType" />
+      @if (!isSticky()) {
+        <ish-language-switch data-testing-id="language-switch-desktop" [deviceType]="deviceType()" />
       }
     </div>
-    @if (isSticky || deviceType === 'mobile') {
+    @if (isSticky() || deviceType() === 'mobile') {
       <ish-login-status view="small" />
     }
 
@@ -82,9 +82,13 @@
       class="d-none"
       data-testing-id="mini-basket-desktop"
       view="full"
-      [class]="isSticky ? 'd-lg-block' : 'd-md-block'"
+      [class]="isSticky() ? 'd-lg-block' : 'd-md-block'"
     />
-    <ish-mini-basket data-testing-id="mini-basket-mobile" view="small" [class]="isSticky ? 'd-lg-none' : 'd-md-none'" />
+    <ish-mini-basket
+      data-testing-id="mini-basket-mobile"
+      view="small"
+      [class]="isSticky() ? 'd-lg-none' : 'd-md-none'"
+    />
   </div>
   <div class="mid-header row align-items-center justify-content-between">
     <div class="col-md-3 logo-col">
@@ -109,9 +113,9 @@
         }
       </div>
     </div>
-    @if (deviceType !== 'mobile') {
+    @if (deviceType() !== 'mobile') {
       <div class="col-md-4 search-col">
-        @if (!isSticky) {
+        @if (!isSticky()) {
           <ish-lazy-copilot-embedded-link data-testing-id="copilot-embedded-link" />
         }
         <div class="search-container header-search-container">

@@ -35,7 +35,7 @@ describe('Product Warranty Details Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.warranty = { id: 'war1' } as Warranty;
+    fixture.componentRef.setInput('warranty', { id: 'war1' } as Warranty);
   });
 
   it('should be created', () => {

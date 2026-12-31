@@ -18,10 +18,10 @@ describe('Filter Collapsible Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.filterElement = {
+    fixture.componentRef.setInput('filterElement', {
       name: 'Price',
       id: 'PriceFilterId',
-    } as Filter;
+    } as Filter);
   });
 
   it('should be created', () => {

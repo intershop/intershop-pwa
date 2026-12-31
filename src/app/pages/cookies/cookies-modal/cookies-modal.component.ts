@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, output } from '@angular/core';
 
 import { COOKIE_CONSENT_OPTIONS } from 'ish-core/configurations/injection-keys';
 import { CookieConsentSettings } from 'ish-core/models/cookies/cookies.model';
@@ -15,7 +15,7 @@ import { InjectSingle } from 'ish-core/utils/injection';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CookiesModalComponent implements OnInit {
-  @Output() readonly closeModal = new EventEmitter<void>();
+  readonly closeModal = output<void>();
 
   cookieConsentSettings?: CookieConsentSettings;
   selectedIds: Record<string, boolean> = {};

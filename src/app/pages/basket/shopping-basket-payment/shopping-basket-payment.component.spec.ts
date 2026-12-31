@@ -44,7 +44,7 @@ describe('Shopping Basket Payment Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ShoppingBasketPaymentComponent);
     component = fixture.componentInstance;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
     component.priceType$ = of('gross');
     element = fixture.nativeElement;
   });
@@ -67,7 +67,7 @@ describe('Shopping Basket Payment Component', () => {
   });
 
   it('should render component if user is logged in', () => {
-    component.basket.user = BasketMockData.getBasketUser();
+    component.basket().user = BasketMockData.getBasketUser();
     fixture.detectChanges();
     expect(element.querySelector('ish-basket-payment-cost-info')).toBeTruthy();
   });

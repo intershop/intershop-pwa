@@ -30,7 +30,7 @@ describe('Cms Image Enhanced Component', () => {
         Image: 'http://example.net/foo/bar.png',
       },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     element = fixture.nativeElement;
   });
 

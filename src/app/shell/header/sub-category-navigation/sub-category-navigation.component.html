@@ -1,15 +1,15 @@
 @if (navigationCategories$ | async; as categories) {
-  <ul class="category-level{{ subCategoriesDepth }}" [class.dropdown-menu]="subCategoriesDepth === 1">
+  <ul class="category-level{{ subCategoriesDepth() }}" [class.dropdown-menu]="subCategoriesDepth() === 1">
     @for (subcategory of categories; track subcategory.uniqueId) {
-      <li class="main-navigation-level{{ subCategoriesDepth }}-item" [class.open]="isOpened(subcategory.uniqueId)">
+      <li class="main-navigation-level{{ subCategoriesDepth() }}-item" [class.open]="isOpened(subcategory.uniqueId)">
         <a
           [routerLink]="subcategory.url"
           [style.width]="
-            !(subCategoriesDepth < mainNavigationMaxSubCategoriesDepth && subcategory.hasChildren) ? '100%' : ''
+            !(subCategoriesDepth() < mainNavigationMaxSubCategoriesDepth && subcategory.hasChildren) ? '100%' : ''
           "
           >{{ subcategory.name }}</a
         >
-        @if (subCategoriesDepth < mainNavigationMaxSubCategoriesDepth && subcategory.hasChildren) {
+        @if (subCategoriesDepth() < mainNavigationMaxSubCategoriesDepth && subcategory.hasChildren) {
           <a
             class="dropdown-toggle"
             role="button"
@@ -19,7 +19,7 @@
                 ? ('header.navigation.collapse_category.aria_label' | translate: { '0': subcategory.name })
                 : ('header.navigation.expand_category.aria_label' | translate: { '0': subcategory.name })
             "
-            [class.d-none]="view === 'full'"
+            [class.d-none]="view() === 'full'"
             (click)="toggleOpen(subcategory.uniqueId)"
             (keydown.enter)="toggleOpen(subcategory.uniqueId)"
           >
@@ -31,7 +31,7 @@
           </a>
           <ish-sub-category-navigation
             [categoryUniqueId]="subcategory.uniqueId"
-            [subCategoriesDepth]="subCategoriesDepth + 1"
+            [subCategoriesDepth]="subCategoriesDepth() + 1"
           />
         }
       </li>

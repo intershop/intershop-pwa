@@ -23,6 +23,7 @@ describe('Basket Recurrence Summary Component', () => {
     fixture = TestBed.createComponent(BasketRecurrenceSummaryComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('recurrence', undefined);
   });
 
   it('should be created', () => {
@@ -32,12 +33,12 @@ describe('Basket Recurrence Summary Component', () => {
   });
 
   it('should display  recurrence summary for a given basket recurrence', () => {
-    component.recurrence = {
+    fixture.componentRef.setInput('recurrence', {
       interval: 'P1W',
       startDate: '2023-01-01',
       endDate: undefined,
       repetitions: 5,
-    };
+    });
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`
@@ -49,7 +50,7 @@ describe('Basket Recurrence Summary Component', () => {
   });
 
   it('should not display recurrence summary when no basket recurrence is provided', () => {
-    component.recurrence = undefined;
+    fixture.componentRef.setInput('recurrence', undefined);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`N/A`);

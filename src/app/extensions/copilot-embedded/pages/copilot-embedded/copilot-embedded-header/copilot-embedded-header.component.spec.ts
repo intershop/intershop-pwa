@@ -50,7 +50,7 @@ describe('Copilot Embedded Header Component', () => {
   });
 
   it('should hide the reset action when reset is unavailable', () => {
-    component.canReset = false;
+    fixture.componentRef.setInput('canReset', false);
     fixture.detectChanges();
 
     expect(element.querySelector('.copilot-embedded-header-reset')).toBeNull();

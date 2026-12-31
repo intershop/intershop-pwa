@@ -39,7 +39,7 @@ describe('Cms Navigation Link Component', () => {
   });
 
   it('should be created', () => {
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
     expect(() => fixture.detectChanges()).not.toThrow();
@@ -49,10 +49,13 @@ describe('Cms Navigation Link Component', () => {
   });
 
   it('should render external link if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: { ...pagelet.configurationParameters, Link: 'https://test.com', LinkText: 'External' },
-    });
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: { ...pagelet.configurationParameters, Link: 'https://test.com', LinkText: 'External' },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(
       `<li class="dropdown nav-link"><a style="width: 100%" href="https://test.com"> External </a></li>`
@@ -60,10 +63,13 @@ describe('Cms Navigation Link Component', () => {
   });
 
   it('should render Sub Navigation HTML if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: { ...pagelet.configurationParameters, SubNavigationHTML: '<span>Hello World</span>' },
-    });
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: { ...pagelet.configurationParameters, SubNavigationHTML: '<span>Hello World</span>' },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown nav-link">

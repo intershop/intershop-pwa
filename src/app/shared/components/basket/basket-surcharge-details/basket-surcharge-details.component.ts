@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { BasketSurcharge } from 'ish-core/models/basket-surcharge/basket-surcharge.model';
 
@@ -16,5 +16,5 @@ import { BasketSurcharge } from 'ish-core/models/basket-surcharge/basket-surchar
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketSurchargeDetailsComponent {
-  @Input({ required: true }) surcharge: BasketSurcharge;
+  readonly surcharge = input.required<BasketSurcharge>();
 }

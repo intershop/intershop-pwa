@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Recurrence } from 'ish-core/models/recurrence/recurrence.model';
 
@@ -10,5 +10,5 @@ import { Recurrence } from 'ish-core/models/recurrence/recurrence.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketRecurrenceSummaryComponent {
-  @Input({ required: true }) recurrence: Recurrence;
+  readonly recurrence = input.required<Recurrence>();
 }

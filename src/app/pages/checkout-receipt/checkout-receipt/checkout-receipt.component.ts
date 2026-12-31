@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Basket } from 'ish-core/models/basket/basket.model';
 import { Order } from 'ish-core/models/order/order.model';
@@ -11,9 +11,10 @@ import { RecurringOrder } from 'ish-core/models/recurring-order/recurring-order.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutReceiptComponent {
-  @Input({ required: true }) order: Basket | Order | RecurringOrder;
+  readonly order = input.required<Basket | Order | RecurringOrder>();
 
   hasCustomFields(): boolean {
-    return this.order?.customFields && Object.keys(this.order.customFields).length > 0;
+    const order = this.order();
+    return order?.customFields && Object.keys(order.customFields).length > 0;
   }
 }

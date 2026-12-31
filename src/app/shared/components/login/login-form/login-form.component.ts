@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, input } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable } from 'rxjs';
@@ -28,10 +28,10 @@ import { InjectSingle } from 'ish-core/utils/injection';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginFormComponent implements OnInit {
-  @Input() labelClass: string;
-  @Input() inputClass: string;
-  @Input() forgotPasswordClass: string;
-  @Input() signInClass: string;
+  readonly labelClass = input<string>(undefined);
+  readonly inputClass = input<string>(undefined);
+  readonly forgotPasswordClass = input<string>(undefined);
+  readonly signInClass = input<string>(undefined);
 
   loginError$: Observable<HttpError>;
 
@@ -56,8 +56,8 @@ export class LoginFormComponent implements OnInit {
         type: this.loginType === 'email' ? 'ish-email-field' : 'ish-text-input-field',
         props: {
           label: this.loginType === 'email' ? 'account.login.email.label' : 'account.login.username.label',
-          labelClass: this.labelClass || 'col-md-3',
-          fieldClass: this.inputClass || 'col-md-6',
+          labelClass: this.labelClass() || 'col-md-3',
+          fieldClass: this.inputClass() || 'col-md-6',
           required: true,
           hideRequiredMarker: true,
         },
@@ -73,8 +73,8 @@ export class LoginFormComponent implements OnInit {
         type: 'ish-password-novalidate-field',
         props: {
           label: 'account.login.password.label',
-          labelClass: this.labelClass || 'col-md-3',
-          fieldClass: this.inputClass || 'col-md-6',
+          labelClass: this.labelClass() || 'col-md-3',
+          fieldClass: this.inputClass() || 'col-md-6',
           required: true,
           hideRequiredMarker: true,
         },

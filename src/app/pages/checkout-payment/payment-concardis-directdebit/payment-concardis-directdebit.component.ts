@@ -80,7 +80,7 @@ export class PaymentConcardisDirectdebitComponent extends PaymentConcardisCompon
 
   loadScript() {
     // load script only once if component becomes visible
-    if (this.activated && !this.scriptLoaded) {
+    if (this.activated() && !this.scriptLoaded) {
       const merchantId = this.getParamValue(
         'ConcardisPaymentService.MerchantID',
         'checkout.payment.merchantId.error.notFould'
@@ -112,7 +112,7 @@ export class PaymentConcardisDirectdebitComponent extends PaymentConcardisCompon
    * hide fields without labels and enrich mandate reference and mandate text with corresponding values from hosted payment page parameters
    */
   private getFieldConfig(): FormlyFieldConfig[] {
-    return this.paymentMethod.parameters.map(param => (param.hide ? this.modifyParam(param) : param));
+    return this.paymentMethod().parameters.map(param => (param.hide ? this.modifyParam(param) : param));
   }
 
   private modifyParam(p: FormlyFieldConfig): FormlyFieldConfig {
@@ -176,7 +176,7 @@ export class PaymentConcardisDirectdebitComponent extends PaymentConcardisCompon
           { name: 'mandateText', value: result.attributes.mandate.mandateText },
           { name: 'mandateCreatedDateTime', value: result.attributes.mandate.createdDateTime },
         ],
-        saveAllowed: this.paymentMethod.saveAllowed && this.parameterForm.get('saveForLater').value,
+        saveAllowed: this.paymentMethod().saveAllowed && this.parameterForm.get('saveForLater').value,
       });
     }
     this.cd.detectChanges();
@@ -196,7 +196,7 @@ export class PaymentConcardisDirectdebitComponent extends PaymentConcardisCompon
       .map(([key, control]) => ({ name: key, value: control.value }));
 
     let directDebitType = 'SINGLE';
-    if (this.paymentMethod.saveAllowed && this.parameterForm.get('saveForLater').value) {
+    if (this.paymentMethod().saveAllowed && this.parameterForm.get('saveForLater').value) {
       directDebitType = 'FIRST';
     }
 

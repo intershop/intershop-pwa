@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, flush } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
@@ -19,7 +19,7 @@ import { CaptchaV3Component } from './captcha-v3.component';
   </form>`,
 })
 class WrapperComponent {
-  @ViewChild(CaptchaV3Component) captchaComponent: CaptchaV3Component;
+  readonly captchaComponent = viewChild(CaptchaV3Component);
   form = new FormGroup({
     captcha: new FormControl(''),
     captchaAction: new FormControl('testAction'),
@@ -45,10 +45,13 @@ describe('Captcha V3 Component', () => {
       fixture = TestBed.createComponent(CaptchaV3Component);
       component = fixture.componentInstance;
       element = fixture.nativeElement;
-      component.parentForm = new FormGroup({
-        captcha: new FormControl(''),
-        captchaAction: new FormControl(''),
-      });
+      fixture.componentRef.setInput(
+        'parentForm',
+        new FormGroup({
+          captcha: new FormControl(''),
+          captchaAction: new FormControl(''),
+        })
+      );
     });
 
     it('should be created', () => {
@@ -68,7 +71,7 @@ describe('Captcha V3 Component', () => {
 
     it('should set captchaAction validators on init', () => {
       fixture.detectChanges();
-      const captchaAction = component.parentForm.get('captchaAction');
+      const captchaAction = component.parentForm().get('captchaAction');
       captchaAction.setValue('');
       captchaAction.updateValueAndValidity();
       expect(captchaAction.valid).toBeFalse();

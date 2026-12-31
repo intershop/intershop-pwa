@@ -2,15 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   Injector,
-  Input,
   OnChanges,
-  Output,
   SimpleChanges,
-  ViewChild,
   afterNextRender,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 
 import { CopilotEmbeddedChatMessage } from '../../../models/copilot-embedded-chat-message/copilot-embedded-chat-message.model';
@@ -26,21 +25,21 @@ import { CopilotEmbeddedChatMessage } from '../../../models/copilot-embedded-cha
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedMessagesComponent implements OnChanges {
-  @Input() messages: CopilotEmbeddedChatMessage[] = [];
-  @Input() pendingAnswer = '';
-  @Input() loading = false;
+  readonly messages = input<CopilotEmbeddedChatMessage[]>([]);
+  readonly pendingAnswer = input('');
+  readonly loading = input(false);
 
   /** Answer the user picked from the choice chips of the last reply. */
-  @Output() readonly answer = new EventEmitter<string>();
+  readonly answer = output<string>();
 
-  @ViewChild('chatWindow') private chatWindow: ElementRef<HTMLElement>;
+  private readonly chatWindow = viewChild<ElementRef<HTMLElement>>('chatWindow');
 
   private injector = inject(Injector);
   private stickToBottom = true;
 
   ngOnChanges(changes: SimpleChanges<CopilotEmbeddedMessagesComponent>) {
     // the user's own message always brings the transcript back to the bottom
-    if (changes.messages && this.messages?.at(-1)?.type === 'userMessage') {
+    if (changes.messages && this.messages()?.at(-1)?.type === 'userMessage') {
       this.stickToBottom = true;
     }
     if (changes.messages || changes.pendingAnswer) {
@@ -51,7 +50,7 @@ export class CopilotEmbeddedMessagesComponent implements OnChanges {
 
   /** Keeps auto-scroll active only while the user is near the bottom of the transcript. */
   onChatScroll() {
-    const el = this.chatWindow?.nativeElement;
+    const el = this.chatWindow()?.nativeElement;
     if (el) {
       this.stickToBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
     }
@@ -59,7 +58,7 @@ export class CopilotEmbeddedMessagesComponent implements OnChanges {
 
   /** Scrolls the transcript container itself; ViewportScroller only scrolls the window. */
   private scrollToBottom() {
-    const el = this.chatWindow?.nativeElement;
+    const el = this.chatWindow()?.nativeElement;
     if (el && this.stickToBottom) {
       el.scrollTop = el.scrollHeight;
     }

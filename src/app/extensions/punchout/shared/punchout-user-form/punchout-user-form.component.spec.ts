@@ -24,7 +24,7 @@ describe('Punchout User Form Component', () => {
     fixture = TestBed.createComponent(PunchoutUserFormComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.punchoutType = 'oci';
+    fixture.componentRef.setInput('punchoutType', 'oci');
   });
 
   it('should be created', () => {

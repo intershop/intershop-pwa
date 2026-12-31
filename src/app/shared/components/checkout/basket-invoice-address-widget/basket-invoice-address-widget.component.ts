@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, effect, inject, input, model } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { BehaviorSubject, Observable, combineLatest } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
 import { filter, map, take } from 'rxjs/operators';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
@@ -23,18 +23,10 @@ import { FormsService } from 'ish-shared/forms/utils/forms.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketInvoiceAddressWidgetComponent implements OnInit {
-  @Input({ required: true }) eligibleAddresses$: Observable<Address[]>;
-  @Input() showErrors = true;
+  readonly eligibleAddresses$ = input.required<Observable<Address[]>>();
+  readonly showErrors = input(true);
 
-  @Output() readonly collapseChange = new BehaviorSubject(true);
-
-  @Input()
-  set collapse(value: boolean) {
-    this.collapseChange.next(value);
-    if (value) {
-      this.editAddress = {};
-    }
-  }
+  readonly collapse = model(true);
   invoiceAddress$: Observable<Address>;
   addresses$: Observable<Address[]>;
   isLoggedIn$: Observable<boolean>;
@@ -51,7 +43,14 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
     private accountFacade: AccountFacade,
     private featureToggleService: FeatureToggleService,
     private featureEventService: FeatureEventService
-  ) {}
+  ) {
+    // a collapsed form starts with an empty address the next time it is shown
+    effect(() => {
+      if (this.collapse()) {
+        this.editAddress = {};
+      }
+    });
+  }
 
   ngOnInit() {
     this.invoiceAddress$ = this.checkoutFacade.basketInvoiceAddress$;
@@ -68,7 +67,7 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
       .subscribe(label => (this.emptyOptionLabel = label));
 
     // prepare data for invoice select drop down
-    this.addresses$ = combineLatest([this.eligibleAddresses$, this.invoiceAddress$]).pipe(
+    this.addresses$ = combineLatest([this.eligibleAddresses$(), this.invoiceAddress$]).pipe(
       map(([addresses, invoiceAddress]) =>
         addresses?.filter(address => address.invoiceToAddress).filter(address => address.id !== invoiceAddress?.id)
       )
@@ -111,7 +110,7 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
       });
 
     this.invoiceAddress$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      this.collapse = true;
+      this.collapse.set(true);
       // ng-select keeps displaying a selected value that is no longer part of its options, undefined shows the placeholder
       this.form.get('id')?.setValue(undefined, { emitEvent: false });
     });
@@ -122,7 +121,7 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
     } else {
       this.editAddress = {};
     }
-    this.collapse = false;
+    this.collapse.set(false);
   }
 
   saveAddress(address: Address) {
@@ -138,12 +137,12 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
           .subscribe(({ data }) => {
             if (data) {
               this.checkoutFacade.updateBasketAddress(data);
-              this.collapse = true;
+              this.collapse.set(true);
             }
           });
       } else {
         this.checkoutFacade.updateBasketAddress(address);
-        this.collapse = true;
+        this.collapse.set(true);
       }
     } else {
       if (this.featureToggleService.enabled('addressDoctor')) {
@@ -167,6 +166,6 @@ export class BasketInvoiceAddressWidgetComponent implements OnInit {
   }
 
   cancelEditAddress() {
-    this.collapse = true;
+    this.collapse.set(true);
   }
 }

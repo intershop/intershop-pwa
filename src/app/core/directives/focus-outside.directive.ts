@@ -1,4 +1,4 @@
-import { Directive, ElementRef, EventEmitter, Output } from '@angular/core';
+import { Directive, ElementRef, output } from '@angular/core';
 
 /**
  * This directive can be set on a html tag to check focus outside of the tag.
@@ -14,7 +14,7 @@ export class FocusOutsideDirective {
   /**
    * Event to tell the listener, when focus moves outside the target element
    */
-  @Output() readonly isFocusedOutside = new EventEmitter<boolean>();
+  readonly isFocusedOutside = output<boolean>();
 
   /**
    * Method to check if focus is outside of the targetElement. Emits true when focus moves outside.

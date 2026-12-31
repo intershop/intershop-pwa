@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, input } from '@angular/core';
 import { Observable, ReplaySubject } from 'rxjs';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -22,7 +22,7 @@ import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-laz
 })
 @GenerateLazyComponent()
 export class ContentIncludeComponent implements OnInit, OnChanges {
-  @Input({ required: true }) includeId: string;
+  readonly includeId = input.required<string>();
 
   contentInclude$: Observable<ContentPageletEntryPointView>;
 
@@ -35,6 +35,6 @@ export class ContentIncludeComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    this.includeIdChange$.next(this.includeId);
+    this.includeIdChange$.next(this.includeId());
   }
 }

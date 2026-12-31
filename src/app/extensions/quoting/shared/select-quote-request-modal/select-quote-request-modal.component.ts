@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -26,8 +26,11 @@ import { ProductAddToQuoteDialogComponent } from '../product-add-to-quote-dialog
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectQuoteRequestModalComponent implements OnInit {
-  @Input({ required: true }) sku: string;
-  @Input() quantity = 1;
+  // set by the guard that opens the modal
+  // not-dead-code
+  sku: string;
+  // not-dead-code
+  quantity = 1;
   // not-dead-code
   modalRef: NgbModalRef;
 

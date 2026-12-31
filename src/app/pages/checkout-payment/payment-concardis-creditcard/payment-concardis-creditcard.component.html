@@ -105,8 +105,8 @@
   </div>
 </div>
 
-@if (paymentMethod) {
-  <ish-payment-save-checkbox [form]="parameterForm" [paymentMethod]="paymentMethod" />
+@if (paymentMethod()) {
+  <ish-payment-save-checkbox [form]="parameterForm" [paymentMethod]="paymentMethod()" />
 }
 
 <div class="row">

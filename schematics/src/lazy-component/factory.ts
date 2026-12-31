@@ -27,6 +27,48 @@ import {
   updateModule,
 } from '../utils/registration';
 
+interface ComponentInput {
+  name: string;
+  alias: string;
+}
+
+function getDecoratorInputs(componentSource: ts.SourceFile): ComponentInput[] {
+  return tsquery(componentSource, 'PropertyDeclaration:has(Decorator Identifier[text=Input])').map(
+    (node: ts.PropertyDeclaration) => {
+      const alias = tsquery(
+        node,
+        'Decorator CallExpression > StringLiteral, Decorator PropertyAssignment:has(Identifier[text=alias]) > StringLiteral'
+      )[0] as ts.StringLiteral;
+      return { name: node.name.getText(), alias: alias?.text ?? node.name.getText() };
+    }
+  );
+}
+
+// signal inputs are declared as `input(initialValue?, options?)` or `input.required(options?)`
+function getSignalInputs(componentSource: ts.SourceFile): ComponentInput[] {
+  return componentSource.statements
+    .filter(ts.isClassDeclaration)
+    .flatMap(classDeclaration => classDeclaration.members.filter(ts.isPropertyDeclaration))
+    .filter(property => property.initializer && ts.isCallExpression(property.initializer))
+    .map(property => {
+      const call = property.initializer as ts.CallExpression;
+      const callee = call.expression.getText();
+      if (callee !== 'input' && callee !== 'input.required') {
+        return;
+      }
+      const options = callee === 'input' ? call.arguments[1] : call.arguments[0];
+      const alias =
+        options && ts.isObjectLiteralExpression(options)
+          ? options.properties
+              .filter(ts.isPropertyAssignment)
+              .find(prop => prop.name.getText() === 'alias' && ts.isStringLiteral(prop.initializer))
+          : undefined;
+      const name = property.name.getText();
+      return { name, alias: alias ? (alias.initializer as ts.StringLiteral).text : name };
+    })
+    .filter(input => !!input);
+}
+
 export function createLazyComponent(options: Options): Rule {
   // eslint-disable-next-line complexity
   return async host => {
@@ -65,8 +107,6 @@ export function createLazyComponent(options: Options): Rule {
     options = findDeclaringModule(host, options);
     options = determineArtifactName('component', host, options);
 
-    let inputs: { name: string; alias: string }[] = [];
-
     const componentContent = host.read(componentPath).toString('utf-8');
     const componentSource = ts.createSourceFile(componentPath, componentContent, ts.ScriptTarget.Latest, true);
 
@@ -79,17 +119,7 @@ export function createLazyComponent(options: Options): Rule {
       .replace(/'/g, '')
       .replace(originalName.replace(`${project.prefix}-`, ''), options.name.replace(`${project.prefix}-`, ''));
 
-    if (componentContent.includes('@Input(')) {
-      inputs = tsquery(componentSource, 'PropertyDeclaration:has(Decorator Identifier[text=Input])').map(
-        (node: ts.PropertyDeclaration) => {
-          const alias = tsquery(
-            node,
-            'Decorator CallExpression > StringLiteral, Decorator PropertyAssignment:has(Identifier[text=alias]) > StringLiteral'
-          )[0] as ts.StringLiteral;
-          return { name: node.name.getText(), alias: alias?.text ?? node.name.getText() };
-        }
-      );
-    }
+    const inputs = [...getDecoratorInputs(componentSource), ...getSignalInputs(componentSource)];
 
     const exportsModuleName = `${declaringModule}-exports`;
     const exportsModuleExists = host.exists(`/${options.path}/${exportsModuleName}.module.ts`);

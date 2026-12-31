@@ -34,9 +34,9 @@ describe('Checkout Receipt Requisition Component', () => {
     fixture = TestBed.createComponent(CheckoutReceiptRequisitionComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
 
-    when(reqFacade.requisition$(component.basket.id)).thenReturn(of({ requisitionNo: 'req001' } as Requisition));
+    when(reqFacade.requisition$(component.basket().id)).thenReturn(of({ requisitionNo: 'req001' } as Requisition));
   });
 
   it('should be created', () => {

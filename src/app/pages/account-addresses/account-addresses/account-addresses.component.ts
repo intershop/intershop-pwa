@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -26,7 +26,7 @@ import { mapToAddressOptions } from 'ish-shared/forms/utils/forms.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountAddressesComponent implements OnInit {
-  @Input() error: HttpError;
+  readonly error = input<HttpError>(undefined);
 
   addresses$: Observable<Address[]>;
   private user$: Observable<User>;

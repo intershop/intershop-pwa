@@ -1,6 +1,6 @@
 <!-- keep-localization-pattern: ^locale\..*\.(long|short)$ -->
 @if (languageSwitchData$ | async; as data) {
-  <div class="language-switch" ngbDropdown [placement]="placement === 'up' ? 'top-right' : 'bottom-right'">
+  <div class="language-switch" ngbDropdown [placement]="placement() === 'up' ? 'top-right' : 'bottom-right'">
     <button
       aria-haspopup="menu"
       class="language-switch-button btn btn-link"
@@ -12,7 +12,7 @@
         <i class="bi bi-globe-americas header-icon mb-1"></i>
       </span>
       <span class="language-switch-current-selection d-inline"
-        >{{ `locale.${data.locale}${deviceType === 'mobile' ? '.short' : '.long'}` | translate
+        >{{ `locale.${data.locale}${deviceType() === 'mobile' ? '.short' : '.long'}` | translate
         }}<span class="switch_arrow"></span
       ></span>
     </button>

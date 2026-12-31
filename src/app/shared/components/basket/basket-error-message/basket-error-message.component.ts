@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { ReplaySubject, asyncScheduler, scheduled, switchMap } from 'rxjs';
 
 import { HttpError } from 'ish-core/models/http-error/http-error.model';
@@ -14,8 +14,8 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketErrorMessageComponent implements OnChanges {
-  @Input({ required: true }) error: HttpError;
-  @Input() cssClass = 'alert alert-danger';
+  readonly error = input.required<HttpError>();
+  readonly cssClass = input('alert alert-danger');
 
   // default values to control scrolling behavior
   scrollSpacing = 64;
@@ -25,7 +25,7 @@ export class BasketErrorMessageComponent implements OnChanges {
   scrollToMessage$ = this.scrollTrigger$.pipe(switchMap(() => scheduled([false, true], asyncScheduler)));
 
   ngOnChanges() {
-    if (this.error) {
+    if (this.error()) {
       this.scrollTrigger$.next();
     }
   }

@@ -41,7 +41,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     element = fixture.nativeElement;
     fb = TestBed.inject(FormBuilder);
 
-    component.parentForm = fb.group({});
+    fixture.componentRef.setInput('parentForm', fb.group({}));
   });
 
   it('should be created', () => {
@@ -58,7 +58,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     fixture.detectChanges();
 
     expect(component.isShippingAddressFormExpanded).toBeTrue();
-    expect(component.parentForm.get('shippingAddress')).toBeTruthy();
+    expect(component.parentForm().get('shippingAddress')).toBeTruthy();
   });
 
   it('should render address forms without email and delegate the single email field to the extension form', () => {
@@ -67,7 +67,7 @@ describe('Checkout Address Anonymous Form Component', () => {
     const addressForms = fixture.debugElement.queryAll(By.directive(FormlyAddressFormComponent));
     expect(addressForms).not.toBeEmpty();
     addressForms.forEach(addressForm => {
-      expect((addressForm.componentInstance as FormlyAddressFormComponent).email).toBeFalse();
+      expect((addressForm.componentInstance as FormlyAddressFormComponent).email()).toBeFalse();
     });
 
     expect(fixture.debugElement.query(By.directive(FormlyAddressExtensionFormComponent))).toBeTruthy();

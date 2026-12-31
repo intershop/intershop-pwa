@@ -64,7 +64,7 @@ describe('Cost Center Users List Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.costCenter = costCenter;
+    fixture.componentRef.setInput('costCenter', costCenter);
   });
 
   it('should be created', () => {
@@ -74,13 +74,13 @@ describe('Cost Center Users List Component', () => {
   });
 
   it('should display empty list text if there are no cost center buyers', () => {
-    component.costCenter.buyers = [];
+    component.costCenter().buyers = [];
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=emptyBuyerList]')).toBeTruthy();
   });
 
   it('should display a list if there are cost center buyers provided', () => {
-    component.costCenter.buyers = [
+    component.costCenter().buyers = [
       { firstName: 'buyer', lastName: '1' },
       { firstName: 'buyer', lastName: '2' },
     ] as CostCenterBuyer[];

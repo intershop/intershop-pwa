@@ -33,7 +33,7 @@ describe('Filter Navigation Actions Component', () => {
         selected,
         level: 0,
       }) as Facet;
-    component.filterNavigation = {
+    fixture.componentRef.setInput('filterNavigation', {
       filter: [
         {
           name: 'Color',
@@ -44,7 +44,7 @@ describe('Filter Navigation Actions Component', () => {
           facets: [facet('HDD', '123', false), facet('HDD', '456', true)],
         },
       ],
-    } as FilterNavigation;
+    } as FilterNavigation);
   });
 
   it('should be created', () => {

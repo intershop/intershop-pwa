@@ -43,7 +43,7 @@ describe('Content Navigation Component', () => {
 
   describe('Page Tree Links', () => {
     beforeEach(() => {
-      component.depth = 10;
+      fixture.componentRef.setInput('depth', 10);
 
       const pageTreeElement1: ContentPageTreeElement = {
         contentPageId: '1',
@@ -75,7 +75,7 @@ describe('Content Navigation Component', () => {
         path: [],
       };
 
-      component.contentPageTree = {
+      fixture.componentRef.setInput('contentPageTree', {
         ...pageTreeElement1,
         parent: undefined,
         children: [
@@ -106,7 +106,7 @@ describe('Content Navigation Component', () => {
           },
         ],
         pathElements: [pageTreeElement1],
-      } as ContentPageTreeView;
+      } as ContentPageTreeView);
 
       when(cmsFacade.contentPage$).thenReturn(of({ id: 'page-1' } as ContentPageletEntryPointView));
     });
@@ -130,7 +130,7 @@ describe('Content Navigation Component', () => {
     });
 
     it('should split page tree, when given maxDepth is smaller than page tree depth', () => {
-      component.depth = 2;
+      fixture.componentRef.setInput('depth', 2);
       fixture.detectChanges();
 
       expect(element.querySelectorAll('a')).toMatchInlineSnapshot(`

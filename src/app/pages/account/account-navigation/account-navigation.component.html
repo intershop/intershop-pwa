@@ -1,5 +1,5 @@
 <!-- account navigation with hierarchy -->
-@if (!(deviceType === 'mobile' || deviceType === 'tablet')) {
+@if (!(deviceType() === 'mobile' || deviceType() === 'tablet')) {
   <ul class="account-navigation list-unstyled">
     <ish-account-user-info role="listitem" />
     @for (item of navItems; track item.id) {

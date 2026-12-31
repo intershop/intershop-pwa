@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -12,7 +12,7 @@ import { FeatureToggleService } from 'ish-core/feature-toggle.module';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutAddressAnonymousFormComponent implements OnInit {
-  @Input({ required: true }) parentForm: FormGroup;
+  readonly parentForm = input.required<FormGroup>();
 
   invoiceAddressForm = new FormGroup({});
   shippingAddressForm = new FormGroup({});
@@ -64,18 +64,18 @@ export class CheckoutAddressAnonymousFormComponent implements OnInit {
         ],
       },
     ];
-    this.parentForm.setControl('invoiceAddress', this.invoiceAddressForm);
-    this.parentForm.setControl('additionalAddressAttributes', this.attributesForm);
-    this.parentForm.setControl('shipOptions', this.shipOptionForm);
+    this.parentForm().setControl('invoiceAddress', this.invoiceAddressForm);
+    this.parentForm().setControl('additionalAddressAttributes', this.attributesForm);
+    this.parentForm().setControl('shipOptions', this.shipOptionForm);
 
     // add / remove shipping form if shipTo address option changes
-    this.parentForm
+    this.parentForm()
       .get('shipOptions')
       .valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(options => {
         options.shipOption === 'shipToInvoiceAddress'
-          ? this.parentForm.removeControl('shippingAddress')
-          : this.parentForm.setControl('shippingAddress', this.shippingAddressForm);
+          ? this.parentForm().removeControl('shippingAddress')
+          : this.parentForm().setControl('shippingAddress', this.shippingAddressForm);
       });
   }
 }

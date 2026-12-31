@@ -121,7 +121,7 @@ describe('Checkout Payment Component', () => {
   });
 
   it('should display an info message if the basket total is 0', () => {
-    component.basket.totals.total.net = 0;
+    component.basket().totals.total.net = 0;
     fixture.detectChanges();
 
     expect(element.querySelector('ish-info-message')).toBeTruthy();
@@ -134,13 +134,13 @@ describe('Checkout Payment Component', () => {
     });
 
     it('should render an error if an error occurs', () => {
-      component.error = makeHttpError({ status: 404 });
+      fixture.componentRef.setInput('error', makeHttpError({ status: 404 }));
       fixture.detectChanges();
       expect(element.querySelector('ish-basket-error-message')).toBeTruthy();
     });
 
     it('should not render an error if the user has currently no payment method selected', () => {
-      component.basket.payment = undefined;
+      component.basket().payment = undefined;
       fixture.detectChanges();
       expect(element.querySelector('[role="alert"]')).toBeFalsy();
     });
@@ -160,7 +160,7 @@ describe('Checkout Payment Component', () => {
     });
 
     it('should disable next button if basket payment method is missing and next button is clicked', () => {
-      component.basket.payment = undefined;
+      component.basket().payment = undefined;
 
       component.goToNextStep();
       expect(component.nextDisabled).toBeTruthy();
@@ -169,7 +169,7 @@ describe('Checkout Payment Component', () => {
 
   describe('parameter forms', () => {
     it('should open and close payment form if open/cancel form is triggered', () => {
-      component.basket.payment = undefined;
+      component.basket().payment = undefined;
       expect(component.formIsOpen(-1)).toBeTruthy();
       component.openPaymentParameterForm(2);
       expect(component.formIsOpen(2)).toBeTruthy();
@@ -179,7 +179,7 @@ describe('Checkout Payment Component', () => {
     });
 
     it('should throw createPaymentInstrument event when the user submits a valid parameter form and saving is not allowed', () => {
-      fixture.componentRef.setInput('basket', { ...component.basket, payment: undefined });
+      fixture.componentRef.setInput('basket', { ...component.basket(), payment: undefined });
       fixture.detectChanges();
       component.openPaymentParameterForm(1);
 
@@ -208,7 +208,7 @@ describe('Checkout Payment Component', () => {
     });
 
     it('should throw createUserPaymentInstrument event when the user submits a valid parameter form and saving is allowed', () => {
-      fixture.componentRef.setInput('basket', { ...component.basket, payment: undefined });
+      fixture.componentRef.setInput('basket', { ...component.basket(), payment: undefined });
       fixture.detectChanges();
       component.openPaymentParameterForm(3);
 
@@ -238,7 +238,7 @@ describe('Checkout Payment Component', () => {
     });
 
     it('should disable submit button when the user submits an invalid parameter form', () => {
-      component.basket.payment = undefined;
+      component.basket().payment = undefined;
       component.openPaymentParameterForm(1);
       fixture.detectChanges();
 
@@ -251,7 +251,7 @@ describe('Checkout Payment Component', () => {
     it('should render standard parameter form for standard parametrized form', () => {
       component.openPaymentParameterForm(1);
 
-      fixture.componentRef.setInput('basket', { ...component.basket, payment: undefined });
+      fixture.componentRef.setInput('basket', { ...component.basket(), payment: undefined });
       fixture.detectChanges();
       expect(element.querySelector('formly-form')).toBeTruthy();
     });

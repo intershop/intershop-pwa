@@ -25,10 +25,10 @@ describe('Suggest Categories Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.categories = ['catA', 'catB', 'catC', 'catD'];
-    component.maxAutoSuggests = 2;
-    component.inputTerms$ = new ReplaySubject<string>(1);
-    component.inputTerms$.next('cat');
+    fixture.componentRef.setInput('categories', ['catA', 'catB', 'catC', 'catD']);
+    fixture.componentRef.setInput('maxAutoSuggests', 2);
+    fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
+    component.inputTerms$().next('cat');
   });
 
   it('should be created', () => {

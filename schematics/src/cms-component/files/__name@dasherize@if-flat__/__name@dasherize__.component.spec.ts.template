@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { createContentPageletView } from 'ish-core/models/content-view/content-view.model';
+
 import { <%= artifactName %> } from './<%= dasherize(name) %>.component';
 
 describe('<%= artifactName %>', () => {
@@ -17,6 +19,16 @@ describe('<%= artifactName %>', () => {
     fixture = TestBed.createComponent(<%= artifactName %>);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        id: 'id',
+        definitionQualifiedName: 'fq',
+        displayName: 'name',
+        domain: 'domain',
+        configurationParameters: {},
+      })
+    );
   });
 
   it('should be created', () => {

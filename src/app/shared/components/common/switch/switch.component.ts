@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input, output } from '@angular/core';
 import { v4 as uuid } from 'uuid';
 
 @Component({
@@ -22,24 +22,27 @@ import { v4 as uuid } from 'uuid';
  */
 export class SwitchComponent implements OnChanges {
   // id is not required but can be used to identify the switch context
-  @Input() id: string = uuid();
-  @Input() active = false;
-  @Input() labelActive = '';
-  @Input() labelInactive = '';
-  @Input() disabled = false;
+  readonly id = input<string>(uuid());
+  readonly active = input(false);
+  readonly labelActive = input('');
+  readonly labelInactive = input('');
+  readonly disabled = input(false);
   // ariaLabel can be used to provide a label for screen readers (translated text is accepted)
-  @Input() ariaLabel = '';
+  readonly ariaLabel = input('');
 
-  @Output() readonly toggleSwitch = new EventEmitter<{ active: boolean; id: string }>();
+  readonly toggleSwitch = output<{
+    active: boolean;
+    id: string;
+  }>();
 
   activeState: boolean;
 
   ngOnChanges() {
-    this.activeState = this.active;
+    this.activeState = this.active();
   }
 
   toggleState() {
     this.activeState = !this.activeState;
-    this.toggleSwitch.emit({ active: this.activeState, id: this.id });
+    this.toggleSwitch.emit({ active: this.activeState, id: this.id() });
   }
 }

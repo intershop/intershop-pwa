@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { ContentViewHelper } from 'ish-core/models/content-view/content-view.helper';
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
@@ -11,7 +11,7 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSNavigationLinkComponent implements CMSComponent {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   opened = false;
 

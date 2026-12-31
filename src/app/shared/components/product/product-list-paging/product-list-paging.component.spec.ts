@@ -20,11 +20,12 @@ describe('Product List Paging Component', () => {
     fixture = TestBed.createComponent(ProductListPagingComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.pageIndices = [
+    fixture.componentRef.setInput('pageIndices', [
       { value: 1, display: '1' },
       { value: 2, display: '2' },
       { value: 3, display: '3' },
-    ];
+    ]);
+    fixture.componentRef.setInput('currentPage', 1);
   });
 
   it('should be created', () => {
@@ -34,7 +35,7 @@ describe('Product List Paging Component', () => {
   });
 
   it('should render adequately for starting page', () => {
-    component.currentPage = 1;
+    fixture.componentRef.setInput('currentPage', 1);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`
@@ -49,7 +50,7 @@ describe('Product List Paging Component', () => {
   });
 
   it('should render adequately for middle page', () => {
-    component.currentPage = 2;
+    fixture.componentRef.setInput('currentPage', 2);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`
@@ -64,7 +65,7 @@ describe('Product List Paging Component', () => {
   });
 
   it('should render adequately for last page', () => {
-    component.currentPage = 3;
+    fixture.componentRef.setInput('currentPage', 3);
     fixture.detectChanges();
 
     expect(element).toMatchInlineSnapshot(`

@@ -22,7 +22,7 @@ describe('Product Variation Select Default Component', () => {
     fixture = TestBed.createComponent(ProductVariationSelectDefaultComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.group = group;
+    fixture.componentRef.setInput('group', group);
   });
 
   it('should be created', () => {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -13,7 +13,7 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSNavigationPageComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   pageTree$: Observable<ContentPageTreeView>;
 
@@ -22,19 +22,19 @@ export class CMSNavigationPageComponent implements CMSComponent, OnChanges {
   constructor(private cmsFacade: CMSFacade) {}
 
   ngOnChanges(): void {
-    if (this.pagelet?.hasParam('Page')) {
+    const pagelet = this.pagelet();
+    if (pagelet?.hasParam('Page')) {
       this.pageTree$ = this.cmsFacade.completeContentPageTree$(
-        this.pagelet.stringParam('Page'),
-        this.pagelet.numberParam('SubNavigationDepth', 0)
+        pagelet.stringParam('Page'),
+        pagelet.numberParam('SubNavigationDepth', 0)
       );
     }
   }
 
   showSubMenu(childCount: number) {
-    return (this.pagelet.hasParam('SubNavigationDepth') &&
-      this.pagelet.numberParam('SubNavigationDepth') > 0 &&
-      childCount) ||
-      this.pagelet.hasParam('SubNavigationHTML')
+    const pagelet = this.pagelet();
+    return (pagelet.hasParam('SubNavigationDepth') && pagelet.numberParam('SubNavigationDepth') > 0 && childCount) ||
+      pagelet.hasParam('SubNavigationHTML')
       ? true
       : false;
   }

@@ -3,15 +3,15 @@
 @if (categoryTree$ | async; as category) {
   <li
     #subMenu
-    [class]="`dropdown ${pagelet.stringParam('CSSClass', '')}`"
+    [class]="`dropdown ${pagelet().stringParam('CSSClass', '')}`"
     [class.open]="isOpened(category.uniqueId)"
     (click)="subMenuHide(subMenu)"
     (mouseenter)="subMenuShow(subMenu)"
     (mouseleave)="subMenuHide(subMenu)"
   >
     <a [routerLink]="category.url" [style.width]="!showSubMenu(category.children?.length) ? '100%' : ''">
-      @if (pagelet.hasParam('DisplayName')) {
-        {{ pagelet.stringParam('DisplayName') }}
+      @if (pagelet().hasParam('DisplayName')) {
+        {{ pagelet().stringParam('DisplayName') }}
       } @else {
         {{ category.name }}
       }
@@ -54,9 +54,9 @@
               }
             </li>
           }
-          @if (pagelet.hasParam('SubNavigationHTML') && depth === 1) {
+          @if (pagelet().hasParam('SubNavigationHTML') && depth === 1) {
             <li class="sub-navigation-content">
-              <div [ishServerHtml]="pagelet.stringParam('SubNavigationHTML')"></div>
+              <div [ishServerHtml]="pagelet().stringParam('SubNavigationHTML')"></div>
             </li>
           }
         </ul>

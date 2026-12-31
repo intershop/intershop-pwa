@@ -30,6 +30,7 @@ describe('Basket Order Reference Component', () => {
     fixture = TestBed.createComponent(BasketOrderReferenceComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('basket', {} as Basket);
 
     when(checkoutFacade.setBasketCustomAttribute(anything())).thenReturn();
   });

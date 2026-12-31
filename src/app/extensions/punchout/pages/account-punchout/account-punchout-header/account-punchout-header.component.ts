@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { HttpError } from 'ish-core/models/http-error/http-error.model';
 
@@ -11,7 +11,7 @@ import { PunchoutType } from '../../../models/punchout-user/punchout-user.model'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountPunchoutHeaderComponent {
-  @Input({ required: true }) selectedType: PunchoutType;
-  @Input() punchoutTypes: PunchoutType[];
-  @Input() error: HttpError;
+  readonly selectedType = input.required<PunchoutType>();
+  readonly punchoutTypes = input<PunchoutType[]>(undefined);
+  readonly error = input<HttpError>(undefined);
 }

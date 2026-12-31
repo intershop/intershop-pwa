@@ -21,10 +21,10 @@ describe('Basket Error Message Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.error = {
+    fixture.componentRef.setInput('error', {
       message: 'general_error_message',
       errors: [{ message: 'main_message', causes: [{ message: 'cause_message' }] }],
-    } as HttpError;
+    } as HttpError);
   });
 
   it('should be created', () => {
@@ -43,10 +43,10 @@ describe('Basket Error Message Component', () => {
   });
 
   it('should display a general message if the errors array is empty', () => {
-    component.error = {
+    fixture.componentRef.setInput('error', {
       message: 'general_error_message',
       errors: [],
-    } as HttpError;
+    } as HttpError);
 
     fixture.detectChanges();
 

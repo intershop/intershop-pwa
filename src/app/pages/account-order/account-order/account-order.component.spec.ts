@@ -47,7 +47,7 @@ describe('Account Order Component', () => {
     fixture = TestBed.createComponent(AccountOrderComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.order = BasketMockData.getOrder();
+    fixture.componentRef.setInput('order', BasketMockData.getOrder());
   });
 
   it('should be created', () => {
@@ -57,7 +57,7 @@ describe('Account Order Component', () => {
   });
 
   it('should be rendered without errors if no order is available', () => {
-    component.order = undefined;
+    fixture.componentRef.setInput('order', undefined);
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 

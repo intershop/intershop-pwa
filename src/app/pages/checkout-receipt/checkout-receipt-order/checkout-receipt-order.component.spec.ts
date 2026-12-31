@@ -25,7 +25,7 @@ describe('Checkout Receipt Order Component', () => {
     fixture = TestBed.createComponent(CheckoutReceiptOrderComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.order = BasketMockData.getOrder();
+    fixture.componentRef.setInput('order', BasketMockData.getOrder());
   });
 
   it('should be created', () => {

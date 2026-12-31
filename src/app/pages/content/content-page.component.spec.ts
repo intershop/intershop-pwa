@@ -73,6 +73,6 @@ describe('Content Page Component', () => {
 
     const child = fixture.debugElement.query(By.css('ish-content-pagelet'))
       .componentInstance as ContentPageletComponent;
-    expect(child.pageletId).toMatchInlineSnapshot(`"pid"`);
+    expect(child.pageletId()).toMatchInlineSnapshot(`"pid"`);
   });
 });

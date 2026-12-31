@@ -21,9 +21,9 @@ describe('Modal Dialog Component', () => {
     fixture = TestBed.createComponent<typeof component>(ModalDialogComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.options = {
+    fixture.componentRef.setInput('options', {
       titleText: 'test',
-    };
+    });
   });
 
   it('should be created', () => {

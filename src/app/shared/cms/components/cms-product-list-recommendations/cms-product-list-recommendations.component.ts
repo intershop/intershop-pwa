@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -12,17 +12,17 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSProductListRecommendationsComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   productSKUs$: Observable<string[]>;
 
   constructor(private shoppingFacade: ShoppingFacade) {}
 
   ngOnChanges() {
-    const maxNumberOfProducts = this.pagelet.numberParam('MaxNumberOfProducts') || undefined;
+    const maxNumberOfProducts = this.pagelet().numberParam('MaxNumberOfProducts') || undefined;
 
     this.productSKUs$ = this.shoppingFacade
-      .productRecommendations$({ strategy: this.pagelet.stringParam('Strategy'), maxCount: maxNumberOfProducts })
+      .productRecommendations$({ strategy: this.pagelet().stringParam('Strategy'), maxCount: maxNumberOfProducts })
       .pipe(
         map(recommendation =>
           recommendation?.productSKUs ? recommendation?.productSKUs.slice(0, maxNumberOfProducts) : []

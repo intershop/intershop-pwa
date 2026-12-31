@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { SortableAttributesType } from 'ish-core/models/product-listing/product-listing.model';
@@ -12,14 +12,19 @@ import { ViewType } from 'ish-core/models/viewtype/viewtype.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListToolbarComponent implements OnChanges {
-  @Input({ required: true }) sortableAttributes: SortableAttributesType[];
-  @Input() itemCount: number;
-  @Input() viewType: ViewType = 'grid';
-  @Input() sortBy = 'default';
-  @Input() currentPage: number;
-  @Input() pageIndices: { value: number; display: string }[];
-  @Input() fragmentOnRouting: string;
-  @Input() isPaging = false;
+  readonly sortableAttributes = input.required<SortableAttributesType[]>();
+  readonly itemCount = input<number>(undefined);
+  readonly viewType = input<ViewType>('grid');
+  readonly sortBy = input('default');
+  readonly currentPage = input<number>(undefined);
+  readonly pageIndices = input<
+    {
+      value: number;
+      display: string;
+    }[]
+  >(undefined);
+  readonly fragmentOnRouting = input<string>(undefined);
+  readonly isPaging = input(false);
 
   sortOptions: SelectOption[] = [];
 
@@ -29,7 +34,7 @@ export class ProductListToolbarComponent implements OnChanges {
   ) {}
 
   ngOnChanges() {
-    this.sortOptions = this.mapSortableAttributesToSelectOptions(this.sortableAttributes);
+    this.sortOptions = this.mapSortableAttributesToSelectOptions(this.sortableAttributes());
   }
 
   changeSortBy(target: EventTarget) {
@@ -38,8 +43,8 @@ export class ProductListToolbarComponent implements OnChanges {
     this.router.navigate([], {
       relativeTo: this.activatedRoute,
       queryParamsHandling: 'merge',
-      queryParams: this.isPaging ? { sorting, page: 1 } : { sorting },
-      fragment: this.fragmentOnRouting,
+      queryParams: this.isPaging() ? { sorting, page: 1 } : { sorting },
+      fragment: this.fragmentOnRouting(),
     });
   }
 
@@ -51,7 +56,7 @@ export class ProductListToolbarComponent implements OnChanges {
   }
 
   get listView() {
-    return this.viewType === 'list';
+    return this.viewType() === 'list';
   }
 
   get gridView() {

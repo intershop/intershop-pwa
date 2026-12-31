@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -21,7 +21,7 @@ import { Warranty } from 'ish-core/models/warranty/warranty.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductWarrantyDetailsComponent {
-  @Input({ required: true }) warranty: Warranty;
+  readonly warranty = input.required<Warranty>();
 
   warrantyDetails$: Observable<Warranty>;
   loading$: Observable<boolean>;
@@ -32,7 +32,7 @@ export class ProductWarrantyDetailsComponent {
   getWarrantyDetails(): void {
     this.loading$ = this.shoppingFacade.warrantyLoading$;
     this.error$ = this.shoppingFacade.warrantyError$;
-    this.warrantyDetails$ = this.shoppingFacade.warrantyById$(this.warranty.id);
+    this.warrantyDetails$ = this.shoppingFacade.warrantyById$(this.warranty().id);
   }
 
   getWarrantyAttribute(attributes: Attribute[], name: string): string {

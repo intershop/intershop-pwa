@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Recurrence } from 'ish-core/models/recurrence/recurrence.model';
 
@@ -10,7 +10,7 @@ import { Recurrence } from 'ish-core/models/recurrence/recurrence.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderRecurrenceComponent {
-  @Input({ required: true }) recurrence: Recurrence;
-  @Input() labelCssClass: string;
-  @Input() valueCssClass: string;
+  readonly recurrence = input.required<Recurrence>();
+  readonly labelCssClass = input<string>(undefined);
+  readonly valueCssClass = input<string>(undefined);
 }

@@ -54,16 +54,19 @@ describe('Cms Static Page Component', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
-    component.pagelet = pageletView;
+    fixture.componentRef.setInput('pagelet', pageletView);
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 
   describe('Navigation', () => {
     beforeEach(() => {
-      component.pagelet = createContentPageletView({
-        ...pagelet,
-        configurationParameters: { ShowNavigation: 'true', NavigationRoot: 'page-1', NavigationDepth: '2' },
-      });
+      fixture.componentRef.setInput(
+        'pagelet',
+        createContentPageletView({
+          ...pagelet,
+          configurationParameters: { ShowNavigation: 'true', NavigationRoot: 'page-1', NavigationDepth: '2' },
+        })
+      );
 
       when(cmsFacade.contentPageTree$(anyString(), anyNumber())).thenReturn(
         of({
@@ -72,8 +75,6 @@ describe('Cms Static Page Component', () => {
           path: ['page-1'],
         } as ContentPageTreeView)
       );
-
-      component.ngOnChanges();
       fixture.detectChanges();
     });
 
@@ -87,11 +88,11 @@ describe('Cms Static Page Component', () => {
       const navigation = fixture.debugElement.query(By.css('ish-content-navigation'))
         .componentInstance as ContentNavigationComponent;
 
-      expect(navigation.depth).toEqual(2);
+      expect(navigation.depth()).toEqual(2);
     });
 
     afterEach(() => {
-      component.pagelet = createContentPageletView(pagelet);
+      fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     });
   });
 });

@@ -1,15 +1,15 @@
 @let productSKUs = productSKUs$ | async;
 @if (productSKUs?.length) {
-  <div class="product-list-container" [class]="pagelet.stringParam('CSSClass')">
-    @if (pagelet.stringParam('Title')) {
-      <h2>{{ pagelet.stringParam('Title') }}</h2>
+  <div class="product-list-container" [class]="pagelet().stringParam('CSSClass')">
+    @if (pagelet().stringParam('Title')) {
+      <h2>{{ pagelet().stringParam('Title') }}</h2>
     }
     <ish-products-list
-      [listItemCSSClass]="pagelet.stringParam('ListItemCSSClass')"
-      [listItemStyle]="pagelet.stringParam('ListItemStyle')"
-      [listStyle]="pagelet.stringParam('ListStyle')"
+      [listItemCSSClass]="pagelet().stringParam('ListItemCSSClass')"
+      [listItemStyle]="pagelet().stringParam('ListItemStyle')"
+      [listStyle]="pagelet().stringParam('ListStyle')"
       [productSKUs]="productSKUs"
-      [slideItems]="pagelet.numberParam('SlideItems')"
+      [slideItems]="pagelet().numberParam('SlideItems')"
     />
   </div>
 }

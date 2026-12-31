@@ -18,6 +18,7 @@ describe('Basket Merchant Message View Component', () => {
     fixture = TestBed.createComponent(BasketMerchantMessageViewComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('data', {} as Basket);
   });
 
   it('should be created', () => {
@@ -27,8 +28,7 @@ describe('Basket Merchant Message View Component', () => {
   });
 
   it('should display messageToMerchant', () => {
-    component.data = {} as Basket;
-    component.messageToMerchant = 'This is your message';
+    fixture.componentRef.setInput('data', { messageToMerchant: 'This is your message' } as Basket);
     fixture.detectChanges();
 
     const messageToMerchantElement = fixture.debugElement.query(By.css(`[data-testing-id= "message-to-merchant"]`));

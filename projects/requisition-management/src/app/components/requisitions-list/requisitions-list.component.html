@@ -1,9 +1,9 @@
-@if (requisitions?.length > 0) {
+@if (requisitions()?.length > 0) {
   <table
     cdk-table
     class="table table-lg mobile-optimized"
     data-testing-id="requisition-list"
-    [dataSource]="requisitions"
+    [dataSource]="requisitions()"
   >
     <!-- Requisition No -->
     <ng-container cdkColumnDef="requisitionNo">
@@ -18,7 +18,7 @@
       >
         <a
           [attr.aria-label]="'account.approvallist.table.id_of_order.aria_label' | translate"
-          [routerLink]="[requisition.id, { status: status }]"
+          [routerLink]="[requisition.id, { status: status() }]"
         >
           {{ requisition.requisitionNo || requisition.recurringOrderDocumentNo }}
         </a>
@@ -167,7 +167,7 @@
         <span class="visually-hidden">{{ 'account.approvallist.table.actions' | translate }}</span>
       </th>
       <td *cdkCellDef="let requisition" cdk-cell class="column-price">
-        @if (status === 'PENDING') {
+        @if (status() === 'PENDING') {
           <button
             class="btn-tool btn-link"
             type="button"
@@ -195,12 +195,12 @@
     </ng-container>
 
     <!-- Header and Row Declarations -->
-    <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-    <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row></tr>
+    <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+    <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row></tr>
   </table>
 
   <div data-testing-id="list-counter">
-    {{ 'account.approvallist.items' | translate: { '0': requisitions?.length } }}
+    {{ 'account.approvallist.items' | translate: { '0': requisitions()?.length } }}
   </div>
 } @else {
   <p data-testing-id="emptyList">{{ 'account.approvallist.no_items_message' | translate }}</p>

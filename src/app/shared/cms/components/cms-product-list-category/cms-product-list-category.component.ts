@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
@@ -15,7 +15,7 @@ import { CMSComponent } from 'ish-shared/cms/models/cms-component/cms-component.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CMSProductListCategoryComponent implements CMSComponent, OnChanges {
-  @Input({ required: true }) pagelet: ContentPageletView;
+  readonly pagelet = input.required<ContentPageletView>();
 
   productSKUs$: Observable<string[]>;
 
@@ -25,20 +25,20 @@ export class CMSProductListCategoryComponent implements CMSComponent, OnChanges 
   ) {}
 
   ngOnChanges() {
-    if (this.pagelet.hasParam('Category')) {
+    if (this.pagelet().hasParam('Category')) {
       this.productSKUs$ = this.getProductSKUs$();
     }
   }
 
   private getProductSKUs$(): Observable<string[]> {
-    return this.shoppingFacade.categoryIdByRefId$(this.pagelet.stringParam('Category')).pipe(
+    return this.shoppingFacade.categoryIdByRefId$(this.pagelet().stringParam('Category')).pipe(
       whenTruthy(),
       switchMap(categoryId =>
         this.cmsFacade.parameterProductListFilter$(
           categoryId,
           undefined,
           undefined,
-          this.pagelet.numberParam('MaxNumberOfProducts')
+          this.pagelet().numberParam('MaxNumberOfProducts')
         )
       )
     );

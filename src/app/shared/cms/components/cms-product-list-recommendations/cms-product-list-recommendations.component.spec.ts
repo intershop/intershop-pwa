@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MockComponent } from 'ng-mocks';
 import { of } from 'rxjs';
 import { anything, instance, mock, verify, when } from 'ts-mockito';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
 import { createContentPageletView } from 'ish-core/models/content-view/content-view.model';
 import { Recommendations } from 'ish-core/models/recommendations/recommendations.model';
+import { ProductsListComponent } from 'ish-shared/components/product/products-list/products-list.component';
 
 import { CMSProductListRecommendationsComponent } from './cms-product-list-recommendations.component';
 
@@ -24,7 +26,7 @@ describe('Cms Product List Recommendations Component', () => {
     shoppingFacade = mock(ShoppingFacade);
 
     await TestBed.configureTestingModule({
-      declarations: [CMSProductListRecommendationsComponent],
+      declarations: [CMSProductListRecommendationsComponent, MockComponent(ProductsListComponent)],
       providers: [{ provide: ShoppingFacade, useFactory: () => instance(shoppingFacade) }],
     }).compileComponents();
   });
@@ -49,7 +51,7 @@ describe('Cms Product List Recommendations Component', () => {
       domain: 'domain',
       configurationParameters: {},
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
@@ -67,7 +69,7 @@ describe('Cms Product List Recommendations Component', () => {
           Strategy: 'similar_products',
         },
       };
-      component.pagelet = createContentPageletView(pagelet);
+      fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
       component.ngOnChanges();
 
@@ -86,7 +88,7 @@ describe('Cms Product List Recommendations Component', () => {
           MaxNumberOfProducts: 3,
         },
       };
-      component.pagelet = createContentPageletView(pagelet);
+      fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
       component.ngOnChanges();
 
@@ -107,7 +109,7 @@ describe('Cms Product List Recommendations Component', () => {
           MaxNumberOfProducts: 2,
         },
       };
-      component.pagelet = createContentPageletView(pagelet);
+      fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
       component.ngOnChanges();
 
@@ -132,7 +134,7 @@ describe('Cms Product List Recommendations Component', () => {
             Strategy: 'similar_products',
           },
         };
-        component.pagelet = createContentPageletView(pagelet);
+        fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
         component.ngOnChanges();
 
@@ -154,7 +156,7 @@ describe('Cms Product List Recommendations Component', () => {
             Strategy: 'similar_products',
           },
         };
-        component.pagelet = createContentPageletView(pagelet);
+        fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
         component.ngOnChanges();
 

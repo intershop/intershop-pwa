@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -13,13 +13,16 @@ import { QuoteItem, QuoteRequestItem } from '../../models/quoting/quoting.model'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuoteLineItemListElementComponent implements OnInit {
-  @Input({ required: true }) lineItem: Partial<
-    Pick<
-      QuoteItem,
-      'id' | 'originSingleBasePrice' | 'originTotal' | 'productSKU' | 'quantity' | 'singleBasePrice' | 'total'
-    > &
-      Pick<QuoteRequestItem, 'id' | 'productSKU' | 'quantity' | 'singleBasePrice' | 'total'>
-  >;
+  readonly lineItem =
+    input.required<
+      Partial<
+        Pick<
+          QuoteItem,
+          'id' | 'originSingleBasePrice' | 'originTotal' | 'productSKU' | 'quantity' | 'singleBasePrice' | 'total'
+        > &
+          Pick<QuoteRequestItem, 'id' | 'productSKU' | 'quantity' | 'singleBasePrice' | 'total'>
+      >
+    >();
 
   editable$: Observable<boolean>;
 
@@ -33,19 +36,19 @@ export class QuoteLineItemListElementComponent implements OnInit {
     this.editable$ = this.quoteContext.select('editable');
 
     this.productContext.hold(this.productContext.select('hasQuantityError'), hasError =>
-      this.quoteContext.setItemQuantityError(this.lineItem?.id, hasError)
+      this.quoteContext.setItemQuantityError(this.lineItem()?.id, hasError)
     );
-    this.destroyRef.onDestroy(() => this.quoteContext.setItemQuantityError(this.lineItem?.id, false));
+    this.destroyRef.onDestroy(() => this.quoteContext.setItemQuantityError(this.lineItem()?.id, false));
 
     this.productContext.hold(this.productContext.validDebouncedQuantityUpdate$(), quantity => {
       this.quoteContext.updateItem({
-        itemId: this.lineItem?.id,
+        itemId: this.lineItem()?.id,
         quantity,
       });
     });
   }
 
   onDeleteItem() {
-    this.quoteContext.deleteItem(this.lineItem.id);
+    this.quoteContext.deleteItem(this.lineItem().id);
   }
 }

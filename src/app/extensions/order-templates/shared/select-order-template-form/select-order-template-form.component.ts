@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,12 +17,12 @@ import { OrderTemplatesFacade } from '../../facades/order-templates.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectOrderTemplateFormComponent implements OnInit {
-  @Input() formGroup: FormGroup;
+  readonly formGroup = input<FormGroup>(undefined);
 
   /**
    * changes the some logic and the translations keys between add or move a product (default: 'add')
    */
-  @Input() addMoveProduct: 'add' | 'move' = 'add';
+  readonly addMoveProduct = input<'add' | 'move'>('add');
 
   orderTemplatesOptions$: Observable<SelectOption[]>;
 
@@ -36,7 +36,7 @@ export class SelectOrderTemplateFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.orderTemplatesOptions$ = this.orderTemplatesFacade.orderTemplatesSelectOptions$(
-      this.addMoveProduct === 'move'
+      this.addMoveProduct() === 'move'
     );
 
     // formly config for the single input field form (no or no other order templates exist)

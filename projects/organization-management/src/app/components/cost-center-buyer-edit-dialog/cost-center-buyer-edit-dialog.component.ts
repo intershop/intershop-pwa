@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -25,7 +25,7 @@ export class CostCenterBuyerEditDialogComponent implements OnInit {
 
   buyer: CostCenterBuyer;
 
-  @ViewChild('modal', { static: false }) modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   constructor(
     private appFacade: AppFacade,
@@ -92,8 +92,9 @@ export class CostCenterBuyerEditDialogComponent implements OnInit {
       };
 
       this.organizationManagementFacade.updateCostCenterBuyer(changedBuyer);
-      if (this.modalDialog) {
-        this.modalDialog.hide();
+      const modalDialog = this.modalDialog();
+      if (modalDialog) {
+        modalDialog.hide();
       }
     }
   }
@@ -107,6 +108,6 @@ export class CostCenterBuyerEditDialogComponent implements OnInit {
       budgetPeriod: buyer.budgetPeriod,
     };
 
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 }

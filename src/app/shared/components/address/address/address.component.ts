@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Address } from 'ish-core/models/address/address.model';
 
@@ -19,11 +19,11 @@ export class AddressComponent {
    * The Address to be displayed.
    *
    */
-  @Input({ required: true }) address: Address;
+  readonly address = input.required<Address>();
 
   /**
    * If set to false, the email is not displayed as part of the address.
    *
    */
-  @Input() displayEmail = true;
+  readonly displayEmail = input(true);
 }

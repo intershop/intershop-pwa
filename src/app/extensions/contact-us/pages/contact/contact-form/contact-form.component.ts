@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable, combineLatest } from 'rxjs';
@@ -24,7 +24,7 @@ import { ContactUsFacade } from '../../../facades/contact-us.facade';
 })
 export class ContactFormComponent implements OnInit {
   /** The contact request to send. */
-  @Output() readonly request = new EventEmitter<Contact>();
+  readonly request = output<Contact>();
 
   /** The form for customer message to the shop. */
   contactForm = new UntypedFormGroup({});

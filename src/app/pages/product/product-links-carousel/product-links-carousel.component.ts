@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Inject, Input, OnDestroy, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  computed,
+  effect,
+  input,
+  viewChild,
+} from '@angular/core';
 import { RxState } from '@rx-angular/state';
 import { Observable, combineLatest, of } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
@@ -33,43 +43,22 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   /**
    * list of products which are assigned to the specific product link type
    */
-  @Input({ required: true }) set links(links: ProductLinks) {
-    this.state.set('products', () => links.products);
-  }
+  readonly links = input.required<ProductLinks>();
   /**
    * title that should displayed for the specific product link type
    */
-  @Input({ required: true }) productLinkTitle: string;
+  readonly productLinkTitle = input.required<string>();
   /**
    * display only available products if set to 'true'
    */
-  @Input() set displayOnlyAvailableProducts(value: boolean) {
-    this.state.set('displayOnlyAvailableProducts', () => value);
-  }
+  readonly displayOnlyAvailableProducts = input(false);
 
   productSKUs$ = this.state.select('products$');
 
   private swiper: Swiper;
   private swiperInitialized = false;
 
-  @ViewChild('swiper') set swiperRef(ref: ElementRef) {
-    if (ref && !this.swiperInitialized && !SSR) {
-      this.swiperInitialized = true;
-      const swiperEl = ref.nativeElement;
-      this.swiper = new Swiper(swiperEl, {
-        modules: [A11y, Navigation, Pagination],
-        ...this.swiperConfig,
-        navigation: {
-          nextEl: swiperEl.querySelector('.swiper-button-next'),
-          prevEl: swiperEl.querySelector('.swiper-button-prev'),
-        },
-        pagination: {
-          el: swiperEl.querySelector('.swiper-pagination'),
-          clickable: true,
-        },
-      });
-    }
-  }
+  private readonly swiperRef = viewChild<ElementRef>('swiper');
 
   // configuration of swiper carousel: https://swiperjs.com/swiper-api
   private swiperConfig: SwiperOptions = {
@@ -91,8 +80,12 @@ export class ProductLinksCarouselComponent implements OnDestroy {
   ) {
     this.state.set(() => ({
       hiddenSlides: [],
-      displayOnlyAvailableProducts: false,
     }));
+    this.state.connect(
+      'products',
+      computed(() => this.links().products)
+    );
+    this.state.connect('displayOnlyAvailableProducts', this.displayOnlyAvailableProducts);
 
     this.swiperConfig.breakpoints = {
       0: {
@@ -141,6 +134,26 @@ export class ProductLinksCarouselComponent implements OnDestroy {
     ]).pipe(map(([products, hiddenSlides]) => products.filter((_, index) => !hiddenSlides.includes(index))));
 
     this.state.connect('products$', filteredProducts$);
+
+    effect(() => {
+      const ref = this.swiperRef();
+      if (ref && !this.swiperInitialized && !SSR) {
+        this.swiperInitialized = true;
+        const swiperEl = ref.nativeElement;
+        this.swiper = new Swiper(swiperEl, {
+          modules: [A11y, Navigation, Pagination],
+          ...this.swiperConfig,
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          pagination: {
+            el: swiperEl.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+        });
+      }
+    });
   }
 
   ngOnDestroy(): void {

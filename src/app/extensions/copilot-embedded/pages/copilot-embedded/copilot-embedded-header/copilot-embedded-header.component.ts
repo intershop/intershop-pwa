@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 /**
  * Displays the Copilot icon, title and subtitle, with an optional button that resets the chat.
@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedHeaderComponent {
-  @Input() canReset = true;
+  readonly canReset = input(true);
 
-  @Output() readonly resetChat = new EventEmitter<void>();
+  readonly resetChat = output<void>();
 }

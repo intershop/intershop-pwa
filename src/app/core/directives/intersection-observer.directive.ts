@@ -1,4 +1,4 @@
-import { DestroyRef, Directive, ElementRef, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, OnInit, inject, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { IntersectionStatus, fromIntersectionObserver } from './utils/intersection-observer';
@@ -13,12 +13,12 @@ import { IntersectionStatus, fromIntersectionObserver } from './utils/intersecti
   standalone: false,
 })
 export class IntersectionObserverDirective implements OnInit {
-  @Input() intersectionDebounce = 0;
-  @Input() intersectionRootMargin = '0px';
-  @Input() intersectionRoot: HTMLElement;
-  @Input() intersectionThreshold: number | number[];
+  readonly intersectionDebounce = input(0);
+  readonly intersectionRootMargin = input('0px');
+  readonly intersectionRoot = input<HTMLElement>(undefined);
+  readonly intersectionThreshold = input<number | number[]>(undefined);
 
-  @Output() readonly visibilityChange = new EventEmitter<IntersectionStatus>();
+  readonly visibilityChange = output<IntersectionStatus>();
 
   private destroyRef = inject(DestroyRef);
 
@@ -28,12 +28,12 @@ export class IntersectionObserverDirective implements OnInit {
     if (!SSR) {
       const element = this.element.nativeElement;
       const config = {
-        root: this.intersectionRoot,
-        rootMargin: this.intersectionRootMargin,
-        threshold: this.intersectionThreshold,
+        root: this.intersectionRoot(),
+        rootMargin: this.intersectionRootMargin(),
+        threshold: this.intersectionThreshold(),
       };
 
-      fromIntersectionObserver(element, config, this.intersectionDebounce)
+      fromIntersectionObserver(element, config, this.intersectionDebounce())
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(status => {
           this.visibilityChange.emit(status);

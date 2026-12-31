@@ -1,5 +1,5 @@
 /* eslint-disable unicorn/no-null */
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -13,7 +13,7 @@ import { CxmlConfiguration } from '../../../models/cxml-configuration/cxml-confi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CxmlConfigurationFormComponent implements OnInit {
-  @Input({ required: true }) cxmlConfiguration: CxmlConfiguration[];
+  readonly cxmlConfiguration = input.required<CxmlConfiguration[]>();
 
   form: FormGroup = new FormGroup({});
   model: Record<string, string>;
@@ -27,7 +27,7 @@ export class CxmlConfigurationFormComponent implements OnInit {
   }
 
   private getFields() {
-    return this.cxmlConfiguration.map(cxmlConfig => ({
+    return this.cxmlConfiguration().map(cxmlConfig => ({
       fieldGroupClassName: 'row list-item-row mb-0',
       fieldGroup: [
         {
@@ -54,7 +54,7 @@ export class CxmlConfigurationFormComponent implements OnInit {
   }
 
   private getModel() {
-    return this.cxmlConfiguration.reduce(
+    return this.cxmlConfiguration().reduce(
       (acc, config) => ({
         ...acc,
         [config.name.replaceAll('.', ':')]: config.value === config.defaultValue ? null : config.value,

@@ -3,11 +3,11 @@
   type="button"
   [attr.aria-controls]="`panel-${accordionId}`"
   [attr.aria-expanded]="!isCollapsed"
-  [attr.data-testing-id]="dataTestingId"
+  [attr.data-testing-id]="dataTestingId()"
   [id]="`toggle-${accordionId}`"
   (click)="toggleCollapse()"
 >
-  {{ heading }}
+  {{ heading() }}
   <i class="fs-2" [class]="isCollapsed ? 'bi bi-plus' : 'bi bi-dash'"></i>
 </button>
 

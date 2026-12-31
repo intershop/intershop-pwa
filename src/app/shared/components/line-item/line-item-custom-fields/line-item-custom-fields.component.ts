@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, input } from '@angular/core';
 import { RxState } from '@rx-angular/state';
 import { combineLatest, map } from 'rxjs';
 
@@ -22,15 +22,16 @@ export class LineItemCustomFieldsComponent
   }>
   implements OnInit
 {
-  @Input({ required: true }) set lineItem(val: { customFields?: CustomFields }) {
-    this.set('customFields', () => val.customFields || {});
-  }
-  @Input() set editable(val: boolean) {
-    this.set('editable', () => val);
-  }
+  readonly lineItem = input.required<{ customFields?: CustomFields }>();
+  readonly editable = input<boolean>();
 
   constructor(private checkoutFacade: CheckoutFacade) {
     super();
+    this.connect(
+      'customFields',
+      computed(() => this.lineItem().customFields || {})
+    );
+    this.connect('editable', this.editable);
   }
 
   ngOnInit(): void {

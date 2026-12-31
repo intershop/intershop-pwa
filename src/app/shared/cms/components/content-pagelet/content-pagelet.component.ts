@@ -4,12 +4,12 @@ import {
   Component,
   DestroyRef,
   Injector,
-  Input,
   OnChanges,
   OnInit,
-  ViewChild,
   ViewContainerRef,
   inject,
+  input,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReplaySubject } from 'rxjs';
@@ -38,9 +38,9 @@ export class ContentPageletComponent implements OnChanges, OnInit {
   /**
    * The Id of the Pagelet that is to be rendered.
    */
-  @Input() pageletId: string;
+  readonly pageletId = input<string>(undefined);
 
-  @ViewChild('cmsOutlet', { read: ViewContainerRef, static: true }) cmsOutlet: ViewContainerRef;
+  readonly cmsOutlet = viewChild('cmsOutlet', { read: ViewContainerRef });
 
   private pageletId$ = new ReplaySubject<string>(1);
   private destroyRef = inject(DestroyRef);
@@ -64,7 +64,7 @@ export class ContentPageletComponent implements OnChanges, OnInit {
   }
 
   ngOnChanges() {
-    this.pageletId$.next(this.pageletId);
+    this.pageletId$.next(this.pageletId());
   }
 
   private mapComponent(pagelet: ContentPageletView) {
@@ -79,7 +79,7 @@ export class ContentPageletComponent implements OnChanges, OnInit {
   }
 
   private createComponent(mappedComponent: CMSComponentProvider) {
-    this.cmsOutlet.clear();
-    return this.cmsOutlet.createComponent(mappedComponent.class);
+    this.cmsOutlet().clear();
+    return this.cmsOutlet().createComponent(mappedComponent.class);
   }
 }

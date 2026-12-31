@@ -3,9 +3,9 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  Input,
   OnInit,
   inject,
+  input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
@@ -30,7 +30,7 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketPromotionCodeComponent implements OnInit {
-  @Input() toast = true;
+  readonly toast = input(true);
 
   private basket$: Observable<BasketView>;
   promotionError$: Observable<HttpError>;

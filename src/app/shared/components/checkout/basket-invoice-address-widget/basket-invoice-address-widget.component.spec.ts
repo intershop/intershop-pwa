@@ -58,7 +58,7 @@ describe('Basket Invoice Address Widget Component', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(BasketInvoiceAddressWidgetComponent);
     component = fixture.componentInstance;
-    component.eligibleAddresses$ = of([]);
+    fixture.componentRef.setInput('eligibleAddresses$', of([]));
     element = fixture.nativeElement;
   });
 
@@ -122,7 +122,7 @@ describe('Basket Invoice Address Widget Component', () => {
 
       const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
         .componentInstance as FormlyCustomerAddressFormComponent;
-      expect(form.address).toBeTruthy();
+      expect(form.address()).toBeTruthy();
     });
 
     it('should expand form if invoice is created', () => {
@@ -145,7 +145,7 @@ describe('Basket Invoice Address Widget Component', () => {
 
       const form = fixture.debugElement.query(By.css('ish-formly-customer-address-form'))
         .componentInstance as FormlyCustomerAddressFormComponent;
-      expect(form.address).toBeEmpty();
+      expect(form.address()).toBeEmpty();
     });
   });
 
@@ -160,7 +160,7 @@ describe('Basket Invoice Address Widget Component', () => {
 
     beforeEach(() => {
       when(checkoutFacade.basketInvoiceAddress$).thenReturn(of(addresses[1]));
-      component.eligibleAddresses$ = of(addresses);
+      fixture.componentRef.setInput('eligibleAddresses$', of(addresses));
     });
 
     it('should only use valid addresses for selection display', done => {

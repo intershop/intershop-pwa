@@ -8,9 +8,9 @@
         type="submit"
         [disabled]="form.invalid && userForm.submitted"
       >
-        {{ (punchoutUser ? 'account.update.button.label' : 'account.user.new.button.create.label') | translate }}
+        {{ (punchoutUser() ? 'account.update.button.label' : 'account.user.new.button.create.label') | translate }}
       </button>
-      <a class="btn btn-secondary" [queryParams]="{ format: punchoutType }" [routerLink]="['../']">{{
+      <a class="btn btn-secondary" [queryParams]="{ format: punchoutType() }" [routerLink]="['../']">{{
         'account.cancel.link' | translate
       }}</a>
     </div>

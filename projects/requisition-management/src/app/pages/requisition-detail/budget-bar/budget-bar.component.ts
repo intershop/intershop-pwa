@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 
 import { Price } from 'ish-core/models/price/price.model';
 
@@ -21,9 +21,9 @@ import { Price } from 'ish-core/models/price/price.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BudgetBarComponent implements OnChanges {
-  @Input({ required: true }) budget: Price;
-  @Input() spentBudget: Price;
-  @Input() additionalAmount: Price;
+  readonly budget = input.required<Price>();
+  readonly spentBudget = input<Price>(undefined);
+  readonly additionalAmount = input<Price>(undefined);
 
   budgetPercentage: number;
   overflowPercentage: number;
@@ -38,15 +38,17 @@ export class BudgetBarComponent implements OnChanges {
 
   /**  calculates all displayed prices and percentages */
   private calculate() {
-    if (this.budget?.value) {
-      this.budgetPercentage = this.spentBudget?.value ? (this.spentBudget.value / this.budget.value) * 100 : 0;
+    const budget = this.budget();
+    if (budget?.value) {
+      const spentBudget = this.spentBudget();
+      this.budgetPercentage = spentBudget?.value ? (spentBudget.value / budget.value) * 100 : 0;
       this.displayClass = this.getDisplayColor(this.budgetPercentage);
 
-      this.overflowPercentage = this.budgetPercentage > 100 ? (this.budget.value / this.spentBudget.value) * 100 : 0;
+      this.overflowPercentage = this.budgetPercentage > 100 ? (budget.value / this.spentBudget().value) * 100 : 0;
 
       this.additionalPercentage = this.overflowPercentage
-        ? (this.additionalAmount?.value / (this.spentBudget.value + this.additionalAmount?.value)) * 100
-        : (this.additionalAmount?.value / this.budget.value) * 100;
+        ? (this.additionalAmount()?.value / (this.spentBudget().value + this.additionalAmount()?.value)) * 100
+        : (this.additionalAmount()?.value / budget.value) * 100;
 
       this.addDisplayClass = this.getDisplayColor(this.budgetPercentage + this.additionalPercentage);
     }

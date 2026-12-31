@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -13,11 +13,11 @@ import { PunchoutType, PunchoutUser } from '../../models/punchout-user/punchout-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PunchoutUserFormComponent implements OnInit {
-  @Input() punchoutUser: PunchoutUser;
+  readonly punchoutUser = input<PunchoutUser>(undefined);
 
   /** for new users the punchout type is required */
-  @Input() punchoutType: PunchoutType;
-  @Output() readonly submitUser = new EventEmitter<PunchoutUser>();
+  readonly punchoutType = input<PunchoutType>(undefined);
+  readonly submitUser = output<PunchoutUser>();
 
   form = new UntypedFormGroup({});
   fields: FormlyFieldConfig[];
@@ -31,7 +31,7 @@ export class PunchoutUserFormComponent implements OnInit {
   }
 
   private checkInput() {
-    if (!this.punchoutUser && !this.punchoutType) {
+    if (!this.punchoutUser() && !this.punchoutType()) {
       throw new Error(
         'PunchoutUserFormComponent is called without input parameters, either punchoutUser or punchoutType is required'
       );
@@ -39,7 +39,8 @@ export class PunchoutUserFormComponent implements OnInit {
   }
 
   private setModel() {
-    return this.punchoutUser ? { ...this.punchoutUser } : { active: true };
+    const punchoutUser = this.punchoutUser();
+    return punchoutUser ? { ...punchoutUser } : { active: true };
   }
 
   private setFields() {
@@ -53,7 +54,7 @@ export class PunchoutUserFormComponent implements OnInit {
               label: 'account.punchout.username.label',
               required: true,
               hideRequiredMarker: true,
-              disabled: !!this.punchoutUser,
+              disabled: !!this.punchoutUser(),
             },
             validators: {
               validation: [SpecialValidators.punchoutLogin],
@@ -77,8 +78,8 @@ export class PunchoutUserFormComponent implements OnInit {
             type: 'ish-password-field',
             props: {
               postWrappers: [{ wrapper: 'description', index: -1 }],
-              label: this.punchoutUser ? 'account.punchout.password.new.label' : 'account.punchout.password.label',
-              required: this.punchoutUser ? false : true,
+              label: this.punchoutUser() ? 'account.punchout.password.new.label' : 'account.punchout.password.label',
+              required: this.punchoutUser() ? false : true,
               customDescription: {
                 key: 'account.register.password.extrainfo.message',
                 args: { 0: '7' },
@@ -90,8 +91,8 @@ export class PunchoutUserFormComponent implements OnInit {
             key: 'passwordConfirmation',
             type: 'ish-password-novalidate-field',
             props: {
-              required: this.punchoutUser ? false : true,
-              label: this.punchoutUser
+              required: this.punchoutUser() ? false : true,
+              label: this.punchoutUser()
                 ? 'account.punchout.password.new.confirmation.label'
                 : 'account.punchout.password.confirmation.label',
               attributes: { autocomplete: 'new-password' },
@@ -120,14 +121,15 @@ export class PunchoutUserFormComponent implements OnInit {
   /** emit punchout user, when form is valid - mark form as dirty, when form is invalid */
   submitForm() {
     if (this.form.valid) {
-      if (this.punchoutUser) {
+      const punchoutUser = this.punchoutUser();
+      if (punchoutUser) {
         this.submitUser.emit({
-          ...this.punchoutUser,
+          ...punchoutUser,
           active: this.form.value.active,
           password: this.form.value.password,
         });
       } else {
-        this.submitUser.emit({ ...this.form.value, punchoutType: this.punchoutType });
+        this.submitUser.emit({ ...this.form.value, punchoutType: this.punchoutType() });
       }
     }
   }

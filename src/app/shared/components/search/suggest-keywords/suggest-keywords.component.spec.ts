@@ -19,8 +19,8 @@ describe('Suggest Keywords Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.keywords = [{ keyword: 'Test1' }, { keyword: 'Test2' }, { keyword: 'Test3' }];
-    component.maxAutoSuggests = 2;
+    fixture.componentRef.setInput('keywords', [{ keyword: 'Test1' }, { keyword: 'Test2' }, { keyword: 'Test3' }]);
+    fixture.componentRef.setInput('maxAutoSuggests', 2);
   });
 
   it('should be created', () => {

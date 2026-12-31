@@ -30,7 +30,7 @@ describe('User Detail Budget Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.budget = {
+    fixture.componentRef.setInput('budget', {
       orderSpentLimit: {
         value: 100,
         currency: 'USD',
@@ -47,7 +47,7 @@ describe('User Detail Budget Component', () => {
         currency: 'USD',
         type: 'Money',
       },
-    };
+    });
   });
 
   it('should be created', () => {
@@ -64,7 +64,7 @@ describe('User Detail Budget Component', () => {
   });
 
   it('should display unlimited when no order spend limit and budget are set', () => {
-    component.budget = { budgetPeriod: 'monthly' } as UserBudget;
+    fixture.componentRef.setInput('budget', { budgetPeriod: 'monthly' } as UserBudget);
     fixture.detectChanges();
 
     expect(element.querySelector('[data-testing-id=order-spend-limit-field]')).toBeFalsy();

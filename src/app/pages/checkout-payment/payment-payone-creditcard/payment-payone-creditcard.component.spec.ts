@@ -28,10 +28,10 @@ describe('Payment Payone Creditcard Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'Payone_CreditCard',
       saveAllowed: false,
-    } as PaymentMethod;
+    } as PaymentMethod);
   });
 
   it('should be created', () => {
@@ -82,12 +82,12 @@ describe('Payment Payone Creditcard Component', () => {
   });
 
   it('should return true when security code check required is enabled', () => {
-    component.paymentMethod.hostedPaymentPageParameters = [{ name: 'isSecurityCheckCodeRequired', value: 'true' }];
+    component.paymentMethod().hostedPaymentPageParameters = [{ name: 'isSecurityCheckCodeRequired', value: 'true' }];
     expect(component.isSecurityCodeCheckRequired()).toBeTruthy();
   });
 
   it('should return false when security code check required is disabled', () => {
-    component.paymentMethod.hostedPaymentPageParameters = [{ name: 'isSecurityCheckCodeRequired', value: 'false' }];
+    component.paymentMethod().hostedPaymentPageParameters = [{ name: 'isSecurityCheckCodeRequired', value: 'false' }];
     expect(component.isSecurityCodeCheckRequired()).toBeFalsy();
   });
 });

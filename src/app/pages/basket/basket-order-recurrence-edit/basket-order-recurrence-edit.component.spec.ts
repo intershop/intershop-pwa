@@ -45,6 +45,7 @@ describe('Basket Order Recurrence Edit Component', () => {
     fixture = TestBed.createComponent(BasketOrderRecurrenceEditComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('recurrence', undefined);
 
     component.form = new FormGroup({});
   });
@@ -56,7 +57,7 @@ describe('Basket Order Recurrence Edit Component', () => {
   });
 
   it('should show the recurrence form if a recurrence is given', () => {
-    component.recurrence = recurrence;
+    fixture.componentRef.setInput('recurrence', recurrence);
     fixture.detectChanges();
 
     expect(element.querySelector('#order_recurrence_form').classList).toContain('show'); // expanded
@@ -64,7 +65,7 @@ describe('Basket Order Recurrence Edit Component', () => {
   });
 
   it('should not show the recurrence form if a recurrence is given', () => {
-    component.recurrence = undefined;
+    fixture.componentRef.setInput('recurrence', undefined);
     fixture.detectChanges();
 
     expect(element.querySelector('#order_recurrence_form').classList.contains('show')).toBeFalse(); // collapsed
@@ -84,7 +85,7 @@ describe('Basket Order Recurrence Edit Component', () => {
   });
 
   it('should show the entire order recurrence section when canUseBasketForRecurringOrder$ returns true', () => {
-    component.recurrence = undefined;
+    fixture.componentRef.setInput('recurrence', undefined);
     canUseBasketForRecurringOrder$.next(true);
     fixture.detectChanges();
 
@@ -94,7 +95,7 @@ describe('Basket Order Recurrence Edit Component', () => {
   });
 
   it('should hide the entire order recurrence section when canUseBasketForRecurringOrder$ returns false', () => {
-    component.recurrence = undefined;
+    fixture.componentRef.setInput('recurrence', undefined);
     canUseBasketForRecurringOrder$.next(false);
     fixture.detectChanges();
 
@@ -104,7 +105,7 @@ describe('Basket Order Recurrence Edit Component', () => {
   });
 
   it('should show the entire order recurrence section even when canUseBasketForRecurringOrder$ returns false if a recurrence is already set', () => {
-    component.recurrence = recurrence;
+    fixture.componentRef.setInput('recurrence', recurrence);
     canUseBasketForRecurringOrder$.next(false);
     fixture.detectChanges();
 

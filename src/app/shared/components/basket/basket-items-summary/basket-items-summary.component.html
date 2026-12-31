@@ -1,6 +1,6 @@
-@if (basket?.lineItems) {
+@if (basket()?.lineItems) {
   <div class="cart-summary">
-    @for (pli of basket.lineItems; track pli.id; let i = $index) {
+    @for (pli of basket().lineItems; track pli.id; let i = $index) {
       <div class="row cart-summary-checkout">
         @if (isItemVisible(i)) {
           <!-- product name and price -->
@@ -41,7 +41,7 @@
     <!-- 'Show All' and 'Hide All' links -->
     @if (isShowAllLinkVisible()) {
       <button class="btn btn-link btn-content-toggle mt-3" type="button" (click)="toggleCollapse()">
-        {{ 'checkout.show_all.link' | translate: { '0': basket.lineItems.length } }}
+        {{ 'checkout.show_all.link' | translate: { '0': basket().lineItems.length } }}
         <i class="bi bi-chevron-down float-end"></i>
       </button>
     }

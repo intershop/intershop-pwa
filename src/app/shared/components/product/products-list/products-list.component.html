@@ -1,18 +1,18 @@
 @let products = productSKUs$ | async;
 @if (products?.length) {
-  @if (listStyle === 'carousel') {
+  @if (listStyle() === 'carousel') {
     <div class="product-list">
       <div #swiper class="swiper">
         <div class="swiper-button-prev"></div>
         <div class="swiper-wrapper">
           @for (sku of products; track $index) {
             <div class="swiper-slide">
-              <ish-deferred-item [cssClass]="listItemCSSClass">
+              <ish-deferred-item [cssClass]="listItemCSSClass()">
                 <ng-template ishLazyLoadingContent>
                   <ish-product-item
                     ishProductContext
-                    [configuration]="listItemConfiguration"
-                    [displayType]="listItemStyle"
+                    [configuration]="listItemConfiguration()"
+                    [displayType]="listItemStyle()"
                     [sku]="sku"
                   />
                 </ng-template>
@@ -27,11 +27,11 @@
   } @else {
     <div class="product-list row">
       @for (sku of products; track $index) {
-        <div class="product-list-item" [class]="listItemCSSClass">
+        <div class="product-list-item" [class]="listItemCSSClass()">
           <ish-product-item
             ishProductContext
-            [configuration]="listItemConfiguration"
-            [displayType]="listItemStyle"
+            [configuration]="listItemConfiguration()"
+            [displayType]="listItemStyle()"
             [sku]="sku"
           />
         </div>

@@ -31,7 +31,7 @@ describe('Basket Custom Fields View Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.data = { ...BasketMockData.getBasket(), customFields: { field1: 'Value 1' } };
+    fixture.componentRef.setInput('data', { ...BasketMockData.getBasket(), customFields: { field1: 'Value 1' } });
   });
 
   it('should be created', () => {

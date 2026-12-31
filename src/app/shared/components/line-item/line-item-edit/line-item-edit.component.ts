@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output, viewChild } from '@angular/core';
+import { outputToObservable } from '@angular/core/rxjs-interop';
 import { Observable, takeUntil } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -16,10 +17,10 @@ import { ModalDialogComponent } from 'ish-shared/components/common/modal-dialog/
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineItemEditComponent implements OnInit {
-  @ViewChild('modalDialog') modalDialogRef: ModalDialogComponent<unknown>;
+  readonly modalDialogRef = viewChild<ModalDialogComponent<unknown>>('modalDialog');
 
-  @Input({ required: true }) itemId: string;
-  @Output() readonly updateItem = new EventEmitter<LineItemUpdate>();
+  readonly itemId = input.required<string>();
+  readonly updateItem = output<LineItemUpdate>();
 
   product$: Observable<ProductView>;
 
@@ -30,17 +31,20 @@ export class LineItemEditComponent implements OnInit {
   }
 
   show() {
-    this.modalDialogRef.show();
+    this.modalDialogRef().show();
 
     // the line item component outlives the dialog, so the subscription ends when the dialog is closed
-    this.context.hold(this.context.select('inventory').pipe(takeUntil(this.modalDialogRef.closed)), inventory => {
-      this.modalDialogRef.options.confirmDisabled = !inventory?.inStock;
-    });
+    this.context.hold(
+      this.context.select('inventory').pipe(takeUntil(outputToObservable(this.modalDialogRef().closed))),
+      inventory => {
+        this.modalDialogRef().options().confirmDisabled = !inventory?.inStock;
+      }
+    );
   }
 
   confirm() {
     this.updateItem.emit({
-      itemId: this.itemId,
+      itemId: this.itemId(),
       sku: this.context.get('sku'),
       quantity: this.context.get('quantity'),
     });

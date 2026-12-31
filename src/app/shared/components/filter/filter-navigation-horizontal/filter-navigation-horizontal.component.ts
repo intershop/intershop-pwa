@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { FilterNavigation } from 'ish-core/models/filter-navigation/filter-navigation.model';
 import { URLFormParams } from 'ish-core/utils/url-form-params';
@@ -10,6 +10,8 @@ import { URLFormParams } from 'ish-core/utils/url-form-params';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterNavigationHorizontalComponent {
-  @Input({ required: true }) filterNavigation: FilterNavigation;
-  @Output() readonly applyFilter = new EventEmitter<{ searchParameter: URLFormParams }>();
+  readonly filterNavigation = input.required<FilterNavigation>();
+  readonly applyFilter = output<{
+    searchParameter: URLFormParams;
+  }>();
 }

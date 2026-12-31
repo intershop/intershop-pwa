@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { UserBudget } from '../../../models/user-budget/user-budget.model';
 
@@ -12,5 +12,5 @@ import { UserBudget } from '../../../models/user-budget/user-budget.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserDetailBudgetComponent {
-  @Input({ required: true }) budget: UserBudget;
+  readonly budget = input.required<UserBudget>();
 }

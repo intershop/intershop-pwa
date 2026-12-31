@@ -2,12 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnInit,
-  Output,
-  ViewChild,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -34,12 +33,15 @@ export class SelectWishlistModalComponent implements OnInit {
   /**
    * changes the some logic and the translations keys between add or move a product (default: 'add')
    */
-  @Input() addMoveProduct: 'add' | 'move' = 'add';
+  readonly addMoveProduct = input<'add' | 'move'>('add');
 
   /**
    * submit successful event
    */
-  @Output() readonly submitEmitter = new EventEmitter<{ id: string; title: string }>();
+  readonly submitEmitter = output<{
+    id: string;
+    title: string;
+  }>();
 
   private wishlistOptions$: Observable<SelectOption[]>;
 
@@ -52,12 +54,12 @@ export class SelectWishlistModalComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   constructor(private wishlistsFacade: WishlistsFacade) {}
 
   ngOnInit() {
-    this.wishlistOptions$ = this.wishlistsFacade.wishlistSelectOptions$(this.addMoveProduct === 'move');
+    this.wishlistOptions$ = this.wishlistsFacade.wishlistSelectOptions$(this.addMoveProduct() === 'move');
   }
 
   /** emit results when the form is valid */
@@ -101,14 +103,14 @@ export class SelectWishlistModalComponent implements OnInit {
 
   /** close modal */
   hide() {
-    this.modalDialog.hide();
+    this.modalDialog().hide();
     this.formGroup.reset();
   }
 
   /** open modal */
   show() {
     this.showForm = true;
-    this.modalDialog.show();
+    this.modalDialog().show();
 
     this.wishlistsFacade.preferredWishlist$
       .pipe(
@@ -120,7 +122,7 @@ export class SelectWishlistModalComponent implements OnInit {
       )
       .subscribe(data => {
         // don't show wishlist selection form but add a product immediately if there is a preferred wishlist
-        if (this.addMoveProduct === 'add') {
+        if (this.addMoveProduct() === 'add') {
           this.formGroup.patchValue({ wishlist: data.preferredWishlist.id });
           this.submitForm();
         } else if (data.preferredWishlist.id !== data.selectedWishlist.id) {
@@ -168,21 +170,21 @@ export class SelectWishlistModalComponent implements OnInit {
 
   /** translation key for the modal header */
   get headerTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'product.add_to_wishlist.link'
       : 'wishlist.table.options.move_to_another_wishlist';
   }
 
   /** translation key for the submit button */
   get submitButtonTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'account.wishlists.add_to_wishlist.add_button.text'
       : 'account.wishlists.move_wishlist_item.move_button.text';
   }
 
   /** translation key for the success text */
   get successTranslationKey() {
-    return this.addMoveProduct === 'add'
+    return this.addMoveProduct() === 'add'
       ? 'account.wishlists.add_to_wishlist.confirmation'
       : 'account.wishlists.move_wishlist_item.confirmation';
   }

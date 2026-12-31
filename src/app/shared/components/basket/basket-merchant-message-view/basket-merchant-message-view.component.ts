@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input } from '@angular/core';
 import { Requisition } from 'requisition-management';
 
 import { AttributeHelper } from 'ish-core/models/attribute/attribute.helper';
@@ -16,16 +16,17 @@ import { Order } from 'ish-core/models/order/order.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketMerchantMessageViewComponent implements OnChanges {
-  @Input({ required: true }) data: Basket | Order | Requisition;
-  @Input() editRouterLink: string;
+  readonly data = input.required<Basket | Order | Requisition>();
+  readonly editRouterLink = input<string>(undefined);
 
   messageToMerchant: string;
 
   ngOnChanges(): void {
+    const data = this.data();
     this.messageToMerchant =
-      this.data.messageToMerchant ||
+      data.messageToMerchant ||
       (AttributeHelper.getAttributeValueByAttributeName(
-        this.data.attributes,
+        data.attributes,
         'BusinessObjectAttributes#Order_MessageToMerchant'
       ) as string);
   }

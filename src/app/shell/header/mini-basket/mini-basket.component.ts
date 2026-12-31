@@ -4,10 +4,10 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  Input,
   OnInit,
-  ViewChild,
   inject,
+  input,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
@@ -27,14 +27,14 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MiniBasketComponent implements OnInit {
-  @ViewChild('miniBasketDropdown', { static: true }) miniBasketDropdown!: NgbDropdown;
+  readonly miniBasketDropdown = viewChild.required<NgbDropdown>('miniBasketDropdown');
 
   basketAnimation$: Observable<string>;
   itemTotal$: Observable<PriceItem>;
   itemCount$: Observable<number>;
   basketLoading$: Observable<boolean>;
 
-  @Input() view: 'auto' | 'full' | 'small' = 'auto';
+  readonly view = input<'auto' | 'full' | 'small'>('auto');
 
   private basketError$: Observable<HttpError>;
   private destroyRef = inject(DestroyRef);
@@ -81,7 +81,7 @@ export class MiniBasketComponent implements OnInit {
    * Collapse the mini basket programmatically.
    */
   collapse() {
-    this.miniBasketDropdown.close();
+    this.miniBasketDropdown().close();
     this.cdRef.markForCheck();
   }
 
@@ -90,7 +90,7 @@ export class MiniBasketComponent implements OnInit {
    */
   // visible-for-testing
   open() {
-    this.miniBasketDropdown.open();
+    this.miniBasketDropdown().open();
     this.cdRef.markForCheck();
   }
 }

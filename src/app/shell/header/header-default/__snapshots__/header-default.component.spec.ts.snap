@@ -261,7 +261,7 @@ exports[`Header Default Component should render sticky header adequately for mob
   <div class="header-utility">
     <a
       role="button"
-      class="btn btn-link search-toggler sticky-header-icon active-search"
+      class="btn btn-link search-toggler sticky-header-icon"
       tabindex="0"
       aria-label="search.searchbox.button.sticky_header.aria_label"
       ><i class="bi bi-search header-icon"></i

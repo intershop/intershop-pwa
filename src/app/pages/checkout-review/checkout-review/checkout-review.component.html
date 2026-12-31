@@ -1,8 +1,8 @@
-@if (basket) {
+@if (basket()) {
   <div class="cart-header">
     <h1 class="d-flex flex-wrap align-items-baseline">
       <span class="cart-header-title" id="page-main-content" tabindex="-1">{{
-        (basket.recurrence ? 'checkout.order_review.recurring.heading.title' : 'checkout.order_review.heading.title')
+        (basket().recurrence ? 'checkout.order_review.recurring.heading.title' : 'checkout.order_review.heading.title')
           | translate
       }}</span>
       <span class="header-note">
@@ -21,8 +21,8 @@
   <div class="row">
     <!-- Error Message-->
     <div class="col-md-12">
-      @if (error) {
-        <ish-basket-error-message [error]="error" />
+      @if (error()) {
+        <ish-basket-error-message [error]="error()" />
       }
       @if (multipleBuckets) {
         <div class="alert alert-danger" role="alert">
@@ -34,36 +34,36 @@
     <div class="col-md-12 col-lg-8">
       <p>
         {{
-          (basket.recurrence ? 'checkout.order_review.recurring.heading.text' : 'checkout.order_review.heading.text')
+          (basket().recurrence ? 'checkout.order_review.recurring.heading.text' : 'checkout.order_review.heading.text')
             | translate
         }}
       </p>
-      @if (basket.approval) {
-        <ish-basket-approval-info [approval]="basket.approval" />
+      @if (basket().approval) {
+        <ish-basket-approval-info [approval]="basket().approval" />
       }
       @if ('shipping.messageToMerchant' | ishServerSetting) {
         <!-- MessageToMerchant-->
-        <ish-basket-merchant-message-view editRouterLink="/checkout/shipping" [data]="basket" />
+        <ish-basket-merchant-message-view editRouterLink="/checkout/shipping" [data]="basket()" />
       }
       <div class="row">
         <!-- Buyer-->
         <ng-container *ishFeature="'businessCustomerRegistration'">
           <ish-info-box class="infobox-wrapper col-md-6" heading="checkout.widget.buyer.heading">
-            <ish-basket-buyer editRouterLink="/checkout/shipping" [object]="basket" />
+            <ish-basket-buyer editRouterLink="/checkout/shipping" [object]="basket()" />
           </ish-info-box>
         </ng-container>
         <!-- Additional Information -->
-        @if (basket.costCenter || hasCustomFields() || basket.recurrence) {
+        @if (basket().costCenter || hasCustomFields() || basket().recurrence) {
           <ish-info-box
             class="infobox-wrapper col-md-6"
             cssClass="pb-3"
             editRouterLink="/basket"
             heading="checkout.widget.additional-information.heading"
           >
-            <ish-basket-cost-center-view [data]="basket" />
-            <ish-basket-custom-fields-view [data]="basket" />
-            @if (basket.recurrence) {
-              <ish-order-recurrence labelCssClass="col-4" valueCssClass="col-8" [recurrence]="basket.recurrence" />
+            <ish-basket-cost-center-view [data]="basket()" />
+            <ish-basket-custom-fields-view [data]="basket()" />
+            @if (basket().recurrence) {
+              <ish-order-recurrence labelCssClass="col-4" valueCssClass="col-8" [recurrence]="basket().recurrence" />
             }
           </ish-info-box>
         }
@@ -75,7 +75,7 @@
           editRouterLink="/checkout/address"
           heading="checkout.widget.billing-address.heading"
         >
-          <ish-address [address]="basket.invoiceToAddress" />
+          <ish-address [address]="basket().invoiceToAddress" />
         </ish-info-box>
         <!-- Shipping Address -->
         <ish-info-box
@@ -83,7 +83,7 @@
           editRouterLink="/checkout/address"
           heading="checkout.widget.shipping-address.heading"
         >
-          <ish-address [address]="basket.commonShipToAddress" [displayEmail]="false" />
+          <ish-address [address]="basket().commonShipToAddress" [displayEmail]="false" />
         </ish-info-box>
       </div>
       <div class="row d-flex">
@@ -93,7 +93,7 @@
           editRouterLink="/checkout/shipping"
           heading="checkout.widget.shipping_method.heading"
         >
-          <ish-basket-shipping-method [data]="basket" />
+          <ish-basket-shipping-method [data]="basket()" />
         </ish-info-box>
         <!-- Payment Method -->
         <ish-info-box
@@ -102,9 +102,9 @@
           heading="checkout.widget.payment_method.heading"
         >
           <p>
-            {{ basket.payment?.displayName }}<br />{{ basket.payment?.paymentInstrument?.accountIdentifier }}
-            @if (!basket.payment?.displayName && !basket.payment?.paymentInstrument?.accountIdentifier) {
-              {{ basket.payment?.paymentInstrument }}
+            {{ basket().payment?.displayName }}<br />{{ basket().payment?.paymentInstrument?.accountIdentifier }}
+            @if (!basket().payment?.displayName && !basket().payment?.paymentInstrument?.accountIdentifier) {
+              {{ basket().payment?.paymentInstrument }}
             }
           </p>
         </ish-info-box>
@@ -113,9 +113,9 @@
         <a routerLink="/basket">{{ 'checkout.widget.return_to_cart.link' | translate }}</a>
       </p>
       <!-- Line Items -->
-      @if (basket.lineItems?.length > 0) {
+      @if (basket().lineItems?.length > 0) {
         <ish-skip-content-link>
-          <ish-line-item-list [editable]="false" [lineItems]="basket.lineItems" />
+          <ish-line-item-list [editable]="false" [lineItems]="basket().lineItems" />
         </ish-skip-content-link>
       }
     </div>
@@ -123,7 +123,7 @@
     <div class="col-md-12 col-lg-4 order-summary">
       <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
       <div class="cost-summary">
-        <ish-basket-cost-summary [totals]="basket.totals" />
+        <ish-basket-cost-summary [totals]="basket().totals" />
         <form #tcForm="ngForm" ishFormSubmit [formGroup]="form" (ngSubmit)="submitOrder()">
           <formly-form [fields]="fields$ | async" [form]="form" [model]="model" [options]="options" />
           <div class="d-grid">
@@ -161,11 +161,11 @@
                   (form.invalid && tcForm.submitted) || multipleBuckets ? 'checkout-button-help' : null
                 "
               >
-                @if (submitting) {
+                @if (submitting()) {
                   <i class="bi bi-arrow-clockwise spin-icon"></i>
                 }
                 {{
-                  (basket.recurrence
+                  (basket().recurrence
                     ? 'checkout.order_review.recurring.send.button'
                     : 'checkout.order_review.send.button'
                   ) | translate

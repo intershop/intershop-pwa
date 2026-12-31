@@ -1,11 +1,11 @@
-@if (costCenter) {
+@if (costCenter()) {
   <div>
-    @if (costCenter.buyers?.length > 0) {
+    @if (costCenter().buyers?.length > 0) {
       <table
         cdk-table
         class="table table-lg mobile-optimized"
         data-testing-id="costCenterBuyers-list"
-        [dataSource]="costCenter.buyers"
+        [dataSource]="costCenter().buyers"
       >
         <!-- Buyer Name -->
         <ng-container cdkColumnDef="buyerName">

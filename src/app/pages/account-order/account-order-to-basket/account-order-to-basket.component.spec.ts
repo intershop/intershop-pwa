@@ -68,7 +68,7 @@ describe('Account Order To Basket Component', () => {
   });
 
   it('should call addProductToBasket for every line item', () => {
-    component.order = testOrder;
+    fixture.componentRef.setInput('order', testOrder);
 
     component.addOrderToBasket();
 
@@ -76,7 +76,7 @@ describe('Account Order To Basket Component', () => {
   });
 
   it('should not add free gifts to the basket', () => {
-    component.order = testOrderFreeGift;
+    fixture.componentRef.setInput('order', testOrderFreeGift);
 
     component.addOrderToBasket();
 

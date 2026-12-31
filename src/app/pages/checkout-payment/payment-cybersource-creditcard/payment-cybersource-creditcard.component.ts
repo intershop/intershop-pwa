@@ -3,12 +3,11 @@ import {
   ChangeDetectorRef,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnChanges,
   OnInit,
-  Output,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -55,15 +54,18 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
   /**
    * cybersource payment method, needed to get configuration parameters
    */
-  @Input({ required: true }) paymentMethod: PaymentMethod;
+  readonly paymentMethod = input.required<PaymentMethod>();
 
   /**
    * should be set to true by the parent, if component is visible
    */
-  @Input() activated = false;
+  readonly activated = input(false);
 
-  @Output() readonly cancelPayment = new EventEmitter<void>();
-  @Output() readonly submitPayment = new EventEmitter<{ parameters: Attribute<string>[]; saveAllowed: boolean }>();
+  readonly cancelPayment = output<void>();
+  readonly submitPayment = output<{
+    parameters: Attribute<string>[];
+    saveAllowed: boolean;
+  }>();
 
   private destroyRef = inject(DestroyRef);
 
@@ -99,7 +101,7 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
    * load concardis script if component is shown
    */
   ngOnChanges() {
-    if (this.paymentMethod) {
+    if (this.paymentMethod()) {
       this.loadScript();
     }
   }
@@ -109,7 +111,7 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
    * sets the general error message (key) if the parameter is not available
    */
   private getParamValue(name: string, errorMessage: string): string {
-    const parameter = this.paymentMethod.hostedPaymentPageParameters.find(param => param.name === name);
+    const parameter = this.paymentMethod().hostedPaymentPageParameters.find(param => param.name === name);
     if (!parameter?.value) {
       this.errorMessage.general.message = errorMessage;
       return;
@@ -120,7 +122,7 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
   private loadScript() {
     // spell-checker: words flexkey
     // load script only once if component becomes visible
-    if (this.activated) {
+    if (this.activated()) {
       const flexkeyId = this.getParamValue('flexkeyId', 'checkout.credit_card.flexkeyId.error.notFound');
       if (flexkeyId) {
         const parts = flexkeyId.split('.');
@@ -209,7 +211,7 @@ export class PaymentCybersourceCreditcardComponent implements OnChanges, OnInit 
             value: `${payloadJson.content.paymentInformation.card.expirationMonth.value}/${payloadJson.content.paymentInformation.card.expirationYear.value}`,
           },
         ],
-        saveAllowed: this.paymentMethod.saveAllowed && this.cyberSourceCreditCardForm.get('saveForLater').value,
+        saveAllowed: this.paymentMethod().saveAllowed && this.cyberSourceCreditCardForm.get('saveForLater').value,
       });
     }
     this.cd.detectChanges();

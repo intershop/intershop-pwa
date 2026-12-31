@@ -30,13 +30,13 @@ describe('Checkout Progress Bar Component', () => {
   });
 
   it('should display 3 links (to address page, shipping page and payment page) if step = 4 (review)', () => {
-    component.step = 4;
+    fixture.componentRef.setInput('step', 4);
     fixture.detectChanges();
     expect(element.querySelectorAll('li a')).toHaveLength(3);
   });
 
   it('should not display any links if basket step = 5 (receipt)', () => {
-    component.step = 5;
+    fixture.componentRef.setInput('step', 5);
     fixture.detectChanges();
     expect(element.querySelectorAll('li a')).toHaveLength(0);
   });

@@ -23,8 +23,8 @@ describe('Payment Save Checkbox Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.form = new FormGroup({});
-    component.paymentMethod = BasketMockData.getPaymentMethod();
+    fixture.componentRef.setInput('form', new FormGroup({}));
+    fixture.componentRef.setInput('paymentMethod', BasketMockData.getPaymentMethod());
   });
 
   it('should be created', () => {
@@ -34,19 +34,19 @@ describe('Payment Save Checkbox Component', () => {
   });
 
   it('should throw an error if input parameter form is not set properly', () => {
-    component.form = undefined;
+    fixture.componentRef.setInput('form', undefined);
     expect(() => fixture.detectChanges()).toThrow();
   });
 
   it('should not show a saveForLater checkbox if payment method does not allow it', () => {
-    component.paymentMethod.saveAllowed = false;
+    component.paymentMethod().saveAllowed = false;
     fixture.detectChanges();
 
     expect(element.innerHTML).not.toContain('saveForLater');
   });
 
   it('should show a saveForLater checkbox if payment method allows it', () => {
-    component.paymentMethod.saveAllowed = true;
+    component.paymentMethod().saveAllowed = true;
 
     fixture.detectChanges();
 

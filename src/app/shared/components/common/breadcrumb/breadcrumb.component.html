@@ -8,12 +8,12 @@
 >
   <ol class="breadcrumb">
     @let trail = trail$ | async;
-    @if (showHome) {
+    @if (showHome()) {
       <li class="breadcrumb-item">
         <a rel="home" routerLink="/home">{{ 'common.home.link' | translate }}</a>
       </li>
     }
-    @if (account) {
+    @if (account()) {
       @if (trail?.length) {
         <li class="breadcrumb-item">
           <a routerLink="/account">{{ 'account.my_account.link' | translate }}</a>

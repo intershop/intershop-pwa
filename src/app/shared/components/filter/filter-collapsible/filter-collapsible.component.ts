@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 
 import { Filter } from 'ish-core/models/filter/filter.model';
 
@@ -8,20 +8,11 @@ import { Filter } from 'ish-core/models/filter/filter.model';
   templateUrl: './filter-collapsible.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FilterCollapsibleComponent implements OnInit {
-  @Input({ required: true }) filterElement: Filter;
-  @Input() collapsed: boolean;
-
-  @Output() readonly collapsedChange = new EventEmitter<boolean>();
-
-  isCollapsed = false;
-
-  ngOnInit() {
-    this.isCollapsed = this.collapsed;
-  }
+export class FilterCollapsibleComponent {
+  readonly filterElement = input.required<Filter>();
+  readonly collapsed = model<boolean>();
 
   toggle() {
-    this.isCollapsed = !this.isCollapsed;
-    this.collapsedChange.emit(this.isCollapsed);
+    this.collapsed.update(collapsed => !collapsed);
   }
 }

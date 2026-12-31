@@ -44,8 +44,8 @@ describe('Line Item Warranty Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.pli = pli;
-    component.editable = true;
+    fixture.componentRef.setInput('pli', pli);
+    fixture.componentRef.setInput('editable', true);
   });
 
   it('should be created', () => {
@@ -64,7 +64,7 @@ describe('Line Item Warranty Component', () => {
   });
 
   it('should render the pli warranty if the warranty is not editable', () => {
-    component.editable = false;
+    fixture.componentRef.setInput('editable', false);
     fixture.detectChanges();
 
     expect(element.querySelector('ish-product-warranty')).toBeTruthy();

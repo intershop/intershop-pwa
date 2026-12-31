@@ -1,9 +1,9 @@
-@if (recurringOrders?.length) {
+@if (recurringOrders()?.length) {
   <table
     cdk-table
     class="table table-lg mobile-optimized"
     data-testing-id="recurringOrder-list"
-    [dataSource]="recurringOrders"
+    [dataSource]="recurringOrders()"
   >
     <!-- Recurring Order Number -->
     <ng-container cdkColumnDef="recurringOrderNo">
@@ -17,7 +17,7 @@
       >
         <a
           [attr.aria-label]="'account.recurring_orders.table.id_of_order.aria_label' | translate"
-          [queryParams]="{ context: context !== 'MY' ? context : undefined }"
+          [queryParams]="{ context: context() !== 'MY' ? context() : undefined }"
           [routerLink]="['/account/recurring-orders/', recurringOrder.id]"
         >
           {{ recurringOrder.documentNo }}
@@ -139,8 +139,8 @@
       </td>
     </ng-container>
     <!-- Header and Row Declarations -->
-    <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-    <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row></tr>
+    <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+    <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row></tr>
   </table>
 } @else {
   <p data-testing-id="emptyList">{{ 'account.recurring_orders.no_placed_orders_message' | translate }}</p>

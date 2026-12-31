@@ -24,8 +24,7 @@ describe('Category Image Component', () => {
         },
       ],
     } as Category;
-    component.category = category;
-    component.ngOnChanges();
+    fixture.componentRef.setInput('category', category);
     fixture.detectChanges();
   });
 

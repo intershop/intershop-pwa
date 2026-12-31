@@ -4,12 +4,11 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
   afterNextRender,
   inject,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -37,12 +36,12 @@ const MAX_IMAGE_SIZE_MB = 5;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopilotEmbeddedInputComponent {
-  @Input({ required: true }) deviceType: DeviceType;
-  @Input() loading = false;
+  readonly deviceType = input.required<DeviceType>();
+  readonly loading = input(false);
 
-  @Output() readonly send = new EventEmitter<CopilotEmbeddedUserInput>();
+  readonly send = output<CopilotEmbeddedUserInput>();
 
-  @ViewChild('questionInput') private questionInput: ElementRef<HTMLInputElement>;
+  private readonly questionInput = viewChild<ElementRef<HTMLInputElement>>('questionInput');
 
   readonly form = new FormGroup({ question: new FormControl('') });
   readonly acceptedImageTypes = ALLOWED_IMAGE_TYPES.join(',');
@@ -68,12 +67,12 @@ export class CopilotEmbeddedInputComponent {
 
   /** Keeps the focused mobile input visible after the keyboard animation settles. */
   private keepFocusedInputVisible() {
-    const input = this.questionInput.nativeElement;
-    merge(fromEvent(input, 'focus'), fromEvent(window.visualViewport ?? window, 'resize'))
+    const questionElement = this.questionInput().nativeElement;
+    merge(fromEvent(questionElement, 'focus'), fromEvent(window.visualViewport ?? window, 'resize'))
       .pipe(debounceTime(300), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        if (this.deviceType === 'mobile' && input.ownerDocument.activeElement === input) {
-          input.scrollIntoView({ block: 'end', behavior: 'instant' });
+        if (this.deviceType() === 'mobile' && questionElement.ownerDocument.activeElement === questionElement) {
+          questionElement.scrollIntoView({ block: 'end', behavior: 'instant' });
         }
       });
   }
@@ -81,7 +80,7 @@ export class CopilotEmbeddedInputComponent {
   /** Sends the given answer or, without one, the typed question; an attached image is always included. */
   submit(answer?: string) {
     const question = (answer ?? this.form.value.question ?? '').trim();
-    if ((question || this.pendingUpload) && !this.loading) {
+    if ((question || this.pendingUpload) && !this.loading()) {
       const uploads = this.pendingUpload ? [this.pendingUpload] : undefined;
       const thumbnail = uploads ? this.pendingThumbnail : undefined;
       this.send.emit({ question, ...(uploads ? { uploads } : {}), ...(thumbnail ? { thumbnail } : {}) });
@@ -93,9 +92,9 @@ export class CopilotEmbeddedInputComponent {
   }
 
   onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
+    const fileInput = event.target as HTMLInputElement;
+    const file = fileInput.files?.[0];
+    fileInput.value = '';
     if (!file) {
       return;
     }

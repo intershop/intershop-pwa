@@ -26,7 +26,7 @@ describe('User Budget Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.budget = {
+    fixture.componentRef.setInput('budget', {
       orderSpentLimit: {
         value: 100,
         currency: 'USD',
@@ -48,7 +48,7 @@ describe('User Budget Component', () => {
         currency: 'USD',
         type: 'Money',
       },
-    };
+    });
   });
 
   it('should be created', () => {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
@@ -22,8 +22,8 @@ export type RecurringOrderColumnsType =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RecurringOrderListComponent {
-  @Input({ required: true }) recurringOrders: RecurringOrder[];
-  @Input() columnsToDisplay: RecurringOrderColumnsType[] = [
+  readonly recurringOrders = input.required<RecurringOrder[]>();
+  readonly columnsToDisplay = input<RecurringOrderColumnsType[]>([
     'recurringOrderNo',
     'creationDate',
     'frequency',
@@ -31,11 +31,11 @@ export class RecurringOrderListComponent {
     'nextOrderDate',
     'orderTotal',
     'actions',
-  ];
+  ]);
   // decides whether the recurring orders of the customer or the logged-in user are returned
   // - context 'ADMIN' for the customer
   // - otherwise for the logged-in user
-  @Input() context: string;
+  readonly context = input<string>(undefined);
 
   constructor(
     private accountFacade: AccountFacade,
@@ -54,7 +54,7 @@ export class RecurringOrderListComponent {
 
   /** Determine the heading of the delete modal and opens the modal. */
   openDeleteConfirmationDialog(recurringOrder: RecurringOrder, modal: ModalDialogComponent<string>) {
-    modal.options.titleText = this.translate.instant('account.recurring_order.delete_dialog.header', {
+    modal.options().titleText = this.translate.instant('account.recurring_order.delete_dialog.header', {
       0: recurringOrder.documentNo,
     });
     modal.show(recurringOrder.id);

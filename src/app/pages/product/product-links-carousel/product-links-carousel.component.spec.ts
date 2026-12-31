@@ -34,7 +34,8 @@ describe('Product Links Carousel Component', () => {
     fixture = TestBed.createComponent(ProductLinksCarouselComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.links = productLink;
+    fixture.componentRef.setInput('productLinkTitle', 'title');
+    fixture.componentRef.setInput('links', productLink);
   });
 
   it('should be created', () => {
@@ -45,7 +46,8 @@ describe('Product Links Carousel Component', () => {
   });
 
   it('should render all product slides if stocks filtering is off', done => {
-    component.displayOnlyAvailableProducts = false;
+    fixture.componentRef.setInput('displayOnlyAvailableProducts', false);
+    fixture.detectChanges();
 
     component.productSKUs$.pipe(switchMap(products$ => forkJoin(products$))).subscribe(products => {
       expect(products).toHaveLength(3);
@@ -59,7 +61,8 @@ describe('Product Links Carousel Component', () => {
       of({ sku, inStock: sku !== 'sku2' } as ProductInventory)
     );
 
-    component.displayOnlyAvailableProducts = true;
+    fixture.componentRef.setInput('displayOnlyAvailableProducts', true);
+    fixture.detectChanges();
 
     component.productSKUs$.pipe(switchMap(products$ => forkJoin(products$))).subscribe(products => {
       expect(products).toHaveLength(2);

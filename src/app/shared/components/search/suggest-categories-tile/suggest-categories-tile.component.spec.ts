@@ -25,9 +25,9 @@ describe('Suggest Categories Tile Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.categoryUniqueId = 'catA';
-    component.inputTerms$ = new ReplaySubject<string>(1);
-    component.inputTerms$.next('cat');
+    fixture.componentRef.setInput('categoryUniqueId', 'catA');
+    fixture.componentRef.setInput('inputTerms$', new ReplaySubject<string>(1));
+    component.inputTerms$().next('cat');
 
     when(shoppingFacade.category$('catA')).thenReturn(of({ uniqueId: 'catA', name: 'Category A' } as CategoryView));
   });

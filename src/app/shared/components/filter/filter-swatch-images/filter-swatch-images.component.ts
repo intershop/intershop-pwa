@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { Facet } from 'ish-core/models/facet/facet.model';
 import { Filter } from 'ish-core/models/filter/filter.model';
@@ -18,8 +18,10 @@ export class FilterSwatchImagesComponent {
   /**
    * The filter group.
    */
-  @Input({ required: true }) filterElement: Filter;
-  @Output() readonly applyFilter = new EventEmitter<{ searchParameter: URLFormParams }>();
+  readonly filterElement = input.required<Filter>();
+  readonly applyFilter = output<{
+    searchParameter: URLFormParams;
+  }>();
 
   /**
    * Applies a facet of the filter group and shows the new filtered result.

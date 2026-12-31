@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 
 import { AttributeHelper } from 'ish-core/models/attribute/attribute.helper';
 import { BasketApprover } from 'ish-core/models/basket-approval/basket-approval.model';
@@ -12,8 +12,8 @@ import { Requisition, RequisitionViewer } from '../../../models/requisition/requ
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RequisitionSummaryComponent implements OnInit {
-  @Input({ required: true }) requisition: Requisition;
-  @Input() view: RequisitionViewer = 'buyer';
+  readonly requisition = input.required<Requisition>();
+  readonly view = input<RequisitionViewer>('buyer');
 
   costCenterName: string;
   customerApproverCount: number;
@@ -21,15 +21,16 @@ export class RequisitionSummaryComponent implements OnInit {
 
   ngOnInit() {
     this.costCenterName = AttributeHelper.getAttributeValueByAttributeName(
-      this.requisition?.attributes,
+      this.requisition()?.attributes,
       'BusinessObjectAttributes#Order_CostCenter_Name'
     );
 
-    if (this.requisition) {
+    const requisition = this.requisition();
+    if (requisition) {
       const rawApprovers =
-        this.requisition.approval.statusCode === 'PENDING'
-          ? this.requisition.approval.customerApproval.approvers || []
-          : this.requisition.approval.approvers || [];
+        requisition.approval.statusCode === 'PENDING'
+          ? requisition.approval.customerApproval.approvers || []
+          : requisition.approval.approvers || [];
 
       this.uniqueApprovers = this.uniqueByEmail(rawApprovers);
 

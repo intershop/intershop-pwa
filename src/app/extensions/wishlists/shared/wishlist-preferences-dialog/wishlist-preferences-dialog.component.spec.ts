@@ -35,11 +35,11 @@ describe('Wishlist Preferences Dialog Component', () => {
   });
 
   it('should emit new wishlist data when submit form was called and the form was valid', () => {
-    component.wishlist = {
+    fixture.componentRef.setInput('wishlist', {
       id: '123456789',
       title: 'test wishlist',
       preferred: true,
-    };
+    });
     fixture.detectChanges();
     component.show();
     fixture.detectChanges();

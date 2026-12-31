@@ -101,7 +101,7 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should be created', () => {
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     component.ngOnChanges();
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
@@ -110,15 +110,17 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should render an Alternative Display Name and a CSS Class if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        DisplayName: 'Navigation Page',
-        CSSClass: 'nav-page',
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          DisplayName: 'Navigation Page',
+          CSSClass: 'nav-page',
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(
       `<li class="dropdown nav-page"><a style="width: 100%"> Navigation Page </a></li>`
@@ -126,11 +128,13 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should render Subnavigation HTML if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: { ...pagelet.configurationParameters, SubNavigationHTML: '<span>Hello Page</span>' },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: { ...pagelet.configurationParameters, SubNavigationHTML: '<span>Hello Page</span>' },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -143,15 +147,17 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should render page tree and Subnavigation HTML if both are set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 1,
-        SubNavigationHTML: '<span>Hello Page</span>',
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 1,
+          SubNavigationHTML: '<span>Hello Page</span>',
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -165,14 +171,16 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should render a page tree with Subnavigation Depth of 3 if set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 3,
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 3,
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <li class="dropdown">
@@ -197,14 +205,16 @@ describe('Cms Navigation Page Component', () => {
   });
 
   it('should not render a sub naviagtion if page has no children even if Subnavigation Depth is set', () => {
-    component.pagelet = createContentPageletView({
-      ...pagelet,
-      configurationParameters: {
-        ...pagelet.configurationParameters,
-        SubNavigationDepth: 2,
-      },
-    });
-    component.ngOnChanges();
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        ...pagelet,
+        configurationParameters: {
+          ...pagelet.configurationParameters,
+          SubNavigationDepth: 2,
+        },
+      })
+    );
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`<li class="dropdown"><a style="width: 100%"> Ebene 4 </a></li>`);
   });

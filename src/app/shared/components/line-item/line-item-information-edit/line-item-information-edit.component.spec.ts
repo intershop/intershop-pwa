@@ -56,12 +56,12 @@ describe('Line Item Information Edit Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.lineItem = {
+    fixture.componentRef.setInput('lineItem', {
       id: '123',
       productSKU: 'SKU123',
       customFields: { field1: 'Value 1', field2: undefined, field3: 'Value 3' },
-    };
-    component.editable = true;
+    });
+    fixture.componentRef.setInput('editable', true);
   });
 
   it('should be created', () => {
@@ -93,7 +93,7 @@ describe('Line Item Information Edit Component', () => {
   });
 
   it('should not render the toggle link if the fields are not editable', () => {
-    component.editable = false;
+    fixture.componentRef.setInput('editable', false);
     fixture.detectChanges();
     expect(element.querySelector('button.line-item-edit-link')).toBeFalsy();
   });

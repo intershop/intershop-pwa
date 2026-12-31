@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -11,15 +11,16 @@ import { ShippingMethod } from 'ish-core/models/shipping-method/shipping-method.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShippingInfoComponent implements OnInit {
-  @Input({ required: true }) shippingMethodId: string;
+  readonly shippingMethodId = input.required<string>();
 
   shippingMethod$: Observable<ShippingMethod>;
 
   constructor(private checkoutFacade: CheckoutFacade) {}
 
   ngOnInit(): void {
-    if (this.shippingMethodId) {
-      this.shippingMethod$ = this.checkoutFacade.shippingMethod$(this.shippingMethodId);
+    const shippingMethodId = this.shippingMethodId();
+    if (shippingMethodId) {
+      this.shippingMethod$ = this.checkoutFacade.shippingMethod$(shippingMethodId);
     }
   }
 }

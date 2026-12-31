@@ -31,7 +31,7 @@ describe('Server Error Component', () => {
     fixture = TestBed.createComponent(ServerErrorComponent);
     element = fixture.nativeElement;
     component = fixture.componentInstance;
-    component.error = makeHttpError({ status: 0 });
+    fixture.componentRef.setInput('error', makeHttpError({ status: 0 }));
     translate = TestBed.inject(TranslateService);
     translate.setFallbackLang('en_US');
     translate.use('en_US');
@@ -50,8 +50,8 @@ describe('Server Error Component', () => {
   });
 
   it('should render the error type if it is available', () => {
-    component.error = makeHttpError({ status: 500 });
-    component.type = 'Error';
+    fixture.componentRef.setInput('error', makeHttpError({ status: 500 }));
+    fixture.componentRef.setInput('type', 'Error');
     fixture.detectChanges();
     const a = element.querySelector('p.text-body-secondary');
     expect(a).toBeTruthy();
@@ -59,15 +59,15 @@ describe('Server Error Component', () => {
   });
 
   it('should render a server timeout error content on template', () => {
-    component.error = makeHttpError({ status: 0 });
-    component.type = 'Error';
+    fixture.componentRef.setInput('error', makeHttpError({ status: 0 }));
+    fixture.componentRef.setInput('type', 'Error');
     fixture.detectChanges();
     expect(element.querySelector('p.text-body-secondary').textContent).toContain('Server timeout');
   });
 
   it('should render a 5xx error content on template', () => {
-    component.error = makeHttpError({ status: 500 });
-    component.type = 'Error';
+    fixture.componentRef.setInput('error', makeHttpError({ status: 500 }));
+    fixture.componentRef.setInput('type', 'Error');
     fixture.detectChanges();
     expect(element.querySelector('p.text-body-secondary').textContent).toContain('Error code 500');
   });

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
@@ -13,11 +13,14 @@ import { DeviceType } from 'ish-core/models/viewtype/viewtype.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductVariationSelectEnhancedComponent implements OnInit {
-  @Input({ required: true }) group: VariationOptionGroup;
-  @Input() uuid: string;
-  @Input() multipleOptions: boolean;
+  readonly group = input.required<VariationOptionGroup>();
+  readonly uuid = input<string>(undefined);
+  readonly multipleOptions = input<boolean>(undefined);
 
-  @Output() readonly changeOption = new EventEmitter<{ group: string; value: string }>();
+  readonly changeOption = output<{
+    group: string;
+    value: string;
+  }>();
 
   deviceType$: Observable<DeviceType>;
 

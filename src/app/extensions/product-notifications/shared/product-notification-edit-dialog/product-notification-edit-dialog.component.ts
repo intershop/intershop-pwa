@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormGroup } from '@angular/forms';
 import { Observable, map, of, shareReplay, switchMap } from 'rxjs';
@@ -34,7 +34,7 @@ import { ProductNotification } from '../../models/product-notification/product-n
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductNotificationEditDialogComponent implements OnInit {
-  @Input() productNotification: ProductNotification;
+  readonly productNotification = input<ProductNotification>(undefined);
 
   product$: Observable<ProductView>;
   inventoryLoaded$: Observable<boolean>;
@@ -47,7 +47,7 @@ export class ProductNotificationEditDialogComponent implements OnInit {
 
   private destroyRef = inject(DestroyRef);
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   constructor(
     private context: ProductContextFacade,
@@ -68,8 +68,9 @@ export class ProductNotificationEditDialogComponent implements OnInit {
     });
 
     // if no product notification is given as @Input parameter, trigger a REST call to fetch the notification
-    this.productNotification$ = this.productNotification
-      ? of(this.productNotification)
+    const productNotification = this.productNotification();
+    this.productNotification$ = productNotification
+      ? of(productNotification)
       : productAvailable$.pipe(
           switchMap(available =>
             this.productNotificationsFacade
@@ -82,14 +83,15 @@ export class ProductNotificationEditDialogComponent implements OnInit {
   // close modal
   hide() {
     this.productNotificationForm.reset();
-    if (this.modalDialog) {
-      this.modalDialog.hide();
+    const modalDialog = this.modalDialog();
+    if (modalDialog) {
+      modalDialog.hide();
     }
   }
 
   // open modal
   show() {
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 
   // submit the form

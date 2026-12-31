@@ -1,7 +1,9 @@
+import { ViewportScroller } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe, provideTranslateService } from '@ngx-translate/core';
 import { MockComponent, MockDirective, MockPipe } from 'ng-mocks';
+import { instance, mock } from 'ts-mockito';
 
 import { createCategoryView } from 'ish-core/models/category-view/category-view.model';
 import { Category } from 'ish-core/models/category/category.model';
@@ -32,7 +34,10 @@ describe('Category Categories Component', () => {
         MockComponent(SkipContentLinkComponent),
         MockPipe(ServerSettingPipe),
       ],
-      providers: [provideTranslateService()],
+      providers: [
+        { provide: ViewportScroller, useFactory: () => instance(mock<ViewportScroller>()) },
+        provideTranslateService(),
+      ],
     }).compileComponents();
   });
 
@@ -51,7 +56,7 @@ describe('Category Categories Component', () => {
       },
     ] as Category[]);
 
-    component.category = createCategoryView(tree, 'A');
+    fixture.componentRef.setInput('category', createCategoryView(tree, 'A'));
   });
 
   it('should be created', () => {

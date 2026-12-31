@@ -142,6 +142,7 @@ describe('Formly Address Form Component', () => {
     fixture = TestBed.createComponent(FormlyAddressFormComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('parentForm', undefined);
 
     when(appFacade.countries$()).thenReturn(
       of([
@@ -183,28 +184,28 @@ describe('Formly Address Form Component', () => {
   });
 
   it('should display b2b config if businessCustomer flag is true', () => {
-    component.businessCustomer = true;
+    fixture.componentRef.setInput('businessCustomer', true);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="companyName1"')).toBeTruthy();
   });
 
   it('should display email field if businessCustomer and email flags are true', () => {
-    component.businessCustomer = true;
-    component.email = true;
+    fixture.componentRef.setInput('businessCustomer', true);
+    fixture.componentRef.setInput('email', true);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="email"]')).toBeTruthy();
   });
 
   it('should not display email field if email flag is false', () => {
-    component.businessCustomer = true;
-    component.email = false;
+    fixture.componentRef.setInput('businessCustomer', true);
+    fixture.componentRef.setInput('email', false);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="email"]')).toBeFalsy();
   });
 
   it('should not display email field if businessCustomer flag is false', () => {
-    component.businessCustomer = false;
-    component.email = true;
+    fixture.componentRef.setInput('businessCustomer', false);
+    fixture.componentRef.setInput('email', true);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="email"]')).toBeFalsy();
   });

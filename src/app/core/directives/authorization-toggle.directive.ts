@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BehaviorSubject, of } from 'rxjs';
+import { ChangeDetectorRef, Directive, TemplateRef, ViewContainerRef, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { of } from 'rxjs';
 import { distinctUntilChanged, switchMap } from 'rxjs/operators';
 
 import { AuthorizationToggleService } from 'ish-core/utils/authorization-toggle/authorization-toggle.service';
@@ -23,7 +23,7 @@ import { AuthorizationToggleService } from 'ish-core/utils/authorization-toggle/
   standalone: false,
 })
 export class AuthorizationToggleDirective {
-  private permission$ = new BehaviorSubject<string | string[]>(undefined);
+  readonly ishIsAuthorizedTo = input<string | string[]>();
 
   constructor(
     private cdRef: ChangeDetectorRef,
@@ -31,7 +31,7 @@ export class AuthorizationToggleDirective {
     private viewContainer: ViewContainerRef,
     private authorizationToggle: AuthorizationToggleService
   ) {
-    this.permission$
+    toObservable(this.ishIsAuthorizedTo)
       .pipe(
         switchMap(permission => (permission ? this.authorizationToggle.isAuthorizedTo(permission) : of(false))),
         distinctUntilChanged(),
@@ -45,9 +45,5 @@ export class AuthorizationToggleDirective {
         }
         this.cdRef.markForCheck();
       });
-  }
-
-  @Input() set ishIsAuthorizedTo(permission: string | string[]) {
-    this.permission$.next(permission);
   }
 }

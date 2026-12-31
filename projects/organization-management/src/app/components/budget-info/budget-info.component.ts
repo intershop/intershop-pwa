@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
 import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-lazy-component.decorator';
@@ -17,7 +17,7 @@ import { GenerateLazyComponent } from 'ish-core/utils/module-loader/generate-laz
 @GenerateLazyComponent()
 export class BudgetInfoComponent {
   /** translation key for a further message text after the main message */
-  @Input() suffix = '';
+  readonly suffix = input('');
 
   customer$ = this.accountFacade.customer$;
 

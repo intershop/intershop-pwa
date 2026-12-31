@@ -233,6 +233,7 @@ tacton
 takeuntil
 takewhile
 titlecase
+tmpl
 topromise
 toastr
 topseller

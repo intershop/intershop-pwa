@@ -27,6 +27,7 @@ describe('Cms Text Component', () => {
     fixture = TestBed.createComponent(CMSTextComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('pagelet', undefined);
   });
 
   it('should be created', () => {
@@ -44,7 +45,7 @@ describe('Cms Text Component', () => {
       domain: 'domain',
       configurationParameters: { HTMLText: 'foo' },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
 
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element).toMatchInlineSnapshot(`<span>foo</span>`);

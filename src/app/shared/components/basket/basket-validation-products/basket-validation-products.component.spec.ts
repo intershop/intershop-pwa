@@ -36,6 +36,7 @@ describe('Basket Validation Products Component', () => {
     fixture = TestBed.createComponent(BasketValidationProductsComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('items', []);
   });
 
   it('should be created', () => {
@@ -50,7 +51,9 @@ describe('Basket Validation Products Component', () => {
   });
 
   it('should display an validation product if there is a validation product', () => {
-    component.items = [{ message: 'validation message', productSKU: '4713', price: {} as PriceItem }];
+    fixture.componentRef.setInput('items', [
+      { message: 'validation message', productSKU: '4713', price: {} as PriceItem },
+    ]);
 
     fixture.detectChanges();
 

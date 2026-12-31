@@ -1,11 +1,11 @@
 <div>
-  @if (link) {
+  @if (link()) {
     <a
       data-testing-id="product-image-link"
       tabindex="-1"
       [queryParams]="{ page: null }"
       [queryParamsHandling]="computedQueryParamsHandling"
-      [routerLink]="linkTarget || (productURL$ | async)"
+      [routerLink]="linkTarget() || (productURL$ | async)"
       ><ng-container *ngTemplateOutlet="image" />
     </a>
   } @else {
@@ -19,10 +19,10 @@
       <img
         class="product-image"
         itemprop="image"
-        [alt]="altText || (defaultAltText$ | async)"
-        [attr.fetchpriority]="loading === 'eager' ? 'high' : null"
+        [alt]="altText() || (defaultAltText$ | async)"
+        [attr.fetchpriority]="loading() === 'eager' ? 'high' : null"
         [attr.height]="image.imageActualHeight"
-        [attr.loading]="loading"
+        [attr.loading]="loading()"
         [attr.width]="image.imageActualWidth"
         [src]="image.effectiveUrl"
       />
@@ -38,8 +38,8 @@
       class="product-image"
       src="/assets/img/not-available.svg"
       [alt]="'product.image.not_available.alttext' | translate"
-      [attr.fetchpriority]="loading === 'eager' ? 'high' : null"
-      [attr.loading]="loading"
+      [attr.fetchpriority]="loading() === 'eager' ? 'high' : null"
+      [attr.loading]="loading()"
     />
   </ng-template>
 </ng-template>

@@ -1,12 +1,12 @@
-@if (basket) {
+@if (basket()) {
   <div class="row checkout-address-book">
     <!-- Error Message -->
-    @if (error) {
+    @if (error()) {
       <div class="col-md-12">
-        <ish-basket-error-message [error]="error" />
+        <ish-basket-error-message [error]="error()" />
       </div>
     }
-    @if (nextDisabled && !error) {
+    @if (nextDisabled && !error()) {
       <div class="col-md-12">
         <div class="alert alert-danger">{{ 'checkout.addresses.no_Selection.error' | translate }}</div>
       </div>
@@ -36,10 +36,10 @@
     <!-- Cart Summary -->
     <div class="col-md-12 col-lg-4">
       <h2>{{ 'checkout.order_details.heading' | translate }}</h2>
-      <ish-basket-recurrence-summary [recurrence]="basket.recurrence" />
-      <ish-basket-items-summary [basket]="basket" />
+      <ish-basket-recurrence-summary [recurrence]="basket().recurrence" />
+      <ish-basket-items-summary [basket]="basket()" />
       <div class="cost-summary">
-        <ish-basket-cost-summary [totals]="basket.totals" />
+        <ish-basket-cost-summary [totals]="basket().totals" />
         <div class="d-grid">
           @if (nextDisabled) {
             <div aria-live="polite" class="visually-hidden" id="checkout-button-help">

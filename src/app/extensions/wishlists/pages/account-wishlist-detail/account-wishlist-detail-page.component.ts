@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
 
@@ -21,7 +21,7 @@ export class AccountWishlistDetailPageComponent implements OnInit {
   wishlistError$: Observable<HttpError>;
   wishlistLoading$: Observable<boolean>;
 
-  @ViewChild('moveDialog') moveDialog: SelectWishlistModalComponent;
+  readonly moveDialog = viewChild<SelectWishlistModalComponent>('moveDialog');
 
   private currentWishlist: Wishlist;
   moveItem: WishlistItem;
@@ -59,7 +59,7 @@ export class AccountWishlistDetailPageComponent implements OnInit {
   showMoveDialog(wishlistItemId: string) {
     this.moveItem = this.currentWishlist.items.find(item => item.id === wishlistItemId);
     if (this.moveItem) {
-      this.moveDialog.show();
+      this.moveDialog().show();
     }
   }
 

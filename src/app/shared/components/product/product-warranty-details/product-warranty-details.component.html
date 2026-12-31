@@ -1,8 +1,8 @@
-@if (warranty) {
+@if (warranty()) {
   <ish-modal-dialog-link
     class="details-link"
     linkText="product.warranty.detail.text"
-    [options]="{ titleText: warranty.name, size: 'md' }"
+    [options]="{ titleText: warranty().name, size: 'md' }"
     (click)="getWarrantyDetails()"
   >
     <ish-error-message [error]="error$ | async" [toast]="false" />

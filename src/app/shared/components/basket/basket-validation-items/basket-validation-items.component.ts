@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { LineItemView } from 'ish-core/models/line-item/line-item.model';
 
@@ -15,8 +15,8 @@ import { LineItemView } from 'ish-core/models/line-item/line-item.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketValidationItemsComponent {
-  @Input({ required: true }) lineItems: LineItemView[];
-  @Output() readonly deleteItem = new EventEmitter<string>();
+  readonly lineItems = input.required<LineItemView[]>();
+  readonly deleteItem = output<string>();
 
   /**
    * Throws deleteItem event when delete button was clicked.

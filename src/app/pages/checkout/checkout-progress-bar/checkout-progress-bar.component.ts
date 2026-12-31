@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'ish-checkout-progress-bar',
@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutProgressBarComponent {
-  @Input() step = 1;
+  readonly step = input(1);
 
   /**
    * Define the checkout steps.
@@ -52,6 +52,6 @@ export class CheckoutProgressBarComponent {
    * @returns     Returns 'true' if the step number is lover than the current step and if the current step is lower than 5.
    */
   checkoutStepLink(step: number): boolean {
-    return step < this.step && this.step < 5;
+    return step < this.step() && this.step() < 5;
   }
 }

@@ -30,6 +30,8 @@ describe('Order List Component', () => {
     fixture = TestBed.createComponent(OrderListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('orders', undefined);
+    fixture.componentRef.setInput('columnsToDisplay', undefined);
   });
 
   it('should be created', () => {
@@ -39,21 +41,21 @@ describe('Order List Component', () => {
   });
 
   it('should display empty list with default text if there are no orders as component orders input', () => {
-    component.orders = [];
+    fixture.componentRef.setInput('orders', []);
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id=emptyList]')).toBeTruthy();
-    expect(component.noOrdersMessageKey).toBe('account.orderlist.no_orders_message');
+    expect(component.noOrdersMessageKey()).toBe('account.orderlist.no_orders_message');
   });
 
   it('should display loading overlay if orders are loading', () => {
-    component.loading = true;
+    fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();
     expect(element.querySelector('ish-loading')).toBeTruthy();
   });
 
   it('should display a list with address if requested', () => {
-    component.orders = orders;
-    component.columnsToDisplay = ['destination'];
+    fixture.componentRef.setInput('orders', orders);
+    fixture.componentRef.setInput('columnsToDisplay', ['destination']);
     fixture.detectChanges();
 
     expect(element.querySelector('table.cdk-table')).toBeTruthy();
@@ -62,11 +64,12 @@ describe('Order List Component', () => {
   });
 
   it('should display a list if there are orders provided as input parameter', () => {
-    component.orders = [
+    fixture.componentRef.setInput('orders', [
       { id: '00123', documentNo: '123', totals: {} },
       { id: '00124', documentNo: '124', totals: {} },
       { id: '00125', documentNo: '125', totals: {} },
-    ] as Order[];
+    ] as Order[]);
+    fixture.componentRef.setInput('columnsToDisplay', ['orderNo']);
     fixture.detectChanges();
 
     expect(element.querySelector('table.cdk-table')).toBeTruthy();
@@ -74,8 +77,8 @@ describe('Order List Component', () => {
   });
 
   it('should not display addresses if only creationDate is required to show', () => {
-    component.orders = orders;
-    component.columnsToDisplay = ['creationDate'];
+    fixture.componentRef.setInput('orders', orders);
+    fixture.componentRef.setInput('columnsToDisplay', ['creationDate']);
     fixture.detectChanges();
 
     expect(element.querySelector('ish-address')).toBeFalsy();

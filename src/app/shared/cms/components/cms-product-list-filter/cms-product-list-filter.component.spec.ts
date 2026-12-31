@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { EMPTY, of } from 'rxjs';
 import { anyNumber, instance, mock, when } from 'ts-mockito';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -20,6 +20,7 @@ describe('Cms Product List Filter Component', () => {
   beforeEach(async () => {
     cmsFacade = mock(CMSFacade);
     shoppingFacade = mock(ShoppingFacade);
+    when(shoppingFacade.selectedCategoryId$).thenReturn(EMPTY);
 
     await TestBed.configureTestingModule({
       declarations: [CMSProductListFilterComponent],
@@ -53,7 +54,7 @@ describe('Cms Product List Filter Component', () => {
         ListItemCSSClass: 'col-12 col-sm-6 col-lg-3',
       },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
   });
 
   it('should be created', () => {
@@ -71,13 +72,16 @@ describe('Cms Product List Filter Component', () => {
     });
 
     it('should get all available products for given product filter', done => {
-      component.pagelet = createContentPageletView({
-        ...pagelet,
-        configurationParameters: {
-          ...pagelet.configurationParameters,
-          MaxNumberOfProducts: 6,
-        },
-      });
+      fixture.componentRef.setInput(
+        'pagelet',
+        createContentPageletView({
+          ...pagelet,
+          configurationParameters: {
+            ...pagelet.configurationParameters,
+            MaxNumberOfProducts: 6,
+          },
+        })
+      );
 
       component.ngOnChanges();
 

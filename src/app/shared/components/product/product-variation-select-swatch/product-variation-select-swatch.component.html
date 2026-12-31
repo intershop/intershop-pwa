@@ -1,19 +1,19 @@
 <ul>
-  @for (option of group.options; track option.value) {
+  @for (option of group().options; track option.value) {
     <li [class.selected]="option.active">
       <a
         tabindex="0"
         [title]="option.label"
-        (click)="optionChange(group.id, option.value)"
-        (keydown.enter)="optionChange(group.id, option.value)"
+        (click)="optionChange(group().id, option.value)"
+        (keydown.enter)="optionChange(group().id, option.value)"
       >
-        @if (group.attributeType === 'colorCode') {
+        @if (group().attributeType === 'colorCode') {
           <span
             [class.light-color]="(option.label | lowercase) === 'white'"
             [style.background-color]="`#${option.metaData}`"
           ></span>
         }
-        @if (group.attributeType === 'swatchImage') {
+        @if (group().attributeType === 'swatchImage') {
           <img [alt]="option.label" [src]="option.metaData" />
         }
       </a>

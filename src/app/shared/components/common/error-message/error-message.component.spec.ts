@@ -55,6 +55,7 @@ describe('Error Message Component', () => {
     fixture = TestBed.createComponent(ErrorMessageComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('error', undefined);
   });
 
   it('should be created', () => {
@@ -70,30 +71,24 @@ describe('Error Message Component', () => {
 
   describe('inline', () => {
     beforeEach(() => {
-      component.toast = false;
+      fixture.componentRef.setInput('toast', false);
     });
 
     it('should render an error if an error occurs', () => {
-      component.error = makeHttpError({ message: 'Test Error' });
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput('error', makeHttpError({ message: 'Test Error' }));
       fixture.detectChanges();
       expect(element.querySelector('[role="alert"]').textContent).toContain('Test Error');
       verify(messageFacade.error(anything())).never();
     });
 
     it('should render the error code as translation key if no message is available', () => {
-      component.error = makeHttpError({ code: 'error.key' });
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput('error', makeHttpError({ code: 'error.key' }));
       fixture.detectChanges();
       expect(element.querySelector('[role="alert"]').textContent).toContain('error.key');
     });
 
     it('should render the message and its causes as separate lines and parameter values as text', () => {
-      component.error = basketError;
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput('error', basketError);
       fixture.detectChanges();
       expect(element.querySelector('h1')).toBeFalsy();
       expect(element.querySelector('img')).toBeFalsy();
@@ -107,22 +102,25 @@ describe('Error Message Component', () => {
     });
 
     it('should render trusted HTML of the ICM messages', () => {
-      component.error = makeHttpError({
-        message: 'Please check the <a href="/page/terms">terms</a> and <strong>try again</strong>.',
-      });
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput(
+        'error',
+        makeHttpError({
+          message: 'Please check the <a href="/page/terms">terms</a> and <strong>try again</strong>.',
+        })
+      );
       fixture.detectChanges();
       expect(element.querySelector('[role="alert"] a').getAttribute('href')).toEqual('/page/terms');
       expect(element.querySelector('[role="alert"] strong').textContent).toEqual('try again');
     });
 
     it('should sanitize the HTML of the ICM messages', () => {
-      component.error = makeHttpError({
-        message: 'Error <img src=x onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">link</a>',
-      });
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput(
+        'error',
+        makeHttpError({
+          message:
+            'Error <img src=x onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">link</a>',
+        })
+      );
       fixture.detectChanges();
       expect(element.querySelector('[onerror]')).toBeFalsy();
       expect(element.querySelector('script')).toBeFalsy();
@@ -132,16 +130,14 @@ describe('Error Message Component', () => {
 
   describe('toast', () => {
     it('should trigger error toast if an error occurs', () => {
-      component.error = makeHttpError({ message: 'Test Error' });
-
-      component.ngOnChanges();
+      fixture.componentRef.setInput('error', makeHttpError({ message: 'Test Error' }));
       fixture.detectChanges();
       verify(messageFacade.error(anything())).once();
       expect(element.querySelector('[role="alert"]')).toBeFalsy();
     });
 
     it('should trigger error toast with the message and its causes as lines and escaped parameter values', () => {
-      component.error = basketError;
+      fixture.componentRef.setInput('error', basketError);
 
       component.ngOnChanges();
       verify(messageFacade.error(anything())).once();
@@ -155,27 +151,33 @@ describe('Error Message Component', () => {
     });
 
     it('should trigger an error toast for each error', () => {
-      component.error = makeHttpError({
-        errors: [
-          { code: 'error1', message: 'First error' },
-          { code: 'error2', message: 'Second error' },
-        ],
-      });
+      fixture.componentRef.setInput(
+        'error',
+        makeHttpError({
+          errors: [
+            { code: 'error1', message: 'First error' },
+            { code: 'error2', message: 'Second error' },
+          ],
+        })
+      );
 
       component.ngOnChanges();
       verify(messageFacade.error(anything())).twice();
     });
 
     it('should trigger error toast with the cause messages for an error without message', () => {
-      component.error = makeHttpError({
-        errors: [
-          {
-            code: 'intershop.cxml.punchout.configuration.error',
-            message: undefined,
-            causes: [{ message: 'The locale is invalid.' }, { message: 'The value is invalid.' }],
-          },
-        ],
-      });
+      fixture.componentRef.setInput(
+        'error',
+        makeHttpError({
+          errors: [
+            {
+              code: 'intershop.cxml.punchout.configuration.error',
+              message: undefined,
+              causes: [{ message: 'The locale is invalid.' }, { message: 'The value is invalid.' }],
+            },
+          ],
+        })
+      );
 
       component.ngOnChanges();
       verify(messageFacade.error(anything())).once();
@@ -189,14 +191,14 @@ describe('Error Message Component', () => {
     });
 
     it('should not trigger an empty error toast for an error without message, causes and code', () => {
-      component.error = makeHttpError({ errors: [{ code: undefined, message: undefined }] });
+      fixture.componentRef.setInput('error', makeHttpError({ errors: [{ code: undefined, message: undefined }] }));
 
       component.ngOnChanges();
       verify(messageFacade.error(anything())).never();
     });
 
     it('should trigger error toast with the error code as translation key if no message is available', () => {
-      component.error = makeHttpError({ code: 'error.key' });
+      fixture.componentRef.setInput('error', makeHttpError({ code: 'error.key' }));
 
       component.ngOnChanges();
       expect(capture(messageFacade.error).last()).toMatchInlineSnapshot(`

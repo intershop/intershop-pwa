@@ -5,8 +5,8 @@
   tabindex="-1"
   [attr.aria-label]="'copilot.embedded.choices.label' | translate"
 >
-  @if (choices.multiSelect) {
-    @for (option of choices.options; track option) {
+  @if (choices().multiSelect) {
+    @for (option of choices().options; track option) {
       <button
         class="copilot-embedded-choice-chip btn"
         type="button"
@@ -28,7 +28,7 @@
       <i class="bi bi-arrow-right"></i>
     </button>
   } @else {
-    @for (option of choices.options; track option) {
+    @for (option of choices().options; track option) {
       <button class="copilot-embedded-choice-chip btn btn-secondary" type="button" (click)="answer.emit(option)">
         {{ option }}
       </button>

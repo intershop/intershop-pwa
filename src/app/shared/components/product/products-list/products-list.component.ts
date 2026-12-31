@@ -3,10 +3,11 @@ import {
   Component,
   ElementRef,
   Inject,
-  Input,
   OnChanges,
   OnDestroy,
-  ViewChild,
+  effect,
+  input,
+  viewChild,
 } from '@angular/core';
 import { isEqual } from 'lodash-es';
 import { Observable, combineLatest, of } from 'rxjs';
@@ -32,37 +33,22 @@ import { ProductItemDisplayType } from 'ish-shared/components/product/product-it
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsListComponent implements OnChanges, OnDestroy {
-  @Input({ required: true }) productSKUs: string[];
-  @Input() listStyle: string;
-  @Input() slideItems: number;
+  readonly productSKUs = input.required<string[]>();
+  readonly listStyle = input<string>(undefined);
+  readonly slideItems = input<number>(undefined);
   // accepts the unchecked string parameter of CMS components
-  @Input({ transform: (value: string) => value as ProductItemDisplayType }) listItemStyle: ProductItemDisplayType;
-  @Input() listItemCSSClass: string;
-  @Input() listItemConfiguration: Partial<ProductContextDisplayProperties>;
+  readonly listItemStyle = input<ProductItemDisplayType, string>(undefined, {
+    transform: (value: string) => value as ProductItemDisplayType,
+  });
+  readonly listItemCSSClass = input<string>(undefined);
+  readonly listItemConfiguration = input<Partial<ProductContextDisplayProperties>>(undefined);
 
   productSKUs$: Observable<string[]>;
 
   private swiper: Swiper;
   private swiperInitialized = false;
 
-  @ViewChild('swiper') set swiperRef(ref: ElementRef) {
-    if (ref && !this.swiperInitialized && !SSR) {
-      this.swiperInitialized = true;
-      const swiperEl = ref.nativeElement;
-      this.swiper = new Swiper(swiperEl, {
-        modules: [A11y, Navigation, Pagination],
-        ...this.swiperConfig,
-        navigation: {
-          nextEl: swiperEl.querySelector('.swiper-button-next'),
-          prevEl: swiperEl.querySelector('.swiper-button-prev'),
-        },
-        pagination: {
-          el: swiperEl.querySelector('.swiper-pagination'),
-          clickable: true,
-        },
-      });
-    }
-  }
+  private readonly swiperRef = viewChild<ElementRef>('swiper');
 
   // configuration of swiper carousel: https://swiperjs.com/swiper-api
   private swiperConfig: SwiperOptions = {
@@ -76,13 +62,33 @@ export class ProductsListComponent implements OnChanges, OnDestroy {
     @Inject(MEDIUM_BREAKPOINT_WIDTH) private mediumBreakpointWidth: InjectSingle<typeof MEDIUM_BREAKPOINT_WIDTH>,
     @Inject(LARGE_BREAKPOINT_WIDTH) private largeBreakpointWidth: InjectSingle<typeof LARGE_BREAKPOINT_WIDTH>,
     private shoppingFacade: ShoppingFacade
-  ) {}
+  ) {
+    effect(() => {
+      const ref = this.swiperRef();
+      if (ref && !this.swiperInitialized && !SSR) {
+        this.swiperInitialized = true;
+        const swiperEl = ref.nativeElement;
+        this.swiper = new Swiper(swiperEl, {
+          modules: [A11y, Navigation, Pagination],
+          ...this.swiperConfig,
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          pagination: {
+            el: swiperEl.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+        });
+      }
+    });
+  }
 
   ngOnChanges(): void {
-    this.configureSlides(this.slideItems);
+    this.configureSlides(this.slideItems());
 
     // remove all SKUs from the productSKUs Array that are also contained in the failed products Array
-    this.productSKUs$ = combineLatest([of(this.productSKUs), this.shoppingFacade.failedProducts$]).pipe(
+    this.productSKUs$ = combineLatest([of(this.productSKUs()), this.shoppingFacade.failedProducts$]).pipe(
       distinctUntilChanged<[string[], string[]]>(isEqual),
       map(([skus, failed]) => skus.filter(x => !failed.includes(x)))
     );

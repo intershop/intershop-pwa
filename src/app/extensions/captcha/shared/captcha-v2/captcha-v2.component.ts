@@ -1,6 +1,6 @@
 /* eslint-disable max-classes-per-file */
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input, NgModule, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NgModule, OnInit, input } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RecaptchaModule } from 'ng-recaptcha-2';
@@ -20,8 +20,8 @@ import { CaptchaFacade } from '../../facades/captcha.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CaptchaV2Component implements OnInit {
-  @Input({ required: true }) parentForm: FormGroup;
-  @Input() cssClass: string;
+  readonly parentForm = input.required<FormGroup>();
+  readonly cssClass = input<string>(undefined);
 
   captchaSiteKey$: Observable<string>;
 
@@ -30,7 +30,7 @@ export class CaptchaV2Component implements OnInit {
   ngOnInit() {
     this.captchaSiteKey$ = this.captchaFacade.captchaSiteKey$;
 
-    this.parentForm.get('captchaAction').setValue(undefined);
+    this.parentForm().get('captchaAction').setValue(undefined);
     this.formControl.updateValueAndValidity();
   }
 
@@ -42,7 +42,7 @@ export class CaptchaV2Component implements OnInit {
   }
 
   private get formControl(): AbstractControl {
-    return this.parentForm?.get('captcha');
+    return this.parentForm()?.get('captcha');
   }
 }
 

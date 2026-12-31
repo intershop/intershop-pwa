@@ -42,7 +42,7 @@ describe('Cms Container Component', () => {
         },
       ],
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     element = fixture.nativeElement;
   });
 

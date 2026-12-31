@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, output, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -22,12 +22,12 @@ export class RequisitionRejectDialogComponent implements OnInit {
   /**
    * Emits the reject event with the reject comment.
    */
-  @Output() readonly submitRejectRequisition = new EventEmitter<string>();
+  readonly submitRejectRequisition = output<string>();
 
   rejectForm = new FormGroup({});
   fields: FormlyFieldConfig[];
 
-  @ViewChild('modal') modalDialog: ModalDialogComponent<unknown>;
+  readonly modalDialog = viewChild<ModalDialogComponent<unknown>>('modal');
 
   ngOnInit() {
     this.initForm();
@@ -60,13 +60,13 @@ export class RequisitionRejectDialogComponent implements OnInit {
   submitForm() {
     if (this.rejectForm.valid) {
       this.submitRejectRequisition.emit(this.rejectForm.get('comment').value);
-      this.modalDialog.hide();
+      this.modalDialog().hide();
     }
   }
 
   /** Opens the modal. */
   show() {
     this.rejectForm.reset();
-    this.modalDialog.show();
+    this.modalDialog().show();
   }
 }

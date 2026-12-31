@@ -15,7 +15,7 @@ describe('Category List Component', () => {
     fixture = TestBed.createComponent(CategoryListComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.categories = ['uid1', 'uid2'];
+    fixture.componentRef.setInput('categories', ['uid1', 'uid2']);
   });
 
   it('should be created', () => {

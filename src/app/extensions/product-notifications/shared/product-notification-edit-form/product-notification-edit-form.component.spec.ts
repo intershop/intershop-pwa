@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormGroup } from '@angular/forms';
 import { instance, mock } from 'ts-mockito';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
@@ -32,6 +33,7 @@ describe('Product Notification Edit Form Component', () => {
     fixture = TestBed.createComponent(ProductNotificationEditFormComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('form', new FormGroup({}));
   });
 
   it('should be created', () => {
@@ -65,11 +67,11 @@ describe('Product Notification Edit Form Component', () => {
     });
 
     it('should return correct fields when calling getFieldsForProductNotification for price notification', () => {
-      component.productNotification = {
+      fixture.componentRef.setInput('productNotification', {
         type: 'price',
-      } as ProductNotification;
+      } as ProductNotification);
 
-      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification, true)))
+      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification(), true)))
         .toMatchInlineSnapshot(`
         [
           "alertType",
@@ -82,11 +84,11 @@ describe('Product Notification Edit Form Component', () => {
     });
 
     it('should return correct fields when calling getFieldsForProductNotification for stock notification', () => {
-      component.productNotification = {
+      fixture.componentRef.setInput('productNotification', {
         type: 'stock',
-      } as ProductNotification;
+      } as ProductNotification);
 
-      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification, false)))
+      expect(extractKeys(component.getFieldsForProductNotification(component.productNotification(), false)))
         .toMatchInlineSnapshot(`
         [
           "alertType",

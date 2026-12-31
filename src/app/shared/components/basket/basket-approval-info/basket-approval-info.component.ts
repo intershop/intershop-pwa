@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, viewChild } from '@angular/core';
 
 import { BasketApproval } from 'ish-core/models/basket-approval/basket-approval.model';
 import { ModalDialogLinkComponent } from 'ish-shared/components/common/modal-dialog-link/modal-dialog-link.component';
@@ -14,17 +14,16 @@ import { ModalDialogLinkComponent } from 'ish-shared/components/common/modal-dia
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketApprovalInfoComponent {
-  @Input({ required: true }) approval: BasketApproval;
+  readonly approval = input.required<BasketApproval>();
 
-  @ViewChild(ModalDialogLinkComponent)
-  modalComponent: ModalDialogLinkComponent;
+  readonly modalComponent = viewChild(ModalDialogLinkComponent);
 
   /**
    * Callback function to hide modal dialog (used with ishServerHtml). - is needed for closing the dialog after the user clicks a message link
    */
   get callbackHideDialogModal() {
     return () => {
-      this.modalComponent.hide();
+      this.modalComponent().hide();
     };
   }
 }

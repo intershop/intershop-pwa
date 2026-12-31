@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { ContentPageletView } from 'ish-core/models/content-view/content-view.model';
 
@@ -31,13 +31,13 @@ export class ContentSlotComponent {
   /**
    * The DefinitionQualifiedName of the slot that should be rendered.
    */
-  @Input({ required: true }) slot: string;
+  readonly slot = input.required<string>();
   /**
    * The parent Pagelet that contains the slot.
    */
-  @Input() pagelet: ContentPageletView;
+  readonly pagelet = input<ContentPageletView>(undefined);
   /**
    * An optional flag that controls the rendering of the pagelets with the wrapped HTML content.
    */
-  @Input() wrapper: boolean;
+  readonly wrapper = input<boolean>(undefined);
 }

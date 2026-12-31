@@ -20,6 +20,7 @@ describe('Filter Navigation Horizontal Component', () => {
     fixture = TestBed.createComponent(FilterNavigationHorizontalComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('filterNavigation', undefined);
   });
 
   it('should be created', () => {

@@ -29,7 +29,7 @@ describe('Cms Standard Page Component', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
     expect(element).toBeTruthy();
-    component.pagelet = pageletView;
+    fixture.componentRef.setInput('pagelet', pageletView);
     expect(() => fixture.detectChanges()).not.toThrow();
   });
 });

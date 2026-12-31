@@ -3,11 +3,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  EventEmitter,
-  Input,
   OnInit,
-  Output,
   inject,
+  input,
+  output,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormGroup } from '@angular/forms';
@@ -69,8 +68,8 @@ function urlToQuery(params: UrlModel): Partial<CostCenterQuery> {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostCentersFilterComponent implements OnInit, AfterViewInit {
-  @Input() fragmentOnRouting: string;
-  @Output() readonly modelChange = new EventEmitter<Partial<CostCenterQuery>>();
+  readonly fragmentOnRouting = input<string>(undefined);
+  readonly modelChange = output<Partial<CostCenterQuery>>();
 
   form = new UntypedFormGroup({});
   fields: FormlyFieldConfig[];
@@ -109,7 +108,7 @@ export class CostCentersFilterComponent implements OnInit, AfterViewInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams,
-      fragment: this.fragmentOnRouting,
+      fragment: this.fragmentOnRouting(),
     });
   }
 

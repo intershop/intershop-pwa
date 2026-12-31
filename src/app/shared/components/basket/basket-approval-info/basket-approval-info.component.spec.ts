@@ -28,6 +28,7 @@ describe('Basket Approval Info Component', () => {
     fixture = TestBed.createComponent(BasketApprovalInfoComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('approval', undefined);
   });
 
   it('should be created', () => {
@@ -42,7 +43,7 @@ describe('Basket Approval Info Component', () => {
   });
 
   it('should display an approval required link if there is an approval input', () => {
-    component.approval = { approvalRequired: true };
+    fixture.componentRef.setInput('approval', { approvalRequired: true });
 
     fixture.detectChanges();
     expect(element.querySelector('[data-testing-id="approval-required"]')).toBeTruthy();
@@ -50,7 +51,7 @@ describe('Basket Approval Info Component', () => {
   });
 
   it('should display customer approvers if customer approval is needed', () => {
-    component.approval = {
+    fixture.componentRef.setInput('approval', {
       approvalRequired: true,
       customerApproval: {
         approvers: [
@@ -58,7 +59,7 @@ describe('Basket Approval Info Component', () => {
           { email: 'bboldner@test.intershop.de', firstName: 'Bernhard', lastName: 'Boldner' },
         ],
       },
-    };
+    });
 
     fixture.detectChanges();
     expect(element.querySelector('table').textContent).toMatchInlineSnapshot(
@@ -67,13 +68,13 @@ describe('Basket Approval Info Component', () => {
   });
 
   it('should display cost center approvers if customer approval is needed', () => {
-    component.approval = {
+    fixture.componentRef.setInput('approval', {
       approvalRequired: true,
       costCenterApproval: {
         approvers: [{ email: 'pmiller@test.intershop.de', firstName: 'Patricia', lastName: 'Miller' }],
         costCenterID: '4711',
       },
-    };
+    });
 
     fixture.detectChanges();
     expect(element.querySelector('table').textContent).toMatchInlineSnapshot(

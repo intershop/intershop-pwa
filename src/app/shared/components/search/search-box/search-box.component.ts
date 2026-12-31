@@ -5,10 +5,10 @@ import {
   Component,
   ElementRef,
   Inject,
-  Input,
   OnDestroy,
   OnInit,
-  ViewChild,
+  input,
+  viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -62,11 +62,11 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   /**
    * the search box configuration for this component
    */
-  @Input() configuration: SearchBoxConfiguration;
-  @Input() deviceType: DeviceType;
+  readonly configuration = input<SearchBoxConfiguration>(undefined);
+  readonly deviceType = input<DeviceType>(undefined);
 
-  @ViewChild('searchBox') searchBox: ElementRef;
-  @ViewChild('searchInput') searchInput: ElementRef;
+  readonly searchBox = viewChild<ElementRef>('searchBox');
+  readonly searchInput = viewChild<ElementRef>('searchInput');
 
   searchSuggestLoading$: Observable<boolean>;
 
@@ -97,7 +97,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   get usedIcon(): string {
-    return this.configuration?.icon || 'search';
+    return this.configuration()?.icon || 'search';
   }
 
   ngOnInit() {
@@ -134,7 +134,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    this.searchBoxInitialWidth = this.searchBox.nativeElement.offsetWidth;
+    this.searchBoxInitialWidth = this.searchBox().nativeElement.offsetWidth;
   }
 
   ngOnDestroy() {
@@ -144,8 +144,8 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   // add event listener for transition end to check if search box has scaled up
   // to show the suggest layer only if the input has scaled up
   onTransitionEnd(event: TransitionEvent) {
-    if (event.propertyName === 'width' && event.target === this.searchBox.nativeElement) {
-      const newWidth = this.searchInput.nativeElement.offsetWidth;
+    if (event.propertyName === 'width' && event.target === this.searchBox().nativeElement) {
+      const newWidth = this.searchInput().nativeElement.offsetWidth;
       if (newWidth > this.searchBoxInitialWidth) {
         // check if search box has scaled up
         this.searchBoxScaledUp = true;
@@ -164,7 +164,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // reset input when ESC key is pressed and element is focused within the search box
   onEscape(event: Event) {
-    if (this.searchBox.nativeElement.contains(event.target)) {
+    if (this.searchBox().nativeElement.contains(event.target)) {
       event.preventDefault(); // Optional: Prevent default behavior
       this.resetInput();
     }
@@ -182,7 +182,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // check if the target element is outside the search box
   private blurIfOutside(targetElement: EventTarget): void {
-    const clickedOrFocusedInside = this.searchBox.nativeElement.contains(targetElement);
+    const clickedOrFocusedInside = this.searchBox().nativeElement.contains(targetElement);
     if (!clickedOrFocusedInside) {
       this.blur();
     }
@@ -191,7 +191,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   // simple blur method to remove focus from search input
   private blur() {
     this.handleFocus(false);
-    this.searchInput.nativeElement.blur();
+    this.searchInput().nativeElement.blur();
   }
 
   // handle focus status of search box
@@ -210,7 +210,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
   // manually set focus on search input
   // the explicit function call in the component is needed to get the focus working in iOS devices
   setFocusOnSearchInput() {
-    this.searchInput.nativeElement.focus();
+    this.searchInput().nativeElement.focus();
   }
 
   // handle the user input
@@ -254,7 +254,7 @@ export class SearchBoxComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // set CSS variable for suggest layer height on mobile devices to prevent keyboard overlay issues
   private updateMobileSuggestLayerHeight = () => {
-    if (this.deviceType === 'mobile') {
+    if (this.deviceType() === 'mobile') {
       clearTimeout(this.resizeTimeout);
 
       // timeout to wait for keyboard animation to finish

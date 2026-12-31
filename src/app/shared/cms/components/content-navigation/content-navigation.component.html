@@ -3,7 +3,7 @@
   <ul>
     <ng-container
       [ngTemplateOutlet]="pageTreeNode"
-      [ngTemplateOutletContext]="{ treeNodes: [contentPageTree], counter: 1 }"
+      [ngTemplateOutletContext]="{ treeNodes: [contentPageTree()], counter: 1 }"
     />
   </ul>
   <!-- the recursively used template to render the tree nodes -->
@@ -13,7 +13,7 @@
         <a class="link-decoration-hover" [routerLink]="treeNode | ishContentPageRoute" [title]="treeNode.name">{{
           treeNode.name
         }}</a>
-        @if (treeNode.children.length && depth > counter) {
+        @if (treeNode.children.length && depth() > counter) {
           <ul [class]="`page-navigation-${counter}`">
             <ng-container
               [ngTemplateOutlet]="pageTreeNode"

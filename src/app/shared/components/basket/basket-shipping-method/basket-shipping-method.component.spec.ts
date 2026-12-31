@@ -29,10 +29,10 @@ describe('Basket Shipping Method Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.data = {
+    fixture.componentRef.setInput('data', {
       ...BasketMockData.getBasket(),
       attributes: [{ name: 'desiredDeliveryDate', value: '2022-03-17' }],
-    };
+    });
   });
 
   it('should be created', () => {

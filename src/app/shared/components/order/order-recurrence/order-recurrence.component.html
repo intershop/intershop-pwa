@@ -1,18 +1,18 @@
-@if (recurrence) {
+@if (recurrence()) {
   <dl class="row dl-horizontal dl-separator" data-testing-id="recurring-order-info">
-    <dt [class]="labelCssClass">{{ 'order.recurrence.interval.label' | translate }}</dt>
-    <dd [class]="valueCssClass">{{ recurrence.interval | ishFrequency }}</dd>
-    <dt [class]="labelCssClass">{{ 'order.recurrence.start.label' | translate }}</dt>
-    <dd [class]="valueCssClass">{{ recurrence.startDate | ishDate }}</dd>
-    @if (recurrence.endDate) {
-      <dt data-testing-id="end-date-label" [class]="labelCssClass">{{ 'order.recurrence.end.label' | translate }}</dt>
-      <dd [class]="valueCssClass">{{ recurrence.endDate | ishDate }}</dd>
+    <dt [class]="labelCssClass()">{{ 'order.recurrence.interval.label' | translate }}</dt>
+    <dd [class]="valueCssClass()">{{ recurrence().interval | ishFrequency }}</dd>
+    <dt [class]="labelCssClass()">{{ 'order.recurrence.start.label' | translate }}</dt>
+    <dd [class]="valueCssClass()">{{ recurrence().startDate | ishDate }}</dd>
+    @if (recurrence().endDate) {
+      <dt data-testing-id="end-date-label" [class]="labelCssClass()">{{ 'order.recurrence.end.label' | translate }}</dt>
+      <dd [class]="valueCssClass()">{{ recurrence().endDate | ishDate }}</dd>
     }
-    @if (recurrence.repetitions) {
+    @if (recurrence().repetitions) {
       <!-- prettier-ignore -->
-      <dt data-testing-id="repetitions-label" [class]="labelCssClass">{{ 'order.recurrence.repetitions.label' | translate }}</dt>
+      <dt data-testing-id="repetitions-label" [class]="labelCssClass()">{{ 'order.recurrence.repetitions.label' | translate }}</dt>
       <!-- prettier-ignore -->
-      <dd data-testing-id="repetitions-number" [class]="valueCssClass">{{ 'order.recurrence.repetitions.text' | translate : { '0': recurrence.repetitions } }}</dd>
+      <dd data-testing-id="repetitions-number" [class]="valueCssClass()">{{ 'order.recurrence.repetitions.text' | translate : { '0': recurrence().repetitions } }}</dd>
     }
   </dl>
 }

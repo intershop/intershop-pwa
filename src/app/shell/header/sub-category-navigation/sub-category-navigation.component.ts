@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { MAIN_NAVIGATION_MAX_SUB_CATEGORIES_DEPTH } from 'ish-core/configurations/injection-keys';
@@ -16,9 +16,9 @@ import { InjectSingle } from 'ish-core/utils/injection';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubCategoryNavigationComponent implements OnInit {
-  @Input({ required: true }) categoryUniqueId: string;
-  @Input({ required: true }) subCategoriesDepth: number;
-  @Input() view = 'auto';
+  readonly categoryUniqueId = input.required<string>();
+  readonly subCategoriesDepth = input.required<number>();
+  readonly view = input('auto');
 
   private openedCategories: string[] = [];
 
@@ -31,7 +31,7 @@ export class SubCategoryNavigationComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.navigationCategories$ = this.shoppingFacade.navigationCategories$(this.categoryUniqueId);
+    this.navigationCategories$ = this.shoppingFacade.navigationCategories$(this.categoryUniqueId());
   }
 
   /**

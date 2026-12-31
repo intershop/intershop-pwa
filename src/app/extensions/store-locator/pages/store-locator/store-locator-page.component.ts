@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { Observable } from 'rxjs';
@@ -21,7 +21,7 @@ import { StoresMapComponent } from '../../shared/stores-map/stores-map.component
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StoreLocatorPageComponent implements OnInit {
-  @ViewChild('map') map: StoresMapComponent;
+  readonly map = viewChild<StoresMapComponent>('map');
 
   loading$: Observable<boolean>;
   error$: Observable<HttpError>;

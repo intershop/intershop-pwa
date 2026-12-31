@@ -28,7 +28,7 @@ describe('User Profile Form Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.form = new FormGroup({});
+    fixture.componentRef.setInput('form', new FormGroup({}));
   });
 
   it('should be created', () => {
@@ -49,7 +49,11 @@ describe('User Profile Form Component', () => {
   });
 
   it('should display all form input fields except email for user update', () => {
-    component.user = { firstName: 'Patricia', lastName: 'Miller', email: 'patricia@test.intershop.de' } as B2bUser;
+    fixture.componentRef.setInput('user', {
+      firstName: 'Patricia',
+      lastName: 'Miller',
+      email: 'patricia@test.intershop.de',
+    } as B2bUser);
     fixture.detectChanges();
 
     expect(element.innerHTML).toContain('title');

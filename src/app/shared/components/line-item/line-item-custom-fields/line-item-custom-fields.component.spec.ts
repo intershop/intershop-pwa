@@ -34,7 +34,9 @@ describe('Line Item Custom Fields Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.lineItem = { customFields: { field1: 'Value 1', field2: undefined, field3: 'Value 3' } };
+    fixture.componentRef.setInput('lineItem', {
+      customFields: { field1: 'Value 1', field2: undefined, field3: 'Value 3' },
+    });
   });
 
   it('should be created', () => {

@@ -87,7 +87,7 @@ describe('Account Order Template List Component', () => {
   });
 
   it('should render table when provided with data', () => {
-    component.orderTemplates = orderTemplateDetails;
+    fixture.componentRef.setInput('orderTemplates', orderTemplateDetails);
     fixture.detectChanges();
 
     expect(element.querySelector('table.cdk-table')).toBeTruthy();

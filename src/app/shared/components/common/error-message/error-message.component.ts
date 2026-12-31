@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, SecurityContext } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, SecurityContext, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { MessageFacade } from 'ish-core/facades/message.facade';
@@ -19,8 +19,8 @@ import { HttpError } from 'ish-core/models/http-error/http-error.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorMessageComponent implements OnChanges {
-  @Input({ required: true }) error: Partial<HttpError>;
-  @Input() toast = true;
+  readonly error = input.required<Partial<HttpError>>();
+  readonly toast = input(true);
 
   message: string;
 
@@ -30,11 +30,11 @@ export class ErrorMessageComponent implements OnChanges {
   ) {}
 
   ngOnChanges() {
-    if (this.toast) {
-      this.displayToast(this.error);
+    if (this.toast()) {
+      this.displayToast(this.error());
     } else {
       // the ishServerHtml directive does not sanitize, so the message is sanitized here
-      this.message = this.sanitizer.sanitize(SecurityContext.HTML, HttpErrorHelper.formatMessage(this.error));
+      this.message = this.sanitizer.sanitize(SecurityContext.HTML, HttpErrorHelper.formatMessage(this.error()));
     }
   }
 

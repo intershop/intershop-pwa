@@ -34,11 +34,11 @@ describe('Filter Dropdown Component', () => {
     fixture = TestBed.createComponent(FilterDropdownComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.filterElement = {
+    fixture.componentRef.setInput('filterElement', {
       name: 'Color',
       id: 'Color_of_Product',
       facets: [facet('Color_of_Product', 'red'), { ...facet('Color_of_Product', 'blue'), selected: true }] as Facet[],
-    } as Filter;
+    } as Filter);
   });
 
   it('should be created', () => {
@@ -54,11 +54,11 @@ describe('Filter Dropdown Component', () => {
   });
 
   it('should set isMultiSelect to false for single selection type', () => {
-    component.filterElement = {
-      ...component.filterElement,
+    fixture.componentRef.setInput('filterElement', {
+      ...component.filterElement(),
       selectionType: 'single',
       facets: [facet('Color_of_Product', 'red')],
-    } as Filter;
+    } as Filter);
     component.ngOnChanges();
     expect(component.isMultiSelect).toBeFalse();
   });
@@ -79,17 +79,18 @@ describe('Filter Dropdown Component', () => {
   });
 
   it('should emit applyFilter when single select facet changes', () => {
-    component.filterElement = {
-      ...component.filterElement,
+    const filterElement = component.filterElement();
+    fixture.componentRef.setInput('filterElement', {
+      ...filterElement,
       selectionType: 'single',
       facets: [facet('Color_of_Product', 'red'), facet('Color_of_Product', 'blue')],
-    } as Filter;
+    } as Filter);
 
     component.ngOnChanges();
 
     const eventEmitter$ = spy(component.applyFilter);
 
-    component.onSingleChange(component.filterElement.facets[0]);
+    component.onSingleChange(filterElement.facets[0]);
 
     verify(eventEmitter$.emit(deepEqual({ searchParameter: { Color_of_Product: ['red'] } }))).once();
   });

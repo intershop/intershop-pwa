@@ -1,10 +1,10 @@
-@if (orderTemplates?.length > 0) {
+@if (orderTemplates()?.length > 0) {
   <div class="section">
     <table
       cdk-table
       class="table table-lg mobile-optimized"
       data-testing-id="order-template-list"
-      [dataSource]="orderTemplates"
+      [dataSource]="orderTemplates()"
     >
       <!-- Order template name -->
       <ng-container cdkColumnDef="title">
@@ -74,8 +74,8 @@
         </td>
       </ng-container>
       <!-- Header and Row Declarations -->
-      <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-      <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row data-testing-id="order-template-list-item"></tr>
+      <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+      <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row data-testing-id="order-template-list-item"></tr>
     </table>
   </div>
 } @else {

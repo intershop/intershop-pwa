@@ -5,14 +5,14 @@
     data-testing-id="addToWishlistButton"
     name="addProduct"
     type="button"
-    [attr.aria-hidden]="ariaHidden"
-    [attr.aria-label]="displayType === 'icon' ? ('product.add_to_wishlist.link' | translate) : ''"
-    [class]="cssClass"
-    [tabindex]="ariaHidden ? -1 : 0"
-    [title]="displayType === 'icon' ? ('product.add_to_wishlist.link' | translate) : ''"
+    [attr.aria-hidden]="ariaHidden()"
+    [attr.aria-label]="displayType() === 'icon' ? ('product.add_to_wishlist.link' | translate) : ''"
+    [class]="cssClass()"
+    [tabindex]="ariaHidden() ? -1 : 0"
+    [title]="displayType() === 'icon' ? ('product.add_to_wishlist.link' | translate) : ''"
     (click)="openModal(modal)"
   >
-    @switch (displayType) {
+    @switch (displayType()) {
       @case ('animated') {
         <i aria-hidden="true" class="bi bi-heart-fill"></i>
         <span class="share-label">{{ 'product.add_to_wishlist.link' | translate }}</span>

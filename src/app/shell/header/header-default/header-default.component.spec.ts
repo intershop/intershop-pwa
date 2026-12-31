@@ -79,45 +79,45 @@ describe('Header Default Component', () => {
   });
 
   it('should render normal header adequately for mobile devices', () => {
-    component.deviceType = 'mobile';
+    fixture.componentRef.setInput('deviceType', 'mobile');
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();
   });
 
   it('should render sticky header adequately for mobile devices', () => {
-    component.deviceType = 'mobile';
-    component.isSticky = true;
+    fixture.componentRef.setInput('deviceType', 'mobile');
+    fixture.componentRef.setInput('isSticky', true);
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();
   });
 
   it('should render normal header adequately for tablet devices', () => {
-    component.deviceType = 'tablet';
+    fixture.componentRef.setInput('deviceType', 'tablet');
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();
   });
 
   it('should render sticky header adequately for tablet devices', () => {
-    component.deviceType = 'tablet';
-    component.isSticky = true;
+    fixture.componentRef.setInput('deviceType', 'tablet');
+    fixture.componentRef.setInput('isSticky', true);
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();
   });
 
   it('should render normal header adequately for desktop', () => {
-    component.deviceType = 'desktop';
+    fixture.componentRef.setInput('deviceType', 'desktop');
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();
   });
 
   it('should render sticky header adequately for desktop', () => {
-    component.deviceType = 'desktop';
-    component.isSticky = true;
+    fixture.componentRef.setInput('deviceType', 'desktop');
+    fixture.componentRef.setInput('isSticky', true);
     fixture.detectChanges();
 
     expect(element).toMatchSnapshot();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, forwardRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, forwardRef, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -27,7 +27,7 @@ import { OrganizationManagementFacade } from '../../facades/organization-managem
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserRolesSelectionComponent implements ControlValueAccessor, OnInit {
-  @Input() staticRoles: string[];
+  readonly staticRoles = input<string[]>(undefined);
 
   form$: Observable<FormGroup>;
 
@@ -98,7 +98,8 @@ export class UserRolesSelectionComponent implements ControlValueAccessor, OnInit
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(roles => {
-        this.staticRoles$.next(this.staticRoles ? roles.concat(this.staticRoles) : roles);
+        const staticRoles = this.staticRoles();
+        this.staticRoles$.next(staticRoles ? roles.concat(staticRoles) : roles);
       });
   }
 

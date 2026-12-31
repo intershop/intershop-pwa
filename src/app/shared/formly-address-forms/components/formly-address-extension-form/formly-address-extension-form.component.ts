@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 
@@ -12,9 +12,14 @@ import { FormlyFieldConfig } from '@ngx-formly/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormlyAddressExtensionFormComponent implements OnInit {
-  @Input({ required: true }) form: FormGroup;
-  @Input() businessCustomer: boolean;
-  @Input() model: Partial<{ email: string; taxationId: string }> = {}; // model with data for the update mode.
+  readonly form = input.required<FormGroup>();
+  readonly businessCustomer = input<boolean>(undefined);
+  readonly model = input<
+    Partial<{
+      email: string;
+      taxationId: string;
+    }>
+  >({}); // model with data for the update mode.
 
   fields: FormlyFieldConfig[];
 
@@ -33,7 +38,7 @@ export class FormlyAddressExtensionFormComponent implements OnInit {
         },
       },
     ];
-    if (this.businessCustomer) {
+    if (this.businessCustomer()) {
       this.fields = [this.createTaxationIDField(), ...this.fields];
     }
   }

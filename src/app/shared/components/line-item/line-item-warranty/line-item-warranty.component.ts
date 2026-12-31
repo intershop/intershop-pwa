@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -20,8 +20,8 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineItemWarrantyComponent implements OnInit {
-  @Input({ required: true }) pli: Partial<LineItemView & OrderLineItem>;
-  @Input() editable = false;
+  readonly pli = input.required<Partial<LineItemView & OrderLineItem>>();
+  readonly editable = input(false);
 
   constructor(
     private context: ProductContextFacade,
@@ -38,6 +38,6 @@ export class LineItemWarrantyComponent implements OnInit {
   }
 
   updateLineItemWarranty(warrantySku: string) {
-    this.checkoutFacade.updateBasketItemWarranty(this.pli.id, warrantySku);
+    this.checkoutFacade.updateBasketItemWarranty(this.pli().id, warrantySku);
   }
 }

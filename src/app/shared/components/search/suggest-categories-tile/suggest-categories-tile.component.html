@@ -4,7 +4,7 @@
       <ish-category-image [category]="category" />
     </a>
     <a
-      [innerHTML]="category.name | ishHighlight: (inputTerms$ | async)"
+      [innerHTML]="category.name | ishHighlight: (inputTerms$() | async)"
       [routerLink]="category | ishCategoryRoute"
       (click)="handleInputFocus()"
     ></a>

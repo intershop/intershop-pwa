@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
 import { VariationOptionGroup } from 'ish-core/models/product-variation/variation-option-group.model';
 
@@ -10,9 +10,12 @@ import { VariationOptionGroup } from 'ish-core/models/product-variation/variatio
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductVariationSelectSwatchComponent {
-  @Input({ required: true }) group: VariationOptionGroup;
+  readonly group = input.required<VariationOptionGroup>();
 
-  @Output() readonly changeOption = new EventEmitter<{ group: string; value: string }>();
+  readonly changeOption = output<{
+    group: string;
+    value: string;
+  }>();
 
   optionChange(group: string, value: string) {
     this.changeOption.emit({ group, value });

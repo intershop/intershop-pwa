@@ -3,7 +3,7 @@
     class="btn btn-secondary"
     data-testing-id="addOrderToBasketButton"
     type="button"
-    [class]="cssClass"
+    [class]="cssClass()"
     [disabled]="displaySpinner()"
     (click)="addOrderToBasket()"
   >

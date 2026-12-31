@@ -7,7 +7,7 @@
       [rate]="rating.value"
       [starTemplate]="starTemplate"
     />
-    @if (!hideNumberOfReviews) {
+    @if (!hideNumberOfReviews()) {
       <span class="product-info">({{ numberOfReviews$ | async }})</span>
     }
   }

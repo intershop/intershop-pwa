@@ -27,6 +27,7 @@ describe('Cms Freestyle Component', () => {
     fixture = TestBed.createComponent(CMSFreestyleComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('pagelet', undefined);
   });
 
   it('should be created', () => {
@@ -44,7 +45,7 @@ describe('Cms Freestyle Component', () => {
       domain: 'domain',
       configurationParameters: { HTML: '<h3>foo</h3>bar' },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element).toMatchInlineSnapshot(`
       <div>

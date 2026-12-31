@@ -25,7 +25,7 @@ describe('Basket Items Summary Component', () => {
     fixture = TestBed.createComponent(BasketItemsSummaryComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.basket = BasketMockData.getBasket();
+    fixture.componentRef.setInput('basket', BasketMockData.getBasket());
   });
 
   it('should be created', () => {
@@ -40,7 +40,7 @@ describe('Basket Items Summary Component', () => {
   });
 
   it('should not show anything if there are no basket items', () => {
-    component.basket.lineItems = undefined;
+    component.basket().lineItems = undefined;
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(element.querySelector('.cart-summary-checkout')).toBeFalsy();
   });
@@ -52,9 +52,9 @@ describe('Basket Items Summary Component', () => {
   });
 
   it('should show showAll link if there are more items than in collapsedItemsCount specified', () => {
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
     fixture.detectChanges();
     expect(element.querySelector('i.bi-chevron-down')).toBeTruthy();
     expect(element.querySelector('i.bi-chevron-up')).toBeFalsy();
@@ -62,9 +62,9 @@ describe('Basket Items Summary Component', () => {
 
   it('should show hideAll link if there are more items than in collapsedItemsCount specified and items are expanded', () => {
     component.isCollapsed = false;
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
-    component.basket.lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
+    component.basket().lineItems.push(BasketMockData.getBasketItem());
     fixture.detectChanges();
     expect(element.querySelector('i.bi-chevron-down')).toBeFalsy();
     expect(element.querySelector('i.bi-chevron-up')).toBeTruthy();

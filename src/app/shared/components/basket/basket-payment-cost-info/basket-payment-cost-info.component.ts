@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { BasketView } from 'ish-core/models/basket/basket.model';
 import { PaymentMethod } from 'ish-core/models/payment-method/payment-method.model';
@@ -15,20 +15,21 @@ import { PriceType } from 'ish-core/models/price/price.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketPaymentCostInfoComponent {
-  @Input({ required: true }) paymentMethod: PaymentMethod;
-  @Input({ required: true }) basket: BasketView;
-  @Input({ required: true }) priceType: PriceType;
+  readonly paymentMethod = input.required<PaymentMethod>();
+  readonly basket = input.required<BasketView>();
+  readonly priceType = input.required<PriceType>();
 
   /**
    * Determine whether payment cost threshold has been reached
    * for usage in template
    */
   paymentCostThresholdReached(paymentMethod: PaymentMethod): boolean {
-    const basketTotalPrice = PriceItemHelper.selectType(this.basket.totals.total, this.priceType);
+    const basketTotalPrice = PriceItemHelper.selectType(this.basket().totals.total, this.priceType());
 
     if (paymentMethod.paymentCostsThreshold && basketTotalPrice) {
       return (
-        PriceItemHelper.selectType(paymentMethod.paymentCostsThreshold, this.priceType)?.value <= basketTotalPrice.value
+        PriceItemHelper.selectType(paymentMethod.paymentCostsThreshold, this.priceType())?.value <=
+        basketTotalPrice.value
       );
     }
     return false;

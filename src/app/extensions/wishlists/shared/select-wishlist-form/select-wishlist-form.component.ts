@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { TranslateService } from '@ngx-translate/core';
@@ -17,11 +17,11 @@ import { WishlistsFacade } from '../../facades/wishlists.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectWishlistFormComponent implements OnInit {
-  @Input({ required: true }) formGroup: FormGroup;
+  readonly formGroup = input.required<FormGroup>();
   /**
    * changes the some logic and the translations keys between add or move a product (default: 'add')
    */
-  @Input() addMoveProduct: 'add' | 'move' = 'add';
+  readonly addMoveProduct = input<'add' | 'move'>('add');
 
   singleFieldConfig: FormlyFieldConfig[];
   multipleFieldConfig$: Observable<FormlyFieldConfig[]>;
@@ -33,7 +33,7 @@ export class SelectWishlistFormComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.wishlistOptions$ = this.wishlistFacade.wishlistSelectOptions$(this.addMoveProduct === 'move');
+    this.wishlistOptions$ = this.wishlistFacade.wishlistSelectOptions$(this.addMoveProduct() === 'move');
 
     // formly config for the single input field form (no or no other wishlists exist)
     this.singleFieldConfig = [
@@ -63,7 +63,7 @@ export class SelectWishlistFormComponent implements OnInit {
         wishlistOptions.map(option => ({
           type: 'ish-radio-field',
           key: 'wishlist',
-          defaultValue: this.formGroup.get('wishlist')?.value || wishlistOptions[0].value,
+          defaultValue: this.formGroup().get('wishlist')?.value || wishlistOptions[0].value,
           props: {
             fieldClass: ' ',
             value: option.value,

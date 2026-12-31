@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { AppFacade } from 'ish-core/facades/app.facade';
@@ -18,9 +18,9 @@ import { BreadcrumbItem } from 'ish-core/models/breadcrumb-item/breadcrumb-item.
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent implements OnInit {
-  @Input() separator: string;
-  @Input() showHome = true;
-  @Input() account: boolean;
+  readonly separator = input<string>(undefined);
+  readonly showHome = input(true);
+  readonly account = input<boolean>(undefined);
 
   trail$: Observable<BreadcrumbItem[]>;
 
@@ -35,11 +35,12 @@ export class BreadcrumbComponent implements OnInit {
    * sets the '--bs-breadcrumb-divider' custom property; otherwise the Bootstrap default is used.
    */
   get dividerStyle(): Record<string, string> {
-    if (typeof this.separator !== 'string') {
+    const separator = this.separator();
+    if (typeof separator !== 'string') {
       return {};
     }
     // escape backslashes and single quotes so the value stays a valid quoted CSS string
-    const escaped = this.separator.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const escaped = separator.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     return { '--bs-breadcrumb-divider': `'${escaped}'` };
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ContentChild, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, contentChild, input } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 import { LazyLoadingContentDirective } from 'ish-core/directives/lazy-loading-content.directive';
@@ -24,8 +24,8 @@ import { IntersectionStatus } from 'ish-core/directives/utils/intersection-obser
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredItemComponent implements OnInit {
-  @ContentChild(LazyLoadingContentDirective) lazyContent: LazyLoadingContentDirective;
-  @Input() cssClass: string;
+  readonly lazyContent = contentChild(LazyLoadingContentDirective);
+  readonly cssClass = input<string>(undefined);
 
   visible$ = new BehaviorSubject<boolean>(false);
 

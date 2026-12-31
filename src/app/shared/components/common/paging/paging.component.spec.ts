@@ -32,9 +32,9 @@ describe('Paging Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.currentPage = 1;
-    component.itemCount = 100;
-    component.pageSize = 10;
+    fixture.componentRef.setInput('currentPage', 1);
+    fixture.componentRef.setInput('itemCount', 100);
+    fixture.componentRef.setInput('pageSize', 10);
   });
 
   afterAll(() => {
@@ -48,7 +48,7 @@ describe('Paging Component', () => {
   });
 
   it('should render an ngb-pagination with the current page marked active', () => {
-    component.currentPage = 3;
+    fixture.componentRef.setInput('currentPage', 3);
     fixture.detectChanges();
 
     expect(element.querySelector('ngb-pagination')).toBeTruthy();
@@ -56,7 +56,7 @@ describe('Paging Component', () => {
   });
 
   it('should disable the previous button on the first page', () => {
-    component.currentPage = 1;
+    fixture.componentRef.setInput('currentPage', 1);
     fixture.detectChanges();
 
     const items = element.querySelectorAll('.pagination .page-item');
@@ -65,7 +65,7 @@ describe('Paging Component', () => {
   });
 
   it('should disable the next button on the last page', () => {
-    component.currentPage = 10;
+    fixture.componentRef.setInput('currentPage', 10);
     fixture.detectChanges();
 
     const items = element.querySelectorAll('.pagination .page-item');

@@ -5,8 +5,8 @@ import {
   DestroyRef,
   ElementRef,
   OnInit,
-  ViewChild,
   inject,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -40,7 +40,7 @@ export class CostCenterCsvImportComponent implements OnInit {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  @ViewChild('fileInput', { static: false }) fileInput: ElementRef<HTMLInputElement>;
+  readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
 
   constructor(
     private organizationManagementFacade: OrganizationManagementFacade,

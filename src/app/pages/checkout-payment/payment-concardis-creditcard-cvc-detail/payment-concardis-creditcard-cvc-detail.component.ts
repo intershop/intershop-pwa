@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
@@ -20,7 +20,7 @@ declare let PayEngine: any;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaymentConcardisCreditcardCvcDetailComponent extends PaymentConcardisComponent implements OnInit {
-  @Input({ required: true }) paymentInstrument: PaymentInstrument;
+  readonly paymentInstrument = input.required<PaymentInstrument>();
 
   // visible-for-testing
   validityTimeInMinutes: string;
@@ -93,10 +93,9 @@ export class PaymentConcardisCreditcardCvcDetailComponent extends PaymentConcard
   isCvcExpired() {
     let isExpired = true;
     // if cvc last updated timestamp is less than maximum validity in minutes then return false
-    if (this.paymentInstrument.parameters) {
-      const cvcLastUpdatedAttr = this.paymentInstrument.parameters?.find(
-        attribute => attribute.name === 'cvcLastUpdated'
-      );
+    const paymentInstrument = this.paymentInstrument();
+    if (paymentInstrument.parameters) {
+      const cvcLastUpdatedAttr = paymentInstrument.parameters?.find(attribute => attribute.name === 'cvcLastUpdated');
 
       if (cvcLastUpdatedAttr) {
         const cvcLastUpdatedValue = cvcLastUpdatedAttr.value ? cvcLastUpdatedAttr.value.toString() : undefined;
@@ -135,21 +134,22 @@ export class PaymentConcardisCreditcardCvcDetailComponent extends PaymentConcard
       }
     } else {
       // update cvcLastUpdated to current timestamp
-      const param = this.paymentInstrument.parameters?.map(attr => ({ name: attr.name, value: attr.value }));
+      const paymentInstrument = this.paymentInstrument();
+      const param = paymentInstrument.parameters?.map(attr => ({ name: attr.name, value: attr.value }));
       if (param.find(attribute => attribute.name === 'cvcLastUpdated')) {
         param.find(attribute => attribute.name === 'cvcLastUpdated').value = new Date().toISOString();
       } else {
         param.push({ name: 'cvcLastUpdated', value: new Date().toISOString() });
       }
-      param.find(attribute => attribute.name === 'paymentInstrumentId').value = this.paymentInstrument.parameters.find(
+      param.find(attribute => attribute.name === 'paymentInstrumentId').value = paymentInstrument.parameters.find(
         attribute => attribute.name === 'token'
       ).value;
       const pi: PaymentInstrument = {
-        id: this.paymentInstrument.id,
-        urn: this.paymentInstrument.urn,
-        accountIdentifier: this.paymentInstrument.accountIdentifier,
+        id: paymentInstrument.id,
+        urn: paymentInstrument.urn,
+        accountIdentifier: paymentInstrument.accountIdentifier,
         parameters: param,
-        paymentMethod: this.paymentInstrument.paymentMethod,
+        paymentMethod: paymentInstrument.paymentMethod,
       };
 
       this.checkoutFacade.updateConcardisCvcLastUpdated(pi);
@@ -157,8 +157,9 @@ export class PaymentConcardisCreditcardCvcDetailComponent extends PaymentConcard
   }
 
   renewCVCDetails() {
-    if (this.paymentInstrument.parameters?.find(attribute => attribute.name === 'token')) {
-      const tokenAttr = this.paymentInstrument.parameters.find(attribute => attribute.name === 'token');
+    const paymentInstrument = this.paymentInstrument();
+    if (paymentInstrument.parameters?.find(attribute => attribute.name === 'token')) {
+      const tokenAttr = paymentInstrument.parameters.find(attribute => attribute.name === 'token');
 
       const tokenValue = tokenAttr.value ? tokenAttr.value.toString() : undefined;
       if (tokenValue) {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, afterNextRender } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, afterNextRender, input } from '@angular/core';
 import { Observable, combineLatest, map } from 'rxjs';
 
 import { CMSFacade } from 'ish-core/facades/cms.facade';
@@ -14,12 +14,12 @@ import { DesignViewService } from 'ish-core/utils/design-view/design-view.servic
 })
 export class ContentDesignViewWrapperComponent {
   // pagelet parameter
-  @Input() pageletId: string;
+  readonly pageletId = input<string>(undefined);
   // slot parameters
-  @Input() slotId: string;
-  @Input() pagelet: ContentPageletView;
+  readonly slotId = input<string>(undefined);
+  readonly pagelet = input<ContentPageletView>(undefined);
   // include parameter
-  @Input() include: ContentPageletEntryPointView;
+  readonly include = input<ContentPageletEntryPointView>(undefined);
 
   pagelet$: Observable<ContentPageletView>;
   type: 'include' | 'pagelet' | 'slot';
@@ -45,8 +45,9 @@ export class ContentDesignViewWrapperComponent {
   }
 
   onPageletHover() {
-    if (this.isDesignViewMode && this.pageletId) {
-      this.triggerAction(this.pageletId, 'pageletPreview');
+    const pageletId = this.pageletId();
+    if (this.isDesignViewMode && pageletId) {
+      this.triggerAction(pageletId, 'pageletPreview');
     }
   }
 
@@ -61,30 +62,31 @@ export class ContentDesignViewWrapperComponent {
   }
 
   private initializeComponent() {
-    if (this.pageletId) {
+    const pageletId = this.pageletId();
+    if (pageletId) {
       this.type = 'pagelet';
-      this.pagelet$ = this.cmsFacade.pagelet$(this.pageletId);
+      this.pagelet$ = this.cmsFacade.pagelet$(pageletId);
 
       this.isPageletSelected$ = this.cmsFacade.designViewSelectedPageletId$.pipe(
-        map(id => (this.isDesignViewMode ? this.pageletId === id : false))
+        map(id => (this.isDesignViewMode ? this.pageletId() === id : false))
       );
 
       this.isPageletPreviewed$ = combineLatest([
         this.cmsFacade.designViewPreviewedPageletId$,
         this.cmsFacade.designViewSelectedPageletId$,
       ]).pipe(
-        map(
-          ([previewedId, selectedId]) =>
-            this.isDesignViewMode && this.pageletId === previewedId && this.pageletId !== selectedId
-        )
+        map(([previewedId, selectedId]) => {
+          const pageletIdValue = this.pageletId();
+          return this.isDesignViewMode && pageletIdValue === previewedId && pageletIdValue !== selectedId;
+        })
       );
 
       this.shouldScroll$ = this.cmsFacade.designViewScrollToPageletId$.pipe(
-        map(id => this.isDesignViewMode && id === this.pageletId)
+        map(id => this.isDesignViewMode && id === this.pageletId())
       );
-    } else if (this.slotId) {
+    } else if (this.slotId()) {
       this.type = 'slot';
-    } else if (this.include) {
+    } else if (this.include()) {
       this.type = 'include';
     }
   }

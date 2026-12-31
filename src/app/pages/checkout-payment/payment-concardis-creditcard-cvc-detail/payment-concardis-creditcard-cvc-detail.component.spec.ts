@@ -30,13 +30,14 @@ describe('Payment Concardis Creditcard Cvc Detail Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.paymentMethod = {
+    fixture.componentRef.setInput('paymentMethod', {
       id: 'Concardis_CreditCard',
       saveAllowed: false,
       serviceId: 'Concardis_CreditCard',
-    } as PaymentMethod;
+      hostedPaymentPageParameters: [],
+    } as PaymentMethod);
 
-    component.paymentInstrument = {
+    fixture.componentRef.setInput('paymentInstrument', {
       accountIdentifier: 'VISA 4000007XXXX00031 10/23',
       id: 'UZUKgzzAppcAAAFzK9FDCMcG',
       numberOfPayments: 0,
@@ -60,7 +61,7 @@ describe('Payment Concardis Creditcard Cvc Detail Component', () => {
       ],
       paymentMethod: 'Concardis_CreditCard',
       urn: 'urn:payment-instrument:basket:_3oKgzzAfGgAAAFzuFpDCMcE:UZUKgzzAppcAAAFzK9FDCMcG',
-    } as PaymentInstrument;
+    } as PaymentInstrument);
   });
 
   it('should be created', () => {
@@ -76,7 +77,7 @@ describe('Payment Concardis Creditcard Cvc Detail Component', () => {
 
   it('should return false when cvc is valid', () => {
     component.validityTimeInMinutes = '20';
-    component.paymentInstrument.parameters.find(attribute => attribute.name === 'cvcLastUpdated').value =
+    component.paymentInstrument().parameters.find(attribute => attribute.name === 'cvcLastUpdated').value =
       new Date().toISOString();
     expect(component.isCvcExpired()).toBeFalsy();
   });

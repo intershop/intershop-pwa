@@ -76,7 +76,7 @@ export class PaymentConcardisCreditcardComponent extends PaymentConcardisCompone
    */
   loadScript() {
     // load script only once if component becomes visible
-    if (this.activated && !this.scriptLoaded) {
+    if (this.activated() && !this.scriptLoaded) {
       const merchantId = this.getParamValue(
         'ConcardisPaymentService.MerchantID',
         'checkout.credit_card.merchantId.error.notFound'
@@ -161,7 +161,7 @@ export class PaymentConcardisCreditcardComponent extends PaymentConcardisCompone
           { name: 'cvcLastUpdated', value: new Date().toISOString() },
           { name: 'token', value: result.paymentInstrumentId },
         ],
-        saveAllowed: this.paymentMethod.saveAllowed && this.parameterForm.get('saveForLater').value,
+        saveAllowed: this.paymentMethod().saveAllowed && this.parameterForm.get('saveForLater').value,
       });
     }
     this.cd.detectChanges();

@@ -5,7 +5,7 @@
       <li>
         <button
           type="button"
-          [innerHTML]="term | ishHighlight: (inputTerms$ | async) : true"
+          [innerHTML]="term | ishHighlight: (inputTerms$() | async) : true"
           (click)="submit(term)"
         ></button>
       </li>

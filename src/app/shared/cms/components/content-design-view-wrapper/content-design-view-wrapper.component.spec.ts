@@ -66,7 +66,7 @@ describe('Content Design View Wrapper Component', () => {
   });
 
   it('should render a pagelet edit action if a pageletId is given', () => {
-    component.pageletId = 'xyz';
+    fixture.componentRef.setInput('pageletId', 'xyz');
     // afterNextRender doesn't fire in Jest - manually trigger initialization
     component.isDesignViewMode = true;
     component['initializeComponent']();
@@ -82,17 +82,20 @@ describe('Content Design View Wrapper Component', () => {
   });
 
   it('should render a slot add action if a slotId is given', () => {
-    component.slotId = 'xyz_slot_id';
-    component.pagelet = createContentPageletView({
-      id: 'xyz_pagelet_id',
-      displayName: 'Pagelet Name xyz_slot',
-      slots: [
-        {
-          definitionQualifiedName: component.slotId,
-          displayName: 'Slot Name xyz',
-        },
-      ],
-    } as ContentPagelet);
+    fixture.componentRef.setInput('slotId', 'xyz_slot_id');
+    fixture.componentRef.setInput(
+      'pagelet',
+      createContentPageletView({
+        id: 'xyz_pagelet_id',
+        displayName: 'Pagelet Name xyz_slot',
+        slots: [
+          {
+            definitionQualifiedName: component.slotId(),
+            displayName: 'Slot Name xyz',
+          },
+        ],
+      } as ContentPagelet)
+    );
     // afterNextRender doesn't fire in Jest - manually trigger initialization
     component.isDesignViewMode = true;
     component['initializeComponent']();
@@ -108,10 +111,10 @@ describe('Content Design View Wrapper Component', () => {
   });
 
   it('should render an include add action if an include is given', () => {
-    component.include = {
+    fixture.componentRef.setInput('include', {
       id: 'xyz_include_id',
       displayName: 'Include Name xyz',
-    } as ContentPageletEntryPointView;
+    } as ContentPageletEntryPointView);
     // afterNextRender doesn't fire in Jest - manually trigger initialization
     component.isDesignViewMode = true;
     component['initializeComponent']();

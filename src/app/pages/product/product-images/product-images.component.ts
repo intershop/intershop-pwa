@@ -5,7 +5,8 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  ViewChild,
+  effect,
+  viewChild,
 } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilKeyChanged, map, shareReplay, tap } from 'rxjs/operators';
@@ -37,23 +38,9 @@ import { ModalDialogComponent } from 'ish-shared/components/common/modal-dialog/
 export class ProductImagesComponent implements OnInit, OnDestroy {
   private swiper: Swiper;
 
-  @ViewChild('swiper') set swiperRef(ref: ElementRef) {
-    if (ref && !this.swiper && !SSR) {
-      const swiperEl = ref.nativeElement;
-      this.swiper = new Swiper(swiperEl, {
-        modules: [A11y, Navigation],
-        navigation: {
-          nextEl: swiperEl.querySelector('.swiper-button-next'),
-          prevEl: swiperEl.querySelector('.swiper-button-prev'),
-        },
-        on: {
-          slideChange: () => this.cdRef.markForCheck(),
-        },
-      });
-    }
-  }
+  private readonly swiperRef = viewChild<ElementRef>('swiper');
 
-  @ViewChild('zoomDialog') zoomDialog: ModalDialogComponent<unknown>;
+  readonly zoomDialog = viewChild<ModalDialogComponent<unknown>>('zoomDialog');
 
   product$: Observable<ProductView>;
   zoomImageIds$: Observable<string[]>;
@@ -61,7 +48,24 @@ export class ProductImagesComponent implements OnInit, OnDestroy {
   constructor(
     private context: ProductContextFacade,
     private cdRef: ChangeDetectorRef
-  ) {}
+  ) {
+    effect(() => {
+      const ref = this.swiperRef();
+      if (ref && !this.swiper && !SSR) {
+        const swiperEl = ref.nativeElement;
+        this.swiper = new Swiper(swiperEl, {
+          modules: [A11y, Navigation],
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          on: {
+            slideChange: () => this.cdRef.markForCheck(),
+          },
+        });
+      }
+    });
+  }
 
   ngOnInit() {
     this.product$ = this.context.select('product').pipe(
@@ -108,9 +112,10 @@ export class ProductImagesComponent implements OnInit, OnDestroy {
   }
 
   openZoomModal(i: number) {
-    if (this.zoomDialog) {
-      this.zoomDialog.show();
-      this.zoomDialog.scrollToAnchor(this.getZoomImageAnchorId(i));
+    const zoomDialog = this.zoomDialog();
+    if (zoomDialog) {
+      zoomDialog.show();
+      zoomDialog.scrollToAnchor(this.getZoomImageAnchorId(i));
     }
     return false;
   }

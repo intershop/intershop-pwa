@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -15,7 +15,7 @@ import { Wishlist } from '../../models/wishlist/wishlist.model';
 })
 @GenerateLazyComponent()
 export class WishlistsLinkComponent implements OnInit {
-  @Input() view: 'auto' | 'full' | 'small' = 'auto';
+  readonly view = input<'auto' | 'full' | 'small'>('auto');
   preferredWishlist$: Observable<Wishlist>;
   routerLink$: Observable<string>;
 

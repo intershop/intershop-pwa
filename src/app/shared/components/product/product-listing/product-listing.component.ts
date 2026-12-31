@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Input, OnInit, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnInit, inject, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { map, take, withLatestFrom } from 'rxjs/operators';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -18,13 +18,11 @@ import { whenTruthy } from 'ish-core/utils/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListingComponent implements OnInit {
-  @Input() categoryId: string;
+  readonly categoryId = input<string>(undefined);
   // TODO: make this a proper signal with the next Angular version
-  @Input() set productListingId(value: ProductListingID) {
-    this.productListingId$.next(value);
-  }
-  @Input() mode: 'endless-scrolling' | 'paging' = 'endless-scrolling';
-  @Input() fragmentOnRouting = 'product-list-top';
+  readonly productListingId = input<ProductListingID>();
+  readonly mode = input<'endless-scrolling' | 'paging'>('endless-scrolling');
+  readonly fragmentOnRouting = input('product-list-top');
 
   productListingView$: Observable<ProductListingView>;
   viewType$: Observable<ViewType>;
@@ -34,7 +32,7 @@ export class ProductListingComponent implements OnInit {
 
   scrollDistance = 2; // = 20%
 
-  private productListingId$ = new BehaviorSubject<ProductListingID>(undefined);
+  private productListingId$ = toObservable(this.productListingId);
 
   private destroyRef = inject(DestroyRef);
 
@@ -79,7 +77,7 @@ export class ProductListingComponent implements OnInit {
   }
 
   get isEndlessScrolling() {
-    return this.mode === 'endless-scrolling';
+    return this.mode() === 'endless-scrolling';
   }
 
   get isPaging() {

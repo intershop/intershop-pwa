@@ -67,10 +67,10 @@ describe('Quote Line Item List Element Component', () => {
     fixture = TestBed.createComponent(QuoteLineItemListElementComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.lineItem = {
+    fixture.componentRef.setInput('lineItem', {
       id: 'item123',
       quantity: { name: 'Attr', value: 3 },
-    };
+    });
   });
 
   it('should be created', () => {

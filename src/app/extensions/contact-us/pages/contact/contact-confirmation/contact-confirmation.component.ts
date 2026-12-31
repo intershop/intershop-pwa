@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * The Contact Confirmation Component show the customer the confirmation
@@ -18,5 +18,5 @@ export class ContactConfirmationComponent {
    * 'success' state for the contact request
    * Controls whether the contact confirmation is displayed or an error.
    */
-  @Input() success: boolean;
+  readonly success = input<boolean>(undefined);
 }

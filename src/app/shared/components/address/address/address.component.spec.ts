@@ -17,7 +17,7 @@ describe('Address Component', () => {
     fixture = TestBed.createComponent(AddressComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.address = BasketMockData.getAddress();
+    fixture.componentRef.setInput('address', BasketMockData.getAddress());
   });
 
   it('should be created', () => {
@@ -27,7 +27,7 @@ describe('Address Component', () => {
   });
 
   it('should render nothing if address is missing', () => {
-    component.address = undefined;
+    fixture.componentRef.setInput('address', undefined);
     fixture.detectChanges();
     expect(element.querySelector('address')).toBeFalsy();
   });
@@ -47,19 +47,19 @@ describe('Address Component', () => {
   });
 
   it('should display postalCode before city if the country is Germany', () => {
-    component.address.countryCode = 'DE';
+    component.address().countryCode = 'DE';
     fixture.detectChanges();
     expect(element.querySelector('address').innerHTML).toContain('14483&nbsp;');
   });
 
   it('should display postalCode after city if the country is US', () => {
-    component.address.countryCode = 'US';
+    component.address().countryCode = 'US';
     fixture.detectChanges();
     expect(element.querySelector('address').innerHTML).toContain('Berlin&nbsp;');
   });
 
   it('should not render an email if displayEmail is set to false', () => {
-    component.displayEmail = false;
+    fixture.componentRef.setInput('displayEmail', false);
     fixture.detectChanges();
     expect(element.querySelector('address').innerHTML).not.toContain('patricia@test.intershop.de');
   });

@@ -4,13 +4,13 @@ import {
   Component,
   DestroyRef,
   Injector,
-  Input,
   OnInit,
   Type,
-  ViewChild,
   ViewContainerRef,
   createNgModule,
   inject,
+  input,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/forms';
@@ -46,19 +46,19 @@ interface LoadedCaptcha {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LazyCaptchaComponent implements OnInit, AfterViewInit {
-  @ViewChild('anchor', { read: ViewContainerRef, static: true }) anchor: ViewContainerRef;
+  readonly anchor = viewChild('anchor', { read: ViewContainerRef });
 
   /**
     form containing the captcha form controls
    */
-  @Input({ required: true }) form: FormArray | FormGroup;
+  readonly form = input.required<FormArray | FormGroup>();
 
-  @Input({ required: true }) topic: CaptchaTopic;
+  readonly topic = input.required<CaptchaTopic>();
 
   /**
     css Class for rendering the captcha V2 control, default='offset-md-4 col-md-8'
    */
-  @Input() cssClass = '';
+  readonly cssClass = input('');
 
   private destroyRef = inject(DestroyRef);
 
@@ -73,7 +73,7 @@ export class LazyCaptchaComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.captchaFacade
-      .captchaActive$(this.topic)
+      .captchaActive$(this.topic())
       .pipe(
         whenTruthy(),
         switchMap(() => this.captchaFacade.captchaVersion$),
@@ -84,20 +84,20 @@ export class LazyCaptchaComponent implements OnInit, AfterViewInit {
       )
       .subscribe(({ component, ngModule, inputs }) => {
         const ngModuleRef = createNgModule(ngModule, this.injector);
-        const componentRef = this.anchor.createComponent(component, { ngModuleRef });
+        const componentRef = this.anchor().createComponent(component, { ngModuleRef });
 
         Object.entries(inputs).forEach(([name, value]) => componentRef.setInput(name, value));
       });
   }
 
   private async loadCaptchaV3(): Promise<LoadedCaptcha> {
-    this.actionFormControl.setValue(this.topic);
+    this.actionFormControl.setValue(this.topic());
 
     // eslint-disable-next-line @typescript-eslint/naming-convention
     const { CaptchaV3Component, CaptchaV3ComponentModule } =
       await import('../../shared/captcha-v3/captcha-v3.component');
 
-    return { component: CaptchaV3Component, ngModule: CaptchaV3ComponentModule, inputs: { parentForm: this.form } };
+    return { component: CaptchaV3Component, ngModule: CaptchaV3ComponentModule, inputs: { parentForm: this.form() } };
   }
 
   private async loadCaptchaV2(): Promise<LoadedCaptcha> {
@@ -111,12 +111,12 @@ export class LazyCaptchaComponent implements OnInit, AfterViewInit {
     return {
       component: CaptchaV2Component,
       ngModule: CaptchaV2ComponentModule,
-      inputs: { cssClass: this.cssClass, parentForm: this.form },
+      inputs: { cssClass: this.cssClass(), parentForm: this.form() },
     };
   }
 
   private sanityCheck() {
-    if (!this.form) {
+    if (!this.form()) {
       throw new Error('required input parameter <form> is missing for LazyCaptchaComponent');
     }
     if (!this.formControl) {
@@ -125,16 +125,16 @@ export class LazyCaptchaComponent implements OnInit, AfterViewInit {
     if (!this.actionFormControl) {
       throw new Error(`form control 'captchaAction' does not exist in the given form for LazyCaptchaComponent`);
     }
-    if (!this.topic) {
+    if (!this.topic()) {
       throw new Error(`required input parameter <topic> is missing for LazyCaptchaComponent`);
     }
   }
 
   private get formControl(): AbstractControl {
-    return this.form?.get('captcha');
+    return this.form()?.get('captcha');
   }
 
   private get actionFormControl(): AbstractControl {
-    return this.form?.get('captchaAction');
+    return this.form()?.get('captchaAction');
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { RxState } from '@rx-angular/state';
@@ -28,12 +28,10 @@ interface ComponentState {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountProfileUserComponent extends RxState<ComponentState> implements OnInit {
-  @Input({ required: true }) set currentUser(val: User) {
-    this.set('currentUser', () => val);
-  }
-  @Input() error: HttpError;
+  readonly currentUser = input.required<User>();
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly updateUserProfile = new EventEmitter<User>();
+  readonly updateUserProfile = output<User>();
 
   accountProfileUserForm = new FormGroup({});
 
@@ -43,6 +41,7 @@ export class AccountProfileUserComponent extends RxState<ComponentState> impleme
     private appFacade: AppFacade
   ) {
     super();
+    this.connect('currentUser', this.currentUser);
   }
 
   ngOnInit() {

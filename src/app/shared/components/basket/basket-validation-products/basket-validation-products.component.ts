@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { PriceItem } from 'ish-core/models/price-item/price-item.model';
 
@@ -15,5 +15,11 @@ import { PriceItem } from 'ish-core/models/price-item/price-item.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketValidationProductsComponent {
-  @Input({ required: true }) items: { message: string; productSKU: string; price: PriceItem }[];
+  readonly items = input.required<
+    {
+      message: string;
+      productSKU: string;
+      price: PriceItem;
+    }[]
+  >();
 }

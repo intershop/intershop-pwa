@@ -31,7 +31,7 @@ describe('Select Wishlist Form Component', () => {
     );
     fixture = TestBed.createComponent(SelectWishlistFormComponent);
     component = fixture.componentInstance;
-    component.formGroup = new FormGroup({});
+    fixture.componentRef.setInput('formGroup', new FormGroup({}));
     element = fixture.nativeElement;
   });
 

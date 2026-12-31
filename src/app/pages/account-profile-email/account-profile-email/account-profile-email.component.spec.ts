@@ -28,7 +28,7 @@ describe('Account Profile Email Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.currentUser = { email: 'patricia@test.intershop.de' } as User;
+    fixture.componentRef.setInput('currentUser', { email: 'patricia@test.intershop.de' } as User);
   });
 
   it('should be created', () => {

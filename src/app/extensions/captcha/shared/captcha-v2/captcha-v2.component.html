@@ -1,6 +1,6 @@
 @if (captchaSiteKey$ | async; as captchaSiteKey) {
   <div>
-    <div [class]="cssClass">
+    <div [class]="cssClass()">
       <re-captcha class="captcha" [siteKey]="captchaSiteKey" (resolved)="resolved($event)" />
     </div>
   </div>

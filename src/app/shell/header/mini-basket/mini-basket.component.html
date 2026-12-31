@@ -7,7 +7,7 @@
   ishClickOutside
   ngbDropdown
   placement="bottom-right"
-  [class]="{ 'd-none': view !== 'full', 'd-md-block': view !== 'small' }"
+  [class]="{ 'd-none': view() !== 'full', 'd-md-block': view() !== 'small' }"
   (isClickedOutside)="collapse()"
 >
   <button
@@ -30,7 +30,7 @@
 </div>
 
 <!-- Mobile -->
-@if (view === 'small') {
+@if (view() === 'small') {
   @if (itemCount) {
     <a
       class="item-count-container position-relative sticky-header-icon"

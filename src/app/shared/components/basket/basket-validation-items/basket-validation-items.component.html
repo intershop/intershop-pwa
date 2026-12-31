@@ -1,4 +1,4 @@
-@if (lineItems?.length) {
+@if (lineItems()?.length) {
   <div class="row list-header d-md-flex">
     <div class="col-md-6 list-header-item">{{ 'checkout.pli.desc.heading' | translate }}</div>
     <div class="col-md-2 list-header-item column-price">{{ 'shopping_cart.qty.heading' | translate }}</div>
@@ -6,7 +6,7 @@
     <div class="col-md-2 list-header-item text-end">{{ 'shopping_cart.total.heading' | translate }}</div>
   </div>
   <div class="list-body">
-    @for (pli of lineItems; track pli.id) {
+    @for (pli of lineItems(); track pli.id) {
       <div class="list-item-row list-item-row-big">
         <div class="row clearfix" ishProductContext [sku]="pli.productSKU">
           <!---Product Image --->

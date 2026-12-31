@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, Input, OnInit, Optional } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, Optional, input } from '@angular/core';
 import { QueryParamsHandling } from '@angular/router';
 import { Observable } from 'rxjs';
 
@@ -11,9 +11,9 @@ import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductNameComponent implements OnInit {
-  @Input() link = true;
-  @Input() alternate: string;
-  @Input() queryParamsHandling: QueryParamsHandling = '';
+  readonly link = input(true);
+  readonly alternate = input<string>(undefined);
+  readonly queryParamsHandling = input<QueryParamsHandling>('');
 
   productName$: Observable<string>;
   productURL$: Observable<string>;
@@ -31,6 +31,6 @@ export class ProductNameComponent implements OnInit {
     this.productURL$ = this.context.select('productURL');
     this.visible$ = this.context.select('displayProperties', 'name');
 
-    this.computedQueryParamsHandling = this.queryParamsHandlingInjector ?? this.queryParamsHandling;
+    this.computedQueryParamsHandling = this.queryParamsHandlingInjector ?? this.queryParamsHandling();
   }
 }

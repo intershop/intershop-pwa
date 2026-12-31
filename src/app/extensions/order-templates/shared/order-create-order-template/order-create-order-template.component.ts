@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Signal, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { LineItemView } from 'ish-core/models/line-item/line-item.model';
@@ -20,8 +20,8 @@ import { OrderTemplatePreferencesDialogComponent } from '../order-template-prefe
 
 @GenerateLazyComponent()
 export class OrderCreateOrderTemplateComponent {
-  @Input({ required: true }) lineItems: LineItemView[];
-  @Input() cssClass: string;
+  readonly lineItems = input.required<LineItemView[]>();
+  readonly cssClass = input<string>(undefined);
 
   displaySpinner: Signal<boolean>;
 
@@ -34,6 +34,6 @@ export class OrderCreateOrderTemplateComponent {
   }
 
   createOrderTemplate(orderTemplate: OrderTemplate) {
-    this.orderTemplatesFacade.createOrderTemplateFromLineItems(orderTemplate, this.lineItems);
+    this.orderTemplatesFacade.createOrderTemplateFromLineItems(orderTemplate, this.lineItems());
   }
 }

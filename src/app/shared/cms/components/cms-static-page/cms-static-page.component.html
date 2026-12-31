@@ -1,35 +1,35 @@
 <div class="content-page">
   <div class="row">
-    @if (pagelet.booleanParam('ShowSidePanel') || pagelet.booleanParam('ShowNavigation')) {
+    @if (pagelet().booleanParam('ShowSidePanel') || pagelet().booleanParam('ShowNavigation')) {
       <div class="page-navigation col-md-3">
-        @if (pagelet.booleanParam('ShowNavigation')) {
+        @if (pagelet().booleanParam('ShowNavigation')) {
           <div class="page-navigation-contents">
             @if (contentPageTree$ | async; as contentPageTree) {
               <ish-content-navigation
                 [contentPageTree]="contentPageTree"
-                [depth]="pagelet.numberParam('NavigationDepth', 0)"
+                [depth]="pagelet().numberParam('NavigationDepth', 0)"
               />
             }
           </div>
         }
         <div class="marketing-area">
-          <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.marketing.sidePanel.pagelet2-Slot'" />
+          <ish-content-slot [pagelet]="pagelet()" [slot]="'app_sf_base_cm:slot.marketing.sidePanel.pagelet2-Slot'" />
         </div>
       </div>
       <div class="col-md-9">
         <ish-breadcrumb />
         <div class="marketing-area">
-          <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.marketing.base.pagelet2-Slot'" />
+          <ish-content-slot [pagelet]="pagelet()" [slot]="'app_sf_base_cm:slot.marketing.base.pagelet2-Slot'" />
         </div>
-        <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.staticPage.content.pagelet2-Slot'" />
+        <ish-content-slot [pagelet]="pagelet()" [slot]="'app_sf_base_cm:slot.staticPage.content.pagelet2-Slot'" />
       </div>
     } @else {
       <div class="col-md-12">
         <ish-breadcrumb />
         <div class="marketing-area">
-          <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.marketing.base.pagelet2-Slot'" />
+          <ish-content-slot [pagelet]="pagelet()" [slot]="'app_sf_base_cm:slot.marketing.base.pagelet2-Slot'" />
         </div>
-        <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.staticPage.content.pagelet2-Slot'" />
+        <ish-content-slot [pagelet]="pagelet()" [slot]="'app_sf_base_cm:slot.staticPage.content.pagelet2-Slot'" />
       </div>
     }
   </div>

@@ -89,7 +89,7 @@ describe('Payment Paypal Component', () => {
     fixture = TestBed.createComponent(PaymentPaypalComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.pageType = 'checkout';
+    fixture.componentRef.setInput('pageType', 'checkout');
     resetCalls(paypalConfigService);
     resetCalls(paypalAdaptersBuilder);
   });
@@ -124,7 +124,7 @@ describe('Payment Paypal Component', () => {
         },
       } as PaypalConfig;
       when(appFacade.serverSetting$('payment.paypal')).thenReturn(of(paypalConfigWithoutPayLater));
-      component.adapterType = 'Messages';
+      fixture.componentRef.setInput('adapterType', 'Messages');
       resetCalls(paypalConfigService);
 
       fixture.detectChanges();
@@ -133,8 +133,8 @@ describe('Payment Paypal Component', () => {
     });
 
     it('should load PayPal script for Messages component when PayLater is shown', () => {
-      component.adapterType = 'Messages';
-      component.pageType = 'cart';
+      fixture.componentRef.setInput('adapterType', 'Messages');
+      fixture.componentRef.setInput('pageType', 'cart');
       resetCalls(paypalConfigService);
 
       fixture.detectChanges();
@@ -143,8 +143,8 @@ describe('Payment Paypal Component', () => {
     });
 
     it('should load PayPal script for Buttons component with payment method', () => {
-      component.adapterType = 'Buttons';
-      component.selectedPaymentMethod = paymentMethod;
+      fixture.componentRef.setInput('adapterType', 'Buttons');
+      fixture.componentRef.setInput('selectedPaymentMethod', paymentMethod);
       resetCalls(paypalConfigService);
 
       fixture.detectChanges();
@@ -153,8 +153,8 @@ describe('Payment Paypal Component', () => {
     });
 
     it('should load PayPal script for CardFields component with payment method', () => {
-      component.adapterType = 'CardFields';
-      component.selectedPaymentMethod = paymentMethod;
+      fixture.componentRef.setInput('adapterType', 'CardFields');
+      fixture.componentRef.setInput('selectedPaymentMethod', paymentMethod);
       resetCalls(paypalConfigService);
 
       fixture.detectChanges();
@@ -166,8 +166,8 @@ describe('Payment Paypal Component', () => {
   describe('ngAfterViewInit', () => {
     it('should build PayPal component when script is loaded for Messages', () => {
       when(paypalConfigService.loadPaypalScript('cart')).thenReturn(of({ loaded: true } as never));
-      component.adapterType = 'Messages';
-      component.pageType = 'cart';
+      fixture.componentRef.setInput('adapterType', 'Messages');
+      fixture.componentRef.setInput('pageType', 'cart');
       resetCalls(paypalAdaptersBuilder);
       fixture.detectChanges();
 
@@ -175,8 +175,8 @@ describe('Payment Paypal Component', () => {
     });
 
     it('should build PayPal Buttons component with containerId', () => {
-      component.adapterType = 'Buttons';
-      component.selectedPaymentMethod = paymentMethod;
+      fixture.componentRef.setInput('adapterType', 'Buttons');
+      fixture.componentRef.setInput('selectedPaymentMethod', paymentMethod);
       resetCalls(paypalAdaptersBuilder);
       fixture.detectChanges();
 
@@ -184,8 +184,8 @@ describe('Payment Paypal Component', () => {
     });
 
     it('should build PayPal CardFields component', () => {
-      component.adapterType = 'CardFields';
-      component.selectedPaymentMethod = paymentMethod;
+      fixture.componentRef.setInput('adapterType', 'CardFields');
+      fixture.componentRef.setInput('selectedPaymentMethod', paymentMethod);
       resetCalls(paypalAdaptersBuilder);
       fixture.detectChanges();
 
@@ -194,8 +194,8 @@ describe('Payment Paypal Component', () => {
 
     it('should not build component when script is not loaded', () => {
       when(paypalConfigService.loadPaypalScript(anything(), anything())).thenReturn(of({ loaded: false } as never));
-      component.adapterType = 'Buttons';
-      component.selectedPaymentMethod = paymentMethod;
+      fixture.componentRef.setInput('adapterType', 'Buttons');
+      fixture.componentRef.setInput('selectedPaymentMethod', paymentMethod);
       resetCalls(paypalAdaptersBuilder);
 
       fixture.detectChanges();
@@ -206,7 +206,7 @@ describe('Payment Paypal Component', () => {
 
   describe('component configuration', () => {
     it('should have Messages as default component type', () => {
-      expect(component.adapterType).toBe('Messages');
+      expect(component.adapterType()).toBe('Messages');
     });
 
     it('should generate unique paypalComponentContainerId', () => {

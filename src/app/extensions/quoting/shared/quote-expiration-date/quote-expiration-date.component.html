@@ -4,13 +4,13 @@
       'quote.edit.submitted.your_quote_expired.text'
         | translate
           : {
-              '0': quote.validToDate | ishDate: 'shortDate',
-              '1': quote.validToDate | ishDate: 'mediumTime',
+              '0': quote().validToDate | ishDate: 'shortDate',
+              '1': quote().validToDate | ishDate: 'mediumTime',
             }
     }}</span>
   }
   @case ('Responded') {
-    {{ quote.validToDate | ishDate: 'shortDate' }}
+    {{ quote().validToDate | ishDate: 'shortDate' }}
   }
   @default {
     -

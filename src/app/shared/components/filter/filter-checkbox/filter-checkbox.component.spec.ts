@@ -27,8 +27,8 @@ describe('Filter Checkbox Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.filterElement = filterElement;
-    component.filterElement.id = 'CheckboxFilter';
+    fixture.componentRef.setInput('filterElement', filterElement);
+    component.filterElement().id = 'CheckboxFilter';
   });
 
   it('should be created', () => {

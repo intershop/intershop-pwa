@@ -13,9 +13,9 @@
             <ish-product-bundle-display />
             <div class="d-none d-sm-block">
               <span class="col-form-label">{{ 'wishlist.table.added_on' | translate }}</span>
-              {{ wishlistItemData?.creationDate | ishDate: 'shortDate' }}
+              {{ wishlistItemData()?.creationDate | ishDate: 'shortDate' }}
             </div>
-            @if (!readOnly) {
+            @if (!readOnly()) {
               <div class="mb-2">
                 <button
                   class="btn-tool btn-link"
@@ -33,7 +33,7 @@
                   type="button"
                   [attr.aria-label]="'wishlist.table.options.remove' | translate"
                   [title]="'wishlist.table.options.remove' | translate"
-                  (click)="removeProductFromWishlist(wishlistItemData.sku)"
+                  (click)="removeProductFromWishlist(wishlistItemData().sku)"
                 >
                   <i aria-hidden="true" class="bi bi-trash-fill"></i>
                 </button>

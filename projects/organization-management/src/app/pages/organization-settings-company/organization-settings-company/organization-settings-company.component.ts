@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input, output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { pick } from 'lodash-es';
@@ -18,9 +18,9 @@ import { FieldLibrary } from 'ish-shared/formly/field-library/field-library';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrganizationSettingsCompanyComponent implements OnInit {
-  @Input({ required: true }) currentCustomer: Customer;
-  @Input() error: HttpError;
-  @Output() readonly updateCompanyProfile = new EventEmitter<Customer>();
+  readonly currentCustomer = input.required<Customer>();
+  readonly error = input<HttpError>(undefined);
+  readonly updateCompanyProfile = output<Customer>();
 
   organizationSettingsCompanyForm = new FormGroup({});
   model: Partial<Customer>;
@@ -29,7 +29,7 @@ export class OrganizationSettingsCompanyComponent implements OnInit {
   constructor(private fieldLibrary: FieldLibrary) {}
 
   ngOnInit() {
-    this.model = pick(this.currentCustomer, 'companyName', 'companyName2', 'taxationID');
+    this.model = pick(this.currentCustomer(), 'companyName', 'companyName2', 'taxationID');
     this.fields = this.fieldLibrary.getConfigurationGroup('companyInfo', { companyName1: { key: 'companyName' } });
   }
 
@@ -42,7 +42,7 @@ export class OrganizationSettingsCompanyComponent implements OnInit {
       const companyName2 = this.organizationSettingsCompanyForm.get('companyName2').value;
       const taxationID = this.organizationSettingsCompanyForm.get('taxationID').value;
 
-      this.updateCompanyProfile.emit({ ...this.currentCustomer, companyName, companyName2, taxationID });
+      this.updateCompanyProfile.emit({ ...this.currentCustomer(), companyName, companyName2, taxationID });
     }
   }
 }

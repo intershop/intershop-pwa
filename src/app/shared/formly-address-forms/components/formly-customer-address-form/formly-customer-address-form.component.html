@@ -11,12 +11,12 @@
   </p>
   <ish-formly-address-form
     [businessCustomer]="businessCustomer$ | async"
-    [email]="!extension"
+    [email]="!extension()"
     [parentForm]="form"
-    [prefilledAddress]="address"
+    [prefilledAddress]="address()"
   />
 
-  @if (extension) {
+  @if (extension()) {
     <ish-formly-address-extension-form [form]="extensionForm" [model]="extensionModel" />
   }
 

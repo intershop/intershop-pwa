@@ -29,7 +29,7 @@ describe('Cms Product List Manual Component', () => {
         ListItemCSSClass: 'li-css-class',
       },
     };
-    component.pagelet = createContentPageletView(pagelet);
+    fixture.componentRef.setInput('pagelet', createContentPageletView(pagelet));
   });
 
   it('should be created', () => {

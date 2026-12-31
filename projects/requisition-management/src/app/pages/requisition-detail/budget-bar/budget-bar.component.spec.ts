@@ -31,17 +31,17 @@ describe('Budget Bar Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.budget = {
+    fixture.componentRef.setInput('budget', {
       type: 'Money',
       currency: 'USD',
       value: 500,
-    };
+    });
 
-    component.spentBudget = {
+    fixture.componentRef.setInput('spentBudget', {
       type: 'Money',
       currency: 'USD',
       value: 700,
-    };
+    });
   });
 
   it('should be created', () => {
@@ -51,7 +51,7 @@ describe('Budget Bar Component', () => {
   });
 
   it('should not display anything if there is no budget given', () => {
-    component.budget = undefined;
+    fixture.componentRef.setInput('budget', undefined);
 
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`N/A`);
@@ -75,13 +75,11 @@ describe('Budget Bar Component', () => {
   });
 
   it('should display the additional budget if given', () => {
-    component.additionalAmount = {
+    fixture.componentRef.setInput('additionalAmount', {
       type: 'Money',
       currency: 'USD',
       value: 300,
-    };
-
-    component.ngOnChanges();
+    });
     fixture.detectChanges();
     expect(element.querySelector('.budget-bar-used-additional')).toMatchInlineSnapshot(`
       <div

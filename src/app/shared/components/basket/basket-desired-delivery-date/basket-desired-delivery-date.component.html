@@ -1,4 +1,4 @@
-@if (!basket.recurrence) {
+@if (!basket().recurrence) {
   <div>
     <h2 class="h3">{{ 'checkout.desired_delivery_date.title' | translate }}</h2>
     <form [formGroup]="form" (ngSubmit)="submitForm()">

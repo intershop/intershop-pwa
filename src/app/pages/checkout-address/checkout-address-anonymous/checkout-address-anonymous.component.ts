@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, input, output, viewChild } from '@angular/core';
 import { FormGroupDirective, UntypedFormGroup } from '@angular/forms';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -24,12 +24,12 @@ import { markAsDirtyRecursive } from 'ish-shared/forms/utils/form-utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutAddressAnonymousComponent implements OnChanges {
-  @Input({ required: true }) basket: Basket;
-  @Input() error: HttpError;
+  readonly basket = input.required<Basket>();
+  readonly error = input<HttpError>(undefined);
 
-  @Output() readonly nextStep = new EventEmitter<void>();
+  readonly nextStep = output<void>();
 
-  @ViewChild('addressForm') addressForm: FormGroupDirective;
+  readonly addressForm = viewChild<FormGroupDirective>('addressForm');
 
   form = new UntypedFormGroup({});
 
@@ -50,11 +50,12 @@ export class CheckoutAddressAnonymousComponent implements OnChanges {
    * checks, if all data are available to jump to the next checkout step
    */
   private isNextStepAvailable() {
-    return this.basket?.invoiceToAddress && this.basket.commonShipToAddress;
+    const basket = this.basket();
+    return basket?.invoiceToAddress && basket.commonShipToAddress;
   }
 
   isRecurringOrder() {
-    return this.basket?.recurrence;
+    return this.basket()?.recurrence;
   }
 
   showAddressForm() {
@@ -65,11 +66,10 @@ export class CheckoutAddressAnonymousComponent implements OnChanges {
   cancelAddressForm() {
     this.isAddressFormCollapsed = true;
 
-    this.addressForm.resetForm();
-
-    this.addressForm.control.get('additionalAddressAttributes')?.reset();
-
-    this.addressForm.control.get('shipOptions').setValue({
+    const addressForm = this.addressForm();
+    addressForm.resetForm();
+    addressForm.control.get('additionalAddressAttributes')?.reset();
+    addressForm.control.get('shipOptions').setValue({
       shipOption: 'shipToInvoiceAddress',
     });
   }

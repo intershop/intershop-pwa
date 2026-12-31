@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -14,7 +14,7 @@ import { InjectSingle } from 'ish-core/utils/injection';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent implements OnInit {
-  @Input() view: 'auto' | 'full' | 'small' = 'auto';
+  readonly view = input<'auto' | 'full' | 'small'>('auto');
 
   categories$: Observable<NavigationCategory[]>;
 

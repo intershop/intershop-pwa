@@ -1,13 +1,13 @@
 <div class="row list-item-row" data-testing-id="product-list-item">
   <!-- Errors and Infos -->
-  @if (pli.validationError?.message) {
+  @if (pli().validationError?.message) {
     <div class="alert alert-inline alert-danger col-12">
-      {{ pli.validationError.message }}
+      {{ pli().validationError.message }}
     </div>
   }
-  @if (pli.info?.message) {
+  @if (pli().info?.message) {
     <div class="alert alert-inline alert-info col-12">
-      {{ pli.info.message }}
+      {{ pli().info.message }}
     </div>
   }
 
@@ -19,7 +19,7 @@
   <div class="col-7 col-md-6 col-xl-4 list-item">
     <!--Product Description -->
     <div class="pli-description">
-      <ish-product-name [alternate]="pli.name" />
+      <ish-product-name [alternate]="pli().name" />
 
       <!-- Product ID -->
       <ish-product-id />
@@ -30,7 +30,7 @@
       <ish-product-bundle-display />
 
       <!-- switch by lineItemViewType -->
-      @switch (lineItemViewType) {
+      @switch (lineItemViewType()) {
         @case ('simple') {
           <!-- no inventory, editing, shipment and surcharge information -->
         }
@@ -39,13 +39,13 @@
         }
         @default {
           <!-- edit variation & quantity -->
-          @if (editable) {
+          @if (editable()) {
             @if (!('preferences.ChannelPreferences.EnableAdvancedVariationHandling' | ishServerSetting)) {
               <ish-line-item-edit
                 ishProductContext
-                [itemId]="pli.id"
-                [quantity]="pli.quantity.value"
-                [sku]="pli.productSKU"
+                [itemId]="pli().id"
+                [quantity]="pli().quantity.value"
+                [sku]="pli().productSKU"
                 (updateItem)="onUpdateItem($event)"
               />
             }
@@ -58,7 +58,7 @@
           <ish-product-shipment />
 
           <!-- surcharges -->
-          @for (surcharge of pli.itemSurcharges; track $index) {
+          @for (surcharge of pli().itemSurcharges; track $index) {
             {{ surcharge.displayName }}
             <span class="text-nowrap"> {{ surcharge.amount | ishPrice }}</span>
             <ish-basket-surcharge-details [surcharge]="surcharge" />
@@ -67,8 +67,8 @@
       }
 
       <!-- promotions -->
-      @if (pli.valueRebates?.length) {
-        @for (rebate of pli.valueRebates; track rebate.id) {
+      @if (pli().valueRebates?.length) {
+        @for (rebate of pli().valueRebates; track rebate.id) {
           <ish-basket-promotion class="list-item-promo" [rebate]="rebate" />
         }
       }
@@ -80,12 +80,12 @@
         <ish-product-quantity-label
           class="d-xl-none col-form-label"
           translationKey="shopping_cart.pli.qty.label"
-          [for]="`pli-quantity_${pli.position}`"
+          [for]="`pli-quantity_${pli().position}`"
         />
-        @if (editable) {
-          <ish-product-quantity [elementId]="`pli-quantity_${pli.position}`" />
+        @if (editable()) {
+          <ish-product-quantity [elementId]="`pli-quantity_${pli().position}`" />
         } @else {
-          {{ pli.quantity.value | number }}
+          {{ pli().quantity.value | number }}
         }
       </div>
     </div>
@@ -93,11 +93,11 @@
 
   <!-- desktop quantity -->
   <div class="quantity col-xl-2 list-item d-none d-xl-flex">
-    <div class="form-group w-100 text-end" [class.pe-2]="!editable">
-      @if (editable) {
-        <ish-product-quantity [elementId]="`pli-quantity_${pli.position}`" />
+    <div class="form-group w-100 text-end" [class.pe-2]="!editable()">
+      @if (editable()) {
+        <ish-product-quantity [elementId]="`pli-quantity_${pli().position}`" />
       } @else {
-        {{ pli.quantity.value | number }}
+        {{ pli().quantity.value | number }}
       }
     </div>
   </div>
@@ -106,7 +106,7 @@
   <div class="col-md-2 d-none d-md-block list-item column-price single-price">
     <!-- (Suggested) Single Base Price  -->
     <div>
-      {{ pli.singleBasePrice | ishPrice }}
+      {{ pli().singleBasePrice | ishPrice }}
     </div>
     <!-- Undiscounted single price -->
     @if (oldPrice) {
@@ -116,58 +116,58 @@
     }
   </div>
 
-  @if (pli.totals) {
+  @if (pli().totals) {
     <div class="col-3 col-md-2 list-item column-price">
       <div>
         <!-- (Suggested) Total Price  -->
-        <div data-testing-id="total-price">{{ pli.totals.total | ishPrice }}</div>
+        <div data-testing-id="total-price">{{ pli().totals.total | ishPrice }}</div>
       </div>
 
       <!-- Value Rebates Total -->
-      @if (pli.totals.valueRebatesTotal) {
+      @if (pli().totals.valueRebatesTotal) {
         <div class="old-price">
-          <span class="price-value">{{ pli.totals.undiscountedTotal | ishPrice }}</span>
+          <span class="price-value">{{ pli().totals.undiscountedTotal | ishPrice }}</span>
         </div>
       }
 
       <!-- Gift -->
-      @if (pli.isFreeGift) {
+      @if (pli().isFreeGift) {
         <div class="list-item-promo">{{ 'checkout.pli.freegift.text' | translate }}</div>
       }
     </div>
   }
 
   <!-- display/select warranty if available -->
-  <ish-line-item-warranty class="col-12" [editable]="editable" [pli]="pli" />
+  <ish-line-item-warranty class="col-12" [editable]="editable()" [pli]="pli()" />
 
   <!-- line item action and edit panel -->
   <ish-line-item-information-edit
     class="col-12"
-    [attr.data-testing-id]="`line-item-information-edit_${pli.productSKU}`"
-    [editable]="editable"
-    [lineItem]="pli"
+    [attr.data-testing-id]="`line-item-information-edit_${pli().productSKU}`"
+    [editable]="editable()"
+    [lineItem]="pli()"
     (updateItem)="onUpdateItem($event)"
   />
 
   <div class="offset-2 col-10 d-flex align-items-end list-item-actions">
-    @if (editable) {
+    @if (editable()) {
       <ish-lazy-product-add-to-order-template
         cssClass="btn-link btn-tool ps-0 add-to-order-template"
         displayType="icon"
       />
     }
-    @if (editable) {
+    @if (editable()) {
       <ish-lazy-product-add-to-wishlist cssClass="btn-link btn-tool" displayType="icon" />
     }
-    @if (!pli.isFreeGift && editable) {
+    @if (!pli().isFreeGift && editable()) {
       <button
         class="btn-tool btn-link"
         type="button"
         [attr.aria-label]="'shopping_cart.remove.item.button.label' | translate"
-        [attr.data-id]="pli.id"
+        [attr.data-id]="pli().id"
         [attr.data-testing-id]="'remove-line-item'"
         [title]="'shopping_cart.remove.item.button.label' | translate"
-        (click)="onDeleteItem(pli.id)"
+        (click)="onDeleteItem(pli().id)"
       >
         <i aria-hidden="true" class="bi bi-trash-fill"></i>
       </button>

@@ -44,6 +44,7 @@ describe('Organization Settings Company Component', () => {
     fixture = TestBed.createComponent(OrganizationSettingsCompanyComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('currentCustomer', {} as Customer);
   });
 
   it('should be created', () => {
@@ -60,7 +61,11 @@ describe('Organization Settings Company Component', () => {
   it('should emit updateCompanyProfile event if form is valid', () => {
     const eventEmitter$ = spy(component.updateCompanyProfile);
 
-    component.currentCustomer = { customerNo: '4711', isBusinessCustomer: true, companyName: 'OilCorp' } as Customer;
+    fixture.componentRef.setInput('currentCustomer', {
+      customerNo: '4711',
+      isBusinessCustomer: true,
+      companyName: 'OilCorp',
+    } as Customer);
     fixture.detectChanges();
 
     component.submit();

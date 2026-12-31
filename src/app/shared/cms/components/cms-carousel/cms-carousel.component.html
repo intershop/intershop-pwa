@@ -1,12 +1,16 @@
-@if (pagelet) {
-  <div [class]="pagelet.stringParam('CSSClass')">
-    <ish-content-slot [pagelet]="pagelet" [slot]="'app_sf_base_cm:slot.carousel.items.pagelet2-Slot'" [wrapper]="true">
-      <div [class]="pagelet.stringParam('CarouselCSSClass')">
+@if (pagelet()) {
+  <div [class]="pagelet().stringParam('CSSClass')">
+    <ish-content-slot
+      [pagelet]="pagelet()"
+      [slot]="'app_sf_base_cm:slot.carousel.items.pagelet2-Slot'"
+      [wrapper]="true"
+    >
+      <div [class]="pagelet().stringParam('CarouselCSSClass')">
         <ngb-carousel
           #ngbCarousel
           [interval]="0"
           [showNavigationArrows]="pageletSlides?.length > 1"
-          [showNavigationIndicators]="pagelet.booleanParam('ShowIndicators')"
+          [showNavigationIndicators]="pagelet().booleanParam('ShowIndicators')"
         >
           @for (slidePagelets of pageletSlides; track slidePagelets) {
             <ng-template ngbSlide>

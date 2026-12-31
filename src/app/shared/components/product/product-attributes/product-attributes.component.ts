@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { ProductView } from 'ish-core/models/product-view/product-view.model';
 
@@ -9,6 +9,6 @@ import { ProductView } from 'ish-core/models/product-view/product-view.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductAttributesComponent {
-  @Input({ required: true }) product: ProductView;
-  @Input() multipleValuesSeparator = ', ';
+  readonly product = input.required<ProductView>();
+  readonly multipleValuesSeparator = input(', ');
 }

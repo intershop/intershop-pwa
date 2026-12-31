@@ -1,4 +1,4 @@
-@for (item of items; track item.productSKU) {
+@for (item of items(); track item.productSKU) {
   @if (item) {
     <div class="alert alert-box" data-testing-id="validation-removed-items-message" role="alert">
       <div class="alert-box-header">

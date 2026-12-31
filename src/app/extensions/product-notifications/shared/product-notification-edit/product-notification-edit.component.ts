@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -29,9 +29,9 @@ import { ProductNotificationEditDialogComponent } from '../product-notification-
 })
 @GenerateLazyComponent()
 export class ProductNotificationEditComponent implements OnInit {
-  @Input() productNotification: ProductNotification;
-  @Input() displayType: 'button' | 'icon' = 'button';
-  @Input() cssClass: string;
+  readonly productNotification = input<ProductNotification>(undefined);
+  readonly displayType = input<'button' | 'icon'>('button');
+  readonly cssClass = input<string>(undefined);
 
   visible$: Observable<boolean>;
 

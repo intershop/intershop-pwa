@@ -33,8 +33,8 @@ describe('Buyers Select Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.control = new FormControl('test');
-    component.field = {} as FormlyFieldConfig;
+    fixture.componentRef.setInput('control', new FormControl('test'));
+    fixture.componentRef.setInput('field', {} as FormlyFieldConfig);
   });
 
   it('should be created', () => {

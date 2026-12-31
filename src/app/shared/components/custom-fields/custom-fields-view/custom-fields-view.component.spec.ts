@@ -36,11 +36,11 @@ describe('Custom Fields View Component', () => {
     component = fixture.componentInstance;
     element = fixture.nativeElement;
 
-    component.fields = [
+    fixture.componentRef.setInput('fields', [
       { name: 'field1', value: 'Value 1' },
       { name: 'field2', value: undefined },
       { name: 'field3', value: 'Value 3' },
-    ];
+    ]);
   });
 
   it('should be created', () => {
@@ -66,7 +66,7 @@ describe('Custom Fields View Component', () => {
   });
 
   it('should display custom fields with undefined values', () => {
-    component.showEmpty = true;
+    fixture.componentRef.setInput('showEmpty', true);
     fixture.detectChanges();
     expect(element).toMatchInlineSnapshot(`
       <dl class="custom-fields-view">
@@ -88,11 +88,11 @@ describe('Custom Fields View Component', () => {
 
   it('should not display custom fields anymore after all values have been removed', () => {
     fixture.detectChanges();
-    component.fields = [
+    fixture.componentRef.setInput('fields', [
       { name: 'field1', value: undefined },
       { name: 'field2', value: undefined },
       { name: 'field3', value: undefined },
-    ];
+    ]);
     fixture.detectChanges();
     expect(element.querySelector('.custom-fields-view')).toBeFalsy();
   });

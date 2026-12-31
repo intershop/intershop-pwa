@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -25,12 +25,12 @@ import { SelectWishlistModalComponent } from '../select-wishlist-modal/select-wi
  */
 @GenerateLazyComponent()
 export class ProductAddToWishlistComponent implements OnInit {
-  @Input() displayType: 'animated' | 'icon' | 'link' = 'link';
-  @Input() cssClass: string;
+  readonly displayType = input<'animated' | 'icon' | 'link'>('link');
+  readonly cssClass = input<string>(undefined);
   /**
    * hidden for screen readers
    */
-  @Input() ariaHidden = false;
+  readonly ariaHidden = input(false);
 
   visible$: Observable<boolean>;
 

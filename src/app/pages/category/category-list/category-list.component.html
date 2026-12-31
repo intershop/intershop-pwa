@@ -1,5 +1,5 @@
 <ul class="category-list row">
-  @for (categoryId of categories; track categoryId) {
+  @for (categoryId of categories(); track categoryId) {
     <li class="category-list-item col-6 col-lg-4">
       <ish-category-tile [categoryUniqueId]="categoryId" [loading]="$index < 4 ? 'eager' : 'lazy'" />
     </li>

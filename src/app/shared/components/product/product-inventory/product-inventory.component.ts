@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable, map, shareReplay, startWith } from 'rxjs';
 
 import { ProductContextFacade } from 'ish-core/facades/product-context.facade';
@@ -18,7 +18,7 @@ enum StockLevel {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductInventoryComponent implements OnInit {
-  @Input() displayType: 'default' | 'extended' = 'default';
+  readonly displayType = input<'default' | 'extended'>('default');
 
   visible$: Observable<boolean>;
   available$: Observable<boolean>;
@@ -33,7 +33,7 @@ export class ProductInventoryComponent implements OnInit {
     this.availableStock$ = this.context
       .select('inventory', 'availableStock')
       .pipe(map(stock => (stock > 0 ? stock : 0)));
-    if (this.displayType === 'extended') {
+    if (this.displayType() === 'extended') {
       this.supplierStock$ = this.context
         .select('inventory', 'supplierStock')
         .pipe(map(stocks => [...(stocks ?? [])].sort((a, b) => a.displayName.localeCompare(b.displayName))));

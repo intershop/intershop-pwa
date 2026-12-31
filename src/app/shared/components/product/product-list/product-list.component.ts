@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -21,9 +21,9 @@ import { ViewType } from 'ish-core/models/viewtype/viewtype.types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductListComponent implements OnInit {
-  @Input({ required: true }) products: string[];
-  @Input() categoryId: string;
-  @Input() viewType: ViewType = 'grid';
+  readonly products = input.required<string[]>();
+  readonly categoryId = input<string>(undefined);
+  readonly viewType = input<ViewType>('grid');
 
   listingLoading$: Observable<boolean>;
 
@@ -34,7 +34,7 @@ export class ProductListComponent implements OnInit {
   }
 
   get isList() {
-    return this.viewType === 'list';
+    return this.viewType() === 'list';
   }
 
   get isGrid() {

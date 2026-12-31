@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { AccountFacade } from 'ish-core/facades/account.facade';
@@ -20,7 +20,7 @@ interface BudgetValues {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RequisitionCostCenterApprovalComponent implements OnInit, OnChanges {
-  @Input({ required: true }) requisition: Requisition;
+  readonly requisition = input.required<Requisition>();
 
   costCenter: CostCenter;
   orderTotal: Price;
@@ -39,15 +39,16 @@ export class RequisitionCostCenterApprovalComponent implements OnInit, OnChanges
 
   // eslint-disable-next-line complexity
   ngOnChanges() {
-    this.costCenter = this.requisition?.approval?.costCenterApproval?.costCenter;
+    const requisition = this.requisition();
+    this.costCenter = requisition?.approval?.costCenterApproval?.costCenter;
 
     this.orderTotal = {
       type: 'Money',
       value:
-        this.requisition?.userBudget?.budgetPriceType === 'gross'
-          ? this.requisition?.totals?.total?.gross
-          : this.requisition?.totals?.total?.net,
-      currency: this.requisition?.totals?.total?.currency,
+        requisition?.userBudget?.budgetPriceType === 'gross'
+          ? requisition?.totals?.total?.gross
+          : requisition?.totals?.total?.net,
+      currency: requisition?.totals?.total?.currency,
     };
 
     if (this.costCenter) {
@@ -55,7 +56,7 @@ export class RequisitionCostCenterApprovalComponent implements OnInit, OnChanges
 
       this.buyer =
         this.costCenter.buyers?.length &&
-        this.costCenter.buyers?.find(buyer => buyer.email === this.requisition?.email);
+        this.costCenter.buyers?.find(buyer => buyer.email === this.requisition()?.email);
       this.bVal = this.determineBudgetValues(this.buyer);
     }
   }

@@ -101,8 +101,8 @@
   </div>
 </div>
 
-@if (paymentMethod) {
-  <ish-payment-save-checkbox [form]="cyberSourceCreditCardForm" [paymentMethod]="paymentMethod" />
+@if (paymentMethod()) {
+  <ish-payment-save-checkbox [form]="cyberSourceCreditCardForm" [paymentMethod]="paymentMethod()" />
 }
 
 <div class="offset-md-4 col-md-8">

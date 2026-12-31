@@ -1,11 +1,11 @@
-@if (currentPage && pageIndices.length > 1) {
+@if (currentPage() && pageIndices().length > 1) {
   <ul class="product-list-paging">
     <li>
-      @if (currentPage > 1) {
+      @if (currentPage() > 1) {
         <a
           queryParamsHandling="merge"
-          [fragment]="fragmentOnRouting"
-          [queryParams]="{ page: currentPage - 1 }"
+          [fragment]="fragmentOnRouting()"
+          [queryParams]="{ page: currentPage() - 1 }"
           [routerLink]="[]"
           >&laquo;</a
         >
@@ -13,12 +13,12 @@
         <span>&laquo;</span>
       }
     </li>
-    @for (p of pageIndices; track p.value) {
+    @for (p of pageIndices(); track p.value) {
       <li>
         <a
           queryParamsHandling="merge"
-          [class.active]="p.value === currentPage"
-          [fragment]="fragmentOnRouting"
+          [class.active]="p.value === currentPage()"
+          [fragment]="fragmentOnRouting()"
           [queryParams]="{ page: p.value }"
           [routerLink]="[]"
           >{{ p.display }}</a
@@ -26,11 +26,11 @@
       </li>
     }
     <li class="pagination-list-next">
-      @if (pageIndices[pageIndices.length - 1].value !== currentPage) {
+      @if (pageIndices()[pageIndices().length - 1].value !== currentPage()) {
         <a
           queryParamsHandling="merge"
-          [fragment]="fragmentOnRouting"
-          [queryParams]="{ page: currentPage + 1 }"
+          [fragment]="fragmentOnRouting()"
+          [queryParams]="{ page: currentPage() + 1 }"
           [routerLink]="[]"
           >&raquo;</a
         >

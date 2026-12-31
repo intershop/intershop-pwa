@@ -1,9 +1,9 @@
-@if ((message || error?.code) && !toast) {
+@if ((message || error()?.code) && !toast()) {
   <div class="alert alert-danger" role="alert">
     @if (message) {
       <span [ishServerHtml]="message"></span>
     } @else {
-      <span [ishServerHtml]="error.code | translate"></span>
+      <span [ishServerHtml]="error().code | translate"></span>
     }
   </div>
 }

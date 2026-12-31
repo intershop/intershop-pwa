@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { outputToObservable } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { filter, first } from 'rxjs/operators';
@@ -26,9 +27,11 @@ export async function cookiesPageGuard() {
   const cookiesModalComponent = currentDialog.componentInstance as CookiesModalComponent;
 
   // dialog closed
-  cookiesModalComponent.closeModal.pipe(first()).subscribe(() => {
-    currentDialog.dismiss();
-  });
+  outputToObservable(cookiesModalComponent.closeModal)
+    .pipe(first())
+    .subscribe(() => {
+      currentDialog.dismiss();
+    });
 
   // navigated away with link on dialog
   router.events

@@ -1,5 +1,5 @@
 <div #chatWindow class="copilot-embedded-messages" (scroll)="onChatScroll()">
-  @for (message of messages; track $index) {
+  @for (message of messages(); track $index) {
     <div
       class="copilot-embedded-message"
       [class.copilot-embedded-message-bot]="message.type === 'apiMessage'"
@@ -15,15 +15,15 @@
       }
       {{ message.message }}
 
-      @if ($last && message.type === 'apiMessage' && message.choices?.options?.length && !loading) {
+      @if ($last && message.type === 'apiMessage' && message.choices?.options?.length && !loading()) {
         <ish-copilot-embedded-choices [choices]="message.choices" (answer)="answer.emit($event)" />
       }
     </div>
   }
 
-  @if (pendingAnswer || loading) {
+  @if (pendingAnswer() || loading()) {
     <div class="copilot-embedded-message copilot-embedded-message-bot">
-      {{ pendingAnswer || ('copilot.embedded.typing' | translate) }}
+      {{ pendingAnswer() || ('copilot.embedded.typing' | translate) }}
     </div>
   }
 </div>

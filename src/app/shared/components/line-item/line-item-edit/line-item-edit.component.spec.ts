@@ -1,4 +1,4 @@
-﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MockComponent, MockPipe } from 'ng-mocks';
@@ -40,7 +40,7 @@ describe('Line Item Edit Component', () => {
     fixture = TestBed.createComponent(LineItemEditComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    component.itemId = 'ID';
+    fixture.componentRef.setInput('itemId', 'ID');
   });
 
   it('should be created', () => {
@@ -61,10 +61,10 @@ describe('Line Item Edit Component', () => {
       const emitter = spy(component.updateItem);
 
       component.show();
-      modalDialog.confirmed.emit();
-      modalDialog.closed.emit();
+      modalDialog.confirmed.emit(undefined);
+      modalDialog.closed.emit(undefined);
       component.show();
-      modalDialog.confirmed.emit();
+      modalDialog.confirmed.emit(undefined);
 
       verify(emitter.emit(deepEqual({ itemId: 'ID', sku: 'SKU', quantity: 2 }))).twice();
     });
@@ -74,7 +74,7 @@ describe('Line Item Edit Component', () => {
       const [inventory$] = capture(context.hold).last();
       const completed = lastValueFrom(inventory$ as Observable<unknown>, { defaultValue: 'completed' });
 
-      modalDialog.closed.emit();
+      modalDialog.closed.emit(undefined);
 
       await expect(completed).resolves.toBe('completed');
     });

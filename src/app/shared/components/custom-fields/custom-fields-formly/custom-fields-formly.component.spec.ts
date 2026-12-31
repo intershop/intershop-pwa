@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormGroup } from '@angular/forms';
 import { instance, mock } from 'ts-mockito';
 
 import { CheckoutFacade } from 'ish-core/facades/checkout.facade';
@@ -23,6 +24,8 @@ describe('Custom Fields Formly Component', () => {
     fixture = TestBed.createComponent(CustomFieldsFormlyComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
+    fixture.componentRef.setInput('form', new FormGroup({}));
+    fixture.componentRef.setInput('fields', []);
   });
 
   it('should be created', () => {

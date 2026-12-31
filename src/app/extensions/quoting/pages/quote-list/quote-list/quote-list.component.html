@@ -1,5 +1,5 @@
-@if (quotes.length > 0) {
-  <table cdk-table class="table table-lg mobile-optimized" data-testing-id="quote-list" [dataSource]="quotes">
+@if (quotes().length > 0) {
+  <table cdk-table class="table table-lg mobile-optimized" data-testing-id="quote-list" [dataSource]="quotes()">
     <!-- Quote Number -->
     <ng-container cdkColumnDef="quoteNo">
       <th *cdkHeaderCellDef cdk-header-cell data-testing-id="th-quote-number" scope="col">
@@ -71,8 +71,8 @@
       </td>
     </ng-container>
     <!-- Header and Row Declarations -->
-    <tr *cdkHeaderRowDef="columnsToDisplay" cdk-header-row></tr>
-    <tr *cdkRowDef="let row; columns: columnsToDisplay" cdk-row data-testing-id="quotes-list-item"></tr>
+    <tr *cdkHeaderRowDef="columnsToDisplay()" cdk-header-row></tr>
+    <tr *cdkRowDef="let row; columns: columnsToDisplay()" cdk-row data-testing-id="quotes-list-item"></tr>
   </table>
   <ish-modal-dialog
     #modalDialog

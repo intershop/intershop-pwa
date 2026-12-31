@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ShoppingFacade } from 'ish-core/facades/shopping.facade';
@@ -22,14 +22,14 @@ export class CategoryTileComponent implements OnInit {
   /**
    * The Category to render a tile for
    */
-  @Input({ required: true }) categoryUniqueId: string;
-  @Input() loading: ImageLoading;
+  readonly categoryUniqueId = input.required<string>();
+  readonly loading = input<ImageLoading>(undefined);
 
   category$: Observable<CategoryView>;
 
   constructor(private shoppingFacade: ShoppingFacade) {}
 
   ngOnInit() {
-    this.category$ = this.shoppingFacade.category$(this.categoryUniqueId);
+    this.category$ = this.shoppingFacade.category$(this.categoryUniqueId());
   }
 }

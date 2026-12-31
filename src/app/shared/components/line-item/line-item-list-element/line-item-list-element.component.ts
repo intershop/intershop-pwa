@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnChanges, SimpleChanges, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isEqual } from 'lodash-es';
 import { Subscription } from 'rxjs';
@@ -16,9 +16,9 @@ import { OrderLineItem } from 'ish-core/models/order/order.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineItemListElementComponent implements OnChanges {
-  @Input({ required: true }) pli: Partial<LineItemView & OrderLineItem>;
-  @Input() editable = true;
-  @Input() lineItemViewType: 'availability' | 'simple';
+  readonly pli = input.required<Partial<LineItemView & OrderLineItem>>();
+  readonly editable = input(true);
+  readonly lineItemViewType = input<'availability' | 'simple'>(undefined);
 
   private updateSubscription: Subscription;
   private destroyRef = inject(DestroyRef);
@@ -39,15 +39,14 @@ export class LineItemListElementComponent implements OnChanges {
         .validDebouncedQuantityUpdate$()
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(quantity => {
-          this.checkoutFacade.updateBasketItem({ itemId: this.pli.id, quantity });
+          this.checkoutFacade.updateBasketItem({ itemId: this.pli().id, quantity });
         });
     }
   }
 
   get oldPrice() {
-    return isEqual(this.pli.singleBasePrice, this.pli.undiscountedSingleBasePrice)
-      ? undefined
-      : this.pli.undiscountedSingleBasePrice;
+    const pli = this.pli();
+    return isEqual(pli.singleBasePrice, pli.undiscountedSingleBasePrice) ? undefined : pli.undiscountedSingleBasePrice;
   }
 
   onUpdateItem(update: LineItemUpdate) {
