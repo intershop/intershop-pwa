@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { instance, mock, when } from 'ts-mockito';
@@ -17,11 +16,9 @@ describe('Identity Provider Login Component', () => {
   beforeEach(async () => {
     identityProviderFactory = mock(IdentityProviderFactory);
     await TestBed.configureTestingModule({
-      declarations: [Auth0SignInComponent, IdentityProviderLoginComponent, LoginFormComponent],
       providers: [
         { provide: AccountFacade, useFactory: () => instance(mock(AccountFacade)) },
         { provide: IdentityProviderFactory, useFactory: () => instance(identityProviderFactory) },
-        { provide: Location, useFactory: () => instance(mock(Location)) },
       ],
     })
       .overrideComponent(Auth0SignInComponent, { set: { template: '' } })
